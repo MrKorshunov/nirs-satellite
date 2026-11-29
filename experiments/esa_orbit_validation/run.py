@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import argparse
 import csv
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 import hashlib
 import json
 import math
@@ -473,7 +473,7 @@ def _run(selection_path: Path, output: Path, eop_path: Path) -> dict:
         astropy_version = "not installed"
     manifest = {
         "experiment": "Partial ballistic validation of Mission 05 against official Swarm SP3xCOM_2_",
-        "generated_utc": datetime.utcnow().isoformat(timespec="seconds") + "Z",
+        "generated_utc": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
         "repository_head": git_sha,
         "protocol_sha256": _sha256(HERE / "protocol.json"),
         "selection_file_sha256": _sha256(selection_path),
@@ -523,7 +523,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     try:
         selection_path = args.selection.resolve()
-        run_tag = datetime.now().strftime("%Y%m%dT%H%M%S%fZ")
+        run_tag = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
         output = args.output.resolve() if args.output else (DEFAULT_OUTPUT_BASE / run_tag).resolve()
         eop_path = args.eop.resolve()
         if not selection_path.is_file():

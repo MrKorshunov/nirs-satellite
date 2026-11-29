@@ -42,7 +42,9 @@ def load_eop_table(path: Path):
         raise FileNotFoundError(f"IERS EOP table not found: {path}")
     iers.conf.auto_download = False
     iers.conf.iers_degraded_accuracy = "error"
-    return iers.IERS_A.open(path)
+    # Astropy's IERS_A.open passes its argument to urllib.parse before the
+    # table reader; on Windows a pathlib.Path raises AttributeError there.
+    return iers.IERS_A.open(str(path))
 
 
 def use_eop(table):

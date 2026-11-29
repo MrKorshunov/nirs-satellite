@@ -5,6 +5,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 from zipfile import ZIP_DEFLATED, ZipFile
 
 from experiments.esa_orbit_validation.geometry import (
@@ -15,18 +16,24 @@ from experiments.esa_orbit_validation.sp3 import (
 )
 
 
-SP3_FIXTURE = """#cP2020 01 01 00 00 00.00000000      1 ORBIT ITRF FIT
-## 2086 0.00000000 10.00000000 58849 0.0000000000000
-%c cc GPS ccc cccc cccc cccc cccc ccccc ccc ccc cccc ccccc ccccc ccccc ccccc
-/* TEST FIXTURE; not an ESA observation
-*  2020 01 01 00 00 00.00000000
-PL01  7000.000000  0.000000  0.000000  0.000000
-VL01  0.000000  75.000000  10.000000  0.000000
-*  2020 01 01 00 00 10.00000000
-PL01  7000.000000  0.750000  0.100000  0.000000
-VL01  0.000000  75.000000  10.000000  0.000000
-EOF
-"""
+def _sp3_record(kind, values):
+    return kind + "L01" + "".join(f"{value:14.7f}" for value in (*values, 0.0))
+
+
+SP3_FIXTURE = "\n".join((
+    "#dV2020 01 01 00 00 00.00000000      2 ORBIT ITRF FIT",
+    "## 2086 0.00000000 10.00000000 58849 0.0000000000000",
+    "%c cc GPS ccc cccc cccc cccc cccc ccccc ccc ccc cccc ccccc ccccc ccccc ccccc",
+    "/* TEST FIXTURE; not an ESA observation",
+    "*  2020 01 01 00 00 00.00000000",
+    _sp3_record("P", (7000.0, 0.0, 0.0)),
+    _sp3_record("V", (0.0, 75.0, 10.0)),
+    "*  2020 01 01 00 00 10.00000000",
+    _sp3_record("P", (7000.0, 0.75, 0.1)),
+    _sp3_record("V", (0.0, 75.0, 10.0)),
+    "EOF",
+    "",
+))
 
 
 class SP3ReaderTests(unittest.TestCase):
@@ -43,9 +50,21 @@ class SP3ReaderTests(unittest.TestCase):
     def test_missing_velocity_and_wrong_time_system_rejected(self):
         with self.assertRaisesRegex(ValueError, "both P position and V velocity"):
             parse_sp3_text(SP3_FIXTURE.replace(
-                "VL01  0.000000  75.000000  10.000000  0.000000\n", ""))
+                _sp3_record("V", (0.0, 75.0, 10.0)) + "\n", ""))
         with self.assertRaisesRegex(ValueError, "Expected GPS"):
             parse_sp3_text(SP3_FIXTURE.replace("%c cc GPS", "%c cc UTC"))
+
+    def test_fixed_width_adjacent_positive_and_negative_values(self):
+        text = SP3_FIXTURE.replace(
+            _sp3_record("V", (0.0, 75.0, 10.0)),
+            _sp3_record("V", (18454.433563, -10362.1419506, 73105.1380916)),
+            1,
+        )
+        product = parse_sp3_text(text)
+        self.assertEqual(product.product_header[:3], "#dV")
+        self.assertAlmostEqual(product.states[0].velocity_m_s[0], 1845.4433563)
+        self.assertAlmostEqual(product.states[0].velocity_m_s[1], -1036.21419506)
+        self.assertAlmostEqual(product.states[0].velocity_m_s[2], 7310.51380916)
 
     def test_zip_reader(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -144,6 +163,17 @@ class TimeScaleTests(unittest.TestCase):
         np.testing.assert_allclose(dcm @ dcm.T, np.eye(3), atol=1e-10, rtol=0.0)
         self.assertAlmostEqual(float(np.linalg.det(dcm)), 1.0, places=10)
         self.assertEqual(utc[0], "2019-12-31T23:59:42.000")
+
+    def test_local_eop_table_passes_a_string_path_to_astropy(self):
+        from astropy.utils import iers
+        from experiments.esa_orbit_validation.frames import load_eop_table
+
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary) / "finals2000A.all"
+            path.write_text("test fixture", encoding="ascii")
+            with patch.object(iers.IERS_A, "open", return_value=object()) as open_table:
+                self.assertIsNotNone(load_eop_table(path))
+            open_table.assert_called_once_with(str(path))
 
 
 if __name__ == "__main__":

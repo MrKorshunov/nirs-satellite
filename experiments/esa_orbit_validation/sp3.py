@@ -74,12 +74,19 @@ def parse_sp3_text(text: str, *, member_name: str | None = None) -> SP3Product:
         elif line[:1] in {"P", "V"}:
             if current_epoch is None:
                 raise ValueError("SP3 position/velocity record appeared before an epoch")
-            fields = line[1:].split()
-            if len(fields) < 4:
+            # SP3 records use fixed 14-character numeric columns. Splitting on
+            # whitespace is incorrect when adjacent fields include signs, as in
+            # official Swarm V records (e.g. `18454.4335630-10362.1419506`).
+            if len(line) < 46:
                 raise ValueError(f"Malformed SP3 {line[0]} record: {line.rstrip()}")
-            satellite_id = fields[0].upper()
+            satellite_id = line[1:4].strip().upper()
+            if not satellite_id:
+                raise ValueError(f"Missing satellite identifier in SP3 {line[0]} record")
             try:
-                values = tuple(float(item.replace("D", "E")) for item in fields[1:4])
+                values = tuple(
+                    float(line[start:start + 14].replace("D", "E"))
+                    for start in (4, 18, 32)
+                )
             except ValueError as exc:
                 raise ValueError(f"Non-numeric SP3 {line[0]} record: {line.rstrip()}") from exc
             if not all(value == value and abs(value) != float("inf") for value in values):
@@ -95,8 +102,11 @@ def parse_sp3_text(text: str, *, member_name: str | None = None) -> SP3Product:
 
     if not header:
         raise ValueError("SP3 product is missing its # header")
-    if not header.startswith("#cP"):
-        raise ValueError(f"Expected SP3c position product header, found {header[:8]!r}")
+    # ESA's catalogue describes SP3c, while the downloaded daily archives
+    # carry the valid SP3d `#dV` header. Both versions share these P/V record
+    # columns; V in the header declares positions and velocities are present.
+    if header[:3] not in {"#cV", "#dV"}:
+        raise ValueError(f"Expected SP3c/d position+velocity product header, found {header[:8]!r}")
     if time_system != "GPS":
         raise ValueError(f"Expected GPS time tags in Swarm SP3xCOM, found {time_system}")
     if not positions or not velocities:

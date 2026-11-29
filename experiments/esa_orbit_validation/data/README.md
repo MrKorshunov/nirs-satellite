@@ -1,58 +1,46 @@
-# Official data staging
+# Official data and selection
 
-Place the official ESA Swarm files under `data/raw/` and update `selection.json`
-only after product and quality screening. The experiment currently contains no
-ESA observations, so it has no measured validation results yet.
+## Source records used by the current selection
 
-## Required products
+The user confirmed acceptance of the current ESA data terms before acquisition.
+Nine official ESA `SW_OPER_SP3{A,B,C}COM_2_...ZIP` orbit archives and their nine
+matching `SW_OPER_SP3{A,B,C}VAL_2_...ZIP` quality reports are currently staged in
+`raw/`. They cover 2014-01-11, 2016-01-11 and 2018-01-11 GPST for each spacecraft
+A, B and C. The selected epoch is 00:00:00 GPST on each product day.
 
-- Three independent `SW_OPER_SP3{A,B,C}COM_2_...ZIP` files per spacecraft,
-  covering three distinct days. Each contains the 10 s SP3c position and
-  velocity series.
-- The matching official `SW_OPER_SP3{A,B,C}VAL_2_...` quality report for every
-  selected interval.
-- Exactly three accepted epochs per spacecraft, on distinct GPS calendar days
-  (nine intervals total in protocol v1).
-  Each forecast window must have continuous 10 s data through a complete
-  osculating orbit.
-- One IERS `finals2000A.all` file. The Windows launcher downloads it from the
-  official IERS HTTPS endpoint when it is absent, then the run manifest stores
-  its SHA-256 hash.
+The complete source filenames, quality review, decisions and selected epochs are
+recorded in [`selection.json`](selection.json). At each of the nine intervals,
+the associated report has `Product_Err=0` and `Quality_Indicator=000`. Pages 2
+and 6 were reviewed visually; no obvious discontinuity was seen. Each COM file
+parses to 8640 valid states at 10-second cadence, with no gaps. The VAL report
+does not supply a definitive maneuver flag, so the review is screening evidence,
+not proof of maneuver-free flight.
 
-The official Swarm product catalogue documents the SP3xCOM_2_ frame as ITRF,
-time tags as GPS, sample spacing as 10 s, position units as km, velocity units
-as dm/s, and SP3xVAL_2_ as the quality indicator. Files are distributed in the
-ESA Swarm Data Dissemination System. Consult the [product catalogue](https://swarm-disc.github.io/product-catalogue-tools/SW_SP3xCOM_2_.html),
-the [dataset DOI](https://doi.org/10.57780/esa-8579355), and the
-[ESA Swarm DISS](https://swarm-diss.eo.esa.int/#swarm/Level2daily/Latest_baselines/POD/RD).
-ESA's DISS states that access is governed by its Data Policy and product Terms
-& Conditions. Do not automate access until the data user has reviewed and
-accepted the current terms.
+ESA catalog metadata documents ITRF, GPS time, 10-second spacing, positions in
+km, and velocities in dm/s. The received archives use `#dV` headers and fixed
+width SP3 numeric fields. The experiment parses the observed header and fields
+directly instead of rewriting the official product.
 
-## Review each interval
+## Earth-orientation data
 
-For each spacecraft/day, inspect the matching SP3xVAL_2_ report and confirm the
-selected continuous arc has no reported maneuver, quality anomaly, or rejected
-state. Record a concise, evidence-based note; do not infer quality from a smooth
-looking trajectory alone. The script enforces filename pairing, product
-integrity, exact 10 s cadence across every forecast window, and a human-recorded
-`quality_decision: "accepted"`.
+The experiment uses the official IERS `finals2000A.all` file. The current local
+copy is in `eop/finals2000A.all`; its observed SHA-256 is
+`341B52348EA8CE02CA137744A7072C60504FC27D69A2A57B02D891DAAA8CCFE4` and the
+official directory lists a 3.61 MB file. The run manifest repeats the hash and
+source URL. If the file is not staged, the runner downloads it over HTTPS from
+IERS.
 
-`selection.json` interval example (paths are relative to this experiment
-directory):
+## Reproducing this selection
 
-```json
-{
-  "spacecraft": "A",
-  "sp3_file": "data/raw/SW_OPER_SP3ACOM_2__YYYYMMDD...ZIP",
-  "quality_file": "data/raw/SW_OPER_SP3AVAL_2__YYYYMMDD...ZIP",
-  "gps_epoch": "YYYY-MM-DDTHH:MM:SS",
-  "quality_decision": "accepted",
-  "quality_notes": "Report section/page and the checks supporting this clean arc."
-}
-```
+Raw archives and EOP data remain local and are intentionally not committed to
+Git. For an exact repeat, obtain the filenames already listed in `selection.json`
+from the [ESA Swarm DISS](https://swarm-diss.eo.esa.int/#swarm/Level2daily/Latest_baselines/POD/RD),
+verify their hashes against the generated `run_manifest.json`, and preserve the
+original archive bytes. The ESA [SP3xCOM_2_ product catalogue](https://swarm-disc.github.io/product-catalogue-tools/SW_SP3xCOM_2_.html)
+and [dataset DOI](https://doi.org/10.57780/esa-8579355) describe the source
+products.
 
-Repeat for three distinct dates per spacecraft (nine records total), then set
-top-level `status` to `ready`. Keep the source product names and archive bytes
-unchanged. Raw ESA products are not copied into the Git repository by the
-experiment; the result manifest records their file names and SHA-256 hashes.
+If creating a new selection, require three distinct GPST calendar days per
+spacecraft and a continuous SP3 arc through one complete osculating orbit.
+Review the corresponding official VAL report, record the evidence and its
+limits in `selection.json`, and preserve the preregistered protocol thresholds.
