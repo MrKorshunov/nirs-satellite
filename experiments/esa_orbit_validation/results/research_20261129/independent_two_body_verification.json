@@ -1,0 +1,15 @@
+{
+  "status": "completed",
+  "method": "closed-form universal-variable Kepler solution, independent Python implementation",
+  "comparison": "Basilisk point-mass propagation with identical ITRF/GPST-derived initial state and GM",
+  "intervals": 9,
+  "max_position_endpoint_m": 0.47312688393314395,
+  "max_position_trajectory_m": 0.47312688393314395,
+  "max_velocity_endpoint_m_s": 0.0005294844618692836,
+  "data_file": "independent_two_body_verification.csv",
+  "limitations": [
+    "This verifies numerical implementation of central-force propagation only.",
+    "It does not independently validate spherical harmonics, Earth orientation, or physical force completeness.",
+    "GMAT and Orekit were not installed in this environment; no independent external astrodynamics package run is claimed."
+  ]
+}

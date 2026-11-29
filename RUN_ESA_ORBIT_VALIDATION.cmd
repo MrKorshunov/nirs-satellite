@@ -4,7 +4,7 @@ cd /d "%~dp0"
 chcp 65001 >nul
 echo.
 echo ====================================================
-echo ESA Swarm - Mission 05 orbit validation
+echo ESA Swarm - extended orbit validation
 echo ====================================================
 echo.
 if not exist ".venv\Scripts\python.exe" (
@@ -12,7 +12,15 @@ if not exist ".venv\Scripts\python.exe" (
     pause
     exit /b 1
 )
-".venv\Scripts\python.exe" -m experiments.esa_orbit_validation.run
+echo Preparing hash-pinned NASA OMNI and NAIF inputs...
+".venv\Scripts\python.exe" -m experiments.esa_orbit_validation.fetch_auxiliary_data
+if errorlevel 1 (
+    echo Could not fetch or verify the required auxiliary inputs.
+    echo Check the official-source links in experiments\esa_orbit_validation\data\README.md
+    pause
+    exit /b 1
+)
+".venv\Scripts\python.exe" -m experiments.esa_orbit_validation.full_run
 set "RUN_EXIT=%ERRORLEVEL%"
 echo.
 if not "%RUN_EXIT%"=="0" (

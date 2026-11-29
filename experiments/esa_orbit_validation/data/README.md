@@ -8,6 +8,14 @@ matching `SW_OPER_SP3{A,B,C}VAL_2_...ZIP` quality reports are currently staged i
 `raw/`. They cover 2014-01-11, 2016-01-11 and 2018-01-11 GPST for each spacecraft
 A, B and C. The selected epoch is 00:00:00 GPST on each product day.
 
+For the 24-hour forecast boundary, nine next-day COM archives and their matching
+VAL archives are also staged locally and listed in the run manifest. Each
+boundary COM's first state closes the 24-hour interval exactly at a 10-second
+cadence. The boundary VAL XML headers were checked for `Product_Err=0` and
+`Quality_Indicator=000`; unlike the originally selected nine VAL reports, these
+boundary plots were not reviewed visually. No archive is modified or repackaged
+for redistribution.
+
 The complete source filenames, quality review, decisions and selected epochs are
 recorded in [`selection.json`](selection.json). At each of the nine intervals,
 the associated report has `Product_Err=0` and `Quality_Indicator=000`. Pages 2
@@ -44,3 +52,28 @@ If creating a new selection, require three distinct GPST calendar days per
 spacecraft and a continuous SP3 arc through one complete osculating orbit.
 Review the corresponding official VAL report, record the evidence and its
 limits in `selection.json`, and preserve the preregistered protocol thresholds.
+
+## Drag and third-body inputs
+
+Historical NASA OMNI2 yearly files were downloaded from the official
+[OMNI archive](https://cdaweb.gsfc.nasa.gov/pub/data/omni/low_res_omni/extended/)
+into `omni/`; their hashes, years, and derived MSIS input record hashes are
+written into the run manifest and `space_weather_inputs.json`. The parser uses
+3-hour ap, daily F10.7, a daily Ap24 average, and a centered 81-day F10.7 mean.
+These are required only for the separate Swarm drag proxy; they are not Mission
+05 spacecraft parameters.
+
+NAIF DE430 SPK, leap-second, planetary mass, and planetary constants kernels
+are staged under `spice/`. Their SHA-256 values are recorded in the run
+manifest. They are used for Sun/Moon ephemerides and direct CSPICE consistency
+checks. Raw ESA, OMNI and SPICE source files stay local; do not redistribute
+ESA archives. Additional ESA daily files were not obtainable in this run:
+anonymous FTP returned `530 Access denied`, and direct HTTPS file paths were not
+available, so the registered 9 forecasts were retained unchanged.
+
+`RUN_ESA_ORBIT_VALIDATION.cmd` first runs
+`python -m experiments.esa_orbit_validation.fetch_auxiliary_data`, which
+downloads missing OMNI/NAIF files from the official sources and verifies every
+SHA-256 against `auxiliary_sources.json`. Use `--check` to verify a staged copy
+without network access. ESA COM/VAL archives remain a separate manual input
+because the authenticated archive did not permit retrieval in this session.

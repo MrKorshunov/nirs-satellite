@@ -1,0 +1,66 @@
+{
+  "registered_utc": "2026-11-29T16:35:43Z",
+  "registered_before_force_sequence_24h_scored_runs": true,
+  "purpose": "Test the sequential incremental effect of historical atmospheric drag, Sun/Moon gravity, and eclipsed cannonball SRP using the previously screened GGM05G 50x50 model.",
+  "selection": "The same nine ESA SP3xCOM_2_ forecast arcs and matching SP3xVAL_2_ records already selected for A-C; each begins once at 00:00 GPST and propagates autonomously for 24 h without correction.",
+  "force_sequence": [
+    {
+      "label": "D",
+      "model": "ggm05g_50_drag",
+      "increment": "NRLMSISE-00 atmospheric drag",
+      "space_weather": "NASA OMNI2 hourly archive; 3-hour ap history sampled at UTC 3-hour bins, daily Ap as the mean of the eight daily 3-hour ap values, prior-day daily F10.7, and the centered 81-day mean from daily F10.7 values. GPST labels are converted to UTC using Astropy/IERS.",
+      "vehicle_proxy": {
+        "mass_kg": 468.0,
+        "projected_area_m2": 0.7,
+        "drag_coefficient": 1.0,
+        "attitude": "constant cannonball projected area; orientation independent",
+        "thermosphere_wind": "rigid Earth co-rotation from IERS frame derivative; no additional wind"
+      }
+    },
+    {
+      "label": "E",
+      "model": "ggm05g_50_drag_3body",
+      "increment": "Differential third-body gravity from Sun and Moon using NAIF DE430 SPICE ephemeris; Earth GM/radius remain those of the selected fully normalized GGM05G model."
+    },
+    {
+      "label": "F",
+      "model": "ggm05g_50_drag_3body_srp",
+      "increment": "Cannonball solar radiation pressure with finite-disc Earth/Sun overlap for umbra and penumbra.",
+      "parameters": {
+        "solar_flux_at_1AU_W_m2": 1361.0,
+        "projected_area_m2": 0.7,
+        "mass_kg": 468.0,
+        "reflectivity_coefficient": 1.3,
+        "sun_radius_m": 695700000.0,
+        "earth_equatorial_radius_m": 6378137.0
+      }
+    }
+  ],
+  "evaluation": {
+    "primary_horizon_s": 86400,
+    "integration_step_s": 10.0,
+    "position_p95_targets_m": {
+      "600": 10.0,
+      "1800": 30.0,
+      "one_orbit": 100.0,
+      "21600": 250.0,
+      "43200": 500.0,
+      "86400": 500.0
+    },
+    "window_boundary_p95_s": {
+      "observation": 1.0,
+      "communications": 5.0
+    },
+    "window_iou_min": 0.99,
+    "performance": "Record wall runtime, simulated-to-real-time ratio, and stored state-history size. These force models use only a 10 s step in this run and cannot be declared converged without additional step refinement.",
+    "no_post_result_tuning": true,
+    "72h_rule": "Do not run 72 h unless at least one model passes the 24 h position screen and a numerical sensitivity check; if eligible, use at least three independent intervals."
+  },
+  "preflight_only": "Before this registration, 60 s synthetic smoke runs confirmed that the force modules initialize. Those runs are not part of the ESA score, do not tune parameters, and do not establish physical validation.",
+  "limitations_known_before_run": [
+    "Only three GPST calendar-date clusters are currently staged; A and C are correlated, so nine A/B/C forecasts are not nine independent statistical realizations.",
+    "ESA DISS anonymous FTP currently returns 530 and direct HTTPS archive paths return 404; expanding the ESA sample is blocked without an authenticated product-download session.",
+    "Swarm aerodynamic and cannonball SRP parameters are a common validation proxy, not parameters for the project spacecraft.",
+    "The force models are diagnostic until step-size convergence, independent-program comparison, and a sufficiently independent ESA holdout are available."
+  ]
+}

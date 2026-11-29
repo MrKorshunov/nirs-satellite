@@ -1,0 +1,61 @@
+{
+  "protocol_version": "2.0",
+  "registered_before_extended_run": true,
+  "parent_protocol": "protocol.json",
+  "scope": "24-hour partial physical validation of autonomous Basilisk propagation against official ESA Swarm COM orbit solutions; does not validate the complete spacecraft or the planning algorithms.",
+  "forecast_initialization": "One ITRF/GPST state at t=0, transformed with the frozen IERS table; no correction or assimilation from later ESA states.",
+  "primary_horizon_s": 86400,
+  "additional_horizons_s": [60, 300, 600, 1800, 3600, 10800, 21600, 43200, 86400],
+  "extended_interval_definition": "Each selected day is joined to the first 10-second SP3 state in the immediately following daily product, providing exactly the t=86400 boundary state. The following-day VAL header must have Product_Err=0 and Quality_Indicator=000.",
+  "sampling_and_dependence": {
+    "selected_intervals": 9,
+    "spacecraft": ["A", "B", "C"],
+    "selected_dates_gpst": ["2014-01-11", "2016-01-11", "2018-01-11"],
+    "interpretation": "Nine spacecraft/date forecasts are reported individually. A and C are treated as correlated; these are three date clusters, not nine statistically independent realizations. No confidence interval is claimed from this sample. More dates are needed for confirmatory inference."
+  },
+  "models": {
+    "A_point_mass": "Basilisk Earth point mass.",
+    "B_J2": "Basilisk GGM03S J2-only; same GM as all other models.",
+    "C_harmonics": "CSR GGM05G fully-normalized, zero-tide coefficients at degree/order 10, 20, 50 and 100. IERS Earth orientation is updated at every Basilisk major step.",
+    "D_drag": "Not included in this protocol run. A follow-on requires historical F10.7/Ap, a verified thermosphere API and explicitly documented Swarm aerodynamic assumptions.",
+    "E_sun_moon": "Not included in this protocol run. A follow-on requires frozen SPICE kernels and an independent ephemeris comparison.",
+    "F_srp_eclipse": "Not included in this protocol run. A follow-on requires a documented optical model and verified eclipse geometry."
+  },
+  "integration_steps_s": {
+    "point_mass_and_J2": [10, 5],
+    "harmonics_10_20_50_100": [10],
+    "refinement_rule": "Add 2.5 s for the candidate model if the 10/5 s or 5/2.5 s convergence test exceeds its preregistered numerical tolerance."
+  },
+  "step_sensitivity_max_endpoint_change_m": {
+    "through_1800s": 1,
+    "one_orbit": 5,
+    "10800s": 10,
+    "21600s": 10,
+    "43200s": 10,
+    "86400s": 25
+  },
+  "screening_targets": {
+    "basis": "User-provided provisional planning tolerances fixed before this extended run. They are not formal spacecraft requirements because the target camera, pointing, station, and link constraints have not yet been specified.",
+    "p95_3d_position_error_m": {
+      "600s": 10,
+      "1800s": 30,
+      "one_orbit": 100,
+      "21600s": 250,
+      "43200s": 500,
+      "86400s": 500,
+      "259200s": 2000
+    },
+    "window_boundary_error_s": {
+      "observation": 1,
+      "communications_p95": 5
+    },
+    "window_match_fraction": 0.99,
+    "selection_rule": "Choose the least complex model that meets the preregistered position and window criteria on the independent validation set and has adequate measured runtime. If no model meets them, report no pass and do not integrate the candidate into Mission 05."
+  },
+  "separation_of_evidence": {
+    "numerical_verification": "Step sensitivity and the two-body analytical solution.",
+    "independent_software_verification": "GMAT or Orekit; not a substitute for physical ESA comparison.",
+    "physical_validation": "Comparison with ESA SP3xCOM_2_ with the associated SP3xVAL_2_ quality metadata; the product is a reference solution with uncertainty, not truth."
+  },
+  "integration_gate": "No Mission 05 orbit configuration is changed unless a selected model passes the independent 24-hour validation, window-level validation, and numerical convergence. Any future integration must preserve legacy_point_mass and legacy_J2 modes and rerun the 16/16 checkpoint plus complete 6-hour and 24-hour scenarios."
+}

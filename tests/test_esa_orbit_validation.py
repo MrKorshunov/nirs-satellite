@@ -109,6 +109,47 @@ class OrbitMathTests(unittest.TestCase):
         self.assertEqual(threshold_windows([0, 10, 20, 30], [0, 2, 20, 1], 5),
                          [(0.0, 10.0), (30.0, 30.0)])
 
+    def test_ggm05g_conversion_preserves_metadata_and_complete_triangle(self):
+        from experiments.esa_orbit_validation.gravity_model import build_ggm05g_basilisk_file
+
+        path, metadata = build_ggm05g_basilisk_file(10)
+        self.assertTrue(path.is_file())
+        self.assertEqual(metadata["coefficient_count"], 66)
+        self.assertEqual(metadata["normalization"], "fully_normalized")
+        self.assertEqual(metadata["tide_system"], "zero_tide")
+        self.assertEqual(metadata["gm_m3_s2"], 3.986004415e14)
+        self.assertEqual(metadata["reference_radius_m"], 6_378_136.3)
+
+    def test_universal_kepler_solution_matches_closed_form_circular_state(self):
+        import numpy as np
+        from experiments.esa_orbit_validation.independent_verification import kepler_universal
+
+        mu, radius, dt = 3.986004415e14, 7_000_000.0, 600.0
+        rate = (mu / radius**3) ** 0.5
+        r, v = kepler_universal((radius, 0.0, 0.0), (0.0, radius * rate, 0.0), dt, mu)
+        expected_r = np.asarray((radius * np.cos(rate * dt), radius * np.sin(rate * dt), 0.0))
+        expected_v = np.asarray((-radius * rate * np.sin(rate * dt), radius * rate * np.cos(rate * dt), 0.0))
+        np.testing.assert_allclose(r, expected_r, atol=1e-5, rtol=0.0)
+        np.testing.assert_allclose(v, expected_v, atol=1e-8, rtol=0.0)
+
+    def test_osculating_element_summary_handles_circular_orbit(self):
+        import numpy as np
+        from experiments.esa_orbit_validation.summarize import _elements
+
+        radius = 7_000_000.0
+        speed = (3.986004415e14 / radius) ** 0.5
+        elements = _elements(np.asarray([[radius, 0.0, 0.0]]), np.asarray([[0.0, speed, 0.0]]))
+        self.assertAlmostEqual(float(elements["semi_major_axis_m"][0]), radius, places=6)
+        self.assertLess(float(elements["eccentricity"][0]), 1e-12)
+        self.assertAlmostEqual(float(elements["inclination_deg"][0]), 0.0, places=10)
+
+    def test_wgs84_window_crossing_is_interpolated_between_samples(self):
+        import numpy as np
+        from experiments.esa_orbit_validation.window_validation import _windows
+
+        self.assertEqual(_windows(np.asarray([0.0, 10.0, 20.0]),
+                                  np.asarray([-2.0, 2.0, -2.0])), [(5.0, 15.0)])
+
 
 try:
     import Basilisk  # noqa: F401
@@ -135,6 +176,17 @@ class BasiliskShortRunTests(unittest.TestCase):
                 np.testing.assert_allclose(positions[0], r0, atol=0.0, rtol=0.0)
                 np.testing.assert_allclose(velocities[0], v0, atol=0.0, rtol=0.0)
                 self.assertAlmostEqual(float(times[0]), 0.0, places=8)
+
+    def test_time_oriented_degree_10_harmonics_short_run(self):
+        from experiments.esa_orbit_validation.propagation import propagate
+        import numpy as np
+        r0 = np.array([6_900_000.0, 0.0, 0.0])
+        v0 = np.array([0.0, 7600.0, 100.0])
+        history = np.repeat(np.eye(3)[None, :, :], 3, axis=0)
+        times, positions, _ = propagate(
+            r0, v0, 20.0, 10.0, "ggm05g_10", j20002pfix_history=history)
+        self.assertEqual(len(times), 3)
+        np.testing.assert_allclose(positions[0], r0, atol=0.0, rtol=0.0)
 
 
 try:
@@ -171,6 +223,40 @@ class TimeScaleTests(unittest.TestCase):
         np.testing.assert_allclose(dcm @ dcm.T, np.eye(3), atol=1e-10, rtol=0.0)
         self.assertAlmostEqual(float(np.linalg.det(dcm)), 1.0, places=10)
         self.assertEqual(utc[0], "2019-12-31T23:59:42.000")
+
+    def test_orientation_history_matches_epoch_matrices_and_rotates(self):
+        import numpy as np
+        from astropy.utils import iers
+        from experiments.esa_orbit_validation.frames import (
+            itrs_to_j2000_dcm, itrs_to_j2000_dcm_history,
+        )
+
+        epochs = [datetime(2020, 1, 1) + timedelta(seconds=t) for t in (0, 10, 20)]
+        with iers.earth_orientation_table.set(iers.IERS_B.open()):
+            history = itrs_to_j2000_dcm_history(epochs)
+            scalar = np.stack([itrs_to_j2000_dcm(epoch) for epoch in epochs])
+        np.testing.assert_allclose(history, scalar, atol=2e-12, rtol=0.0)
+        self.assertGreater(float(np.linalg.norm(history[-1] - history[0])), 1e-3)
+
+    def test_itrs_velocity_transform_matches_independent_finite_difference(self):
+        import numpy as np
+        from astropy.utils import iers
+        from experiments.esa_orbit_validation.frames import (
+            label_plus_seconds, transform_itrs_to_j2000,
+        )
+
+        epoch = datetime(2020, 1, 1)
+        fixed_position = (7_000_000.0, 0.0, 0.0)
+        zero_velocity = (0.0, 0.0, 0.0)
+        delta_s = 0.25
+        states = [
+            SP3State(label_plus_seconds(epoch, offset), "L01", fixed_position, zero_velocity)
+            for offset in (-delta_s, 0.0, delta_s)
+        ]
+        with iers.earth_orientation_table.set(iers.IERS_B.open()):
+            positions, velocities, _ = transform_itrs_to_j2000(states)
+        finite_difference = (positions[2] - positions[0]) / (2.0 * delta_s)
+        np.testing.assert_allclose(velocities[1], finite_difference, atol=2e-3, rtol=0.0)
 
     def test_local_eop_table_passes_a_string_path_to_astropy(self):
         from astropy.utils import iers

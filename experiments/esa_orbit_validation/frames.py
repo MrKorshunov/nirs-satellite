@@ -82,6 +82,33 @@ def itrs_to_j2000_dcm(label: datetime) -> np.ndarray:
     return dcm
 
 
+def itrs_to_j2000_dcm_history(labels: Sequence[datetime]) -> np.ndarray:
+    """Return time-tagged J2000-to-ITRS DCMs from the selected IERS table.
+
+    The full coefficient field is Earth-fixed, so its orientation must evolve
+    throughout an inertial propagation. Astropy broadcasts the three ITRS basis
+    vectors over the requested epochs, avoiding per-epoch frame setup overhead.
+    """
+    u, _, Representation, ITRS, PrecessedGeocentric, Time, _, _ = _astropy()
+    if not labels:
+        raise ValueError("No epochs supplied for Earth-orientation history")
+    times = gps_calendar_times(labels)
+    axes_xyz = np.repeat(np.eye(3)[:, :, None], len(labels), axis=2) * u.m
+    terrestrial = ITRS(Representation(axes_xyz), obstime=times)
+    inertial = terrestrial.transform_to(PrecessedGeocentric(
+        equinox=Time("J2000", scale="tt"), obstime=times))
+    xyz = inertial.cartesian.xyz.to_value(u.m)
+    dcms = np.transpose(xyz, (2, 1, 0))
+    if dcms.shape != (len(labels), 3, 3):
+        raise RuntimeError(f"Unexpected Earth-orientation history shape: {dcms.shape}")
+    identity = np.broadcast_to(np.eye(3), dcms.shape)
+    if not np.allclose(dcms @ np.transpose(dcms, (0, 2, 1)), identity, atol=1e-10):
+        raise RuntimeError("Earth-orientation history contains a non-orthonormal DCM")
+    if np.any(np.linalg.det(dcms) < 0.999999999):
+        raise RuntimeError("Earth-orientation history contains a reflected frame")
+    return dcms
+
+
 def transform_itrs_to_j2000(states: Sequence[SP3State]) -> tuple[np.ndarray, np.ndarray, list[str]]:
     """Transform position and velocity with Earth rotation, polar motion and IERS EOP."""
     u, Differential, Representation, ITRS, PrecessedGeocentric, Time, _, _ = _astropy()

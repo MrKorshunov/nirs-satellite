@@ -1,0 +1,23 @@
+{
+  "nasa_omni": {
+    "base_url": "https://cdaweb.gsfc.nasa.gov/pub/data/omni/low_res_omni/extended/",
+    "files": {
+      "omni2_2013.dat": "952e753de82c1e3bfec68a7eaca1219f8752166dfe42a550dc4d24301422a707",
+      "omni2_2014.dat": "ddbeb60f3643196b9193a476ba05c8d85ded2c5200c0286eb3c790f17444cda4",
+      "omni2_2015.dat": "e6e548319824a95178f0cb570919c302367c85d0a81f750e53279ab5d0445dc9",
+      "omni2_2016.dat": "b21f729bd816e9213239b99624177cc78662e8ced411d90fd65fe5cca13b655a",
+      "omni2_2017.dat": "e7f8e7f9c319bfa17301e89190e757ba54721a3ec517ece267505c23caeadf0d",
+      "omni2_2018.dat": "53ed78b9dd540155c8ef053e613b26391146fe79d643fba384fe3f9e887342aa",
+      "omni2_2019.dat": "dab5ba73ee188f45817acec4b0715f895ab03186d14a93764f3de4c39e28c3c9"
+    }
+  },
+  "naif_kernels": {
+    "base_url": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/",
+    "files": {
+      "spk/planets/de430.bsp": "6e1b277c5f07135a84950604b83e56b736be696a7f3560bcddb1d4aeb944fca1",
+      "pck/de-403-masses.tpc": "5cd68fcd3f59ddc21ed8bbad3a341126b8e092a29ac8f0ae585db718af8e7468",
+      "pck/pck00010.tpc": "59468328349aa730d18bf1f8d7e86efe6e40b75dfb921908f99321b3a7a701d2",
+      "lsk/naif0012.tls": "678e32bdb5a744117a467cd9601cd6b373f0e9bc9bbde1371d5eee39600a039b"
+    }
+  }
+}

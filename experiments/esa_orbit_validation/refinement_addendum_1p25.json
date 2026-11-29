@@ -1,0 +1,21 @@
+{
+  "protocol_version": "1.0",
+  "registered_utc": "2026-11-29T15:38:27Z",
+  "registered_before_additional_run": true,
+  "reason": "The registered 5 s versus 2.5 s comparison exceeded the numerical position-change limits at 12 h and 24 h for the selected degree-50 candidate. This addendum tests whether smaller integration steps reduce the numerical contribution.",
+  "selection_sha256": "85B94E8069081432000F0533978AD2D076AAE111DF157F43B16059D424736024",
+  "eop_sha256": "341B52348EA8CE02CA137744A7072C60504FC27D69A2A57B02D891DAAA8CCFE4",
+  "model": "ggm05g_50",
+  "intervals": 9,
+  "steps_s": [2.5, 1.25],
+  "horizons_s": [10800, 21600, 43200, 86400, "one_orbit"],
+  "off_grid_endpoint_interpolation": "Cubic Hermite position/velocity interpolation between adjacent integration output states, applied identically to both step sizes.",
+  "max_position_change_m": {
+    "one_orbit": 5,
+    "10800": 10,
+    "21600": 10,
+    "43200": 10,
+    "86400": 25
+  },
+  "interpretation": "Numerical sensitivity only; it neither adds physical forces nor turns these diagnostic intervals into an independent validation set."
+}
