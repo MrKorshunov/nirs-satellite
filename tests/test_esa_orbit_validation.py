@@ -15,6 +15,20 @@ from experiments.esa_orbit_validation.sp3 import (
     SP3State, cadence_gaps, parse_sp3_text, read_sp3, select_satellite,
 )
 
+try:
+    import numpy  # noqa: F401
+except ImportError:
+    HAS_NUMPY = False
+else:
+    HAS_NUMPY = True
+
+try:
+    import pyproj  # noqa: F401
+except ImportError:
+    HAS_PYPROJ = False
+else:
+    HAS_PYPROJ = True
+
 
 def _sp3_record(kind, values):
     return kind + "L01" + "".join(f"{value:14.7f}" for value in (*values, 0.0))
@@ -120,6 +134,7 @@ class OrbitMathTests(unittest.TestCase):
         self.assertEqual(metadata["gm_m3_s2"], 3.986004415e14)
         self.assertEqual(metadata["reference_radius_m"], 6_378_136.3)
 
+    @unittest.skipUnless(HAS_NUMPY, "NumPy is installed by the scientific test workflow")
     def test_universal_kepler_solution_matches_closed_form_circular_state(self):
         import numpy as np
         from experiments.esa_orbit_validation.independent_verification import kepler_universal
@@ -132,6 +147,7 @@ class OrbitMathTests(unittest.TestCase):
         np.testing.assert_allclose(r, expected_r, atol=1e-5, rtol=0.0)
         np.testing.assert_allclose(v, expected_v, atol=1e-8, rtol=0.0)
 
+    @unittest.skipUnless(HAS_NUMPY, "NumPy is installed by the scientific test workflow")
     def test_osculating_element_summary_handles_circular_orbit(self):
         import numpy as np
         from experiments.esa_orbit_validation.summarize import _elements
@@ -143,6 +159,8 @@ class OrbitMathTests(unittest.TestCase):
         self.assertLess(float(elements["eccentricity"][0]), 1e-12)
         self.assertAlmostEqual(float(elements["inclination_deg"][0]), 0.0, places=10)
 
+    @unittest.skipUnless(HAS_NUMPY and HAS_PYPROJ,
+                         "NumPy and PyProj are installed by the scientific test workflow")
     def test_wgs84_window_crossing_is_interpolated_between_samples(self):
         import numpy as np
         from experiments.esa_orbit_validation.window_validation import _windows

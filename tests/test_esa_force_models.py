@@ -5,7 +5,13 @@ from pathlib import Path
 import tempfile
 import unittest
 
-import numpy as np
+try:
+    import numpy as np
+    import Basilisk  # noqa: F401
+except ImportError as exc:
+    raise unittest.SkipTest(
+        "NumPy and Basilisk are installed by the scientific simulation workflow"
+    ) from exc
 
 from experiments.esa_orbit_validation.propagation import _CannonballSrpPublisher
 from experiments.esa_orbit_validation.space_weather import OmniHistory
