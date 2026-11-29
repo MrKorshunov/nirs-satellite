@@ -29,6 +29,10 @@ orbit_error.txt
 # Generated simulation results are not source code.
 /results/
 
+# ESA data and IERS tables are staged locally; manifests record their hashes.
+experiments/esa_orbit_validation/data/raw/
+experiments/esa_orbit_validation/data/eop/
+
 # Local backups created by the desktop input editor
 /inputs/**/*.json.bak
 /inputs/**/*.json.tmp

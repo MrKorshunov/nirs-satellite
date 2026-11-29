@@ -9,7 +9,8 @@ from nirs_satellite.input_paths import FILES, ROOT, input_path
 
 class RepositoryLayoutTests(unittest.TestCase):
     def test_main_launchers_exist(self):
-        for file in ("START_NIRS.cmd", "SETUP_NIRS.cmd", "CHECK_NIRS.cmd"):
+        for file in ("START_NIRS.cmd", "SETUP_NIRS.cmd", "CHECK_NIRS.cmd",
+                     "RUN_ESA_ORBIT_VALIDATION.cmd"):
             with self.subTest(file=file):
                 self.assertTrue((ROOT / file).is_file())
 
