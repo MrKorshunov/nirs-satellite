@@ -1,0 +1,483 @@
+{
+  "experiment": "Partial ballistic validation of Mission 05 against official Swarm SP3xCOM_2_",
+  "generated_utc": "2026-11-29T12:38:54Z",
+  "repository_head": "3d1fa3f459139d20d9a643f1c5e0733b5a6995c8",
+  "protocol_sha256": "57b484864d56a7b489840ae5f32cfc619c0e2c1b0cc5a7a3fd942d5001849d91",
+  "selection_file_sha256": "75cd8f6851ead72e988aecc6a89793756fa721d53ca3ecf0d741b7fd6ff2390f",
+  "software": {
+    "python": "3.13.17",
+    "basilisk": "2.12.2",
+    "astropy": "8.0.3",
+    "numpy": "2.4.6",
+    "pyproj": "3.7.2",
+    "matplotlib": "3.10.9"
+  },
+  "gravity_models": [
+    "Earth point mass",
+    "GGM03S J2-only, degree/order 2"
+  ],
+  "common_gm_m3_s2": 398600441500000.0,
+  "time_and_frames": {
+    "sp3_time_system": "GPS calendar labels",
+    "earth_fixed": "ITRF, per ESA product catalogue",
+    "inertial": "PrecessedGeocentric, mean equator/equinox J2000",
+    "eop_file": "data/eop/finals2000A.all",
+    "eop_url": "https://datacenter.iers.org/data/9/finals2000A.all",
+    "eop_sha256": "341b52348ea8ce02ca137744a7072c60504fc27d69a2a57b02d891daaa8ccfe4",
+    "leap_seconds": "Astropy/PyERFA GPS and UTC scale conversion",
+    "eop_table": "IERS finals2000A.all; local file frozen by SHA-256"
+  },
+  "selected_intervals": [
+    {
+      "spacecraft": "A",
+      "sp3_file": "data/raw/SW_OPER_SP3ACOM_2__20140110T235944_20140111T235944_0201.ZIP",
+      "sp3_member": "SW_OPER_SP3ACOM_2__20140110T235944_20140111T235944_0201.sp3",
+      "sp3_sha256": "6b2b47331ea1325e77053de098435cd256a28d591e3d7c720d8f450f1c565dad",
+      "sp3_satellite_id": "L47",
+      "sp3_time_system": "GPS",
+      "sp3_product_header": "#dV2014  1 11  0  0  0.00000000    8640 U+u   IGS14 FIT TUD ",
+      "quality_file": "data/raw/SW_OPER_SP3AVAL_2__20140110T235944_20140111T235944_0201.ZIP",
+      "quality_sha256": "982cbbca7cb9e6bcfbc99898111fd6ec464ecc7ffb1eb134efdd88d7c9a565d4",
+      "gps_epoch": "2014-01-11T00:00:00",
+      "utc_epoch": "2014-01-10T23:59:44.000",
+      "ut1_utc_s": -0.10885086003703703,
+      "quality_decision": "accepted",
+      "quality_notes": "Official matching SP3xVAL_2_ report: Product_Err=0, Quality_Indicator=000; pages 2 and 6 visually reviewed with no obvious discontinuity. The SP3xCOM_2_ member contains 8640 10-second epochs with no gaps or invalid states. Maneuver exclusion is limited to this report screening; no explicit maneuver flag is supplied.",
+      "samples_in_product": 8640,
+      "start_index": 0,
+      "orbital_period_s": 5654.70929570142,
+      "polar_motion_x_arcsec": 0.032776142592592594,
+      "polar_motion_y_arcsec": 0.3278407392592593,
+      "j20002pfix_dcm": [
+        [
+          -0.3449354017126063,
+          0.9386262844526446,
+          0.0005165074884815811
+        ],
+        [
+          -0.9386254095829212,
+          -0.3449357858024226,
+          0.0012822473077901708
+        ],
+        [
+          0.0013817129426727246,
+          -4.251456272119982e-05,
+          0.9999990445304716
+        ]
+      ]
+    },
+    {
+      "spacecraft": "A",
+      "sp3_file": "data/raw/SW_OPER_SP3ACOM_2__20160110T235943_20160111T235943_0201.ZIP",
+      "sp3_member": "SW_OPER_SP3ACOM_2__20160110T235943_20160111T235943_0201.sp3",
+      "sp3_sha256": "bd3f72ddaf329c23850e19d9ef5989b4f8b8966b661666fa241869e6970b711b",
+      "sp3_satellite_id": "L47",
+      "sp3_time_system": "GPS",
+      "sp3_product_header": "#dV2016  1 11  0  0  0.00000000    8640 U+u   IGS14 FIT TUD ",
+      "quality_file": "data/raw/SW_OPER_SP3AVAL_2__20160110T235943_20160111T235943_0201.ZIP",
+      "quality_sha256": "9cf51f23aabfa8e0e39d1f290a0ddcf0a8ff31e8860811685bdfa7dc7aea2542",
+      "gps_epoch": "2016-01-11T00:00:00",
+      "utc_epoch": "2016-01-10T23:59:43.000",
+      "ut1_utc_s": 0.06295746125,
+      "quality_decision": "accepted",
+      "quality_notes": "Official matching SP3xVAL_2_ report: Product_Err=0, Quality_Indicator=000; pages 2 and 6 visually reviewed with no obvious discontinuity. The SP3xCOM_2_ member contains 8640 10-second epochs with no gaps or invalid states. Maneuver exclusion is limited to this report screening; no explicit maneuver flag is supplied.",
+      "samples_in_product": 8640,
+      "start_index": 0,
+      "orbital_period_s": 5614.633025077762,
+      "polar_motion_x_arcsec": 0.03424832524305556,
+      "polar_motion_y_arcsec": 0.27065364721064816,
+      "j20002pfix_dcm": [
+        [
+          -0.3366245648062647,
+          0.9416387716385567,
+          0.0005710656905756125
+        ],
+        [
+          -0.9416376611137331,
+          -0.33662504539116145,
+          0.0014470617320389372
+        ],
+        [
+          0.001554844445853657,
+          -5.0620435420552336e-05,
+          0.9999987899474284
+        ]
+      ]
+    },
+    {
+      "spacecraft": "A",
+      "sp3_file": "data/raw/SW_OPER_SP3ACOM_2__20180110T235942_20180111T235942_0201.ZIP",
+      "sp3_member": "SW_OPER_SP3ACOM_2__20180110T235942_20180111T235942_0201.sp3",
+      "sp3_sha256": "61ff145b692eefa3963807629a987a3ac573ad347cf9ef2944f726135cda4479",
+      "sp3_satellite_id": "L47",
+      "sp3_time_system": "GPS",
+      "sp3_product_header": "#dV2018  1 11  0  0  0.00000000    8640 U+u   IGS14 FIT TUD ",
+      "quality_file": "data/raw/SW_OPER_SP3AVAL_2__20180110T235942_20180111T235942_0201.ZIP",
+      "quality_sha256": "4cb34a510a49be155f5b579d5d82d77ad5858fdf1b80f08e5b5691bbed1fb7f8",
+      "gps_epoch": "2018-01-11T00:00:00",
+      "utc_epoch": "2018-01-10T23:59:42.000",
+      "ut1_utc_s": 0.20893119347916667,
+      "quality_decision": "accepted",
+      "quality_notes": "Official matching SP3xVAL_2_ report: Product_Err=0, Quality_Indicator=000; pages 2 and 6 visually reviewed with no obvious discontinuity. The SP3xCOM_2_ member contains 8640 10-second epochs with no gaps or invalid states. Maneuver exclusion is limited to this report screening; no explicit maneuver flag is supplied.",
+      "samples_in_product": 8640,
+      "start_index": 0,
+      "orbital_period_s": 5607.82517413521,
+      "polar_motion_x_arcsec": 0.045008349583333336,
+      "polar_motion_y_arcsec": 0.25857969791666663,
+      "j20002pfix_dcm": [
+        [
+          -0.34448507659005645,
+          0.9387915813281528,
+          0.0006315331577216845
+        ],
+        [
+          -0.9387902023426062,
+          -0.34448565333236053,
+          0.0016095445644473308
+        ],
+        [
+          0.0017285809993144458,
+          -3.841305836489778e-05,
+          0.9999985052649658
+        ]
+      ]
+    },
+    {
+      "spacecraft": "B",
+      "sp3_file": "data/raw/SW_OPER_SP3BCOM_2__20140110T235944_20140111T235944_0201.ZIP",
+      "sp3_member": "SW_OPER_SP3BCOM_2__20140110T235944_20140111T235944_0201.sp3",
+      "sp3_sha256": "d320e08c6edefa8778b169594609acb208901110aaa8d8f496fbd691a1c67d6b",
+      "sp3_satellite_id": "L48",
+      "sp3_time_system": "GPS",
+      "sp3_product_header": "#dV2014  1 11  0  0  0.00000000    8640 U+u   IGS14 FIT TUD ",
+      "quality_file": "data/raw/SW_OPER_SP3BVAL_2__20140110T235944_20140111T235944_0201.ZIP",
+      "quality_sha256": "50cfbf9b5f9610c46bbd19ade81717800bc51d16e6e7f0556e797138ab04ec17",
+      "gps_epoch": "2014-01-11T00:00:00",
+      "utc_epoch": "2014-01-10T23:59:44.000",
+      "ut1_utc_s": -0.10885086003703703,
+      "quality_decision": "accepted",
+      "quality_notes": "Official matching SP3xVAL_2_ report: Product_Err=0, Quality_Indicator=000; pages 2 and 6 visually reviewed with no obvious discontinuity. The SP3xCOM_2_ member contains 8640 10-second epochs with no gaps or invalid states. Maneuver exclusion is limited to this report screening; no explicit maneuver flag is supplied.",
+      "samples_in_product": 8640,
+      "start_index": 0,
+      "orbital_period_s": 5655.072584223457,
+      "polar_motion_x_arcsec": 0.032776142592592594,
+      "polar_motion_y_arcsec": 0.3278407392592593,
+      "j20002pfix_dcm": [
+        [
+          -0.3449354017126063,
+          0.9386262844526446,
+          0.0005165074884815811
+        ],
+        [
+          -0.9386254095829212,
+          -0.3449357858024226,
+          0.0012822473077901708
+        ],
+        [
+          0.0013817129426727246,
+          -4.251456272119982e-05,
+          0.9999990445304716
+        ]
+      ]
+    },
+    {
+      "spacecraft": "B",
+      "sp3_file": "data/raw/SW_OPER_SP3BCOM_2__20160110T235943_20160111T235943_0201.ZIP",
+      "sp3_member": "SW_OPER_SP3BCOM_2__20160110T235943_20160111T235943_0201.sp3",
+      "sp3_sha256": "edf3054575a286135d353f08c7b8e05bcf9ab0da2caf0aa779b6753a90ef756a",
+      "sp3_satellite_id": "L48",
+      "sp3_time_system": "GPS",
+      "sp3_product_header": "#dV2016  1 11  0  0  0.00000000    8640 U+u   IGS14 FIT TUD ",
+      "quality_file": "data/raw/SW_OPER_SP3BVAL_2__20160110T235943_20160111T235943_0201.ZIP",
+      "quality_sha256": "032f8a10a01fd17b8705cbf2c254e1359ee7358eed1f622a1214e93b6895b502",
+      "gps_epoch": "2016-01-11T00:00:00",
+      "utc_epoch": "2016-01-10T23:59:43.000",
+      "ut1_utc_s": 0.06295746125,
+      "quality_decision": "accepted",
+      "quality_notes": "Official matching SP3xVAL_2_ report: Product_Err=0, Quality_Indicator=000; pages 2 and 6 visually reviewed with no obvious discontinuity. The SP3xCOM_2_ member contains 8640 10-second epochs with no gaps or invalid states. Maneuver exclusion is limited to this report screening; no explicit maneuver flag is supplied.",
+      "samples_in_product": 8640,
+      "start_index": 0,
+      "orbital_period_s": 5674.487569306119,
+      "polar_motion_x_arcsec": 0.03424832524305556,
+      "polar_motion_y_arcsec": 0.27065364721064816,
+      "j20002pfix_dcm": [
+        [
+          -0.3366245648062647,
+          0.9416387716385567,
+          0.0005710656905756125
+        ],
+        [
+          -0.9416376611137331,
+          -0.33662504539116145,
+          0.0014470617320389372
+        ],
+        [
+          0.001554844445853657,
+          -5.0620435420552336e-05,
+          0.9999987899474284
+        ]
+      ]
+    },
+    {
+      "spacecraft": "B",
+      "sp3_file": "data/raw/SW_OPER_SP3BCOM_2__20180110T235942_20180111T235942_0201.ZIP",
+      "sp3_member": "SW_OPER_SP3BCOM_2__20180110T235942_20180111T235942_0201.sp3",
+      "sp3_sha256": "67edcbb5a878661a47666eac2d48fc1d2eb6dd41caec1f90f02f44a3a218b273",
+      "sp3_satellite_id": "L48",
+      "sp3_time_system": "GPS",
+      "sp3_product_header": "#dV2018  1 11  0  0  0.00000000    8640 U+u   IGS14 FIT TUD ",
+      "quality_file": "data/raw/SW_OPER_SP3BVAL_2__20180110T235942_20180111T235942_0201.ZIP",
+      "quality_sha256": "8545618e83be087a6b99459bdc6525cbc0ce493838f8f5b03c2fde6f39307138",
+      "gps_epoch": "2018-01-11T00:00:00",
+      "utc_epoch": "2018-01-10T23:59:42.000",
+      "ut1_utc_s": 0.20893119347916667,
+      "quality_decision": "accepted",
+      "quality_notes": "Official matching SP3xVAL_2_ report: Product_Err=0, Quality_Indicator=000; pages 2 and 6 visually reviewed with no obvious discontinuity. The SP3xCOM_2_ member contains 8640 10-second epochs with no gaps or invalid states. Maneuver exclusion is limited to this report screening; no explicit maneuver flag is supplied.",
+      "samples_in_product": 8640,
+      "start_index": 0,
+      "orbital_period_s": 5671.218372314651,
+      "polar_motion_x_arcsec": 0.045008349583333336,
+      "polar_motion_y_arcsec": 0.25857969791666663,
+      "j20002pfix_dcm": [
+        [
+          -0.34448507659005645,
+          0.9387915813281528,
+          0.0006315331577216845
+        ],
+        [
+          -0.9387902023426062,
+          -0.34448565333236053,
+          0.0016095445644473308
+        ],
+        [
+          0.0017285809993144458,
+          -3.841305836489778e-05,
+          0.9999985052649658
+        ]
+      ]
+    },
+    {
+      "spacecraft": "C",
+      "sp3_file": "data/raw/SW_OPER_SP3CCOM_2__20140110T235944_20140111T235944_0201.ZIP",
+      "sp3_member": "SW_OPER_SP3CCOM_2__20140110T235944_20140111T235944_0201.sp3",
+      "sp3_sha256": "2342b20f4a24330ab55d5025df141b4b6db46155a2790679f9440c942ea5b5fc",
+      "sp3_satellite_id": "L49",
+      "sp3_time_system": "GPS",
+      "sp3_product_header": "#dV2014  1 11  0  0  0.00000000    8640 U+u   IGS14 FIT TUD ",
+      "quality_file": "data/raw/SW_OPER_SP3CVAL_2__20140110T235944_20140111T235944_0201.ZIP",
+      "quality_sha256": "6e0c03873859ba9060c3af433f9cce900008c69ff9e29d5d85b8a03a83229d6f",
+      "gps_epoch": "2014-01-11T00:00:00",
+      "utc_epoch": "2014-01-10T23:59:44.000",
+      "ut1_utc_s": -0.10885086003703703,
+      "quality_decision": "accepted",
+      "quality_notes": "Official matching SP3xVAL_2_ report: Product_Err=0, Quality_Indicator=000; pages 2 and 6 visually reviewed with no obvious discontinuity. The SP3xCOM_2_ member contains 8640 10-second epochs with no gaps or invalid states. Maneuver exclusion is limited to this report screening; no explicit maneuver flag is supplied.",
+      "samples_in_product": 8640,
+      "start_index": 0,
+      "orbital_period_s": 5654.9144102102955,
+      "polar_motion_x_arcsec": 0.032776142592592594,
+      "polar_motion_y_arcsec": 0.3278407392592593,
+      "j20002pfix_dcm": [
+        [
+          -0.3449354017126063,
+          0.9386262844526446,
+          0.0005165074884815811
+        ],
+        [
+          -0.9386254095829212,
+          -0.3449357858024226,
+          0.0012822473077901708
+        ],
+        [
+          0.0013817129426727246,
+          -4.251456272119982e-05,
+          0.9999990445304716
+        ]
+      ]
+    },
+    {
+      "spacecraft": "C",
+      "sp3_file": "data/raw/SW_OPER_SP3CCOM_2__20160110T235943_20160111T235943_0201.ZIP",
+      "sp3_member": "SW_OPER_SP3CCOM_2__20160110T235943_20160111T235943_0201.sp3",
+      "sp3_sha256": "49cf7ed352ff9492efa222d3074fcbda3c288dfe6eeeec036e8b0eb746799f9a",
+      "sp3_satellite_id": "L49",
+      "sp3_time_system": "GPS",
+      "sp3_product_header": "#dV2016  1 11  0  0  0.00000000    8640 U+u   IGS14 FIT TUD ",
+      "quality_file": "data/raw/SW_OPER_SP3CVAL_2__20160110T235943_20160111T235943_0201.ZIP",
+      "quality_sha256": "4619aa196431fd65719444652e81ca2ff00346626a982524ba35c2edd3511cca",
+      "gps_epoch": "2016-01-11T00:00:00",
+      "utc_epoch": "2016-01-10T23:59:43.000",
+      "ut1_utc_s": 0.06295746125,
+      "quality_decision": "accepted",
+      "quality_notes": "Official matching SP3xVAL_2_ report: Product_Err=0, Quality_Indicator=000; pages 2 and 6 visually reviewed with no obvious discontinuity. The SP3xCOM_2_ member contains 8640 10-second epochs with no gaps or invalid states. Maneuver exclusion is limited to this report screening; no explicit maneuver flag is supplied.",
+      "samples_in_product": 8640,
+      "start_index": 0,
+      "orbital_period_s": 5614.5226279908375,
+      "polar_motion_x_arcsec": 0.03424832524305556,
+      "polar_motion_y_arcsec": 0.27065364721064816,
+      "j20002pfix_dcm": [
+        [
+          -0.3366245648062647,
+          0.9416387716385567,
+          0.0005710656905756125
+        ],
+        [
+          -0.9416376611137331,
+          -0.33662504539116145,
+          0.0014470617320389372
+        ],
+        [
+          0.001554844445853657,
+          -5.0620435420552336e-05,
+          0.9999987899474284
+        ]
+      ]
+    },
+    {
+      "spacecraft": "C",
+      "sp3_file": "data/raw/SW_OPER_SP3CCOM_2__20180110T235942_20180111T235942_0201.ZIP",
+      "sp3_member": "SW_OPER_SP3CCOM_2__20180110T235942_20180111T235942_0201.sp3",
+      "sp3_sha256": "d86bd88661b7ab1f4b61c545cad53563cd846fda673a9d7bd213861cb6c563c1",
+      "sp3_satellite_id": "L49",
+      "sp3_time_system": "GPS",
+      "sp3_product_header": "#dV2018  1 11  0  0  0.00000000    8640 U+u   IGS14 FIT TUD ",
+      "quality_file": "data/raw/SW_OPER_SP3CVAL_2__20180110T235942_20180111T235942_0201.ZIP",
+      "quality_sha256": "3fb185d95efdb62fbfd52b994d4629b04c8fdec476ae795a1059bd225e307479",
+      "gps_epoch": "2018-01-11T00:00:00",
+      "utc_epoch": "2018-01-10T23:59:42.000",
+      "ut1_utc_s": 0.20893119347916667,
+      "quality_decision": "accepted",
+      "quality_notes": "Official matching SP3xVAL_2_ report: Product_Err=0, Quality_Indicator=000; pages 2 and 6 visually reviewed with no obvious discontinuity. The SP3xCOM_2_ member contains 8640 10-second epochs with no gaps or invalid states. Maneuver exclusion is limited to this report screening; no explicit maneuver flag is supplied.",
+      "samples_in_product": 8640,
+      "start_index": 0,
+      "orbital_period_s": 5607.858324712198,
+      "polar_motion_x_arcsec": 0.045008349583333336,
+      "polar_motion_y_arcsec": 0.25857969791666663,
+      "j20002pfix_dcm": [
+        [
+          -0.34448507659005645,
+          0.9387915813281528,
+          0.0006315331577216845
+        ],
+        [
+          -0.9387902023426062,
+          -0.34448565333236053,
+          0.0016095445644473308
+        ],
+        [
+          0.0017285809993144458,
+          -3.841305836489778e-05,
+          0.9999985052649658
+        ]
+      ]
+    }
+  ],
+  "steps_s": [
+    10.0,
+    5.0
+  ],
+  "horizons_s": [
+    60.0,
+    300.0,
+    600.0,
+    1800.0
+  ],
+  "outputs": [
+    "metrics.csv",
+    "aggregate.json",
+    "step_sensitivity.csv",
+    "validation_summary.json",
+    "trajectory.csv",
+    "subtrack.csv",
+    "subtrack_windows.csv",
+    "swarm_a_errors.png",
+    "swarm_b_errors.png",
+    "swarm_c_errors.png"
+  ],
+  "selection_source": {
+    "status": "ready",
+    "protocol": "../protocol.json",
+    "selection_date": "2026-11-29",
+    "selection_method": "Three calendar days selected before evaluating Basilisk residuals; each of Swarm-A/B/C is represented on each day.",
+    "quality_review_scope": "All nine matching SP3xVAL_2_ reports were inspected. Each archive reports Product_Err=0 and Quality_Indicator=000. Pages 2 (post-fit residuals/empirical acceleration) and 6 (ephemeris comparison) show continuous plots without an obvious step or discontinuity. The report does not provide a definitive maneuver flag; this is documented report screening, not proof that no maneuver occurred.",
+    "intervals": [
+      {
+        "spacecraft": "A",
+        "sp3_file": "data/raw/SW_OPER_SP3ACOM_2__20140110T235944_20140111T235944_0201.ZIP",
+        "quality_file": "data/raw/SW_OPER_SP3AVAL_2__20140110T235944_20140111T235944_0201.ZIP",
+        "gps_epoch": "2014-01-11T00:00:00",
+        "quality_decision": "accepted",
+        "quality_notes": "Official matching SP3xVAL_2_ report: Product_Err=0, Quality_Indicator=000; pages 2 and 6 visually reviewed with no obvious discontinuity. The SP3xCOM_2_ member contains 8640 10-second epochs with no gaps or invalid states. Maneuver exclusion is limited to this report screening; no explicit maneuver flag is supplied."
+      },
+      {
+        "spacecraft": "A",
+        "sp3_file": "data/raw/SW_OPER_SP3ACOM_2__20160110T235943_20160111T235943_0201.ZIP",
+        "quality_file": "data/raw/SW_OPER_SP3AVAL_2__20160110T235943_20160111T235943_0201.ZIP",
+        "gps_epoch": "2016-01-11T00:00:00",
+        "quality_decision": "accepted",
+        "quality_notes": "Official matching SP3xVAL_2_ report: Product_Err=0, Quality_Indicator=000; pages 2 and 6 visually reviewed with no obvious discontinuity. The SP3xCOM_2_ member contains 8640 10-second epochs with no gaps or invalid states. Maneuver exclusion is limited to this report screening; no explicit maneuver flag is supplied."
+      },
+      {
+        "spacecraft": "A",
+        "sp3_file": "data/raw/SW_OPER_SP3ACOM_2__20180110T235942_20180111T235942_0201.ZIP",
+        "quality_file": "data/raw/SW_OPER_SP3AVAL_2__20180110T235942_20180111T235942_0201.ZIP",
+        "gps_epoch": "2018-01-11T00:00:00",
+        "quality_decision": "accepted",
+        "quality_notes": "Official matching SP3xVAL_2_ report: Product_Err=0, Quality_Indicator=000; pages 2 and 6 visually reviewed with no obvious discontinuity. The SP3xCOM_2_ member contains 8640 10-second epochs with no gaps or invalid states. Maneuver exclusion is limited to this report screening; no explicit maneuver flag is supplied."
+      },
+      {
+        "spacecraft": "B",
+        "sp3_file": "data/raw/SW_OPER_SP3BCOM_2__20140110T235944_20140111T235944_0201.ZIP",
+        "quality_file": "data/raw/SW_OPER_SP3BVAL_2__20140110T235944_20140111T235944_0201.ZIP",
+        "gps_epoch": "2014-01-11T00:00:00",
+        "quality_decision": "accepted",
+        "quality_notes": "Official matching SP3xVAL_2_ report: Product_Err=0, Quality_Indicator=000; pages 2 and 6 visually reviewed with no obvious discontinuity. The SP3xCOM_2_ member contains 8640 10-second epochs with no gaps or invalid states. Maneuver exclusion is limited to this report screening; no explicit maneuver flag is supplied."
+      },
+      {
+        "spacecraft": "B",
+        "sp3_file": "data/raw/SW_OPER_SP3BCOM_2__20160110T235943_20160111T235943_0201.ZIP",
+        "quality_file": "data/raw/SW_OPER_SP3BVAL_2__20160110T235943_20160111T235943_0201.ZIP",
+        "gps_epoch": "2016-01-11T00:00:00",
+        "quality_decision": "accepted",
+        "quality_notes": "Official matching SP3xVAL_2_ report: Product_Err=0, Quality_Indicator=000; pages 2 and 6 visually reviewed with no obvious discontinuity. The SP3xCOM_2_ member contains 8640 10-second epochs with no gaps or invalid states. Maneuver exclusion is limited to this report screening; no explicit maneuver flag is supplied."
+      },
+      {
+        "spacecraft": "B",
+        "sp3_file": "data/raw/SW_OPER_SP3BCOM_2__20180110T235942_20180111T235942_0201.ZIP",
+        "quality_file": "data/raw/SW_OPER_SP3BVAL_2__20180110T235942_20180111T235942_0201.ZIP",
+        "gps_epoch": "2018-01-11T00:00:00",
+        "quality_decision": "accepted",
+        "quality_notes": "Official matching SP3xVAL_2_ report: Product_Err=0, Quality_Indicator=000; pages 2 and 6 visually reviewed with no obvious discontinuity. The SP3xCOM_2_ member contains 8640 10-second epochs with no gaps or invalid states. Maneuver exclusion is limited to this report screening; no explicit maneuver flag is supplied."
+      },
+      {
+        "spacecraft": "C",
+        "sp3_file": "data/raw/SW_OPER_SP3CCOM_2__20140110T235944_20140111T235944_0201.ZIP",
+        "quality_file": "data/raw/SW_OPER_SP3CVAL_2__20140110T235944_20140111T235944_0201.ZIP",
+        "gps_epoch": "2014-01-11T00:00:00",
+        "quality_decision": "accepted",
+        "quality_notes": "Official matching SP3xVAL_2_ report: Product_Err=0, Quality_Indicator=000; pages 2 and 6 visually reviewed with no obvious discontinuity. The SP3xCOM_2_ member contains 8640 10-second epochs with no gaps or invalid states. Maneuver exclusion is limited to this report screening; no explicit maneuver flag is supplied."
+      },
+      {
+        "spacecraft": "C",
+        "sp3_file": "data/raw/SW_OPER_SP3CCOM_2__20160110T235943_20160111T235943_0201.ZIP",
+        "quality_file": "data/raw/SW_OPER_SP3CVAL_2__20160110T235943_20160111T235943_0201.ZIP",
+        "gps_epoch": "2016-01-11T00:00:00",
+        "quality_decision": "accepted",
+        "quality_notes": "Official matching SP3xVAL_2_ report: Product_Err=0, Quality_Indicator=000; pages 2 and 6 visually reviewed with no obvious discontinuity. The SP3xCOM_2_ member contains 8640 10-second epochs with no gaps or invalid states. Maneuver exclusion is limited to this report screening; no explicit maneuver flag is supplied."
+      },
+      {
+        "spacecraft": "C",
+        "sp3_file": "data/raw/SW_OPER_SP3CCOM_2__20180110T235942_20180111T235942_0201.ZIP",
+        "quality_file": "data/raw/SW_OPER_SP3CVAL_2__20180110T235942_20180111T235942_0201.ZIP",
+        "gps_epoch": "2018-01-11T00:00:00",
+        "quality_decision": "accepted",
+        "quality_notes": "Official matching SP3xVAL_2_ report: Product_Err=0, Quality_Indicator=000; pages 2 and 6 visually reviewed with no obvious discontinuity. The SP3xCOM_2_ member contains 8640 10-second epochs with no gaps or invalid states. Maneuver exclusion is limited to this report screening; no explicit maneuver flag is supplied."
+      }
+    ]
+  },
+  "limitations": [
+    "Partial ballistic comparison, not full Mission 05 validation",
+    "No atmospheric drag, solar radiation pressure, third-body gravity, or maneuvers",
+    "SP3xCOM is the comparison reference; its reported few-cm uncertainty is not an error bound for this forecast model",
+    "SP3xVAL screening is recorded per selected interval and remains a documented human review"
+  ]
+}
