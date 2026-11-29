@@ -12,6 +12,7 @@
 8. [Mission 05 — методика, приёмка и ограничения](SCIENTIFIC_READINESS_MISSION05.md)
 9. [Запуск на Windows](WINDOWS_GUI_GUIDE.md)
 10. [Обновление через GitHub Desktop](GIT_WINDOWS.md)
+11. [Частичная орбитальная валидация Mission 05 по ESA Swarm](ESA_SWARM_VALIDATION.md)
 
 **Для воспроизводимости и научного отчёта:**
 

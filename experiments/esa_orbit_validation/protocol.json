@@ -1,0 +1,41 @@
+{
+  "protocol_version": "1.0",
+  "registered_before_data_acquisition": true,
+  "scope": "Partial ballistic forecast validation of the existing Mission 05 Basilisk model using official ESA Swarm centre-of-mass SP3 products.",
+  "spacecraft": ["A", "B", "C"],
+  "independent_epochs": {
+    "required_per_spacecraft": 3,
+    "required_distinct_gps_calendar_days_per_spacecraft": 3,
+    "required_total_intervals": 9,
+    "forecast_intervals_must_not_overlap": true,
+    "screening": "Use an accepted SP3xVAL_2_ report, continuous 10 s SP3xCOM_2_ coverage through one osculating orbit, no invalid state records, and no maneuver or other anomaly indicated by the report. Record the review and rationale in selection.json before running."
+  },
+  "models": {
+    "point_mass": "Basilisk Earth point mass.",
+    "j2_only": "Basilisk GGM03S zonal J2-only field, degree/order 2.",
+    "shared_initial_state": "Each model starts from the same SP3 ITRF state at the selected GPST epoch, transformed with IERS EOP into mean-equator/equinox J2000.",
+    "j2_axis_orientation": "At each initial epoch, the J2000-to-ITRS DCM from the same IERS EOP transform is supplied to Basilisk. Because the field is zonal, its Earth-fixed longitude rotation is irrelevant; the DCM is held fixed over one forecast orbit.",
+    "common_gm_m3_s2": 398600441500000.0,
+    "not_included": ["atmospheric drag", "solar radiation pressure", "third-body gravity", "maneuvers"]
+  },
+  "numerical_steps_s": [10.0, 5.0],
+  "forecast_horizons_s": [60.0, 300.0, 600.0, 1800.0, "one osculating orbital period"],
+  "metrics": ["3D position and velocity residuals", "reference-orbit RTN position and velocity components", "subtrack geodesic separation", "contiguous subtrack agreement windows"],
+  "subtrack_agreement_thresholds_m": [100.0, 1000.0, 10000.0, 100000.0],
+  "screening_thresholds_for_j2_only": {
+    "basis": "Engineering screening criteria fixed before examining the selected epochs; they are not ESA product accuracy claims, mission requirements, or a guarantee of full Mission 05 validity.",
+    "pooled_p95_3d_position_error_m": {
+      "60s": 100.0,
+      "300s": 500.0,
+      "600s": 1000.0,
+      "1800s": 5000.0,
+      "one_orbit": 20000.0
+    },
+    "step_sensitivity_max_abs_3d_position_change_m": {
+      "through_1800s": 1.0,
+      "one_orbit": 5.0
+    },
+    "gravity_model_hypothesis": "J2-only is expected to have lower one-orbit 3D error than point mass in at least 6 of 9 intervals. Report the count; it is a comparison hypothesis, not a selection rule."
+  },
+  "no_post_hoc_tuning": "Do not change epochs, thresholds, gravity terms, common GM, or step sizes after inspecting residuals. Any later protocol change requires a new version and clearly separated results."
+}

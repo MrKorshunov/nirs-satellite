@@ -4,3 +4,5 @@ matplotlib==3.10.9
 # Fixed geodesy/robust 2D polygon intersection (Python 3.13 Windows/Linux wheels)
 shapely==2.1.2
 pyproj==3.7.2
+# ITRF/GPS to Earth-centered inertial transformations with leap seconds and EOP.
+astropy==8.0.3

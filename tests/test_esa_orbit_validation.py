@@ -1,0 +1,130 @@
+"""Deterministic unit and short-run checks for the ESA orbit experiment."""
+from __future__ import annotations
+
+from datetime import datetime, timedelta
+from pathlib import Path
+import tempfile
+import unittest
+from zipfile import ZIP_DEFLATED, ZipFile
+
+from experiments.esa_orbit_validation.geometry import (
+    central_angle_m, hermite_state, orbital_period_s, rtn_error, threshold_windows,
+)
+from experiments.esa_orbit_validation.sp3 import (
+    cadence_gaps, parse_sp3_text, read_sp3, select_satellite,
+)
+
+
+SP3_FIXTURE = """#cP2020 01 01 00 00 00.00000000      1 ORBIT ITRF FIT
+## 2086 0.00000000 10.00000000 58849 0.0000000000000
+%c cc GPS ccc cccc cccc cccc cccc ccccc ccc ccc cccc ccccc ccccc ccccc ccccc
+/* TEST FIXTURE; not an ESA observation
+*  2020 01 01 00 00 00.00000000
+PL01  7000.000000  0.000000  0.000000  0.000000
+VL01  0.000000  75.000000  10.000000  0.000000
+*  2020 01 01 00 00 10.00000000
+PL01  7000.000000  0.750000  0.100000  0.000000
+VL01  0.000000  75.000000  10.000000  0.000000
+EOF
+"""
+
+
+class SP3ReaderTests(unittest.TestCase):
+    def test_units_epochs_and_satellite(self):
+        product = parse_sp3_text(SP3_FIXTURE)
+        states = select_satellite(product, "A")
+        self.assertEqual(product.time_system, "GPS")
+        self.assertEqual(product.satellite_ids, ("L01",))
+        self.assertEqual(states[0].position_m, (7_000_000.0, 0.0, 0.0))
+        self.assertEqual(states[0].velocity_m_s, (0.0, 7.5, 1.0))
+        self.assertEqual((states[1].epoch_gps - states[0].epoch_gps).total_seconds(), 10.0)
+        self.assertEqual(cadence_gaps(states), ())
+
+    def test_missing_velocity_and_wrong_time_system_rejected(self):
+        with self.assertRaisesRegex(ValueError, "both P position and V velocity"):
+            parse_sp3_text(SP3_FIXTURE.replace(
+                "VL01  0.000000  75.000000  10.000000  0.000000\n", ""))
+        with self.assertRaisesRegex(ValueError, "Expected GPS"):
+            parse_sp3_text(SP3_FIXTURE.replace("%c cc GPS", "%c cc UTC"))
+
+    def test_zip_reader(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            archive = Path(temporary) / "product.zip"
+            with ZipFile(archive, "w", compression=ZIP_DEFLATED) as stream:
+                stream.writestr("product.sp3", SP3_FIXTURE)
+            product = read_sp3(archive)
+            self.assertEqual(product.member_name, "product.sp3")
+            self.assertEqual(len(product.states), 2)
+
+
+class OrbitMathTests(unittest.TestCase):
+    def test_hermite_reproduces_linear_motion(self):
+        position, velocity = hermite_state(
+            5.0, 0.0, (0.0, 0.0, 0.0), (10.0, -2.0, 3.0),
+            10.0, (100.0, -20.0, 30.0), (10.0, -2.0, 3.0),
+        )
+        self.assertEqual(position, (50.0, -10.0, 15.0))
+        self.assertEqual(velocity, (10.0, -2.0, 3.0))
+
+    def test_rtn_projection(self):
+        actual = rtn_error((7_000_000.0, 0.0, 0.0), (0.0, 7_500.0, 0.0),
+                           (1.0, 2.0, 3.0))
+        for measured, expected in zip(actual, (1.0, 2.0, 3.0)):
+            self.assertAlmostEqual(measured, expected, places=12)
+
+    def test_period_and_ground_track(self):
+        period = orbital_period_s((7_000_000.0, 0.0, 0.0), (0.0, 7546.0, 0.0), 3.986004415e14)
+        self.assertGreater(period, 5000.0)
+        self.assertLess(period, 7000.0)
+        self.assertAlmostEqual(central_angle_m(0.0, 0.0, 0.0, 1.0), 111_319.49, delta=100.0)
+
+    def test_contiguous_threshold_windows(self):
+        self.assertEqual(threshold_windows([0, 10, 20, 30], [0, 2, 20, 1], 5),
+                         [(0.0, 10.0), (30.0, 30.0)])
+
+
+try:
+    import Basilisk  # noqa: F401
+except ImportError:
+    HAS_BASILISK = False
+else:
+    HAS_BASILISK = True
+
+
+@unittest.skipUnless(HAS_BASILISK, "Basilisk is installed by SETUP_NIRS.cmd")
+class BasiliskShortRunTests(unittest.TestCase):
+    def test_point_mass_and_j2_return_same_initial_state(self):
+        from experiments.esa_orbit_validation.propagation import propagate
+        import numpy as np
+        r0 = np.array([6_900_000.0, 0.0, 0.0])
+        v0 = np.array([0.0, 7600.0, 100.0])
+        for model in ("point_mass", "j2_only"):
+            with self.subTest(model=model):
+                times, positions, velocities = propagate(
+                    r0, v0, 20.0, 10.0, model,
+                    j20002pfix=np.eye(3) if model == "j2_only" else None,
+                )
+                self.assertGreaterEqual(len(times), 3)
+                np.testing.assert_allclose(positions[0], r0, atol=0.0, rtol=0.0)
+                np.testing.assert_allclose(velocities[0], v0, atol=0.0, rtol=0.0)
+                self.assertAlmostEqual(float(times[0]), 0.0, places=8)
+
+
+try:
+    import astropy  # noqa: F401
+except ImportError:
+    HAS_ASTROPY = False
+else:
+    HAS_ASTROPY = True
+
+
+@unittest.skipUnless(HAS_ASTROPY, "Astropy is installed by SETUP_NIRS.cmd")
+class TimeScaleTests(unittest.TestCase):
+    def test_gpst_label_maps_to_expected_utc(self):
+        from experiments.esa_orbit_validation.frames import gps_calendar_times
+        instant = gps_calendar_times([datetime(2000, 1, 1)])[0]
+        self.assertEqual(instant.utc.isot, "1999-12-31T23:59:47.000")
+
+
+if __name__ == "__main__":
+    unittest.main()
