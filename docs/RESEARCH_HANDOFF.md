@@ -16,8 +16,10 @@
 - Локальная ветка: feature/mission05-final-ballistics.
 - База: research/esa-orbit-validation, SHA 96948ba8bc58a6a159a15d8d80623efc0f63a66c.
 - main при начале работы: 65ea011cd9a74db5d83b3c342cc809fe138a07f2.
-- PR №32 остаётся открытым draft и не изменён. GitHub Actions на прежнем head PR №32 прошли успешно; новый PR создаётся отдельно в исследовательскую ветку, чтобы не смешивать изменения до объединения PR №32.
-- Слияние и тег mission05-physics-v1.0 не выполнялись. После публикации укажи PR и Actions в этом разделе.
+- PR №32 остаётся открытым draft и не изменён. PR №33 создан draft: https://github.com/MrKorshunov/nirs-satellite/pull/33; base — research/esa-orbit-validation. PR №33 построен поверх PR №32.
+- Проверенный кодовый head PR №33: 8bb321da04165b2ebc60244f4f2a13f7295eeeac. GitHub Actions для него прошли: Python checks №216, Mission03 №80, Mission04 №56, Mission05 scientific readiness №41. После проверки добавлено только это обновление handoff.
+- Первые Actions выявили неверный профиль в старых Mission03/04 CI-командах и отсутствие NumPy/Basilisk в dependency-free job; исправления внесены, повторные workflows прошли успешно.
+- Слияние и тег mission05-physics-v1.0 не выполнялись.
 
 ## Физические решения
 
@@ -30,7 +32,7 @@ F: GGM05G-50×50, IERS EOP, NRLMSISE-00 drag, DE430 Sun/Moon gravity, cannonball
 - experiments.mission_03.acceptance — 16/16, все PASS на legacy.
 - Полный mixed Mission05 F на одном витке (5677 с), 6 ч и 24 ч: две точечные цели и 12 strip участков завершены.
 - Сходимость F: 10/5/2,5/1,25/1 с за 6 ч; 1,25 с проходит относительно 1 с по допускам 1 м и 0,001 м/с; шаг 1 с выбран Mission05. Ошибки проецируются в RTN.
-- Vizard playback сформирован, размер проверен, GUI визуально не открыт.
+- Vizard playback сформирован, размер проверен. GUI визуально не проверен: Vizard.exe и окно Vizard в текущей среде не обнаружены.
 - 24 ч — техническая проверка длительной интеграции после раннего завершения заданий; это не повторяющийся поток задач и не ESA-валидация.
 
 Полная таблица и команды: docs/MISSION05_STAGE3_RESULTS.md.
@@ -46,8 +48,7 @@ F: GGM05G-50×50, IERS EOP, NRLMSISE-00 drag, DE430 Sun/Moon gravity, cannonball
 
 ## Ограничения и открытые пункты
 
-- Указать конечный head SHA, номер нового PR и результат GitHub Actions после публикации.
-- Визуально проверить Vizard на компьютере пользователя.
+- Визуальная проверка playback в Vizard остаётся недоступной до появления установленного Vizard; файл одного витка подготовлен в %TEMP%/NIRS_Satellite/viz/.
 - Шаги 10/5/2,5 с не соответствуют допускам; 1,25 с проходит, production Mission05 оставлен на 1 с.
 - Сохраняются временные параметры аппарата/погоды, синтетические цели, частичная ESA-валидация и отсутствие GMAT/Orekit cross-check.
 - ESA-порог 500 м на 24 ч не пройден.
