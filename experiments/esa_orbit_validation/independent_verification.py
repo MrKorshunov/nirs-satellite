@@ -10,7 +10,7 @@ from pathlib import Path
 import numpy as np
 
 from .frames import load_eop_table, transform_itrs_to_j2000, use_eop
-from .run import DATA, DEFAULT_SELECTION, _read_selection, _safe_data_path
+from .selection import DATA, DEFAULT_SELECTION, _read_selection, _safe_data_path
 from .sp3 import read_sp3, select_satellite
 
 MU = 3.986004415e14

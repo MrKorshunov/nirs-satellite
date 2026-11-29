@@ -13,7 +13,7 @@ import numpy as np
 
 from .frames import load_eop_table, transform_itrs_to_j2000, use_eop
 from .geometry import interp_states, norm, orbital_period_s, rtn_error
-from .run import DATA, DEFAULT_SELECTION, _read_selection, _safe_data_path, _state_at
+from .selection import DATA, DEFAULT_SELECTION, _read_selection, _safe_data_path, _state_at
 from .sp3 import SP3State, read_sp3, select_satellite
 
 HERE = Path(__file__).resolve().parent
