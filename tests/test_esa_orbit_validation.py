@@ -11,7 +11,7 @@ from experiments.esa_orbit_validation.geometry import (
     central_angle_m, hermite_state, orbital_period_s, rtn_error, threshold_windows,
 )
 from experiments.esa_orbit_validation.sp3 import (
-    cadence_gaps, parse_sp3_text, read_sp3, select_satellite,
+    SP3State, cadence_gaps, parse_sp3_text, read_sp3, select_satellite,
 )
 
 
@@ -124,6 +124,26 @@ class TimeScaleTests(unittest.TestCase):
         from experiments.esa_orbit_validation.frames import gps_calendar_times
         instant = gps_calendar_times([datetime(2000, 1, 1)])[0]
         self.assertEqual(instant.utc.isot, "1999-12-31T23:59:47.000")
+
+    def test_itrs_j2000_round_trip_and_epoch_orientation(self):
+        import numpy as np
+        from astropy.utils import iers
+        from experiments.esa_orbit_validation.frames import (
+            itrs_to_j2000_dcm, transform_itrs_to_j2000, transform_j2000_to_itrs,
+        )
+
+        epoch = datetime(2020, 1, 1)
+        state = SP3State(epoch, "L01", (7_000_000.0, 0.0, 0.0), (0.0, 7_500.0, 100.0))
+        with iers.earth_orientation_table.set(iers.IERS_B.open()):
+            r_j2000, v_j2000, utc = transform_itrs_to_j2000([state])
+            r_itrs, v_itrs, _ = transform_j2000_to_itrs(r_j2000, v_j2000, [epoch])
+            dcm = itrs_to_j2000_dcm(epoch)
+
+        np.testing.assert_allclose(r_itrs[0], state.position_m, atol=1e-3, rtol=0.0)
+        np.testing.assert_allclose(v_itrs[0], state.velocity_m_s, atol=1e-6, rtol=0.0)
+        np.testing.assert_allclose(dcm @ dcm.T, np.eye(3), atol=1e-10, rtol=0.0)
+        self.assertAlmostEqual(float(np.linalg.det(dcm)), 1.0, places=10)
+        self.assertEqual(utc[0], "2019-12-31T23:59:42.000")
 
 
 if __name__ == "__main__":
