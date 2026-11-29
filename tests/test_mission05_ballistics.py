@@ -5,10 +5,23 @@ import json
 from pathlib import Path
 import unittest
 
-import numpy as np
+try:
+    import numpy as np
+except ModuleNotFoundError:
+    np = None
 
-from experiments.mission_03.ballistics import _constant_weather
-from experiments.mission_03.orbit_convergence import _project_to_rtn
+if np is not None:
+    try:
+        from experiments.mission_03.ballistics import _constant_weather
+        from experiments.mission_03.orbit_convergence import _project_to_rtn
+    except ModuleNotFoundError as exc:
+        if exc.name != "Basilisk":
+            raise
+        _constant_weather = None
+        _project_to_rtn = None
+else:
+    _constant_weather = None
+    _project_to_rtn = None
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -30,6 +43,7 @@ class Mission05BallisticInputTests(unittest.TestCase):
         self.assertGreater(params["effective_srp_area_m2"], 0)
         self.assertNotEqual(self.orbit["hub_mass_kg"], 468)
 
+    @unittest.skipIf(_constant_weather is None, "NumPy/Basilisk are installed in scientific CI")
     def test_constant_space_weather_vector_has_nrmsise_message_order(self):
         cfg = self.orbit["research_high_fidelity"]["space_weather"]
         values, metadata = _constant_weather(cfg, 4)
@@ -39,6 +53,7 @@ class Mission05BallisticInputTests(unittest.TestCase):
         np.testing.assert_allclose(values[:, 21:], 100.0)
         self.assertIn("not historical", metadata["model"])
 
+    @unittest.skipIf(_project_to_rtn is None, "NumPy/Basilisk are installed in scientific CI")
     def test_convergence_errors_project_into_reference_rtn_frame(self):
         position = np.array([[7_000_000.0, 0.0, 0.0]])
         velocity = np.array([[0.0, 7_500.0, 0.0]])
