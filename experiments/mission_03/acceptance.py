@@ -244,6 +244,7 @@ def run_suite(*,viz:bool=False,strict:bool=True,cases=None)->Path:
                 "--camera-config",str(casefiles/"camera.json"),
                 "--adcs-config",str(casefiles/"adcs.json"),
                 "--duration-hours","0.2",
+                "--force-model","legacy_point_mass",
                 "--viz-mode","file" if viz and case=="reference" else "off",
                 "--output-name",name,
             ]

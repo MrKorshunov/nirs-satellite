@@ -1,0 +1,35 @@
+{
+  "scenario_id": "mission05_research_physics_one_second_cadence",
+  "provenance": "SYNTHETIC engineering cadence for high-fidelity force-model runs; not a camera specification",
+  "capture": {
+    "product_name": "TARGET_01_IMAGE",
+    "product_bytes": 1000000,
+    "maximum_products_per_run": 1,
+    "maximum_attitude_mrp_error": 0.02181661564992912,
+    "maximum_rate_error_rad_s": 0.01,
+    "assumed_exposure_duration_s": 1.0
+  },
+  "storage": {
+    "partition_name": "TARGET_01_IMAGE",
+    "capacity_bytes": 4000000,
+    "initial_bytes": 0
+  },
+  "downlink": {
+    "rate_bits_per_s": 160000,
+    "packet_bytes": 10000,
+    "ground_station": {
+      "name": "SYNTHETIC_GS_01",
+      "latitude_deg": 12,
+      "longitude_deg": 45,
+      "altitude_m": 0,
+      "minimum_elevation_deg": 10,
+      "maximum_range_m": -1
+    }
+  },
+  "limitations": [
+    "One-second integration and exposure cadence is a temporary engineering setting for computationally practical force-model tests",
+    "One synthetic product, no real camera pixels or camera optics",
+    "Spherical target/station geometry, ideal navigation and no receiver acknowledgement",
+    "Storage, radio, battery and thermal parameters remain synthetic"
+  ]
+}

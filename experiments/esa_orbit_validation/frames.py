@@ -1,7 +1,7 @@
 """GPS/ITRF to Basilisk's J2000-like geocentric inertial frame via Astropy/IERS."""
 from __future__ import annotations
 
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Sequence
 
@@ -93,6 +93,40 @@ def itrs_to_j2000_dcm_history(labels: Sequence[datetime]) -> np.ndarray:
     if not labels:
         raise ValueError("No epochs supplied for Earth-orientation history")
     times = gps_calendar_times(labels)
+    axes_xyz = np.repeat(np.eye(3)[:, :, None], len(labels), axis=2) * u.m
+    terrestrial = ITRS(Representation(axes_xyz), obstime=times)
+    inertial = terrestrial.transform_to(PrecessedGeocentric(
+        equinox=Time("J2000", scale="tt"), obstime=times))
+    xyz = inertial.cartesian.xyz.to_value(u.m)
+    dcms = np.transpose(xyz, (2, 1, 0))
+    if dcms.shape != (len(labels), 3, 3):
+        raise RuntimeError(f"Unexpected Earth-orientation history shape: {dcms.shape}")
+    identity = np.broadcast_to(np.eye(3), dcms.shape)
+    if not np.allclose(dcms @ np.transpose(dcms, (0, 2, 1)), identity, atol=1e-10):
+        raise RuntimeError("Earth-orientation history contains a non-orthonormal DCM")
+    if np.any(np.linalg.det(dcms) < 0.999999999):
+        raise RuntimeError("Earth-orientation history contains a reflected frame")
+    return dcms
+
+
+def itrs_to_j2000_dcm_history_utc(labels: Sequence[datetime]) -> np.ndarray:
+    """Return the same Earth-orientation history for UTC-labelled epochs.
+
+    The ESA products use GPST calendar labels and must continue to use
+    :func:`itrs_to_j2000_dcm_history`. Mission simulations, by contrast, store
+    an explicit UTC epoch. Treating those UTC labels as GPST would shift the
+    orientation by the accumulated leap seconds.
+    """
+    u, _, Representation, ITRS, PrecessedGeocentric, Time, _, _ = _astropy()
+    if not labels:
+        raise ValueError("No UTC epochs supplied for Earth-orientation history")
+    normalized = []
+    for value in labels:
+        if value.tzinfo is None or value.utcoffset() is None:
+            raise ValueError("UTC Earth-orientation epochs must be timezone-aware")
+        normalized.append(value.astimezone(timezone.utc).replace(tzinfo=None).isoformat(
+            timespec="microseconds"))
+    times = Time(normalized, format="isot", scale="utc")
     axes_xyz = np.repeat(np.eye(3)[:, :, None], len(labels), axis=2) * u.m
     terrestrial = ITRS(Representation(axes_xyz), obstime=times)
     inertial = terrestrial.transform_to(PrecessedGeocentric(

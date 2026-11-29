@@ -256,6 +256,22 @@ class TimeScaleTests(unittest.TestCase):
         np.testing.assert_allclose(history, scalar, atol=2e-12, rtol=0.0)
         self.assertGreater(float(np.linalg.norm(history[-1] - history[0])), 1e-3)
 
+    def test_utc_mission_history_matches_equivalent_gps_calendar_label(self):
+        import numpy as np
+        from datetime import timezone
+        from astropy.utils import iers
+        from experiments.esa_orbit_validation.frames import (
+            itrs_to_j2000_dcm_history, itrs_to_j2000_dcm_history_utc,
+        )
+
+        utc_epoch = datetime(2018, 1, 11, tzinfo=timezone.utc)
+        # GPS-UTC was exactly 18 seconds at this epoch.
+        gps_calendar_label = (utc_epoch + timedelta(seconds=18)).replace(tzinfo=None)
+        with iers.earth_orientation_table.set(iers.IERS_B.open()):
+            utc_matrix = itrs_to_j2000_dcm_history_utc([utc_epoch])
+            gps_matrix = itrs_to_j2000_dcm_history([gps_calendar_label])
+        np.testing.assert_allclose(utc_matrix, gps_matrix, atol=2e-12, rtol=0.0)
+
     def test_itrs_velocity_transform_matches_independent_finite_difference(self):
         import numpy as np
         from astropy.utils import iers

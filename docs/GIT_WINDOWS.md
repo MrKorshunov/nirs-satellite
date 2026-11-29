@@ -1,5 +1,13 @@
 # Обновление НИРС через GitHub Desktop
 
+## Этап III: ветка физической интеграции Mission 05
+
+Изменения подготовлены отдельной веткой feature/mission05-final-ballistics на основе research/esa-orbit-validation. PR № 32 остаётся отдельным и не изменён. В GitHub Desktop сначала нажми **Fetch origin**, затем выбери ветку интеграции. Не создавай тег mission05-physics-v1.0, пока версия не прошла review и не принята после слияния.
+
+Для запуска из корня репозитория используй RUN_MISSION05_HIGH_FIDELITY_6H.cmd. Он запускает смешанный профиль точка+полоса, конфигурацию F и требует завершения всех задач. Для контрольной приёмки старого режима используй CHECK_NIRS.cmd. Для численной сходимости есть RUN_MISSION05_ORBIT_CONVERGENCE.cmd; для Vizard-файла одного витка — RUN_MISSION05_HIGH_FIDELITY_ORBIT_VIZ.cmd.
+
+Подробности: [результаты этапа III](MISSION05_STAGE3_RESULTS.md) и [руководство Windows](WINDOWS_GUI_GUIDE.md).
+
 Инструкция для уже созданного репозитория `MrKorshunov/nirs-satellite`. Обычный запуск программы не требует PowerShell.
 
 ## Если репозиторий уже клонирован

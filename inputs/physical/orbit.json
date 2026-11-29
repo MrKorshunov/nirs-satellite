@@ -10,11 +10,30 @@
   "true_anomaly_deg": 0,
   "time_step_s": 10,
   "orbits_to_simulate": 1,
-  "gravity": "Earth point mass; mu from Basilisk createEarth()",
+  "force_model": "research_high_fidelity",
+  "gravity": "Recommended research profile: GGM05G-50, NRLMSISE-00 drag, DE430 Sun/Moon, and SRP; legacy remains selectable",
   "hub_mass_kg": 10,
   "hub_inertia_diag_kg_m2": [
     0.12,
     0.16,
     0.2
-  ]
+  ],
+  "research_high_fidelity": {
+    "eop_file": "experiments/esa_orbit_validation/data/eop/finals2000A.all",
+    "spice_directory": "experiments/esa_orbit_validation/data/spice",
+    "space_weather": {
+      "mode": "constant",
+      "directory": "experiments/esa_orbit_validation/data/omni",
+      "ap_3h": 4.0,
+      "f107_sfu": 100.0,
+      "provenance": "TEMPORARY_ENGINEERING_ASSUMPTION; replace with NASA OMNI history for dated research runs"
+    },
+    "spacecraft": {
+      "effective_drag_area_m2": 0.2,
+      "drag_coefficient": 2.2,
+      "effective_srp_area_m2": 0.2,
+      "reflectivity_coefficient": 1.3,
+      "provenance": "TEMPORARY_ENGINEERING_ASSUMPTION; 10 kg synthetic Mission 05 body, not ESA Swarm or flight hardware"
+    }
+  }
 }

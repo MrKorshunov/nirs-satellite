@@ -38,6 +38,9 @@ from experiments.mission_01.integration import attach as attach_datachain
 from experiments.power_01.integration import attach as attach_power
 from experiments.power_01.analysis import analyse_run as analyse_power
 from experiments.mission_03.logic import validate, permitted, stage_for_sample
+from experiments.mission_03.ballistics import (
+    PROFILES as BALLISTIC_PROFILES, attach_mission_ballistics,
+)
 from experiments.mission_03.epoch import epoch_metadata
 from nirs_satellite.input_paths import input_path
 
@@ -75,7 +78,8 @@ def _start_vizard_recording(sim, process, task, spacecraft, output_name, cadence
     """
     if not vizSupport.vizFound:
         raise RuntimeError("Basilisk Vizard interface not available")
-    viz_dir=Path(os.environ.get("LOCALAPPDATA") or Path.home())/"NIRS_Satellite"/"viz"
+    viz_dir=Path(os.environ.get("NIRS_VIZ_DIR") or
+                 (Path(os.environ.get("LOCALAPPDATA") or Path.home())/"NIRS_Satellite"/"viz"))
     if not str(viz_dir).isascii():
         raise RuntimeError("Vizard playback directory must be ASCII-only")
     viz_dir.mkdir(parents=True,exist_ok=True)
@@ -312,8 +316,8 @@ def main():
         description="Mission03: one Basilisk spacecraft, two physical target switches")
     parser.add_argument("--config",type=Path,default=EXEC_CONFIG,
                         help="Executor control settings; accepts the mixed point/strip demo JSON")
-    parser.add_argument("--camera-config",type=Path,default=input_path("camera_storage_radio"),
-                        help="Optional alternate hardware profile; must pass physical unit validation")
+    parser.add_argument("--camera-config",type=Path,
+                        help="Optional camera/storage/radio profile; defaults to the mode-specific profile")
     parser.add_argument("--adcs-config",type=Path,default=input_path("adcs_wheels"),
                         help="Optional alternate RW/controller config for repeatable limit tests")
     parser.add_argument("--regions",type=Path,default=input_path("territories"),
@@ -323,6 +327,14 @@ def main():
     parser.add_argument("--require-all-complete",action="store_true",
                         help="Fail when a physical point/strip task did not complete")
     parser.add_argument("--duration-hours",type=float)
+    parser.add_argument("--orbits",type=float,
+                        help="Run this many orbital periods, rounded up to a whole physical step")
+    parser.add_argument("--force-model",choices=sorted(BALLISTIC_PROFILES),
+                        help="Translational force profile; defaults to orbit.json")
+    parser.add_argument("--epoch-utc",
+                        help="Override the mission UTC start epoch (ISO-8601 ending in Z)")
+    parser.add_argument("--space-weather-mode",choices=("constant","nasa_omni_history"),
+                        help="Override the research profile's explicit MSIS input source")
     parser.add_argument("--output-name",default="mission03_two_targets")
     parser.add_argument("--viz-mode",choices=("file","off"),default="file")
     parser.add_argument("--viz-step-s",type=float,default=10)
@@ -333,6 +345,9 @@ def main():
     if not re.fullmatch(r"[A-Za-z][A-Za-z0-9_-]{0,47}",args.output_name):
         parser.error("Use ASCII alphanumeric output name, starting with letter")
     cfg,sha=_read(args.config)
+    if args.epoch_utc is not None:
+        from experiments.mission_03.epoch import read_epoch
+        cfg["epoch_utc"]=read_epoch(args.epoch_utc).isoformat().replace("+00:00","Z")
     if args.program is not None:
         supplied,program_sha=_read(args.program)
         if supplied.get("schema_version")!=1:
@@ -351,10 +366,18 @@ def main():
                or len(cfg["tasks"])!=2 or any(
                    task.get("kind","point")=="strip" for task in cfg["tasks"]))
     orbit,orbit_sha=_read(input_path("orbit"))
+    force_model=args.force_model or orbit.get("force_model","legacy_point_mass")
+    camera_config_path=(args.camera_config if args.camera_config is not None else
+        Path(__file__).resolve().parents[2]/"inputs"/"physical"/
+        ("camera_storage_radio_research_1s.json" if force_model=="research_high_fidelity"
+         else "camera_storage_radio.json"))
+    if args.space_weather_mode is not None:
+        orbit.setdefault("research_high_fidelity",{}).setdefault("space_weather",{})[
+            "mode"] = args.space_weather_mode
     geo,geo_sha=_read(input_path("earth_target"))
     adcs_cfg,adcs_sha=_read(args.adcs_config)
     power_cfg,power_sha=_read(input_path("power"))
-    mission_cfg,mission_sha=_read(args.camera_config)
+    mission_cfg,mission_sha=_read(camera_config_path)
     step=float(mission_cfg["capture"]["assumed_exposure_duration_s"])
     time_reference=epoch_metadata(cfg) if universal else None
     if universal:
@@ -368,10 +391,20 @@ def main():
                  storage_bytes=int(mission_cfg["storage"]["capacity_bytes"]),
                  initial_energy_wh=float(power_cfg["battery_initial_wh"]))
         region_index={}
-    hours=cfg["default_duration_hours"] if args.duration_hours is None else args.duration_hours
-    if not math.isfinite(hours) or not (0.2<=hours<=2):
-        parser.error("Mission03 supports 0.2–2 simulation hours")
-    horizon_s=hours*3600
+    if args.orbits is not None and args.duration_hours is not None:
+        parser.error("Choose either --orbits or --duration-hours")
+    if args.orbits is not None:
+        if not math.isfinite(args.orbits) or args.orbits <= 0:
+            parser.error("--orbits must be finite and positive")
+        semi_major_axis=float(orbit["reference_radius_m"])+float(orbit["initial_altitude_m"])
+        period_s=2.0*math.pi*math.sqrt(semi_major_axis**3/3.986004415e14)
+        horizon_s=math.ceil(period_s*args.orbits/step)*step
+        hours=horizon_s/3600.0
+    else:
+        hours=cfg["default_duration_hours"] if args.duration_hours is None else args.duration_hours
+        horizon_s=hours*3600.0
+    if not math.isfinite(hours) or not (0.2<=hours<=24):
+        parser.error("Mission05 supports 0.2–24 simulation hours")
     if not math.isclose(horizon_s/step,round(horizon_s/step),abs_tol=1e-8):
         parser.error("Horizon must be a multiple of physical step")
     control_step=float(cfg["control_step_s"])
@@ -384,31 +417,12 @@ def main():
         parser.error("Existing result directory: choose a new --output-name")
     out.mkdir(parents=True)
 
-    # Same validated Basilisk Earth/orbit composition, but universal missions
-    # can now anchor initial sidereal angle to an explicit UTC+UT1 epoch.
-    # This is approximate GMST, NOT a full ITRF/EOP or precession solution.
+    # Mission 05 retains its accepted point-mass baseline. The optional J2/F
+    # profiles attach a time-varying IERS Earth frame and shared ESA force models.
     sim=SimulationBaseClass.SimBaseClass()
     process=sim.CreateNewProcess("mission03PhysicalProcess")
     task="mission03PhysicalTask"
     process.addTask(sim.CreateNewTask(task,macros.sec2nano(step)),taskPriority=100)
-    eph=planetEphemeris.PlanetEphemeris()
-    eph.ModelTag="Mission03SyntheticRotatingEarth"
-    eph.setPlanetNames(planetEphemeris.StringVector(["earth"]))
-    pe=planetEphemeris.ClassicElements()
-    pe.a=149597870700.0
-    pe.e=0.0
-    pe.i=pe.Omega=pe.omega=pe.f=0.0
-    eph.planetElements=planetEphemeris.classicElementVector([pe])
-    eph.zeroBase="earth"
-    e=geo["earth"]
-    eph.rightAscension=planetEphemeris.DoubleVector([math.radians(e["rotational_pole_ra_deg"])])
-    eph.declination=planetEphemeris.DoubleVector([math.radians(e["rotational_pole_dec_deg"])])
-    eph.lst0=planetEphemeris.DoubleVector([math.radians(
-        time_reference["gmst_start_deg"] if time_reference else
-        e["initial_sidereal_angle_deg"])])
-    eph.rotRate=planetEphemeris.DoubleVector([float(e["rotation_rate_rad_s"])])
-    sim.AddModelToTask(task,eph,ModelPriority=200)
-
     sc=spacecraft.Spacecraft()
     sc.ModelTag="NIRS-MISSION03-PHYSICAL"
     sc.hub.mHub=float(orbit["hub_mass_kg"])
@@ -416,11 +430,6 @@ def main():
     sc.hub.IHubPntBc_B=simHelpers.np2EigenMatrix3d(
         [ix,0.,0.,0.,iy,0.,0.,0.,iz])
     sc.hub.r_BcB_B=[[0.],[0.],[0.]]
-    gravity=simIncludeGravBody.gravBodyFactory()
-    earth=gravity.createEarth()
-    earth.isCentralBody=True
-    earth.planetBodyInMsg.subscribeTo(eph.planetOutMsgs[0])
-    gravity.addBodiesTo(sc)
     el=orbitalMotion.ClassicElements()
     el.a=float(orbit["reference_radius_m"])+float(orbit["initial_altitude_m"])
     el.e=float(orbit["eccentricity"])
@@ -428,7 +437,41 @@ def main():
     el.Omega=math.radians(orbit["raan_deg"])
     el.omega=math.radians(orbit["argument_of_periapsis_deg"])
     el.f=math.radians(orbit["true_anomaly_deg"])
-    sc.hub.r_CN_NInit,sc.hub.v_CN_NInit=orbitalMotion.elem2rv(float(earth.mu),el)
+    if force_model=="legacy_point_mass":
+        eph=planetEphemeris.PlanetEphemeris()
+        eph.ModelTag="Mission03SyntheticRotatingEarth"
+        eph.setPlanetNames(planetEphemeris.StringVector(["earth"]))
+        pe=planetEphemeris.ClassicElements()
+        pe.a=149597870700.0
+        pe.e=0.0
+        pe.i=pe.Omega=pe.omega=pe.f=0.0
+        eph.planetElements=planetEphemeris.classicElementVector([pe])
+        eph.zeroBase="earth"
+        e=geo["earth"]
+        eph.rightAscension=planetEphemeris.DoubleVector([math.radians(e["rotational_pole_ra_deg"])])
+        eph.declination=planetEphemeris.DoubleVector([math.radians(e["rotational_pole_dec_deg"])])
+        eph.lst0=planetEphemeris.DoubleVector([math.radians(
+            time_reference["gmst_start_deg"] if time_reference else
+            e["initial_sidereal_angle_deg"])])
+        eph.rotRate=planetEphemeris.DoubleVector([float(e["rotation_rate_rad_s"])])
+        sim.AddModelToTask(task,eph,ModelPriority=200)
+        gravity=simIncludeGravBody.gravBodyFactory()
+        earth=gravity.createEarth()
+        earth.isCentralBody=True
+        earth.planetBodyInMsg.subscribeTo(eph.planetOutMsgs[0])
+        gravity.addBodiesTo(sc)
+        earth_message=eph.planetOutMsgs[0]
+        sc.hub.r_CN_NInit,sc.hub.v_CN_NInit=orbitalMotion.elem2rv(float(earth.mu),el)
+        ballistics=None
+    else:
+        from experiments.esa_orbit_validation.propagation import MU_M3_S2
+        sc.hub.r_CN_NInit,sc.hub.v_CN_NInit=orbitalMotion.elem2rv(MU_M3_S2,el)
+        ballistics=attach_mission_ballistics(
+            sim,task,sc,orbit,force_model=force_model,epoch_utc=cfg.get("epoch_utc"),
+            duration_s=horizon_s,step_s=step)
+        gravity=ballistics.gravity
+        earth=ballistics.earth
+        earth_message=ballistics.earth_message
     sim.AddModelToTask(task,sc,ModelPriority=150)
 
     first=cfg["tasks"][0] if cfg["tasks"] else {
@@ -446,15 +489,15 @@ def main():
     target.planetRadius=float(orbit["reference_radius_m"])
     _site(first,target)
     target.addSpacecraftToModel(sc.scStateOutMsg)
-    target.planetInMsg.subscribeTo(eph.planetOutMsgs[0])
+    target.planetInMsg.subscribeTo(earth_message)
     sim.AddModelToTask(task,target,ModelPriority=100)
 
     adcs=attach_adcs(sim,task,sc,target,orbit,step,
                      config_path_override=args.adcs_config)
     data=attach_datachain(
-        sim,task,sc,eph.planetOutMsgs[0],float(orbit["reference_radius_m"]),
+        sim,task,sc,earth_message,float(orbit["reference_radius_m"]),
         target.accessOutMsgs[0],adcs.guidance_msg,step,profile="nominal",
-        config_path_override=args.camera_config)
+        config_path_override=camera_config_path)
     # Create every partition before InitializeSimulation. A real Basilisk
     # transmitter can serve the separate recorded products; no fake buffer.
     if universal:
@@ -469,7 +512,12 @@ def main():
     else:
         data.storage_model.addPartition(cfg["tasks"][1]["id"])
         data.transmitter_model.numBuffers=2
-    power=attach_power(sim,task,sc,eph.planetOutMsgs[0],mission_loads_always_on=False)
+    power=attach_power(
+        sim,task,sc,earth_message,mission_loads_always_on=False,
+        sun_state_msg=ballistics.sun_message if ballistics is not None else None,
+        model_priority_offset=270 if force_model=="research_high_fidelity" else 0)
+    if ballistics is not None:
+        ballistics.attach_srp(sim,task,sc,power.eclipse_out_msg)
     sc_rec=sc.scStateOutMsg.recorder()
     ground_rec=target.currentGroundStateOutMsg.recorder()
     access_rec=target.accessOutMsgs[0].recorder()
@@ -506,7 +554,7 @@ def main():
         from experiments.mission_03.director_universal import UniversalMissionDirector
         director=UniversalMissionDirector(
             cfg=cfg,regions=region_index,data=data,target=target,power=power,
-            spacecraft=sc,planet_msg=eph.planetOutMsgs[0],
+            spacecraft=sc,planet_msg=earth_message,
             earth_radius_m=float(orbit["reference_radius_m"]),step_s=step,
             default_product_bytes=int(mission_cfg["capture"]["product_bytes"]),
             nominal_att_tol=mission_cfg["capture"]["maximum_attitude_mrp_error"],
@@ -550,7 +598,7 @@ def main():
         source_key(path):checksum for path,checksum in (
             (args.config,sha),(input_path("orbit"),orbit_sha),
             (input_path("earth_target"),geo_sha),(args.adcs_config,adcs_sha),
-            (input_path("power"),power_sha),(args.camera_config,mission_sha))
+             (input_path("power"),power_sha),(camera_config_path,mission_sha))
     }
     if universal:
         from experiments.mission_03.report_universal import save_results
@@ -572,12 +620,41 @@ def main():
             adcs,data,power,events,switch_t,granted_segments,observations,
             bin_path,step,float(mission_cfg["downlink"]["rate_bits_per_s"]),
             float(cfg["reserve_wh"]))
+    if ballistics is not None:
+        physical_model=ballistics.diagnostics(power.eclipse_rec)
+        physical_model["force_model"] = force_model
+        (out/"ballistics_summary.json").write_text(
+            json.dumps(physical_model,ensure_ascii=False,indent=2),encoding="utf-8")
+        result["physical_model"] = physical_model
+        if not isinstance(result.get("checks"),dict):
+            result["checks"]={"existing_checks_passed":bool(result.get("checks_passed"))}
+        # The universal Mission 05 report's previous GMST assertion applies
+        # only to the legacy approximate Earth spin. The high-fidelity path
+        # publishes a full IERS matrix, checked against its sampled history.
+        result["checks"].pop("basilisk_earth_longitude_matches_utc_gmst",None)
+        result["checks"]["ballistic_force_integrity"] = bool(
+            physical_model["force_integrity_passed"])
+        result["checks"]["eop_orientation_message_matches_history"] = bool(
+            physical_model["earth_message_matches_final_eop_epoch"])
+        result["checks_passed"] = all(result["checks"].values())
+        result["limitations"]=[value for value in result.get("limitations",[])
+            if "approximate GMST" not in value and "Two-body orbit" not in value]
+        result.setdefault("limitations", []).extend(physical_model.get("limitations", []))
+        if result.get("epoch"):
+            result["epoch"]["model"] = physical_model["earth_orientation_source"]
+            result["epoch"]["reference_frame_warning"] = (
+                "IERS EOP-based Earth orientation is used; orbit, payload and hardware "
+                "parameters remain a synthetic research scenario.")
+        (out/"mission03_summary.json").write_text(
+            json.dumps(result,ensure_ascii=False,indent=2),encoding="utf-8")
     print("MISSION03 PHYSICAL:",json.dumps({
         "captures":[task["capture_count"] for task in result["tasks"]],
         "retarget_s":result.get("retarget_time_s",director.switch_times if universal else None),
         "generated_MB":round(result["generated_bits"]/8e6,4),
         "transmitted_MB":round(result["transmitted_bits"]/8e6,4),
         "battery_minimum_wh":round(result["battery_minimum_wh"],4),
+        "force_model":force_model,
+        "force_integrity":result.get("checks",{}).get("ballistic_force_integrity",True),
         "checks_passed":result["checks_passed"],
         "vizard":result["vizard_file"],
     },ensure_ascii=False),flush=True)
