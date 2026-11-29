@@ -9,7 +9,7 @@ from unittest.mock import patch
 from zipfile import ZIP_DEFLATED, ZipFile
 
 from experiments.esa_orbit_validation.geometry import (
-    central_angle_m, hermite_state, orbital_period_s, rtn_error, threshold_windows,
+    geodesic_distance_m, hermite_state, orbital_period_s, rtn_error, threshold_windows,
 )
 from experiments.esa_orbit_validation.sp3 import (
     SP3State, cadence_gaps, parse_sp3_text, read_sp3, select_satellite,
@@ -95,7 +95,15 @@ class OrbitMathTests(unittest.TestCase):
         period = orbital_period_s((7_000_000.0, 0.0, 0.0), (0.0, 7546.0, 0.0), 3.986004415e14)
         self.assertGreater(period, 5000.0)
         self.assertLess(period, 7000.0)
-        self.assertAlmostEqual(central_angle_m(0.0, 0.0, 0.0, 1.0), 111_319.49, delta=100.0)
+
+    def test_wgs84_geodesic_distance(self):
+        try:
+            import pyproj  # noqa: F401
+        except ImportError:
+            self.skipTest("PyProj is installed by SETUP_NIRS.cmd")
+        from experiments.esa_orbit_validation.geometry import geodesic_distance_m
+        self.assertAlmostEqual(geodesic_distance_m(0.0, 0.0, 0.0, 1.0),
+                               111_319.490793, delta=0.01)
 
     def test_contiguous_threshold_windows(self):
         self.assertEqual(threshold_windows([0, 10, 20, 30], [0, 2, 20, 1], 5),

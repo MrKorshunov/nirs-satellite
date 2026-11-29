@@ -18,7 +18,7 @@ import numpy as np
 from .frames import (label_plus_seconds, load_eop_table, transform_itrs_to_j2000,
                      transform_j2000_to_itrs, use_eop, gps_calendar_times, eop_values,
                      itrs_to_j2000_dcm)
-from .geometry import (central_angle_m, hermite_state, interp_states, norm,
+from .geometry import (geodesic_distance_m, hermite_state, interp_states, norm,
                        orbital_period_s, rtn_error, threshold_windows)
 from .propagation import MU_M3_S2, propagate
 from .sp3 import SP3State, cadence_gaps, read_sp3, select_satellite
@@ -168,6 +168,10 @@ def _plot(output: Path, metric_rows: list[dict]) -> None:
     horizons = (60.0, 300.0, 600.0, 1800.0)
     for sc in SPACECRAFT:
         fig, ax = plt.subplots(figsize=(8, 5))
+        one_orbit_rows = [r for r in metric_rows if r["spacecraft"] == sc
+                          and r["step_s"] == 10.0 and r["horizon"] == "one_orbit"]
+        one_orbit_x = float(np.mean([float(row["horizon_s"]) for row in one_orbit_rows]))
+        x_values = [*horizons, one_orbit_x]
         for model in MODELS:
             means = []
             for horizon in horizons:
@@ -175,10 +179,16 @@ def _plot(output: Path, metric_rows: list[dict]) -> None:
                         and r["step_s"] == 10.0 and float(r["horizon_s"]) == horizon]
                 values = [float(row["position_error_3d_m"]) for row in rows]
                 means.append(float(np.sqrt(np.mean(np.square(values)))) if values else np.nan)
-            ax.plot(horizons, means, marker="o", label=model.replace("_", " "))
+            orbit_values = [float(row["position_error_3d_m"]) for row in one_orbit_rows
+                            if row["model"] == model]
+            means.append(float(np.sqrt(np.mean(np.square(orbit_values))))
+                          if orbit_values else np.nan)
+            ax.plot(x_values, means, marker="o", label=model.replace("_", " "))
         ax.set(xscale="log", yscale="log", xlabel="Forecast horizon (s)",
                ylabel="3D position RMSE (m)",
                title=f"Swarm-{sc}: SP3xCOM_2_ forecast residuals, 10 s Basilisk step")
+        ax.set_xticks(x_values, labels=["60", "300", "600", "1800", "1 orbit"])
+        ax.tick_params(axis="x", labelrotation=20)
         ax.grid(True, which="both", alpha=0.3)
         ax.legend()
         fig.tight_layout()
@@ -352,8 +362,8 @@ def _run(selection_path: Path, output: Path, eop_path: Path) -> dict:
                     ref_geo = _to_geodetic(np.asarray([x[3] for x in ground_rows]))
                     subtrack_rows = []
                     for i, (label, t, pred_itrs, ref_r, utc) in enumerate(ground_rows):
-                        sep = central_angle_m(ref_geo[0][i], ref_geo[1][i],
-                                              pred_geo[0][i], pred_geo[1][i])
+                        sep = geodesic_distance_m(ref_geo[0][i], ref_geo[1][i],
+                                                  pred_geo[0][i], pred_geo[1][i])
                         separation.append(sep)
                         subtrack_rows.append({
                             "spacecraft": sc, "gps_epoch": start.isoformat(timespec="seconds"),

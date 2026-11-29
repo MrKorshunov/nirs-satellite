@@ -2,8 +2,9 @@
 from __future__ import annotations
 
 from datetime import datetime
-from math import acos, cos, sin, sqrt
+from math import sqrt
 from typing import Sequence
+
 
 Vector = tuple[float, float, float]
 
@@ -79,19 +80,18 @@ def interp_states(states: Sequence, epoch: datetime) -> tuple[Vector, Vector]:
     raise ValueError(f"GPS epoch {epoch.isoformat()} is not bracketed by SP3 records")
 
 
-def central_angle_m(lat1_deg: float, lon1_deg: float, lat2_deg: float,
-                    lon2_deg: float, radius_m: float = 6_378_137.0) -> float:
-    """Great-circle surface distance for reported subtrack points."""
-    from math import radians
-    lat1, lat2 = radians(lat1_deg), radians(lat2_deg)
-    dlat, dlon = lat2 - lat1, radians(lon2_deg - lon1_deg)
-    hav = sin(dlat / 2)**2 + cos(lat1) * cos(lat2) * sin(dlon / 2)**2
-    return radius_m * 2 * asin_safe(sqrt(min(1.0, hav)))
+_GEOD_WGS84 = None
 
 
-def asin_safe(value: float) -> float:
-    from math import asin
-    return asin(min(1.0, max(-1.0, value)))
+def geodesic_distance_m(lat1_deg: float, lon1_deg: float, lat2_deg: float,
+                        lon2_deg: float) -> float:
+    """Ellipsoidal WGS84 geodesic distance between two subtrack points."""
+    global _GEOD_WGS84
+    if _GEOD_WGS84 is None:
+        from pyproj import Geod
+        _GEOD_WGS84 = Geod(ellps="WGS84")
+    _, _, distance_m = _GEOD_WGS84.inv(lon1_deg, lat1_deg, lon2_deg, lat2_deg)
+    return float(distance_m)
 
 
 def threshold_windows(times_s: Sequence[float], errors_m: Sequence[float],
