@@ -1,5 +1,9 @@
 # Реестр моделей, библиотек и исходных данных
 
+## Публикации по планированию работы КА — 30.11.2026
+
+[Реестр 18 первичных работ с DOI, URL, годом, типом доступного текста и ролью в исследовании](research/literature_register.csv). Разбор постановок и ограничений приведён в [научно-техническом обзоре](research/SCHEDULING_LITERATURE_REVIEW.md); полная версия включает [PDF](research/Mission05_StageIV_Literature_Review.pdf). Опорная статья: Rocha et al., *The integrated agile Earth observation satellite scheduling problem*, Computers & Operations Research (2025), DOI [10.1016/j.cor.2025.107212](https://doi.org/10.1016/j.cor.2025.107212). Аналоги для временно зависимого перенаведения: Barrault et al., CP 2026, DOI [10.4230/LIPIcs.CP.2026.3](https://doi.org/10.4230/LIPIcs.CP.2026.3); Stephenson and Schaub, JSR 2025, DOI [10.2514/1.A36097](https://doi.org/10.2514/1.A36097). Выводы этих статей не переносятся автоматически на собственные сценарии Mission 05.
+
 ## Источники и параметры интеграции Mission 05 — 29.11.2026
 
 | Область | Источник и роль |

@@ -1,0 +1,7 @@
+﻿approach,source_id,dynamic_slew,physical_resources,research_extension,compute,reproducibility,mission05_fit,initial,dynamic,resources,compute
+Rocha MBH,P02,3,5,5,2,4,4,3.85,3.55,4.05,3.45
+Stephenson MILP-S,P04,5,2,4,3,3,4,3.60,3.95,3.20,3.40
+Barrault CP+repair+LNS,P03,5,2,4,3,4,3,3.60,3.95,3.20,3.40
+Yu RLNS,P16,2,5,4,3,4,4,3.55,3.15,3.90,3.50
+Antuori LS+Tempo,P01,2,3,4,4,4,4,3.30,3.10,3.35,3.55
+Peng ADP-DSSR,P05,5,2,3,2,4,3,3.25,3.65,2.90,2.90

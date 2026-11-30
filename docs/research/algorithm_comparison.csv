@@ -1,0 +1,10 @@
+﻿class,sources,objective,complexity_scalability,time_windows,dynamic_slew,energy,memory_and_downlink,replanning,reproducibility,limitation,mission05
+Greedy,P01;P12,profit / duration,O(A^2) in P01,yes,pair,conditional,conditional,easy,strong,local,A baseline
+MILP/MIP,P02;P04;P16,weighted profit,combinatorial solve,yes,if modeled,yes,yes,costly,model-specific,time limit,B/C
+CP/CP-SAT,P01;P03,feasibility / reward,subproblems scale better,yes,needs time model,can add,can add,feasible,solver-dependent,approximation,alternative
+Dynamic programming,P05,time-dependent profit,state explosion,yes,yes,expensive,expensive,limited,exact small,multi-resource,small oracle
+Local search,P01;P15,incremental reward,bounded search,yes,via estimator,via repair,via repair,easy,medium,local optimum,alternative
+Genetic,P16;P18,weighted task value,many evaluations,yes,yes,yes,yes,easy,seeded,stochastic,secondary
+ALNS/LNS,P03;P06;P14;P16,weighted reward,bounded search,yes,yes,by model,by model,strong,varies,operator tuning,competitor
+Rolling horizon,P01;P10;P12,repeated objective,solver cost repeated,yes,yes,yes,yes,native,varies,not a solver,future mode
+Machine learning,P04;P08;P09;P11;P17,reward / slew estimate,training + inference,yes,yes,by model,by model,fast after training,dataset-dependent,transfer,estimator
