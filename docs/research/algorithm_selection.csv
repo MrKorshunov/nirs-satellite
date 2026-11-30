@@ -1,4 +1,4 @@
-﻿approach,source_id,dynamic_slew,physical_resources,research_extension,compute,reproducibility,mission05_fit,initial,dynamic,resources,compute
+﻿approach,source_id,dynamic_slew,physical_resources,research_extension,compute_score,reproducibility,mission05_fit,initial,dynamic,resources,compute
 Rocha MBH,P02,3,5,5,2,4,4,3.85,3.55,4.05,3.45
 Stephenson MILP-S,P04,5,2,4,3,3,4,3.60,3.95,3.20,3.40
 Barrault CP+repair+LNS,P03,5,2,4,3,4,3,3.60,3.95,3.20,3.40
