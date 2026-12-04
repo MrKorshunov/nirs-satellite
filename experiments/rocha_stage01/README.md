@@ -65,7 +65,7 @@ foreach ($instance in $instances) {
 ```powershell
 Expand-Archive experiments/rocha_stage01/results/audit/schedules.zip results/audit-replay
 $root = 'results/audit-replay'
-python -m experiments.rocha_stage01.audit_results --setup $setup --notes docs/research/ROCHA_STAGE01_AUDIT.md --output results/audit-verified --series "base18=$root/base18" "mbh60=$root/mbh60" "mbh120=$root/mbh120" "milp120=$root/milp120" "mbh600=$root/mbh600" "mbh3600_interrupted=$root/mbh3600_interrupted"
+python -m experiments.rocha_stage01.audit_results --setup $setup --notes docs/research/ROCHA_STAGE01_AUDIT.md --output results/audit-verified --series "base18=$root/base18" "mbh60=$root/mbh60" "mbh120=$root/mbh120" "milp120=$root/milp120" "mbh600=$root/mbh600" "mbh3600_interrupted=$root/mbh3600_interrupted" "milp120_interrupted=$root/milp120_interrupted" "mbh3600_repeat=$root/mbh3600_repeat"
 ```
 
 Экспортёр повторно проверяет расписания и путь по графу, сверяет целевые значения CSV и JSON, помечает превышения времени. В таблице нижняя граница — балл допустимого плана. Верхняя граница относится к указанной модели и графу. В MBH она учитывает только вызовы решателя со всеми свободными дугами. Для FIFO границы вспомогательной задачи первой фазы хранятся отдельно в JSON. В столбцах статуса зафиксировано, что подтвердил решатель.

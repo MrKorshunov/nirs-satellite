@@ -3,7 +3,7 @@
 import argparse
 import csv
 import json
-from math import isclose, nan
+from math import isclose, isfinite, nan
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
@@ -14,7 +14,7 @@ from matplotlib import pyplot as plt
 from matplotlib.backends.backend_pdf import PdfPages
 
 from .benchmark import DATA, load_profile, load_resources, load_scenario
-from .graph import build_graph
+from .graph import build_graph, encode_sequence
 from .report import Report, _plain
 from .run import _read_references, _write_json, verify_inputs
 from .validate import EPS, Activity, validate, validate_path
@@ -33,6 +33,14 @@ def replay(series, setup_file, output):
     cases = {path.stem: load_scenario(path, resources) for path in DATA.glob("*.inst")}
     rows = []
     seen = set()
+    graphs = {}
+
+    def graph_for(scenario, mode, agile):
+        key = scenario.name, mode, agile
+        if key not in graphs:
+            graphs[key] = build_graph(scenario, resources, profile.setup, mode, agile)
+        return graphs[key]
+
     output.mkdir(parents=True, exist_ok=True)
     with ZipFile(output / "schedules.zip", "w", compression=ZIP_DEFLATED) as archive:
         for label, root in series:
@@ -70,6 +78,7 @@ def replay(series, setup_file, output):
                         agile = row["agile"] == "True"
                         scenario = cases[name]
                         issues, original = (), ()
+                        full_route = grouped_route = None
                         if activities is not None:
                             plan = tuple(Activity(**item) for item in activities)
                             check = validate(scenario, resources, profile.setup, plan,
@@ -79,7 +88,7 @@ def replay(series, setup_file, output):
                             original = validate(scenario, resources, profile.setup, plan,
                                                 formulation="original", agile=agile).violations
                             if row["graph"]:
-                                graph = build_graph(scenario, resources, profile.setup, row["graph"], agile)
+                                graph = graph_for(scenario, row["graph"], agile)
                                 issues += validate_path(tuple(document["graph_path"]), plan, sink=graph.sink,
                                                         arcs=graph.arcs,
                                                         real_tasks={task.id for task in scenario.tasks})
@@ -90,6 +99,20 @@ def replay(series, setup_file, output):
                             if not issues and not isclose(float(row["objective"]), check.objective,
                                                           rel_tol=0, abs_tol=EPS):
                                 raise ValueError(f"replay disagrees with exported objective: {key}")
+                            if not issues:
+                                route = tuple(operation.task for operation in plan)
+                                real_tasks = {task.id for task in scenario.tasks}
+                                routes = []
+                                for mode in ("full", "reduced"):
+                                    graph = graph_for(scenario, mode, agile)
+                                    try:
+                                        encoded = encode_sequence(graph, route)
+                                    except ValueError:
+                                        routes.append(False)
+                                    else:
+                                        routes.append(not validate_path(encoded, plan, sink=graph.sink,
+                                                                        arcs=graph.arcs, real_tasks=real_tasks))
+                                full_route, grouped_route = routes
                         if (activities is None or issues) and row["objective"]:
                             raise ValueError(f"unverified schedule included as an objective: {key}")
                         reference = published["agile" if agile else "fifo"][name]
@@ -103,12 +126,17 @@ def replay(series, setup_file, output):
                             step["solve_s"] > step["budget_s"] + max(2, .02 * step["budget_s"])
                             for step in document["mbh"]
                         )
+                        trace = document["mbh"]
+                        cpu_seconds = sum(step["process_cpu_s"] for step in trace) if trace and all(
+                            "process_cpu_s" in step for step in trace
+                        ) else None
                         rows.append({
                             "series": label, **row, "budget_s": series_budget, "budget_overrun": overrun,
                             "lower_bound": row["objective"], "replayed": activities is not None,
                             "validation": "missing" if activities is None else "rejected" if issues else "accepted",
                             "violation_details": " | ".join(issues),
-                            "mbh_steps": len(document["mbh"]),
+                            "mbh_steps": len(trace), "mbh_cpu_seconds": cpu_seconds,
+                            "full_route_replay": full_route, "grouped_route_replay": grouped_route,
                             "article_mip_gap_percent": reference.get("iaeo_mip_gap_percent", ""),
                         })
     columns = list(dict.fromkeys(key for row in rows for key in row))
@@ -124,6 +152,10 @@ def replay(series, setup_file, output):
             **{status: sum(row["series"] == label and row["validation"] == status for row in rows)
                for status in ("accepted", "rejected", "missing")},
             "budget_overruns": sum(row["series"] == label and row["budget_overrun"] for row in rows),
+            "accepted_full_route": sum(row["series"] == label and row["full_route_replay"] is True
+                                       for row in rows),
+            "accepted_grouped_route": sum(row["series"] == label and row["grouped_route_replay"] is True
+                                          for row in rows),
         } for label, _ in series},
     })
     return rows
@@ -149,9 +181,11 @@ def publish_tables(rows, output):
          [[name, journal[name]["mbh"], *(value(series, name, "mbh_reduced") for series, _ in mbh_keys)]
           for name in instances]),
     ]
+    hour = all(("mbh3600_repeat", name, "mbh_reduced") in indexed for name in instances)
+    bound_series, bound_budget = ("mbh3600_repeat", 3600) if hour else ("mbh600", 600)
     for metric, file, title in (
         ("delta_percent", "mbh-deviation.png", "Отклонение MBH от оценки статьи, %"),
-        ("upper_bound", "mbh-bounds.png", "Границы MBH при бюджете 600 с"),
+        ("upper_bound", "mbh-bounds.png", f"Границы MBH при бюджете {bound_budget} с"),
     ):
         figure, axis = plt.subplots(figsize=(10, 4))
         if metric == "delta_percent":
@@ -162,14 +196,14 @@ def publish_tables(rows, output):
                     float(row[metric]) if (row := indexed.get((series, name, "mbh_reduced")))
                     and row[metric] and not row["budget_overrun"] else nan for name in instances
                 ]
-                if any(value == value for value in values):
+                if any(isfinite(value) for value in values):
                     axis.plot(instances, values, "o-", label=label)
             axis.axhline(0, color="#565e68", linestyle="--", linewidth=1)
         else:
             for field, label, style in (
                 ("lower_bound", "Нижняя: допустимый план", "o"), ("upper_bound", "Верхняя: HiGHS", "s"),
             ):
-                axis.plot(instances, [float(indexed["mbh600", name, "mbh_reduced"][field])
+                axis.plot(instances, [float(indexed[bound_series, name, "mbh_reduced"][field])
                                       for name in instances], style, label=label)
         axis.set_title(title, loc="left")
         axis.tick_params(axis="x", labelrotation=25)
@@ -197,8 +231,9 @@ def report(output, notes, tables):
         doc.heading("Сводка расчётов на восьми исходных экземплярах")
         for headers, cells in tables:
             doc.table(headers, cells, [.19, *([.64 / (len(headers) - 1)] * (len(headers) - 1))])
-        doc.prose("¹ Первый заказанный часовой запуск с зафиксированным превышением лимита. "
-                  "Точное время, границы, разрыв, статус и независимая проверка по каждому методу записаны в comparison.csv.")
+        doc.ensure(.06)
+        doc.prose("¹ Первая часовая серия с превышением лимита. Подробные результаты приведены в comparison.csv.",
+                  small=True)
         doc.figure(output / "mbh-deviation.png", "Отклонение считается от опубликованного MBH для того же экземпляра.")
         doc.figure(output / "mbh-bounds.png", "Границы относятся к нашей улучшенной модели со сгруппированным графом.")
         doc.close()

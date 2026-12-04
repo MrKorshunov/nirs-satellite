@@ -106,6 +106,30 @@ class FormulationAuditTests(unittest.TestCase):
                 self.assertAlmostEqual(result.objective, expected, delta=EPS)
                 self.assertEqual(replay.violations, ())
 
+    def test_pitch_absolute_value_enforces_both_turn_directions(self):
+        pitch = replace(NO_TURN, observation_pitch=30, download_pitch=70,
+                        observation_pitch_seconds_per_degree=1, download_pitch_seconds_per_degree=1)
+        observation_first = (
+            Task(1, "observation", 1, 100, 130, 0, 20),
+            Task(2, "download", 1, 155, 185, 0),
+        )
+        downlink_first = (
+            Task(1, "download", 1, 100, 130, 0),
+            Task(2, "observation", 1, 155, 185, 0, 20),
+        )
+        # Both start times are fixed. The pitch changes by 40 degrees and
+        # would require 40 s, while only 25 s are available in either order.
+        for tasks, initial, expected in ((observation_first, 0, (50, 20)),
+                                         (downlink_first, 30, (20, 0))):
+            resources = replace(self.resources, storage_initial=initial)
+            for formulation, optimum in zip(("original", "improved"), expected, strict=True):
+                with self.subTest(first=tasks[0].kind, formulation=formulation):
+                    result, replay, _ = self.solve_and_replay(
+                        tasks, pitch, formulation, "full", resources=resources,
+                    )
+                    self.assertAlmostEqual(result.objective, optimum, delta=EPS)
+                    self.assertEqual(replay.violations, ())
+
     def test_singleton_can_lose_optimal_reversed_order(self):
         tasks = (
             Task(1, "observation", 1, 100, 200, 0, 12),

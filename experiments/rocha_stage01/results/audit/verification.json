@@ -1,48 +1,78 @@
 {
   "benchmark_commit": "4eff110d5d6a151f4a591f9b0e3ddf07f0d216ad",
-  "records": 137,
+  "records": 159,
   "series": {
     "base18": {
       "records": 72,
       "accepted": 58,
       "rejected": 6,
       "missing": 8,
-      "budget_overruns": 0
+      "budget_overruns": 0,
+      "accepted_full_route": 58,
+      "accepted_grouped_route": 58
     },
     "mbh60": {
       "records": 8,
       "accepted": 8,
       "rejected": 0,
       "missing": 0,
-      "budget_overruns": 0
+      "budget_overruns": 0,
+      "accepted_full_route": 8,
+      "accepted_grouped_route": 8
     },
     "mbh120": {
       "records": 1,
       "accepted": 1,
       "rejected": 0,
       "missing": 0,
-      "budget_overruns": 0
+      "budget_overruns": 0,
+      "accepted_full_route": 1,
+      "accepted_grouped_route": 1
     },
     "milp120": {
       "records": 40,
       "accepted": 40,
       "rejected": 0,
       "missing": 0,
-      "budget_overruns": 1
+      "budget_overruns": 1,
+      "accepted_full_route": 40,
+      "accepted_grouped_route": 40
     },
     "mbh600": {
       "records": 8,
       "accepted": 8,
       "rejected": 0,
       "missing": 0,
-      "budget_overruns": 0
+      "budget_overruns": 0,
+      "accepted_full_route": 8,
+      "accepted_grouped_route": 8
     },
     "mbh3600_interrupted": {
       "records": 8,
       "accepted": 8,
       "rejected": 0,
       "missing": 0,
-      "budget_overruns": 8
+      "budget_overruns": 8,
+      "accepted_full_route": 8,
+      "accepted_grouped_route": 8
+    },
+    "milp120_interrupted": {
+      "records": 14,
+      "accepted": 14,
+      "rejected": 0,
+      "missing": 0,
+      "budget_overruns": 1,
+      "accepted_full_route": 14,
+      "accepted_grouped_route": 14
+    },
+    "mbh3600_repeat": {
+      "records": 8,
+      "accepted": 8,
+      "rejected": 0,
+      "missing": 0,
+      "budget_overruns": 0,
+      "accepted_full_route": 8,
+      "accepted_grouped_route": 8
     }
   }
 }
