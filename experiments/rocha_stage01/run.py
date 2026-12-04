@@ -4,6 +4,7 @@ import argparse
 import csv
 import hashlib
 import json
+import os
 import platform
 import sys
 from dataclasses import asdict, replace
@@ -16,7 +17,7 @@ from scipy.optimize._highspy._core import HIGHS_VERSION_MAJOR, HIGHS_VERSION_MIN
 from .benchmark import DATA, load_profile, load_resources, load_scenario
 from .graph import build_graph
 from .heuristics import fifo, mbh
-from .milp import ScheduleMILP
+from .milp import SOLVER_SEED, SOLVER_THREADS, ScheduleMILP
 from .validate import validate, validate_path
 
 
@@ -45,6 +46,21 @@ def _write_json(path: Path, value) -> None:
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8")
 
 
+def _installed_memory() -> int | None:
+    if sys.platform == "win32":
+        from ctypes import byref, c_ulonglong, windll
+
+        kilobytes = c_ulonglong()
+        if windll.kernel32.GetPhysicallyInstalledSystemMemory(byref(kilobytes)):
+            return kilobytes.value * 1024
+    elif hasattr(os, "sysconf"):
+        try:
+            return os.sysconf("SC_PHYS_PAGES") * os.sysconf("SC_PAGE_SIZE")
+        except (OSError, ValueError):
+            pass
+    return None
+
+
 def experiment(args: argparse.Namespace) -> None:
     source = verify_inputs(DATA.parent)
     profile = load_profile(args.setup)
@@ -59,7 +75,12 @@ def experiment(args: argparse.Namespace) -> None:
         "setup_profile": asdict(profile), "article_doi": "10.1016/j.cor.2025.107212",
         "status": "diagnostic unless the setup profile is independently verified against author inputs",
         "python": sys.version, "scipy": scipy.__version__, "platform": platform.platform(),
+        "cpu": platform.processor(), "logical_cpus": os.cpu_count(),
+        "installed_memory_bytes": _installed_memory(),
         "highs": f"{HIGHS_VERSION_MAJOR}.{HIGHS_VERSION_MINOR}.{HIGHS_VERSION_PATCH}",
+        "solver_options": {"threads": SOLVER_THREADS, "random_seed": SOLVER_SEED,
+                           "presolve": "HiGHS default", "mbh_relative_gap": 0.0,
+                           "absolute_gap": "HiGHS default"},
         "milp_seconds": args.seconds, "mbh_seconds": args.mbh_seconds,
         "fifo_candidate_seconds": args.fifo_seconds,
         "relative_solver_gap": args.gap,
@@ -92,7 +113,12 @@ def experiment(args: argparse.Namespace) -> None:
                 mode = method.rsplit("_", 1)[-1]
                 graph = build_graph(scenario, resources, profile.setup, mode, agile)
                 if method.startswith("mbh_"):
-                    heuristic = mbh(scenario, resources, profile.setup, graph, args.mbh_seconds, agile=agile)
+                    log_path = output_dir / f"{name}__{method}.jsonl"
+                    with log_path.open("w", encoding="utf-8", buffering=1) as log:
+                        heuristic = mbh(
+                            scenario, resources, profile.setup, graph, args.mbh_seconds, agile=agile,
+                            progress=lambda step: print(json.dumps(step, allow_nan=False), file=log, flush=True),
+                        )
                     solved, trace = heuristic.solver, heuristic.trace
                 else:
                     solved = ScheduleMILP(
@@ -117,6 +143,10 @@ def experiment(args: argparse.Namespace) -> None:
             valid = check is not None and not check.violations
             objective = check.objective if valid else None
             delta = objective - published_objective if objective is not None else None
+            budget = args.mbh_seconds if method.startswith("mbh_") else (
+                args.fifo_seconds if graph is None else args.seconds
+            )
+            spent = [(step["solve_s"], step["budget_s"]) for step in trace] or [(solved.seconds, budget)]
             row = {
                 "instance": name, "method": method, "horizon_h": scenario.horizon / 3600,
                 "agile": agile, "formulation": formulation, "graph": graph.mode if graph else None,
@@ -127,9 +157,13 @@ def experiment(args: argparse.Namespace) -> None:
                 "violations": len(check.violations) if check is not None else None,
                 "original_formulation_violations": len(original.violations) if original is not None else None,
                 "seconds": perf_counter() - begin, "solver_seconds": solved.seconds,
+                "budget_s": budget,
+                "budget_overrun": any(elapsed > limit + max(2, .02 * limit) for elapsed, limit in spent),
                 "variables": solved.variables, "binary_variables": solved.binary_variables,
                 "constraints": solved.constraints, "status": status, "solver_status": solved.status,
-                "upper_bound": upper, "relative_gap": gap,
+                "lower_bound": objective, "upper_bound": upper, "relative_gap": gap,
+                "optimality_verified": bool(valid and upper is not None and
+                                             abs(upper - objective) <= 1e-6),
                 "bound_scope": f"{formulation}/{graph.mode}" if upper is not None else None,
                 "published_objective": published_objective, "published_column": selected_reference,
                 "delta_objective": delta, "delta_percent": 100 * delta / published_objective if delta is not None else None,

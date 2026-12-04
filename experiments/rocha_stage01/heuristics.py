@@ -1,9 +1,10 @@
 """FIFO/FIFO* and the single-spacecraft MBH neighborhoods."""
 
 from collections import defaultdict
+from collections.abc import Callable
 from dataclasses import dataclass, replace
 from math import ceil
-from time import perf_counter
+from time import perf_counter, process_time
 
 from .benchmark import Resources, Scenario, Setup, Task
 from .graph import Graph, build_graph, encode_sequence, minimum_duration, pitch_terms, setup_terms
@@ -158,7 +159,7 @@ def _intervals(graph: Graph, count: int) -> list[tuple[int, ...]]:
 
 def mbh(
     scenario: Scenario, resources: Resources, setup: Setup, graph: Graph, seconds: float,
-    *, agile=True,
+    *, agile=True, progress: Callable[[dict], None] | None = None,
 ) -> HeuristicResult:
     start = perf_counter()
     model = ScheduleMILP(scenario, resources, setup, graph, "improved", agile=agile)
@@ -187,7 +188,9 @@ def mbh(
             free = released_arcs(graph, path, operator, alpha=alpha, interval=interval)
         on_path = set(zip(path, path[1:]))
         fixed = {arc: arc in on_path for arc in graph.arcs if arc not in free}
+        cpu_start = process_time()
         result = model.solve(allocation, fixed_arcs=fixed)
+        cpu_seconds = process_time() - cpu_start
         candidate = None if result.activities is None else validate(
             scenario, resources, setup, result.activities, formulation="improved", agile=agile,
             claimed_objective=result.objective,
@@ -199,12 +202,16 @@ def mbh(
             path, incumbent, incumbent_objective = result.path, result.activities, candidate.objective
         if not fixed and result.upper_bound is not None:
             full_bound = result.upper_bound if full_bound is None else min(full_bound, result.upper_bound)
-        trace.append({
+        step = {
             "operator": operator, "alpha_percent": alpha, "free_arcs": len(free),
             "solver_status": result.status, "candidate_objective": result.objective,
             "candidate_violations": list(candidate.violations) if candidate is not None else None,
             "incumbent_objective": incumbent_objective, "budget_s": allocation, "solve_s": result.seconds,
-        })
+            "process_cpu_s": cpu_seconds, "elapsed_s": perf_counter() - start,
+        }
+        trace.append(step)
+        if progress is not None:
+            progress(step)
     elapsed = perf_counter() - start
     gap = None
     if full_bound is not None:

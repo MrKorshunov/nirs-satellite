@@ -43,3 +43,31 @@ python -m experiments.rocha_stage01.walkthrough_report --comparison results/budg
 ```
 
 [Результаты повторной серии](results/budget60/) · [Подробное объяснение в PDF](../../docs/research/rocha-stage01-walkthrough.pdf)
+
+## Контрольная серия и независимая перепроверка
+
+Лимит работы решателя относится к поиску расписания на оригинальном горизонте 24 или 48 ч. Для длинной серии запустите каждый из восьми сценариев в собственную папку. Ниже пример PowerShell с последовательным выполнением. Для параллельного запуска используйте отдельные процессы Python и те же папки. Каждая MILP использует один поток HiGHS с seed 0.
+
+```powershell
+python -m unittest discover -s tests -q
+$setup = 'experiments/rocha_stage01/data/diagnostic_setup.json'
+$instances = Get-ChildItem 'experiments/rocha_stage01/data/benchmark' -Filter '*.inst'
+foreach ($instance in $instances) {
+    $name = $instance.BaseName
+    python -m experiments.rocha_stage01.run --setup $setup --instances $name --output "results/audit/milp120/$name" --methods fifo fifo_star original_full improved_full improved_reduced --seconds 120 --fifo-seconds 30
+    python -m experiments.rocha_stage01.run --setup $setup --instances $name --output "results/audit/mbh600/$name" --methods mbh_reduced --mbh-seconds 600
+    python -m experiments.rocha_stage01.run --setup $setup --instances $name --output "results/audit/mbh3600_repeat/$name" --methods mbh_reduced --mbh-seconds 3600
+}
+```
+
+Для перепроверки сохранённых результатов распакуйте [schedules.zip](results/audit/schedules.zip) в новую директорию `results/audit-replay`. Пары `NAME=PATH` можно менять, подставляя папки новых запусков. Отдельно указывается первая часовая серия с зафиксированной аномалией времени.
+
+```powershell
+Expand-Archive experiments/rocha_stage01/results/audit/schedules.zip results/audit-replay
+$root = 'results/audit-replay'
+python -m experiments.rocha_stage01.audit_results --setup $setup --notes docs/research/ROCHA_STAGE01_AUDIT.md --output results/audit-verified --series "base18=$root/base18" "mbh60=$root/mbh60" "mbh120=$root/mbh120" "milp120=$root/milp120" "mbh600=$root/mbh600" "mbh3600_interrupted=$root/mbh3600_interrupted"
+```
+
+Экспортёр повторно проверяет расписания и путь по графу, сверяет целевые значения CSV и JSON, помечает превышения времени. В таблице нижняя граница — балл допустимого плана. Верхняя граница относится к указанной модели и графу. В MBH она учитывает только вызовы решателя со всеми свободными дугами. Для FIFO границы вспомогательной задачи первой фазы хранятся отдельно в JSON. В столбцах статуса зафиксировано, что подтвердил решатель.
+
+[Научно-технический разбор](../../docs/research/ROCHA_STAGE01_AUDIT.md) · [PDF](results/audit/rocha-stage01-audit.pdf) · [Сводная таблица](results/audit/comparison.csv) · [Протокол проверки](results/audit/verification.json)

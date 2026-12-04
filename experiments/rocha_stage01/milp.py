@@ -5,6 +5,7 @@ from dataclasses import dataclass
 from itertools import combinations
 from math import inf
 from time import perf_counter
+from warnings import catch_warnings, filterwarnings
 
 import numpy as np
 from scipy.optimize import Bounds, LinearConstraint, milp
@@ -13,6 +14,10 @@ from scipy.sparse import coo_array
 from .benchmark import Resources, Scenario, Setup
 from .graph import Graph, minimum_duration, pitch_terms, setup_terms
 from .validate import Activity
+
+
+SOLVER_THREADS = 1
+SOLVER_SEED = 0
 
 
 class LinearModel:
@@ -244,14 +249,19 @@ class ScheduleMILP:
         low, high = model.lower.copy(), model.upper.copy()
         for arc, value in (fixed_arcs or {}).items():
             low[self.arc[arc]] = high[self.arc[arc]] = int(value)
-        options = {"time_limit": seconds, "mip_rel_gap": relative_gap}
+        options = {"time_limit": seconds, "mip_rel_gap": relative_gap,
+                   "threads": SOLVER_THREADS, "random_seed": SOLVER_SEED}
         if node_limit is not None:
             options["node_limit"] = node_limit
         begin = perf_counter()
-        result = milp(
-            model.cost, integrality=model.integral, bounds=Bounds(low, high),
-            constraints=self.constraints, options=options,
-        )
+        with catch_warnings():
+            # SciPy forwards these two native HiGHS settings verbatim.
+            filterwarnings("ignore", message="Unrecognized options detected:.*HiGHS.*",
+                           category=RuntimeWarning)
+            result = milp(
+                model.cost, integrality=model.integral, bounds=Bounds(low, high),
+                constraints=self.constraints, options=options,
+            )
         elapsed = perf_counter() - begin
         path = activities = objective = None
         if result.x is not None:
