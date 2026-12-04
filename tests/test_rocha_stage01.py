@@ -2,8 +2,12 @@ import csv
 import tempfile
 import unittest
 from dataclasses import replace
+from importlib.util import find_spec
 from itertools import combinations
 from pathlib import Path
+
+if find_spec("scipy") is None:
+    raise unittest.SkipTest("Stage 01 requires its pinned scientific packages")
 
 from experiments.rocha_stage01.benchmark import (
     DATA, Scenario, Setup, Task, load_profile, load_resources, load_scenario,

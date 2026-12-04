@@ -2,7 +2,11 @@
 
 import unittest
 from dataclasses import replace
+from importlib.util import find_spec
 from itertools import combinations
+
+if find_spec("scipy") is None:
+    raise unittest.SkipTest("Stage 01 requires its pinned scientific packages")
 
 from experiments.rocha_stage01.benchmark import Scenario, Setup, Task, load_resources
 from experiments.rocha_stage01.graph import build_graph
