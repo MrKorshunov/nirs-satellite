@@ -273,6 +273,8 @@ def generate(run: Path, output: Path) -> None:
     valid = sum(bool(row["objective"]) for row in rows)
     rejected = sum(int(row["violations"] or 0) > 0 for row in rows)
     unavailable = len(rows) - valid - rejected
+    empty = sum(row["observations"] == "0" and float(row["objective"]) == 0
+                for row in rows if row["objective"])
     time_limits = sum(row["status"] == "limit" for row in rows)
     matched = sum(row["published_precision_match"] == "True" for row in rows)
     fifo_rows = [float(row["delta_percent"]) for row in rows
@@ -289,7 +291,7 @@ def generate(run: Path, output: Path) -> None:
         report.table(
             ["Показатель", "Результат"],
             [["Сценарии", f"{len(names)}. Исходные горизонты 24 и 48 ч"],
-             ["Проверка расписаний", f"{valid} допустимых, {rejected} отклонённых, {unavailable} без расписания"],
+             ["Проверка расписаний", f"{valid} допустимых, из них {empty} пустых. Отклонено {rejected}, без расписания {unavailable}"],
              ["Сопоставление", f"{matched} совпадений оценок в пределах точности таблицы"],
              ["Решатель", f"HiGHS {manifest['highs']} через SciPy {manifest['scipy']}"],
              ["Бюджет", f"MILP {manifest['milp_seconds']:g} с, MBH {manifest['mbh_seconds']:g} с на сценарий"]],
@@ -353,7 +355,7 @@ def generate(run: Path, output: Path) -> None:
         "данных одним манёвренным КА. Реализованы FIFO/FIFO*, обе постановки MILP, сокращение "
         "графа, применимые окрестности MBH и независимая проверка расписаний.\n\n"
         f"Проведено {len(rows)} запусков на {len(names)} сценариях авторов с горизонтами 24 и 48 ч. "
-        f"Проверку прошли {valid} расписаний. Отклонено {rejected} кандидатов, в {unavailable} "
+        f"Проверку прошли {valid} расписаний, среди них {empty} пустых. Отклонено {rejected} кандидатов, в {unavailable} "
         f"запусках решатель не выдал расписание.{fifo_description}\n\n"
         "Полное воспроизведение пока не подтверждено. В открытом наборе не определены численные "
         "значения угловых параметров, необходимых для повторения авторского расчёта. В выполненных "

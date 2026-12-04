@@ -206,7 +206,12 @@ def mbh(
             "incumbent_objective": incumbent_objective, "budget_s": allocation, "solve_s": result.seconds,
         })
     elapsed = perf_counter() - start
-    gap = max(0, full_bound - incumbent_objective) / max(1e-12, abs(incumbent_objective)) if full_bound is not None else None
+    gap = None
+    if full_bound is not None:
+        if abs(incumbent_objective) > 1e-6:
+            gap = max(0, full_bound - incumbent_objective) / abs(incumbent_objective)
+        elif abs(full_bound) <= 1e-6:
+            gap = 0.0
     summary = Solution(
         "heuristic", "See per-neighborhood solver statuses", path, incumbent, incumbent_objective,
         full_bound, gap, elapsed, len(model.model.lower), sum(model.model.integral), len(model.model.row_lower),
