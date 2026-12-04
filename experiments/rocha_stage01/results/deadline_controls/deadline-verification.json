@@ -1,0 +1,33 @@
+{
+  "benchmark_commit": "4eff110d5d6a151f4a591f9b0e3ddf07f0d216ad",
+  "records": 4,
+  "series": {
+    "budget10": {
+      "records": 2,
+      "accepted": 2,
+      "rejected": 0,
+      "missing": 0,
+      "budget_overruns": 0,
+      "accepted_full_route": 2,
+      "accepted_grouped_route": 2
+    },
+    "budget60": {
+      "records": 1,
+      "accepted": 1,
+      "rejected": 0,
+      "missing": 0,
+      "budget_overruns": 0,
+      "accepted_full_route": 1,
+      "accepted_grouped_route": 1
+    },
+    "budget120": {
+      "records": 1,
+      "accepted": 0,
+      "rejected": 0,
+      "missing": 1,
+      "budget_overruns": 0,
+      "accepted_full_route": 0,
+      "accepted_grouped_route": 0
+    }
+  }
+}

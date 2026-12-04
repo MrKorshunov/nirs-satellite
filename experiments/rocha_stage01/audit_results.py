@@ -121,11 +121,23 @@ def replay(series, setup_file, output):
                             manifest["fifo_candidate_seconds"] if method.startswith("fifo") else
                             manifest["milp_seconds"]
                         )
-                        overrun = float(row["solver_seconds"]) > series_budget + max(2, .02 * series_budget)
-                        overrun |= any(
-                            step["solve_s"] > step["budget_s"] + max(2, .02 * step["budget_s"])
-                            for step in document["mbh"]
-                        )
+                        if policy := manifest.get("timing_policy"):
+                            accepted = float(row["accepted_s"]) if row["accepted_s"] else None
+                            if row["objective"] and (accepted is None or not 0 <= accepted < series_budget):
+                                raise ValueError(f"guarded result has no timely validation: {key}")
+                            if any(call["finished_s"] is not None
+                                   and not call["start_s"] <= call["finished_s"] < call["deadline_s"]
+                                   for call in document["native_calls"]):
+                                raise ValueError(f"guarded result includes late solver output: {key}")
+                            overrun = float(row["seconds"]) > series_budget + policy["technical_tolerance_s"]
+                            if overrun != (row["budget_overrun"] == "True"):
+                                raise ValueError(f"guarded timing classification differs: {key}")
+                        else:
+                            overrun = float(row["solver_seconds"]) > series_budget + max(2, .02 * series_budget)
+                            overrun |= any(
+                                step["solve_s"] > step["budget_s"] + max(2, .02 * step["budget_s"])
+                                for step in document["mbh"]
+                            )
                         trace = document["mbh"]
                         cpu_seconds = sum(step["process_cpu_s"] for step in trace) if trace and all(
                             "process_cpu_s" in step for step in trace
@@ -215,7 +227,7 @@ def publish_tables(rows, output):
     return tables
 
 
-def report(output, notes, tables):
+def report(output, notes, tables, timing_figure=None):
     with PdfPages(output / "rocha-stage01-audit.pdf", metadata={"Title": "НИРС. Проверка этапа 01"}) as pdf:
         doc = Report(pdf, "Научно-технический отчёт")
         for block in notes.read_text(encoding="utf-8").strip().split("\n\n"):
@@ -224,7 +236,9 @@ def report(output, notes, tables):
             elif block.startswith("|"):
                 cells = [list(map(lambda v: _plain(v.strip()), line.strip("|").split("|")))
                          for line in block.splitlines()]
-                widths = [.15, .16, .52] if len(cells[0]) == 3 else [.19, .64]
+                count = len(cells[0])
+                widths = {2: [.19, .64], 3: [.15, .16, .52],
+                          7: [.20, .17, .075, .095, .09, .07, .13]}.get(count, [.83 / count] * count)
                 doc.table(cells[0], cells[2:], widths)
             else:
                 doc.prose(_plain(block))
@@ -236,6 +250,8 @@ def report(output, notes, tables):
                   small=True)
         doc.figure(output / "mbh-deviation.png", "Отклонение считается от опубликованного MBH для того же экземпляра.")
         doc.figure(output / "mbh-bounds.png", "Границы относятся к нашей улучшенной модели со сгруппированным графом.")
+        if timing_figure is not None:
+            doc.figure(timing_figure, "Время решения супервизора и бюджет контрольных попыток, без времени освобождения и экспорта.")
         doc.close()
 
 

@@ -1,0 +1,65 @@
+{
+  "benchmark": "https://github.com/yurerocha/IAEOSSP",
+  "benchmark_commit": "4eff110d5d6a151f4a591f9b0e3ddf07f0d216ad",
+  "setup_profile": {
+    "name": "unverified-maneuver-coefficients",
+    "provenance": "Explicit diagnostic assumptions. The public benchmark supplies roll limits, but does not identify pitch limits, slew coefficients or fixed setup offsets for the published runs.",
+    "setup": {
+      "observation_pitch": 30,
+      "download_pitch": 70,
+      "observation_roll_seconds_per_degree": 1,
+      "observation_pitch_seconds_per_degree": 1,
+      "download_roll_seconds_per_degree": 1,
+      "download_pitch_seconds_per_degree": 1,
+      "observation_offset": 0,
+      "download_offset": 0
+    }
+  },
+  "article_doi": "10.1016/j.cor.2025.107212",
+  "status": "diagnostic unless the setup profile is independently verified against author inputs",
+  "python": "3.13.17 (tags/v3.13.17:64e080d, Oct 21 2026, 14:08:53) [MSC v.1944 64 bit (AMD64)]",
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "source_sha256": {
+    "benchmark.py": "32f61b4d74f694906f3ac93e972951a1b1ae526334391dcc8836fbfd4a1deb36",
+    "graph.py": "3d00d7cd4f399028a442f7d85435e2dbad6b8157cdae55c6e516a166b1a178ce",
+    "heuristics.py": "309fd11d599a2da993a046edeb9629ef52ae834ede0879bed43a5c4dd8428810",
+    "milp.py": "efc20ac56473edf26be29acba7f67dafcd9ad66b547c8ae486fdcfdbf8b29c15",
+    "planner.py": "c4fb9720eff8158aaa5de96df0241efcdd3e118263a5c41d75a7f5c0e63c39a7",
+    "run.py": "3af59919b24d4dce1b266bb3beeeb7ccd942c55e7c33ccc246549eac8b69792c",
+    "timing.py": "52369f4a6dd265a6a190caec3c34b9918b8041d91fdf51fa14310bb3f2ef2511",
+    "validate.py": "d757e156a26dd93e8c890bf1a3a37abac58adaa11a97d1c5e4d51bc2a8af85cb"
+  },
+  "cpu": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+  "logical_cpus": 8,
+  "installed_memory_bytes": 17179869184,
+  "highs": "1.12.0",
+  "solver_options": {
+    "threads": 1,
+    "random_seed": 0,
+    "presolve": "HiGHS default",
+    "mbh_relative_gap": 0.0,
+    "absolute_gap": "HiGHS default"
+  },
+  "milp_seconds": 10.0,
+  "mbh_seconds": 10.0,
+  "fifo_candidate_seconds": 10.0,
+  "relative_solver_gap": 0.0,
+  "timing_policy": {
+    "version": 1,
+    "clock": "perf_counter",
+    "startup_inside_budget": true,
+    "poll_s": 0.02,
+    "technical_tolerance_s": 0.25,
+    "reap_grace_s": 0.25,
+    "native_return_reserve_max_s": 0.3
+  },
+  "methods": [
+    "fifo_star",
+    "improved_reduced"
+  ],
+  "instances": [
+    "T200_S1_G1_H1"
+  ]
+}

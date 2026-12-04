@@ -1,5 +1,7 @@
 # Как я воспроизводил планирование работы спутника
 
+Исторический разбор исходной серии. Актуальный статус, материалы и контрольное ПО отражены в [сводке приёмки](ROCHA_STAGE01_REVIEW.md).
+
 Подробный разбор этапа 01 на основе работы Yure Rocha, Guilherme O. Chagas, Leandro C. Coelho и Anand Subramanian, опубликованной в *Computers & Operations Research* в 2025 году. [Статья](https://doi.org/10.1016/j.cor.2025.107212) · [Запись Université Laval](https://www.fsa.ulaval.ca/personnel-expert/leandro-c-coelho/)
 
 ## 1. Какую задачу я решал

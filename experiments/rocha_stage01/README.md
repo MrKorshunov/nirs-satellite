@@ -1,5 +1,7 @@
 # Этап 01. Расписание одного КА по Rocha et al. (2025)
 
+Контрольная версия `rocha-stage01-verified-baseline-v1` подготовлена к приёмке. Основной базовый метод — `mbh_reduced` с улучшенной MILP. `fifo_star` — дополнительный ориентир, обе MILP — математический контроль. [Манифест](control_manifest.json) · [Материалы приёмки](../../docs/research/ROCHA_STAGE01_REVIEW.md) · [Передача этапа 2](../../docs/research/ROCHA_STAGE02_HANDOFF.md)
+
 Независимая реализация на Python 3.13 и HiGHS через SciPy. Входные файлы авторов из [yurerocha/IAEOSSP](https://github.com/yurerocha/IAEOSSP/tree/4eff110d5d6a151f4a591f9b0e3ddf07f0d216ad/benchmark) находятся в `data/benchmark/`, лицензия в `data/LICENSE`, версия, размеры и Git blob SHA-1 в `data/source.json`. Программа проверяет точные байты перед запуском. Таблицы 3 и 4 журнальной версии перенесены в CSV для восьми случаев с одним КА.
 
 ## Запуск из корня репозитория
@@ -73,3 +75,19 @@ python -m experiments.rocha_stage01.audit_results --setup $setup --notes docs/re
 Экспортёр повторно проверяет расписания и путь по графу, сверяет целевые значения CSV и JSON, помечает превышения времени. В таблице нижняя граница — балл допустимого плана. Верхняя граница относится к указанной модели и графу. В MBH она учитывает только вызовы решателя со всеми свободными дугами. Для FIFO границы вспомогательной задачи первой фазы хранятся отдельно в JSON. В столбцах статуса зафиксировано, что подтвердил решатель.
 
 [Научно-технический разбор](../../docs/research/ROCHA_STAGE01_AUDIT.md) · [PDF](results/audit/rocha-stage01-audit.pdf) · [Сводная таблица](results/audit/comparison.csv) · [Протокол проверки](results/audit/verification.json)
+
+## Контроль внешнего срока
+
+Лимит включает запуск процесса, подготовку модели, поиск и независимую проверку. Результат после срока отбрасывается. Освобождение процесса и экспорт вынесены в отдельные измерения. Для CLI используйте новую или пустую директорию вывода.
+
+```powershell
+$setup = 'experiments/rocha_stage01/data/diagnostic_setup.json'
+python -m unittest discover -s tests -p 'test_rocha_stage01*.py' -v
+python -m experiments.rocha_stage01.run --setup $setup --instances T200_S1_G1_H1 --methods fifo_star improved_reduced --seconds 10 --fifo-seconds 10 --output results/control10
+python -m experiments.rocha_stage01.run --setup $setup --instances T400_S1_G2_H2 --methods mbh_reduced --mbh-seconds 60 --output results/control60
+python -m experiments.rocha_stage01.run --setup $setup --instances T400_S1_G1_H2 --methods original_full --seconds 120 --output results/control120
+python -m experiments.rocha_stage01.diagnose_budget --setup $setup --output results/diagnostic-original.json
+python -m experiments.rocha_stage01.final_report --output results/stage01-report-rebuild
+```
+
+[Правила измерения](../../docs/research/ROCHA_STAGE01_DEADLINES.md) · [Контрольные записи](results/deadline_controls/) · [Краткий PDF](results/rocha-stage01-instructor-summary.pdf)

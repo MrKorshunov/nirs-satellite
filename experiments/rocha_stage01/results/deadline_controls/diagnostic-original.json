@@ -1,0 +1,25 @@
+{
+  "benchmark_commit": "4eff110d5d6a151f4a591f9b0e3ddf07f0d216ad",
+  "instance": "T400_S1_G1_H2",
+  "method": "original_full",
+  "native_budget_s": 120,
+  "safety_budget_s": 145,
+  "result": {
+    "call_wall_s": 121.03218619999825,
+    "native_wall_s": 121.02150800000163,
+    "call_cpu_s": 119.3125,
+    "solver_status": "limit",
+    "solver_message": "Time limit reached. (HiGHS Status 13: Time limit reached)"
+  },
+  "termination": "completed",
+  "reason": null,
+  "forced_exit": false,
+  "phases_s": {
+    "graph_s": 0.044786099999328144,
+    "model_s": 1.1311772000008204
+  },
+  "decision_s": 123.30455490000168,
+  "cleanup_s": 0.008222799999202834,
+  "worker_exitcode": 0,
+  "scientific_series": false
+}

@@ -1,0 +1,255 @@
+{
+  "summary": {
+    "instance": "T200_S1_G1_H1",
+    "method": "improved_reduced",
+    "horizon_h": 24.0,
+    "agile": true,
+    "formulation": "improved",
+    "graph": "reduced",
+    "graph_nodes": 88,
+    "arcs": 833,
+    "objective": 1320.0000000000125,
+    "candidate_objective": 1320.0000000000032,
+    "observations": 25,
+    "reward": 780.0,
+    "downloaded": 540.0000000000124,
+    "violations": 0,
+    "original_formulation_violations": 0,
+    "seconds": 9.826537199998711,
+    "solver_seconds": 8.49028559999715,
+    "budget_s": 10.0,
+    "budget_overrun": false,
+    "accepted_s": 9.718828199998825,
+    "cleanup_s": 4.160000025876798e-05,
+    "overall_s": 9.828242399998999,
+    "termination": "internal_limit",
+    "schedule_status": "accepted",
+    "checkpoint_recovered": false,
+    "worker_exitcode": 0,
+    "forced_exit": false,
+    "variables": 1185,
+    "binary_variables": 833,
+    "constraints": 3029,
+    "status": "internal_limit",
+    "solver_status": "limit",
+    "lower_bound": 1320.0000000000125,
+    "upper_bound": 2503.120912137334,
+    "relative_gap": 0.8963037213161575,
+    "optimality_verified": false,
+    "bound_scope": "improved/reduced",
+    "published_objective": 1540.0,
+    "published_column": "iaeo_mip",
+    "delta_objective": -219.9999999999875,
+    "delta_percent": -14.285714285713473,
+    "published_precision_match": false
+  },
+  "solver_message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+  "termination_reason": null,
+  "phases_s": {
+    "graph_s": 0.001038200000039069,
+    "model_s": 0.015490400000999216,
+    "completed_native_s": 8.49028559999715,
+    "verification_s": 0.0010126999986823648
+  },
+  "native_calls": [
+    {
+      "start_s": 1.2234987000010733,
+      "deadline_s": 10.000004199999239,
+      "finished_s": 9.717020299998694
+    }
+  ],
+  "validation": {
+    "objective": 1320.0000000000125,
+    "observations": 25,
+    "reward": 780.0,
+    "downloaded": 540.0000000000124,
+    "storage_final": 209.99999999998758,
+    "energy_final": 500.0,
+    "violations": []
+  },
+  "original_validation": {
+    "objective": 1320.0000000000125,
+    "observations": 25,
+    "reward": 780.0,
+    "downloaded": 540.0000000000124,
+    "storage_final": 209.99999999998758,
+    "energy_final": 500.0,
+    "violations": []
+  },
+  "schedule": [
+    {
+      "task": 56,
+      "start": 11472.0,
+      "duration": 30.0
+    },
+    {
+      "task": 9,
+      "start": 11540.0,
+      "duration": 30.0
+    },
+    {
+      "task": 49,
+      "start": 22797.0,
+      "duration": 30.0
+    },
+    {
+      "task": 68,
+      "start": 22903.0,
+      "duration": 30.0
+    },
+    {
+      "task": 19,
+      "start": 22959.0,
+      "duration": 30.0
+    },
+    {
+      "task": 51,
+      "start": 23023.0,
+      "duration": 30.0
+    },
+    {
+      "task": 30,
+      "start": 23145.0,
+      "duration": 30.0
+    },
+    {
+      "task": 46,
+      "start": 23269.0,
+      "duration": 30.0
+    },
+    {
+      "task": 8,
+      "start": 23347.0,
+      "duration": 30.0
+    },
+    {
+      "task": 69,
+      "start": 23532.0,
+      "duration": 30.0
+    },
+    {
+      "task": 62,
+      "start": 23630.0,
+      "duration": 30.0
+    },
+    {
+      "task": 22,
+      "start": 28859.0,
+      "duration": 30.0
+    },
+    {
+      "task": 12,
+      "start": 29027.0,
+      "duration": 30.0
+    },
+    {
+      "task": 14,
+      "start": 29115.0,
+      "duration": 30.0
+    },
+    {
+      "task": 6,
+      "start": 29415.0,
+      "duration": 30.0
+    },
+    {
+      "task": 34,
+      "start": 34788.0,
+      "duration": 30.0
+    },
+    {
+      "task": 72,
+      "start": 47500.0,
+      "duration": 365.0
+    },
+    {
+      "task": 47,
+      "start": 50831.0,
+      "duration": 30.0
+    },
+    {
+      "task": 39,
+      "start": 51041.0,
+      "duration": 30.0
+    },
+    {
+      "task": 73,
+      "start": 53037.0,
+      "duration": 175.00000000001242
+    },
+    {
+      "task": 3,
+      "start": 56309.0,
+      "duration": 30.0
+    },
+    {
+      "task": 44,
+      "start": 57317.0,
+      "duration": 30.0
+    },
+    {
+      "task": 57,
+      "start": 57355.0,
+      "duration": 30.0
+    },
+    {
+      "task": 1,
+      "start": 57483.0,
+      "duration": 30.0
+    },
+    {
+      "task": 15,
+      "start": 68617.0,
+      "duration": 30.0
+    },
+    {
+      "task": 61,
+      "start": 68683.0,
+      "duration": 30.0
+    },
+    {
+      "task": 67,
+      "start": 68856.0,
+      "duration": 30.0
+    }
+  ],
+  "graph_path": [
+    0,
+    75,
+    56,
+    9,
+    77,
+    49,
+    68,
+    19,
+    51,
+    30,
+    46,
+    8,
+    69,
+    62,
+    22,
+    12,
+    14,
+    6,
+    80,
+    34,
+    82,
+    72,
+    47,
+    39,
+    73,
+    3,
+    44,
+    57,
+    1,
+    15,
+    61,
+    67,
+    74
+  ],
+  "mbh": [],
+  "candidate_stage_objective_seconds": null,
+  "candidate_stage_upper_bound_seconds": null,
+  "candidate_stage_gap": null
+}

@@ -1,0 +1,25 @@
+{
+  "full": {
+    "passed": 145,
+    "failed": 0,
+    "skipped": 0
+  },
+  "stage01": {
+    "passed": 27,
+    "failed": 0,
+    "skipped": 0
+  },
+  "deadline": {
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0
+  },
+  "platform": "Windows-10-10.0.19045-SP0",
+  "python": "3.13.17 (tags/v3.13.17:64e080d, Oct 21 2026, 14:08:53) [MSC v.1944 64 bit (AMD64)]",
+  "syntax": "passed",
+  "stdlib_only": {
+    "passed": 119,
+    "failed": 0,
+    "skipped": 9
+  }
+}
