@@ -1,0 +1,214 @@
+"""FIFO/FIFO* and the single-spacecraft MBH neighborhoods."""
+
+from collections import defaultdict
+from dataclasses import dataclass, replace
+from math import ceil
+from time import perf_counter
+
+from .benchmark import Resources, Scenario, Setup, Task
+from .graph import Graph, build_graph, encode_sequence, minimum_duration, pitch_terms, setup_terms
+from .milp import ScheduleMILP, Solution
+from .validate import Activity, validate
+
+
+@dataclass(frozen=True)
+class HeuristicResult:
+    activities: tuple[Activity, ...]
+    solver: Solution
+    trace: tuple[dict, ...]
+
+
+def _earliest_start(task, duration, lower, upper, previous, setup, agile):
+    """Intersect the two half-lines t >= end(previous) + affine setup(t)."""
+    slope, pitch_at_open = pitch_terms(task, setup, agile)
+    for left, activity in previous:
+        base, weight = setup_terms(left, task, setup, mixed=True, agile=agile)
+        p_slope, p_intercept = pitch_terms(left, setup, agile)
+        p_pitch = p_intercept + p_slope * (activity.start - left.start)
+        for signed in (weight, -weight) if weight else (0,):
+            factor = 1 - signed * slope
+            rhs = activity.start + activity.duration + base - task.start + signed * (pitch_at_open - p_pitch)
+            if factor > 1e-12:
+                lower = max(lower, task.start + rhs / factor)
+            elif factor < -1e-12:
+                upper = min(upper, task.start + rhs / factor)
+            elif rhs > 1e-7:
+                return None
+    return lower if lower <= min(upper, task.end - duration) + 1e-7 else None
+
+
+def fifo(
+    scenario: Scenario, resources: Resources, setup: Setup, *, agile: bool, seconds: float,
+) -> HeuristicResult:
+    download_only = replace(scenario, tasks=tuple(task for task in scenario.tasks if task.kind == "download"))
+    # Preserve the numbering range so sink does not collide with sparse task IDs.
+    download_only = replace(download_only, tasks=tuple(
+        replace(task, id=index) for index, task in enumerate(download_only.tasks, 1)
+    ))
+    download_ids = [task.id for task in scenario.tasks if task.kind == "download"]
+    graph = build_graph(download_only, resources, setup, "full", agile)
+    candidate = ScheduleMILP(
+        download_only, resources, setup, graph, "improved", agile=agile, download_candidates=True,
+    ).solve(seconds)
+    tasks = {task.id: task for task in scenario.tasks}
+    contacts = {
+        download_ids[activity.task - 1]: activity for activity in (candidate.activities or ())
+    }
+    queue = sorted(
+        (task for task in scenario.tasks if task.kind == "observation" or task.id in contacts),
+        key=lambda task: (contacts[task.id].start if task.id in contacts else task.start, task.end, task.id),
+    )
+    source = Task(0, "source", 0, 0, 0, 0)
+    schedule = []
+    observed = set()
+    previous = (source, Activity(0, 0, 0))
+    last_of_kind = {}
+    storage, energy = resources.storage_initial, resources.energy_initial
+    for task in queue:
+        observation = task.kind == "observation"
+        if observation and task.target in observed:
+            continue
+        earliest = task.start
+        latest_end = task.end
+        gap_end = task.start
+        if not observation:
+            window = contacts[task.id]
+            earliest = window.start
+            latest_end = window.start + window.duration
+        available_energy = energy + resources.solar_rate * sum(
+            max(0, min(stop, gap_end) - max(begin, previous[0].end))
+            for begin, stop in scenario.sunlight
+        )
+        duration = minimum_duration(task, scenario, resources)
+        relevant = [previous]
+        same = last_of_kind.get(task.kind)
+        if same is not None and same != previous:
+            relevant.append(same)
+        start = _earliest_start(task, duration, earliest, latest_end - duration, relevant, setup, agile)
+        if start is None:
+            continue
+        if observation:
+            storage_delta = duration * resources.observation_rate
+            energy_delta = duration * resources.observation_energy
+            if storage + storage_delta > resources.storage_capacity or energy_delta > available_energy:
+                continue
+        else:
+            duration = min(latest_end - start, storage / resources.download_rate)
+            if resources.download_energy:
+                duration = min(duration, available_energy / resources.download_energy)
+            if duration + 1e-7 < minimum_duration(task, scenario, resources):
+                continue
+            storage_delta = -duration * resources.download_rate
+            energy_delta = duration * resources.download_energy
+        activity = Activity(task.id, start, duration)
+        if validate(scenario, resources, setup, (*schedule, activity), formulation="improved",
+                    agile=agile).violations:
+            continue
+        schedule.append(activity)
+        previous = task, activity
+        last_of_kind[task.kind] = previous
+        if observation:
+            observed.add(task.target)
+        storage += storage_delta
+        energy = min(resources.energy_capacity, available_energy - energy_delta)
+    return HeuristicResult(tuple(schedule), candidate, ())
+
+
+def released_arcs(
+    graph: Graph, path: tuple[int, ...], operator: str, *, alpha=100, interval=(),
+) -> set[tuple[int, int]]:
+    if operator == "N2":
+        return set(graph.arcs)
+    if operator in {"N3", "N6"}:
+        members = set(interval)
+        return {arc for arc in graph.arcs if arc[0] in members and arc[1] in members}
+    if operator not in {"N1", "N5"}:
+        raise ValueError(f"{operator} requires at least two spacecraft or is undefined")
+    selected = set(path)
+    observed = {graph.nodes[n].target for n in path if graph.nodes[n].kind == "observation"}
+    counts = defaultdict(list)
+    for task in graph.nodes.values():
+        if task.kind == "observation" and task.target not in observed:
+            counts[task.target].append(task.id)
+    targets = sorted(counts, key=lambda identifier: (len(counts[identifier]), identifier))
+    selected_targets = targets[:ceil(len(targets) * alpha / 100)] if operator == "N1" else []
+    candidates = {n for target in selected_targets for n in counts[target]}
+    candidates.update(
+        n for n, task in graph.nodes.items()
+        if task.kind == "download" or task.kind == "dummy" and operator == "N1"
+    )
+    return set(zip(path, path[1:])) | {
+        (p, q) for p, q in graph.arcs
+        if (p in selected and q in candidates) or (q in selected and p in candidates)
+    }
+
+
+def _intervals(graph: Graph, count: int) -> list[tuple[int, ...]]:
+    # Equal-sized partitions of real tasks. A dummy follows its own block,
+    # even when its timestamp ties with another block's task.
+    real = [n for block in graph.blocks for n in block]
+    group = {n: min(count - 1, i * count // max(1, len(real))) for i, n in enumerate(real)}
+    for i, block in enumerate(graph.blocks[1:-1], 1):
+        dummy = graph.sink + i
+        if dummy in graph.nodes:
+            group[dummy] = group[block[-1]]
+    group[0], group[graph.sink] = 0, count - 1
+    return [tuple(n for n, position in group.items() if position == i) for i in range(count)]
+
+
+def mbh(
+    scenario: Scenario, resources: Resources, setup: Setup, graph: Graph, seconds: float,
+    *, agile=True,
+) -> HeuristicResult:
+    start = perf_counter()
+    model = ScheduleMILP(scenario, resources, setup, graph, "improved", agile=agile)
+    operations = [("initial", 1, None, ())]
+    operations.extend(("N1", 1, alpha, ()) for alpha in range(60, 101, 10) for _ in range(2))
+    operations.append(("N5", 1, None, ()))
+    operations.extend(("N6", .5, None, partition) for partition in _intervals(graph, 2))
+    operations.extend((("N2", 1, None, ()), ("N5", 1, None, ())))
+    operations.extend(("N3", .25, None, partition) for partition in _intervals(graph, 4))
+    operations.append(("N5", 1, None, ()))
+    for count in (2, 1):
+        operations.extend(("N3", 1 / count, None, partition) for partition in _intervals(graph, count))
+    path = encode_sequence(graph, ())
+    incumbent = ()
+    incumbent_objective = validate(scenario, resources, setup, (), formulation="improved").objective
+    trace = []
+    full_bound = None
+    for index, (operator, weight, alpha, interval) in enumerate(operations):
+        remaining = seconds - (perf_counter() - start)
+        if remaining <= 0:
+            break
+        allocation = remaining * weight / sum(item[1] for item in operations[index:])
+        if operator == "initial":
+            free = set(graph.arcs)
+        else:
+            free = released_arcs(graph, path, operator, alpha=alpha, interval=interval)
+        on_path = set(zip(path, path[1:]))
+        fixed = {arc: arc in on_path for arc in graph.arcs if arc not in free}
+        result = model.solve(allocation, fixed_arcs=fixed)
+        candidate = None if result.activities is None else validate(
+            scenario, resources, setup, result.activities, formulation="improved", agile=agile,
+            claimed_objective=result.objective,
+        )
+        if (
+            candidate is not None and not candidate.violations
+            and candidate.objective > incumbent_objective + 1e-6
+        ):
+            path, incumbent, incumbent_objective = result.path, result.activities, candidate.objective
+        if not fixed and result.upper_bound is not None:
+            full_bound = result.upper_bound if full_bound is None else min(full_bound, result.upper_bound)
+        trace.append({
+            "operator": operator, "alpha_percent": alpha, "free_arcs": len(free),
+            "solver_status": result.status, "candidate_objective": result.objective,
+            "candidate_violations": list(candidate.violations) if candidate is not None else None,
+            "incumbent_objective": incumbent_objective, "budget_s": allocation, "solve_s": result.seconds,
+        })
+    elapsed = perf_counter() - start
+    gap = max(0, full_bound - incumbent_objective) / max(1e-12, abs(incumbent_objective)) if full_bound is not None else None
+    summary = Solution(
+        "heuristic", "See per-neighborhood solver statuses", path, incumbent, incumbent_objective,
+        full_bound, gap, elapsed, len(model.model.lower), sum(model.model.integral), len(model.model.row_lower),
+    )
+    return HeuristicResult(incumbent, summary, tuple(trace))

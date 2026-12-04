@@ -1,0 +1,56 @@
+{
+  "repository": "https://github.com/yurerocha/IAEOSSP",
+  "commit": "4eff110d5d6a151f4a591f9b0e3ddf07f0d216ad",
+  "files": [
+    {
+      "path": "LICENSE",
+      "git_blob": "bdf23a0d6a12ef84234d7c294ee6b9ba3d0ebb73",
+      "bytes": 1067
+    },
+    {
+      "path": "benchmark/T200_S1_G1_H1.inst",
+      "git_blob": "23178f8c09d005a60d03099e30453c3a97196759",
+      "bytes": 3145
+    },
+    {
+      "path": "benchmark/T200_S1_G1_H2.inst",
+      "git_blob": "1f42f568146255d0e875a519608d20cfa417c4c7",
+      "bytes": 4780
+    },
+    {
+      "path": "benchmark/T200_S1_G2_H1.inst",
+      "git_blob": "d4887bb054dab07063c8f60e0170671aa118fbd8",
+      "bytes": 3179
+    },
+    {
+      "path": "benchmark/T200_S1_G2_H2.inst",
+      "git_blob": "311ad10962ab6c00fbfb86095708b9e289bbcfdf",
+      "bytes": 4866
+    },
+    {
+      "path": "benchmark/T400_S1_G1_H1.inst",
+      "git_blob": "d9cef0ef26ea8895a39d3d688d82533bd9470d53",
+      "bytes": 5102
+    },
+    {
+      "path": "benchmark/T400_S1_G1_H2.inst",
+      "git_blob": "55d2ea13d983c800289270c369dddf4be349421a",
+      "bytes": 8093
+    },
+    {
+      "path": "benchmark/T400_S1_G2_H1.inst",
+      "git_blob": "e360a76c187cd07d566168badca167d1dbc40644",
+      "bytes": 5136
+    },
+    {
+      "path": "benchmark/T400_S1_G2_H2.inst",
+      "git_blob": "bee48e65363bf6226545339944a6fd3f14bfadcb",
+      "bytes": 8179
+    },
+    {
+      "path": "benchmark/parameters.txt",
+      "git_blob": "a874d996b4d143d9c624b4f156960af8184613bc",
+      "bytes": 577
+    }
+  ]
+}
