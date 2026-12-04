@@ -1,0 +1,41 @@
+{
+  "benchmark": "https://github.com/yurerocha/IAEOSSP",
+  "benchmark_commit": "4eff110d5d6a151f4a591f9b0e3ddf07f0d216ad",
+  "setup_profile": {
+    "name": "unverified-maneuver-coefficients",
+    "provenance": "Explicit diagnostic assumptions. The public benchmark supplies roll limits, but does not identify pitch limits, slew coefficients or fixed setup offsets for the published runs.",
+    "setup": {
+      "observation_pitch": 30,
+      "download_pitch": 70,
+      "observation_roll_seconds_per_degree": 1,
+      "observation_pitch_seconds_per_degree": 1,
+      "download_roll_seconds_per_degree": 1,
+      "download_pitch_seconds_per_degree": 1,
+      "observation_offset": 0,
+      "download_offset": 0
+    }
+  },
+  "article_doi": "10.1016/j.cor.2025.107212",
+  "status": "diagnostic unless the setup profile is independently verified against author inputs",
+  "python": "3.13.17 (tags/v3.13.17:64e080d, Oct 21 2026, 14:08:53) [MSC v.1944 64 bit (AMD64)]",
+  "scipy": "1.17.1",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "highs": "1.12.0",
+  "milp_seconds": 10.0,
+  "mbh_seconds": 60.0,
+  "fifo_candidate_seconds": 10,
+  "relative_solver_gap": 0.0,
+  "methods": [
+    "mbh_reduced"
+  ],
+  "instances": [
+    "T200_S1_G1_H1",
+    "T200_S1_G1_H2",
+    "T200_S1_G2_H1",
+    "T200_S1_G2_H2",
+    "T400_S1_G1_H1",
+    "T400_S1_G1_H2",
+    "T400_S1_G2_H1",
+    "T400_S1_G2_H2"
+  ]
+}

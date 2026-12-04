@@ -202,12 +202,12 @@ class Report:
                                weight="bold" if header else "normal")
         self.y -= height
 
-    def figure(self, image: Path, label: str):
-        self.ensure(.35)
-        ax = self.page.add_axes([.085, self.y - .29, .83, .29])
+    def figure(self, image: Path, label: str, *, height=.29):
+        self.ensure(height + .06)
+        ax = self.page.add_axes([.085, self.y - height, .83, height])
         ax.imshow(plt.imread(image))
         ax.axis("off")
-        self.y -= .297
+        self.y -= height + .007
         self.prose(label, small=True)
 
 

@@ -30,3 +30,16 @@ python -m experiments.rocha_stage01.report --run results/rocha_stage01 --output 
 Каждый JSON содержит расписание, путь, статус и протокол независимой проверки. `summary.csv` содержит итоговую метрику только при успешной проверке по ограничениям выбранной постановки. В поле `candidate_objective` доступна оценка решателя до проверки. Пустое поле при отсутствии расписания в лимит означает отсутствие кандидата. Колонка `original_formulation_violations` дополнительно проверяет улучшенные расписания по исходной постановке. Верхняя граница относится только к решённой постановке и структуре графа. Для FIFO статус, размер MILP и время решателя относятся к фазе выбора потенциальных сеансов связи, а итоговая оценка относится к расписанию после жадной вставки наблюдений.
 
 Таблица и графики из зафиксированного расчёта находятся в [results](results/). Методика, расхождения и ограничения описаны в [ROCHA_STAGE01.md](../../docs/research/ROCHA_STAGE01.md).
+
+## Повторное сравнение MBH
+
+Серию с бюджетом 60 с для восьми случаев и дополнительный прогон самого отстающего сценария можно повторить такими командами.
+
+```powershell
+python -m experiments.rocha_stage01.run --setup experiments/rocha_stage01/data/diagnostic_setup.json --output results/rocha_stage01_budget_60 --methods mbh_reduced --seconds 10 --mbh-seconds 60
+python -m experiments.rocha_stage01.run --setup experiments/rocha_stage01/data/diagnostic_setup.json --output results/rocha_stage01_budget_120_g2 --instances T400_S1_G2_H2 --methods mbh_reduced --seconds 10 --mbh-seconds 120
+python -m experiments.rocha_stage01.budget_study --setup experiments/rocha_stage01/data/diagnostic_setup.json --short experiments/rocha_stage01/results --long results/rocha_stage01_budget_60 --output results/budget_comparison
+python -m experiments.rocha_stage01.walkthrough_report --comparison results/budget_comparison/budget-comparison.csv --run results/rocha_stage01_budget_60 --output results/budget_comparison/report
+```
+
+[Результаты повторной серии](results/budget60/) · [Подробное объяснение в PDF](../../docs/research/rocha-stage01-walkthrough.pdf)

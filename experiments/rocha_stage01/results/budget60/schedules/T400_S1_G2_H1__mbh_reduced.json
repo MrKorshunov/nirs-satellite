@@ -1,0 +1,577 @@
+{
+  "summary": {
+    "instance": "T400_S1_G2_H1",
+    "method": "mbh_reduced",
+    "horizon_h": 24.0,
+    "agile": true,
+    "formulation": "improved",
+    "graph": "reduced",
+    "graph_nodes": 157,
+    "arcs": 2042,
+    "objective": 2200.0,
+    "candidate_objective": 2200.0,
+    "observations": 37,
+    "reward": 1300.0,
+    "downloaded": 900.0,
+    "violations": 0,
+    "original_formulation_violations": 0,
+    "seconds": 60.03030849999777,
+    "solver_seconds": 60.026119899997866,
+    "variables": 2670,
+    "binary_variables": 2042,
+    "constraints": 7979,
+    "status": "heuristic",
+    "solver_status": "heuristic",
+    "upper_bound": 3365.000000000001,
+    "relative_gap": 0.529545454545455,
+    "bound_scope": "improved/reduced",
+    "published_objective": 2260.0,
+    "published_column": "mbh",
+    "delta_objective": -60.0,
+    "delta_percent": -2.6548672566371683,
+    "published_precision_match": false
+  },
+  "solver_message": "See per-neighborhood solver statuses",
+  "validation": {
+    "objective": 2200.0,
+    "observations": 37,
+    "reward": 1300.0,
+    "downloaded": 900.0,
+    "storage_final": 210.0,
+    "energy_final": 500.0,
+    "violations": []
+  },
+  "original_validation": {
+    "objective": 2200.0,
+    "observations": 37,
+    "reward": 1300.0,
+    "downloaded": 900.0,
+    "storage_final": 210.0,
+    "energy_final": 500.0,
+    "violations": []
+  },
+  "schedule": [
+    {
+      "task": 28,
+      "start": 11330.0,
+      "duration": 30.0
+    },
+    {
+      "task": 29,
+      "start": 11433.0,
+      "duration": 30.0
+    },
+    {
+      "task": 56,
+      "start": 11472.0,
+      "duration": 30.0
+    },
+    {
+      "task": 9,
+      "start": 11540.0,
+      "duration": 30.0
+    },
+    {
+      "task": 16,
+      "start": 11623.0,
+      "duration": 30.0
+    },
+    {
+      "task": 136,
+      "start": 16970.0,
+      "duration": 150.0
+    },
+    {
+      "task": 79,
+      "start": 22811.0,
+      "duration": 30.0
+    },
+    {
+      "task": 59,
+      "start": 22886.0,
+      "duration": 30.0
+    },
+    {
+      "task": 121,
+      "start": 23079.0,
+      "duration": 30.0
+    },
+    {
+      "task": 43,
+      "start": 23153.0,
+      "duration": 30.0
+    },
+    {
+      "task": 94,
+      "start": 23237.0,
+      "duration": 30.0
+    },
+    {
+      "task": 105,
+      "start": 28011.0,
+      "duration": 30.0
+    },
+    {
+      "task": 93,
+      "start": 29226.0,
+      "duration": 30.0
+    },
+    {
+      "task": 95,
+      "start": 29308.0,
+      "duration": 30.0
+    },
+    {
+      "task": 6,
+      "start": 29415.0,
+      "duration": 30.0
+    },
+    {
+      "task": 98,
+      "start": 34675.0,
+      "duration": 30.0
+    },
+    {
+      "task": 52,
+      "start": 34766.086956521736,
+      "duration": 30.0
+    },
+    {
+      "task": 97,
+      "start": 34799.51574212893,
+      "duration": 30.0
+    },
+    {
+      "task": 32,
+      "start": 34866.0,
+      "duration": 30.0
+    },
+    {
+      "task": 70,
+      "start": 34976.0,
+      "duration": 30.0
+    },
+    {
+      "task": 27,
+      "start": 40252.0,
+      "duration": 30.0
+    },
+    {
+      "task": 84,
+      "start": 40370.0,
+      "duration": 30.0
+    },
+    {
+      "task": 134,
+      "start": 47500.0,
+      "duration": 70.0
+    },
+    {
+      "task": 47,
+      "start": 50831.0,
+      "duration": 30.0
+    },
+    {
+      "task": 90,
+      "start": 50945.0,
+      "duration": 30.0
+    },
+    {
+      "task": 39,
+      "start": 51041.0,
+      "duration": 30.0
+    },
+    {
+      "task": 135,
+      "start": 53037.0,
+      "duration": 500.0
+    },
+    {
+      "task": 3,
+      "start": 56309.0,
+      "duration": 30.0
+    },
+    {
+      "task": 74,
+      "start": 56888.0,
+      "duration": 30.0
+    },
+    {
+      "task": 33,
+      "start": 57035.0,
+      "duration": 30.0
+    },
+    {
+      "task": 44,
+      "start": 57317.0,
+      "duration": 30.0
+    },
+    {
+      "task": 57,
+      "start": 57355.0,
+      "duration": 30.0
+    },
+    {
+      "task": 120,
+      "start": 57430.0,
+      "duration": 30.0
+    },
+    {
+      "task": 137,
+      "start": 59132.0,
+      "duration": 180.0
+    },
+    {
+      "task": 118,
+      "start": 62647.0,
+      "duration": 30.0
+    },
+    {
+      "task": 87,
+      "start": 62927.0,
+      "duration": 30.0
+    },
+    {
+      "task": 80,
+      "start": 63024.0,
+      "duration": 30.0
+    },
+    {
+      "task": 89,
+      "start": 68609.0,
+      "duration": 30.0
+    },
+    {
+      "task": 127,
+      "start": 68690.0,
+      "duration": 30.0
+    },
+    {
+      "task": 35,
+      "start": 68857.0,
+      "duration": 30.0
+    },
+    {
+      "task": 130,
+      "start": 84835.0,
+      "duration": 30.0
+    }
+  ],
+  "graph_path": [
+    0,
+    139,
+    28,
+    29,
+    56,
+    9,
+    16,
+    136,
+    142,
+    79,
+    59,
+    121,
+    43,
+    94,
+    105,
+    93,
+    95,
+    6,
+    146,
+    98,
+    52,
+    97,
+    32,
+    70,
+    27,
+    84,
+    134,
+    47,
+    90,
+    39,
+    135,
+    3,
+    74,
+    33,
+    44,
+    57,
+    120,
+    137,
+    118,
+    87,
+    80,
+    89,
+    127,
+    35,
+    130,
+    138
+  ],
+  "mbh": [
+    {
+      "operator": "initial",
+      "alpha_percent": null,
+      "free_arcs": 2042,
+      "solver_status": "limit",
+      "candidate_objective": 220.0,
+      "candidate_violations": [],
+      "incumbent_objective": 220.0,
+      "budget_s": 3.1557724947369454,
+      "solve_s": 3.1820496000000276
+    },
+    {
+      "operator": "N1",
+      "alpha_percent": 60,
+      "free_arcs": 220,
+      "solver_status": "optimal",
+      "candidate_objective": 680.000001,
+      "candidate_violations": [],
+      "incumbent_objective": 680.0,
+      "budget_s": 3.154261249999965,
+      "solve_s": 0.1522237999997742
+    },
+    {
+      "operator": "N1",
+      "alpha_percent": 60,
+      "free_arcs": 310,
+      "solver_status": "optimal",
+      "candidate_objective": 1310.0,
+      "candidate_violations": [],
+      "incumbent_objective": 1310.0,
+      "budget_s": 3.330738152941194,
+      "solve_s": 0.3883105999993859
+    },
+    {
+      "operator": "N1",
+      "alpha_percent": 70,
+      "free_arcs": 480,
+      "solver_status": "limit",
+      "candidate_objective": 1560.0,
+      "candidate_violations": [],
+      "incumbent_objective": 1560.0,
+      "budget_s": 3.5145350000000235,
+      "solve_s": 3.5355198999968707
+    },
+    {
+      "operator": "N1",
+      "alpha_percent": 70,
+      "free_arcs": 502,
+      "solver_status": "limit",
+      "candidate_objective": 1860.0000009999999,
+      "candidate_violations": [],
+      "incumbent_objective": 1860.0,
+      "budget_s": 3.5130177066666266,
+      "solve_s": 3.5337438999995356
+    },
+    {
+      "operator": "N1",
+      "alpha_percent": 80,
+      "free_arcs": 646,
+      "solver_status": "limit",
+      "candidate_objective": 1940.0,
+      "candidate_violations": [],
+      "incumbent_objective": 1940.0,
+      "budget_s": 3.5114061214286005,
+      "solve_s": 3.533760300000722
+    },
+    {
+      "operator": "N1",
+      "alpha_percent": 80,
+      "free_arcs": 676,
+      "solver_status": "limit",
+      "candidate_objective": 2100.0,
+      "candidate_violations": [],
+      "incumbent_objective": 2100.0,
+      "budget_s": 3.5095423153845613,
+      "solve_s": 3.5331542000021727
+    },
+    {
+      "operator": "N1",
+      "alpha_percent": 90,
+      "free_arcs": 769,
+      "solver_status": "limit",
+      "candidate_objective": null,
+      "candidate_violations": null,
+      "incumbent_objective": 2100.0,
+      "budget_s": 3.5074176000001294,
+      "solve_s": 3.5223613000016485
+    },
+    {
+      "operator": "N1",
+      "alpha_percent": 90,
+      "free_arcs": 769,
+      "solver_status": "limit",
+      "candidate_objective": null,
+      "candidate_violations": null,
+      "incumbent_objective": 2100.0,
+      "budget_s": 3.5059773363636024,
+      "solve_s": 3.561020200002531
+    },
+    {
+      "operator": "N1",
+      "alpha_percent": 100,
+      "free_arcs": 829,
+      "solver_status": "limit",
+      "candidate_objective": 1870.0,
+      "candidate_violations": [],
+      "incumbent_objective": 2100.0,
+      "budget_s": 3.500357740000254,
+      "solve_s": 3.521262800000841
+    },
+    {
+      "operator": "N1",
+      "alpha_percent": 100,
+      "free_arcs": 829,
+      "solver_status": "limit",
+      "candidate_objective": 1870.0,
+      "candidate_violations": [],
+      "incumbent_objective": 2100.0,
+      "budget_s": 3.4977610111111264,
+      "solve_s": 3.520430299999134
+    },
+    {
+      "operator": "N5",
+      "alpha_percent": null,
+      "free_arcs": 64,
+      "solver_status": "optimal",
+      "candidate_objective": 2100.0000009,
+      "candidate_violations": [],
+      "incumbent_objective": 2100.0,
+      "budget_s": 3.4947054500003105,
+      "solve_s": 0.04030109999803244
+    },
+    {
+      "operator": "N6",
+      "alpha_percent": null,
+      "free_arcs": 849,
+      "solver_status": "limit",
+      "candidate_objective": 1230.0,
+      "candidate_violations": [],
+      "incumbent_objective": 2100.0,
+      "budget_s": 1.9939606928572695,
+      "solve_s": 2.0157032999995863
+    },
+    {
+      "operator": "N6",
+      "alpha_percent": null,
+      "free_arcs": 910,
+      "solver_status": "limit",
+      "candidate_objective": 2180.0,
+      "candidate_violations": [],
+      "incumbent_objective": 2180.0000000000005,
+      "budget_s": 1.9920868461539123,
+      "solve_s": 2.00916430000143
+    },
+    {
+      "operator": "N2",
+      "alpha_percent": null,
+      "free_arcs": 2042,
+      "solver_status": "limit",
+      "candidate_objective": 240.0,
+      "candidate_violations": [],
+      "incumbent_objective": 2180.0000000000005,
+      "budget_s": 3.9810603500003103,
+      "solve_s": 4.03230590000021
+    },
+    {
+      "operator": "N5",
+      "alpha_percent": null,
+      "free_arcs": 67,
+      "solver_status": "optimal",
+      "candidate_objective": 2180.0000009,
+      "candidate_violations": [],
+      "incumbent_objective": 2180.0000000000005,
+      "budget_s": 3.9706128400001033,
+      "solve_s": 0.04596299999684561
+    },
+    {
+      "operator": "N3",
+      "alpha_percent": null,
+      "free_arcs": 372,
+      "solver_status": "limit",
+      "candidate_objective": 2200.0,
+      "candidate_violations": [],
+      "incumbent_objective": 2200.0,
+      "budget_s": 1.2378255562500726,
+      "solve_s": 1.2543141999994987
+    },
+    {
+      "operator": "N3",
+      "alpha_percent": null,
+      "free_arcs": 368,
+      "solver_status": "limit",
+      "candidate_objective": null,
+      "candidate_violations": null,
+      "incumbent_objective": 2200.0,
+      "budget_s": 1.2366123599999506,
+      "solve_s": 1.2544078000028094
+    },
+    {
+      "operator": "N3",
+      "alpha_percent": null,
+      "free_arcs": 458,
+      "solver_status": "optimal",
+      "candidate_objective": 2200.0,
+      "candidate_violations": [],
+      "incumbent_objective": 2200.0,
+      "budget_s": 1.2352888714285655,
+      "solve_s": 0.9525027000017872
+    },
+    {
+      "operator": "N3",
+      "alpha_percent": null,
+      "free_arcs": 386,
+      "solver_status": "limit",
+      "candidate_objective": 2200.000001,
+      "candidate_violations": [],
+      "incumbent_objective": 2200.0,
+      "budget_s": 1.2569030769230336,
+      "solve_s": 1.2825168999988819
+    },
+    {
+      "operator": "N5",
+      "alpha_percent": null,
+      "free_arcs": 68,
+      "solver_status": "optimal",
+      "candidate_objective": 2200.0000009,
+      "candidate_violations": [],
+      "incumbent_objective": 2200.0,
+      "budget_s": 5.018175066667027,
+      "solve_s": 0.06488990000070771
+    },
+    {
+      "operator": "N3",
+      "alpha_percent": null,
+      "free_arcs": 849,
+      "solver_status": "limit",
+      "candidate_objective": null,
+      "candidate_violations": null,
+      "incumbent_objective": 2200.0,
+      "budget_s": 3.7466213500001686,
+      "solve_s": 3.764885199998389
+    },
+    {
+      "operator": "N3",
+      "alpha_percent": null,
+      "free_arcs": 910,
+      "solver_status": "limit",
+      "candidate_objective": 2200.0,
+      "candidate_violations": [],
+      "incumbent_objective": 2200.0,
+      "budget_s": 3.7400961666668686,
+      "solve_s": 3.7605111000011675
+    },
+    {
+      "operator": "N3",
+      "alpha_percent": null,
+      "free_arcs": 2042,
+      "solver_status": "limit",
+      "candidate_objective": 240.0,
+      "candidate_violations": [],
+      "incumbent_objective": 2200.0,
+      "budget_s": 7.458045900002617,
+      "solve_s": 7.482983599998988
+    }
+  ],
+  "candidate_stage_objective_seconds": null,
+  "candidate_stage_upper_bound_seconds": null,
+  "candidate_stage_gap": null
+}
