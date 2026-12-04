@@ -13,11 +13,13 @@ from scipy.sparse import coo_array
 
 from .benchmark import Resources, Scenario, Setup
 from .graph import Graph, minimum_duration, pitch_terms, setup_terms
+from .timing import WorkerClock
 from .validate import Activity
 
 
 SOLVER_THREADS = 1
 SOLVER_SEED = 0
+SOLVER_RETURN_RESERVE_S = 0.30
 
 
 class LinearModel:
@@ -243,12 +245,24 @@ class ScheduleMILP:
 
     def solve(
         self, seconds: float, *, relative_gap=0.0, fixed_arcs=None,
-        node_limit=None,
+        node_limit=None, clock: WorkerClock | None = None,
     ) -> Solution:
+        deadline = clock.deadline.portion(seconds) if clock is not None else None
+        if deadline is not None:
+            deadline.check()
+            clock.emit("solve_started", deadline.end)
         model = self.model
         low, high = model.lower.copy(), model.upper.copy()
         for arc, value in (fixed_arcs or {}).items():
             low[self.arc[arc]] = high[self.arc[arc]] = int(value)
+        if deadline is not None:
+            deadline.check()
+            left = deadline.remaining()
+            seconds = left - min(SOLVER_RETURN_RESERVE_S, left * .10)
+        if deadline is not None:
+            deadline.check()
+            remaining = deadline.remaining()
+            seconds = remaining - min(SOLVER_RETURN_RESERVE_S, 0.1 * remaining)
         options = {"time_limit": seconds, "mip_rel_gap": relative_gap,
                    "threads": SOLVER_THREADS, "random_seed": SOLVER_SEED}
         if node_limit is not None:
@@ -263,6 +277,9 @@ class ScheduleMILP:
                 constraints=self.constraints, options=options,
             )
         elapsed = perf_counter() - begin
+        if clock is not None:
+            deadline.check()
+            clock.emit("phase", ("completed_native_s", elapsed))
         path = activities = objective = None
         if result.x is not None:
             active = {p: q for (p, q), col in self.arc.items() if result.x[col] > .5}
@@ -284,9 +301,13 @@ class ScheduleMILP:
         statuses = {0: "optimal", 1: "limit", 2: "infeasible", 3: "unbounded", 4: "solver_error"}
         dual = getattr(result, "mip_dual_bound", None)
         gap = getattr(result, "mip_gap", None)
-        return Solution(
+        solution = Solution(
             statuses.get(result.status, "unknown"), str(result.message), path, activities, objective,
             -float(dual) if dual is not None and np.isfinite(dual) else None,
             float(gap) if gap is not None and np.isfinite(gap) else None,
             elapsed, len(model.lower), sum(model.integral), len(model.row_lower),
         )
+        if deadline is not None:
+            deadline.check()
+            clock.emit("solve_finished")
+        return solution

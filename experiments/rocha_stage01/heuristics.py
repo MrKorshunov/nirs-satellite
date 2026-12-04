@@ -3,12 +3,14 @@
 from collections import defaultdict
 from collections.abc import Callable
 from dataclasses import dataclass, replace
+from functools import partial
 from math import ceil
 from time import perf_counter, process_time
 
 from .benchmark import Resources, Scenario, Setup, Task
 from .graph import Graph, build_graph, encode_sequence, minimum_duration, pitch_terms, setup_terms
 from .milp import ScheduleMILP, Solution
+from .timing import WorkerClock
 from .validate import Activity, validate
 
 
@@ -40,6 +42,7 @@ def _earliest_start(task, duration, lower, upper, previous, setup, agile):
 
 def fifo(
     scenario: Scenario, resources: Resources, setup: Setup, *, agile: bool, seconds: float,
+    clock: WorkerClock | None = None, checkpoint=None,
 ) -> HeuristicResult:
     download_only = replace(scenario, tasks=tuple(task for task in scenario.tasks if task.kind == "download"))
     # Preserve the numbering range so sink does not collide with sparse task IDs.
@@ -47,10 +50,12 @@ def fifo(
         replace(task, id=index) for index, task in enumerate(download_only.tasks, 1)
     ))
     download_ids = [task.id for task in scenario.tasks if task.kind == "download"]
-    graph = build_graph(download_only, resources, setup, "full", agile)
-    candidate = ScheduleMILP(
+    graph = (clock.measure("graph_s", build_graph, download_only, resources, setup, "full", agile)
+             if clock else build_graph(download_only, resources, setup, "full", agile))
+    constructor = ScheduleMILP if clock is None else partial(clock.measure, "model_s", ScheduleMILP)
+    candidate = constructor(
         download_only, resources, setup, graph, "improved", agile=agile, download_candidates=True,
-    ).solve(seconds)
+    ).solve(seconds, clock=clock)
     tasks = {task.id: task for task in scenario.tasks}
     contacts = {
         download_ids[activity.task - 1]: activity for activity in (candidate.activities or ())
@@ -65,7 +70,10 @@ def fifo(
     previous = (source, Activity(0, 0, 0))
     last_of_kind = {}
     storage, energy = resources.storage_initial, resources.energy_initial
+    replay = validate if clock is None else partial(clock.measure, "verification_s", validate)
     for task in queue:
+        if clock is not None:
+            clock.deadline.check()
         observation = task.kind == "observation"
         if observation and task.target in observed:
             continue
@@ -102,8 +110,8 @@ def fifo(
             storage_delta = -duration * resources.download_rate
             energy_delta = duration * resources.download_energy
         activity = Activity(task.id, start, duration)
-        if validate(scenario, resources, setup, (*schedule, activity), formulation="improved",
-                    agile=agile).violations:
+        if replay(scenario, resources, setup, (*schedule, activity), formulation="improved",
+                  agile=agile).violations:
             continue
         schedule.append(activity)
         previous = task, activity
@@ -112,6 +120,8 @@ def fifo(
             observed.add(task.target)
         storage += storage_delta
         energy = min(resources.energy_capacity, available_energy - energy_delta)
+        if checkpoint is not None:
+            checkpoint(candidate, tuple(schedule))
     return HeuristicResult(tuple(schedule), candidate, ())
 
 
@@ -160,9 +170,11 @@ def _intervals(graph: Graph, count: int) -> list[tuple[int, ...]]:
 def mbh(
     scenario: Scenario, resources: Resources, setup: Setup, graph: Graph, seconds: float,
     *, agile=True, progress: Callable[[dict], None] | None = None,
+    clock: WorkerClock | None = None, checkpoint=None,
 ) -> HeuristicResult:
     start = perf_counter()
-    model = ScheduleMILP(scenario, resources, setup, graph, "improved", agile=agile)
+    model = (clock.measure("model_s", ScheduleMILP, scenario, resources, setup, graph, "improved", agile=agile)
+             if clock else ScheduleMILP(scenario, resources, setup, graph, "improved", agile=agile))
     operations = [("initial", 1, None, ())]
     operations.extend(("N1", 1, alpha, ()) for alpha in range(60, 101, 10) for _ in range(2))
     operations.append(("N5", 1, None, ()))
@@ -174,11 +186,29 @@ def mbh(
         operations.extend(("N3", 1 / count, None, partition) for partition in _intervals(graph, count))
     path = encode_sequence(graph, ())
     incumbent = ()
-    incumbent_objective = validate(scenario, resources, setup, (), formulation="improved").objective
+    replay = validate if clock is None else partial(clock.measure, "verification_s", validate)
+    incumbent_objective = replay(scenario, resources, setup, (), formulation="improved",
+                                 agile=agile).objective
     trace = []
     full_bound = None
+
+    def summary():
+        gap = None
+        if full_bound is not None:
+            if abs(incumbent_objective) > 1e-6:
+                gap = max(0, full_bound - incumbent_objective) / abs(incumbent_objective)
+            elif abs(full_bound) <= 1e-6:
+                gap = 0.0
+        return Solution(
+            "heuristic", "See per-neighborhood solver statuses", path, incumbent, incumbent_objective,
+            full_bound, gap, perf_counter() - start, len(model.model.lower),
+            sum(model.model.integral), len(model.model.row_lower),
+        )
+
+    if checkpoint is not None:
+        checkpoint(summary(), incumbent)
     for index, (operator, weight, alpha, interval) in enumerate(operations):
-        remaining = seconds - (perf_counter() - start)
+        remaining = clock.deadline.remaining() if clock is not None else seconds - (perf_counter() - start)
         if remaining <= 0:
             break
         allocation = remaining * weight / sum(item[1] for item in operations[index:])
@@ -188,10 +218,13 @@ def mbh(
             free = released_arcs(graph, path, operator, alpha=alpha, interval=interval)
         on_path = set(zip(path, path[1:]))
         fixed = {arc: arc in on_path for arc in graph.arcs if arc not in free}
+        if clock is not None:
+            clock.deadline.check()
+            allocation = clock.deadline.remaining() * weight / sum(item[1] for item in operations[index:])
         cpu_start = process_time()
-        result = model.solve(allocation, fixed_arcs=fixed)
+        result = model.solve(allocation, fixed_arcs=fixed, clock=clock)
         cpu_seconds = process_time() - cpu_start
-        candidate = None if result.activities is None else validate(
+        candidate = None if result.activities is None else replay(
             scenario, resources, setup, result.activities, formulation="improved", agile=agile,
             claimed_objective=result.objective,
         )
@@ -202,6 +235,8 @@ def mbh(
             path, incumbent, incumbent_objective = result.path, result.activities, candidate.objective
         if not fixed and result.upper_bound is not None:
             full_bound = result.upper_bound if full_bound is None else min(full_bound, result.upper_bound)
+        if checkpoint is not None:
+            checkpoint(summary(), incumbent)
         step = {
             "operator": operator, "alpha_percent": alpha, "free_arcs": len(free),
             "solver_status": result.status, "candidate_objective": result.objective,
@@ -212,15 +247,4 @@ def mbh(
         trace.append(step)
         if progress is not None:
             progress(step)
-    elapsed = perf_counter() - start
-    gap = None
-    if full_bound is not None:
-        if abs(incumbent_objective) > 1e-6:
-            gap = max(0, full_bound - incumbent_objective) / abs(incumbent_objective)
-        elif abs(full_bound) <= 1e-6:
-            gap = 0.0
-    summary = Solution(
-        "heuristic", "See per-neighborhood solver statuses", path, incumbent, incumbent_objective,
-        full_bound, gap, elapsed, len(model.model.lower), sum(model.model.integral), len(model.model.row_lower),
-    )
-    return HeuristicResult(incumbent, summary, tuple(trace))
+    return HeuristicResult(incumbent, summary(), tuple(trace))
