@@ -232,6 +232,8 @@ def render_method(report: Report) -> None:
     while i < len(lines):
         line = lines[i]
         if line.startswith("## "):
+            if line == "## Источники" and report.y < .60:
+                report.new_page()
             report.heading(_plain(line[3:]))
         elif line.startswith("|"):
             table = []
@@ -344,6 +346,23 @@ def generate(run: Path, output: Path) -> None:
         report.new_page()
         report.heading("Модель, алгоритмы и ограничения", title=True)
         render_method(report)
+        report.heading("Параметры диагностического прогона")
+        setup = manifest["setup_profile"]["setup"]
+        report.table(
+            ["Параметр", "Наблюдение", "Передача"],
+            [["Предельный тангаж, градусы", f"{setup['observation_pitch']:g}", f"{setup['download_pitch']:g}"],
+             ["Коэффициент крена, с/градус", f"{setup['observation_roll_seconds_per_degree']:g}",
+              f"{setup['download_roll_seconds_per_degree']:g}"],
+             ["Коэффициент тангажа, с/градус", f"{setup['observation_pitch_seconds_per_degree']:g}",
+              f"{setup['download_pitch_seconds_per_degree']:g}"],
+             ["Фиксированное слагаемое, с", f"{setup['observation_offset']:g}", f"{setup['download_offset']:g}"]],
+            [.47, .18, .18],
+        )
+        report.prose(
+            "Эти восемь чисел заданы явно для диагностики и не подтверждены как настройки авторов. "
+            "Ресурсные параметры загружаются из оригинального parameters.txt, а горизонты, окна и "
+            "ценности из файлов .inst. Набор и контрольные суммы записаны в data/source.json."
+        )
         report.close()
 
     fifo_description = ""
