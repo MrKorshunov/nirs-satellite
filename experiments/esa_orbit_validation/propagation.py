@@ -85,7 +85,7 @@ class _CannonballSrpPublisher(sysModel.SysModel):
     EARTH_RADIUS_M = 6_378_137.0
 
     def __init__(self, spacecraft_state, sun_state, area_m2: float, mass_kg: float,
-                 reflectivity: float):
+                 reflectivity: float, shadow_message=None):
         super().__init__()
         self.ModelTag = "Cannonball-SRP-with-penumbra"
         self.spacecraft_state = spacecraft_state
@@ -93,6 +93,7 @@ class _CannonballSrpPublisher(sysModel.SysModel):
         self.area_m2 = float(area_m2)
         self.mass_kg = float(mass_kg)
         self.reflectivity = float(reflectivity)
+        self.shadow_message = shadow_message
         if min(self.area_m2, self.mass_kg, self.reflectivity) <= 0:
             raise ValueError("SRP area, mass, and reflectivity must be positive")
         self.message = messaging.CmdForceInertialMsg()
@@ -137,7 +138,10 @@ class _CannonballSrpPublisher(sysModel.SysModel):
         r_sun = np.asarray(sun.PositionVector, dtype=float)
         to_sun = r_sun - r_sc
         distance = float(np.linalg.norm(to_sun))
-        fraction = self._sun_visible_fraction(r_sc, r_sun)
+        fraction = (float(self.shadow_message.read().shadowFactor)
+                    if self.shadow_message is not None else
+                    self._sun_visible_fraction(r_sc, r_sun))
+        fraction = float(np.clip(fraction, 0.0, 1.0))
         pressure = self.SOLAR_FLUX_W_M2 / self.SPEED_OF_LIGHT_M_S
         force = (-pressure * self.reflectivity * self.area_m2 * fraction
                  * (self.AU_M / distance) ** 2 * to_sun / distance)
@@ -171,7 +175,12 @@ def propagate(r0_m: np.ndarray, v0_m_s: np.ndarray, duration_s: float,
               space_weather_history: np.ndarray | None = None,
               epoch_utc: str | None = None,
               spice_data_dir: Path | None = None,
-              diagnostics: dict | None = None) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+              diagnostics: dict | None = None,
+              spacecraft_mass_kg: float = 468.0,
+              drag_area_m2: float = 0.7,
+              drag_coefficient: float = 1.0,
+              srp_area_m2: float = 0.7,
+              srp_reflectivity: float = 1.3) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """Run one SP3-initialized trajectory in the requested gravity field.
 
     ``j20002pfix_history`` is sampled at ``step_s``. It is required for full
@@ -200,6 +209,13 @@ def propagate(r0_m: np.ndarray, v0_m_s: np.ndarray, duration_s: float,
         raise ValueError("Third-body/SRP propagation requires local SPICE kernels and a UTC epoch")
     if step_s <= 0 or duration_s <= 0:
         raise ValueError("step and duration must be positive")
+    for name, value in (("spacecraft_mass_kg", spacecraft_mass_kg),
+                        ("drag_area_m2", drag_area_m2),
+                        ("drag_coefficient", drag_coefficient),
+                        ("srp_area_m2", srp_area_m2),
+                        ("srp_reflectivity", srp_reflectivity)):
+        if not np.isfinite(float(value)) or float(value) <= 0:
+            raise ValueError(f"{name} must be finite and positive")
     if model == "j2_only" and not J2_FILE.is_file():
         raise FileNotFoundError(J2_FILE)
     if model == "j2_only" and j20002pfix is None and j20002pfix_history is None:
@@ -225,7 +241,7 @@ def propagate(r0_m: np.ndarray, v0_m_s: np.ndarray, duration_s: float,
     process.addTask(sim.CreateNewTask(task_name, macros.sec2nano(step_s)))
     sat = spacecraft.Spacecraft()
     sat.ModelTag = "Swarm-validation"
-    sat.hub.mHub = 468.0 if has_drag else 1.0
+    sat.hub.mHub = float(spacecraft_mass_kg) if (has_drag or has_srp) else 1.0
     sat.hub.r_BcB_B = [[0.0], [0.0], [0.0]]
     sat.hub.IHubPntBc_B = simHelpers.np2EigenMatrix3d([
         1.0, 0.0, 0.0,
@@ -337,8 +353,8 @@ def propagate(r0_m: np.ndarray, v0_m_s: np.ndarray, duration_s: float,
         wind_model.addSpacecraftToModel(sat.scStateOutMsg)
         drag = dragDynamicEffector.DragDynamicEffector()
         drag.ModelTag = "Swarm-Proxy-Cannonball-Drag"
-        drag.coreParams.projectedArea = 0.7
-        drag.coreParams.dragCoeff = 1.0
+        drag.coreParams.projectedArea = float(drag_area_m2)
+        drag.coreParams.dragCoeff = float(drag_coefficient)
         drag.atmoDensInMsg.subscribeTo(atmo.envOutMsgs[0])
         drag.windVelInMsg.subscribeTo(wind_model.envOutMsgs[0])
         sat.addDynamicEffector(drag)
@@ -358,8 +374,8 @@ def propagate(r0_m: np.ndarray, v0_m_s: np.ndarray, duration_s: float,
         srp_effector = extForceTorque.ExtForceTorque()
         srp_effector.ModelTag = "Cannonball-SRP-Effector"
         srp_publisher = _CannonballSrpPublisher(
-            sat.scStateOutMsg, spice.planetStateOutMsgs[0], area_m2=0.7,
-            mass_kg=468.0, reflectivity=1.3)
+            sat.scStateOutMsg, spice.planetStateOutMsgs[0], area_m2=srp_area_m2,
+            mass_kg=spacecraft_mass_kg, reflectivity=srp_reflectivity)
         srp_effector.cmdForceInertialInMsg.subscribeTo(srp_publisher.message)
         sat.addDynamicEffector(srp_effector)
         # extForceTorque caches its subscribed command in UpdateState(); schedule
@@ -399,8 +415,9 @@ def propagate(r0_m: np.ndarray, v0_m_s: np.ndarray, duration_s: float,
             drag_force = np.asarray(drag_force_logger.forceExternal_B, dtype=float)
             drag_force_norm = np.linalg.norm(drag_force, axis=1)
             relative_speed = np.linalg.norm(np.asarray(drag_force_logger.v_B, dtype=float), axis=1)
-            diagnostics.update({"drag_mass_kg": 468.0, "drag_area_m2": 0.7,
-                                "drag_coefficient": 1.0,
+            diagnostics.update({"drag_mass_kg": float(spacecraft_mass_kg),
+                                "drag_area_m2": float(drag_area_m2),
+                                "drag_coefficient": float(drag_coefficient),
                                 "atmosphere": "NRLMSISE-00 with NASA OMNI Ap/F10.7",
                                 "atmosphere_wind": "Earth co-rotation, zero thermospheric wind",
                                 "neutral_density_min_kg_m3": float(np.min(density)),
@@ -430,8 +447,9 @@ def propagate(r0_m: np.ndarray, v0_m_s: np.ndarray, duration_s: float,
             forces = np.asarray(srp_publisher.force_history_n, dtype=float)
             applied_force = np.asarray(srp_force_logger.forceExternal_N, dtype=float)
             applied_force_norm = np.linalg.norm(applied_force, axis=1)
-            diagnostics.update({"srp_area_m2": 0.7, "srp_mass_kg": 468.0,
-                                "srp_reflectivity_coefficient": 1.3,
+            diagnostics.update({"srp_area_m2": float(srp_area_m2),
+                                "srp_mass_kg": float(spacecraft_mass_kg),
+                                "srp_reflectivity_coefficient": float(srp_reflectivity),
                                 "solar_visible_fraction_min": float(np.min(fractions)),
                                 "solar_visible_fraction_mean": float(np.mean(fractions)),
                                 "eclipse_steps": int(np.count_nonzero(fractions < 1.0)),
