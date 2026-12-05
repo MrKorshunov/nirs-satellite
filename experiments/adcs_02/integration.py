@@ -60,12 +60,15 @@ def write_trace(output, state, adcs, trace):
 
     command, wheels = trace
     time_ns = state.times()
-    for recorder in (command, adcs.rw_recorder, adcs.torque_recorder, *wheels):
+    guidance = adcs.guidance_recorder
+    for recorder in (command, adcs.rw_recorder, adcs.torque_recorder, guidance, *wheels):
         if not np.array_equal(time_ns, recorder.times()):
             raise AssertionError("ADCS trace clock differs from spacecraft clock")
     vectors = [
         ("sigma_BN", state.sigma_BN),
         ("omega_BN_B_rad_s", state.omega_BN_B),
+        ("sigma_BR", guidance.sigma_BR),
+        ("omega_BR_B_rad_s", guidance.omega_BR_B),
         ("body_torque_cmd_Nm", adcs.torque_recorder.torqueRequestBody),
         ("wheel_speed_rad_s", adcs.rw_recorder.wheelSpeeds[:, :len(wheels)]),
         ("wheel_torque_cmd_Nm", command.motorTorque[:, :len(wheels)]),

@@ -38,8 +38,8 @@ def verify_case(root, case):
             assert (proof["observations"], count, delivered) == (0, 0, 0), (case, method, data)
             assert not data["operations"], (case, method)
         if case == "S06":
-            assert proof["observations"] >= 1 and data["status"] == "deviations", (case, method, data)
-            assert any(op["status"] != "completed" and op["reason"] for op in data["operations"])
+            assert (proof["observations"], count, delivered) == (1, 0, 0), (case, method, data)
+            assert any(op["reason"] == "physical_attitude_or_rate_gate" for op in data["operations"])
         if case == "S07":
             useful = [op for op in data["operations"] if op["actual_bits"] > 0]
             assert count >= 6 and sum(op["kind"] == "download" for op in useful) >= 2, (case, method, data)

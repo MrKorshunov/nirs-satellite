@@ -22,7 +22,10 @@
     "S03": {"horizon_s": 720, "observations": [["RIVER_DELTA", 90, 120, 10], ["COASTAL_PLAIN", 155, 190, 10]], "radio": [[210, 540]], "storage_capacity_bytes": 1000000},
     "S04": {"horizon_s": 720, "observations": [["RIVER_DELTA", 90, 130, 10]], "radio": [[140, 540]], "reserve_wh": 64.8},
     "S05": {"horizon_s": 720, "observations": [], "radio": []},
-    "S06": {"horizon_s": 720, "observations": [["RIVER_DELTA", 40, 41, 10]], "radio": [[140, 540]]},
+    "S06": {
+      "horizon_s": 720, "observations": [["RIVER_DELTA", 90, 91, 10]], "radio": [[140, 540]],
+      "diagnostic_wheel_limits": {"max_speed_rpm": 15, "max_torque_nm": 0.0001}
+    },
     "S07": {
       "horizon_s": 21600,
       "station": [43.8, 75.0],

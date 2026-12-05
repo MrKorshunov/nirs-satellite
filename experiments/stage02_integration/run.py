@@ -6,6 +6,7 @@ from dataclasses import asdict
 import hashlib
 import importlib.metadata
 import json
+import math
 import os
 from pathlib import Path
 import platform
@@ -16,6 +17,7 @@ from time import perf_counter
 from nirs_satellite.input_paths import input_path
 from experiments.rocha_stage01.milp import SOLVER_SEED, SOLVER_THREADS
 from experiments.rocha_stage01.planner import plan
+from scipy.optimize._highspy import _core as highs
 
 from .adapter import check_horizon, check_plan, make_inputs, physical_program
 from .analyze import compare
@@ -59,6 +61,7 @@ def source_state():
             "packages": {package: importlib.metadata.version(package)
                          for package in ("bsk", "numpy", "scipy", "shapely", "pyproj", "astropy", "matplotlib")},
             "solver": {"backend": "HiGHS via scipy.optimize.milp",
+                       "version": f"{highs.HIGHS_VERSION_MAJOR}.{highs.HIGHS_VERSION_MINOR}.{highs.HIGHS_VERSION_PATCH}",
                        "threads": SOLVER_THREADS, "seed": SOLVER_SEED, "relative_gap": 0.}}
 
 
@@ -92,6 +95,7 @@ def simulate(root, name, destination, horizon, *, program=None, probe=False, viz
         sys.executable, "-X", "faulthandler", "-m", "experiments.mission_03.run",
         "--config", str(root / "executor_config.json"),
         "--camera-config", str(root / "camera_config.json"),
+        "--adcs-config", str(root / "adcs_config.json"),
         "--force-model", PROFILE, "--duration-seconds", str(horizon),
         "--output-name", name, "--output-directory", str(destination),
         "--viz-mode", "file" if viz else "off",
@@ -120,6 +124,12 @@ def run_case(name, methods, budget, directory, *, horizon=None, viz=False):
     write(directory / "camera_config.json", camera)
     write(directory / "executor_config.json", config)
     write(directory / "sites.json", sites)
+    wheels = read(PHYSICAL["wheels"])
+    if "diagnostic_wheel_limits" in case:
+        wheel = wheels["rw"]
+        wheel.update(case["diagnostic_wheel_limits"])
+        wheel["max_momentum_nms"] = wheel["spin_inertia_kg_m2"] * wheel["max_speed_rpm"] * math.tau / 60
+    write(directory / "adcs_config.json", wheels)
     geometry_s = simulate(directory, f"stage02_{name}_geometry", directory / "geometry",
                           case["horizon_s"], probe=True)
     started = perf_counter()

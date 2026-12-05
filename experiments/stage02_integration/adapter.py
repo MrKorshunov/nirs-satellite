@@ -192,6 +192,9 @@ def physical_program(inputs, activities):
     """Use only the real, checked operations; store every quantization decision."""
     tasks = {task.id: task for task in inputs.scenario.tasks}
     jobs, contacts, mapping = [], [], []
+    memory = inputs.resources.storage_initial
+    energy = inputs.resources.energy_initial
+    previous_window_end = 0.
     for activity in activities:
         task = tasks[activity.task]
         binding = inputs.bindings[activity.task]
@@ -202,18 +205,30 @@ def physical_program(inputs, activities):
         last = math.floor((end + CLOCK_EPS) / step) * step
         if not (0 <= first <= inputs.scenario.horizon and 0 <= last <= inputs.scenario.horizon):
             raise ValueError("The schedule exceeds the physical horizon")
-        planned_bits = activity.duration * BIT_PER_MBIT * (
-            inputs.resources.observation_rate if task.kind == "observation" else inputs.resources.download_rate)
+        observation = task.kind == "observation"
+        resource = inputs.resources
+        volume_mbit = activity.duration * (resource.observation_rate if observation else resource.download_rate)
+        load_wh = activity.duration * (resource.observation_energy if observation else resource.download_energy)
+        sunlit_gap = sum(max(0., min(task.start, b) - max(previous_window_end, a))
+                        for a, b in inputs.scenario.sunlight)
+        before = {"storage_mbit": memory, "operations_energy_wh": energy}
+        memory += volume_mbit if observation else -volume_mbit
+        energy = min(resource.energy_capacity, energy + sunlit_gap * resource.solar_rate - load_wh)
+        previous_window_end = task.end
+        after = {"storage_mbit": memory, "operations_energy_wh": energy}
         mapping.append({"id": op_id, "task": task.id, "kind": task.kind, "reward": task.profit,
                         "planned_start_s": start, "planned_end_s": end,
                         "physical_start_s": first if first < last else None,
                         "physical_end_s": last if first < last else None,
-                        "planned_bits": planned_bits,
+                        "planned_bits": volume_mbit * BIT_PER_MBIT,
+                        "planned_resources_before": before, "planned_resources_after": after,
+                        "grid_capacity_bits": max(0., last - first) * BIT_PER_MBIT * resource.download_rate
+                                              if not observation else None,
                         "station_id": binding["station_id"],
                         "conversion": "contained_grid" if first < last else "no_complete_cell"})
         if first >= last:
             continue
-        if task.kind == "observation":
+        if observation:
             jobs.append({**binding["site"], "id": op_id, "kind": "point",
                          "release_s": task.start, "deadline_s": task.end,
                          "planned_start_s": first, "planned_end_s": last})

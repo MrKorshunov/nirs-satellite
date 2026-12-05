@@ -2,6 +2,7 @@
 
 import csv
 import json
+import math
 from pathlib import Path
 
 import numpy as np
@@ -50,6 +51,9 @@ def compare(directory: Path, mapping, step, capacity_wh):
     points = {row["id"]: row for row in physical["tasks"]}
     radio = _csv(directory / "data_ledger.csv")
     states = _csv(directory / "mission03_states.csv")
+    adcs = _csv(directory / "adcs_trace.csv")
+    clock = {round(float(row["time_s"]) / step): row for row in states}
+    guidance = {round(float(row["time_s"]) / step): row for row in adcs}
     steps = [(float(row["time_s"]), float(row["requested_bits"]), float(row["delivered_bits"]))
              for row in radio]
     operations = []
@@ -57,22 +61,36 @@ def compare(directory: Path, mapping, step, capacity_wh):
         operation = {**wanted, "status": "missed", "reason": "no_complete_grid_cell",
                      "actual_start_s": None, "actual_end_s": None, "actual_bits": 0.}
         start, end = wanted["physical_start_s"], wanted["physical_end_s"]
+        if start is not None:
+            for label, when in (("start", start), ("end", end)):
+                state = clock[round(when / step)]
+                operation[f"physical_resources_at_slot_{label}"] = {
+                    "battery_wh": float(state["battery_wh"]), "stored_bits": float(state["stored_bits"]),
+                }
         if start is not None and wanted["kind"] == "observation":
             detail = points[wanted["id"]]
             times = detail["capture_times_s"]
             status, reason = "completed", None
             if not times:
                 status = "missed"
-                candidates = [row for row in states if start < float(row["time_s"]) <= end + CLOCK_EPS]
+                candidates = range(round(start / step) + 1, round(end / step) + 1)
                 blockers = detail["blocker_samples"]
                 if blockers.get("energy_reserve") and physical["power_disabled_segments"]:
                     reason = "physical_energy_gate"
-                elif not candidates or not any(int(row["target_access"]) for row in candidates):
+                elif not any(int(clock[index]["target_access"]) for index in candidates):
                     reason = "target_without_access_during_execution"
                 elif blockers.get("onboard_memory_full"):
                     reason = "physical_memory_gate"
                 else:
                     reason = "physical_attitude_or_rate_gate"
+                operation["observed_gate"] = {
+                    "access_ticks": sum(int(clock[index]["target_access"]) for index in candidates),
+                    "min_mrp_error": min(math.hypot(*(float(guidance[index][f"sigma_BR_{j}"])
+                                                      for j in (1, 2, 3))) for index in candidates),
+                    "min_body_rate_error_rad_s": min(math.hypot(*(
+                        float(guidance[index][f"omega_BR_B_rad_s_{j}"]) for j in (1, 2, 3)))
+                        for index in candidates),
+                }
             operation.update(status=status, reason=reason, executor_reason=detail["reason"],
                              actual_start_s=times[0] - step if times else None,
                              actual_end_s=times[-1] if times else None,
@@ -87,7 +105,14 @@ def compare(directory: Path, mapping, step, capacity_wh):
             if delivered >= expected - 1:
                 status, reason = "completed", None
             elif delivered > 0:
-                status, reason = "partial", "discrete_contact_or_partial_data"
+                slot_capacity = wanted["grid_capacity_bits"]
+                if delivered >= slot_capacity - 1:
+                    reason = "time_grid_reduction"
+                elif operation["physical_resources_at_slot_end"]["stored_bits"] < 1:
+                    reason = "physical_memory_depleted"
+                else:
+                    reason = "contact_or_transmitter_gating"
+                status = "partial"
             else:
                 candidates = [row for row in states if start < float(row["time_s"]) <= end + CLOCK_EPS]
                 status = "missed"
@@ -99,6 +124,10 @@ def compare(directory: Path, mapping, step, capacity_wh):
                              actual_start_s=times[0] - step if times else None,
                              actual_end_s=times[-1] if times else None, actual_bits=delivered)
         if operation["actual_end_s"] is not None:
+            state = clock[round(operation["actual_end_s"] / step)]
+            operation["physical_resources_at_actual_end"] = {
+                "battery_wh": float(state["battery_wh"]), "stored_bits": float(state["stored_bits"]),
+            }
             operation["start_offset_s"] = operation["actual_start_s"] - wanted["planned_start_s"]
             operation["end_offset_s"] = operation["actual_end_s"] - wanted["planned_end_s"]
             if operation["actual_start_s"] < start - CLOCK_EPS or operation["actual_end_s"] > end + CLOCK_EPS:

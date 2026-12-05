@@ -57,6 +57,10 @@ class PhysicalContractTests(unittest.TestCase):
         self.assertTrue(radio_window_open(program, 190))
         self.assertFalse(radio_window_open(program, 191))
         self.assertEqual(mapping[1]["planned_bits"], 8_000_000)
+        self.assertEqual(mapping[0]["planned_resources_after"]["storage_mbit"], 8)
+        self.assertEqual(mapping[1]["planned_resources_after"]["storage_mbit"], 0)
+        self.assertAlmostEqual(mapping[1]["planned_resources_after"]["operations_energy_wh"],
+                               inputs.resources.energy_initial - (13 + 50 * 15) / 3600)
 
     def test_inward_quantization_and_no_cell(self):
         inputs = self.inputs()
