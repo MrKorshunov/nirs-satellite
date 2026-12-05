@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="845" viewBox="0 0 1800 845">
+<rect width="100%" height="100%" fill="white"/>
+<text x="70" y="78" font-family="Arial,sans-serif" font-size="44" font-weight="bold" fill="#19324C">Инженерный рейтинг, исходные веса</text>
+<text x="70" y="159" font-family="Arial,sans-serif" font-size="29" font-weight="normal" fill="#1F2933">Rocha MBH</text>
+<rect x="780" y="138" width="731" height="49" rx="8" fill="#167C86" stroke="#167C86" stroke-width="3"/>
+<text x="1600" y="160" font-family="Arial,sans-serif" font-size="30" font-weight="bold" fill="#19324C">3.85 / 5</text>
+<text x="70" y="269" font-family="Arial,sans-serif" font-size="29" font-weight="normal" fill="#1F2933">Stephenson MILP-S</text>
+<rect x="780" y="248" width="684" height="49" rx="8" fill="#8DA9BC" stroke="#19324C" stroke-width="3"/>
+<text x="1600" y="270" font-family="Arial,sans-serif" font-size="30" font-weight="normal" fill="#19324C">3.60 / 5</text>
+<text x="70" y="379" font-family="Arial,sans-serif" font-size="29" font-weight="normal" fill="#1F2933">Barrault CP+repair+LNS</text>
+<rect x="780" y="358" width="684" height="49" rx="8" fill="#8DA9BC" stroke="#19324C" stroke-width="3"/>
+<text x="1600" y="380" font-family="Arial,sans-serif" font-size="30" font-weight="normal" fill="#19324C">3.60 / 5</text>
+<text x="70" y="489" font-family="Arial,sans-serif" font-size="29" font-weight="normal" fill="#1F2933">Yu RLNS</text>
+<rect x="780" y="468" width="674" height="49" rx="8" fill="#8DA9BC" stroke="#19324C" stroke-width="3"/>
+<text x="1600" y="490" font-family="Arial,sans-serif" font-size="30" font-weight="normal" fill="#19324C">3.55 / 5</text>
+<text x="70" y="599" font-family="Arial,sans-serif" font-size="29" font-weight="normal" fill="#1F2933">Antuori LS+Tempo</text>
+<rect x="780" y="578" width="627" height="49" rx="8" fill="#8DA9BC" stroke="#19324C" stroke-width="3"/>
+<text x="1600" y="600" font-family="Arial,sans-serif" font-size="30" font-weight="normal" fill="#19324C">3.30 / 5</text>
+<text x="70" y="709" font-family="Arial,sans-serif" font-size="29" font-weight="normal" fill="#1F2933">Peng ADP-DSSR</text>
+<rect x="780" y="688" width="617" height="49" rx="8" fill="#8DA9BC" stroke="#19324C" stroke-width="3"/>
+<text x="1600" y="710" font-family="Arial,sans-serif" font-size="30" font-weight="normal" fill="#19324C">3.25 / 5</text>
+</svg>

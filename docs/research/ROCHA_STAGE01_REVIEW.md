@@ -1,6 +1,6 @@
 # Контроль этапа 01 для главного куратора
 
-Контрольная версия `rocha-stage01-verified-baseline-v1` подготовлена для научной и технической приёмки. Зафиксирован результат самостоятельного воспроизведения подхода Rocha et al. для одиночного гражданского КА ДЗЗ. Решение о приёмке принимает куратор. [Манифест](../../experiments/rocha_stage01/control_manifest.json) · [Draft PR №35](https://github.com/MrKorshunov/nirs-satellite/pull/35)
+Главный куратор принял этап 1 по контрольной точке **НИР-005** с указанными ниже научными ограничениями. Принята версия `rocha-stage01-verified-baseline-v1`, коммит `bdd04a6771ab64b29d2d4a1551b2639c8ec1209d`. Таблица фиксирует свидетельства исходной приёмки. [Зафиксированный коммит](https://github.com/MrKorshunov/nirs-satellite/commit/bdd04a6771ab64b29d2d4a1551b2639c8ec1209d) · [Манифест этапа 1](../../experiments/rocha_stage01/control_manifest.json) · [PR №35](https://github.com/MrKorshunov/nirs-satellite/pull/35)
 
 ## Критерии
 
@@ -17,6 +17,6 @@
 | Сохранены расписания, журналы и команды | [Исторический архив](../../experiments/rocha_stage01/results/audit/schedules.zip), [контроли](../../experiments/rocha_stage01/results/deadline_controls/) и [инструкции](../../experiments/rocha_stage01/README.md) |
 | Краткий и полный отчёты, таблицы и графики | [Краткий PDF](../../experiments/rocha_stage01/results/rocha-stage01-instructor-summary.pdf), [полный PDF](../../experiments/rocha_stage01/results/audit/rocha-stage01-audit.pdf), `final_report.py` строит таблицы из архивных CSV/JSON и заново проверяет контрольные записи |
 | Готова передача и план согласования веток | [Передача этапа 2](ROCHA_STAGE02_HANDOFF.md) и [исследовательская программа](RESEARCH_PROGRAM.md) |
-| Проверенный коммит в существующем черновике, основная ветка и следующие этапы | [PR №35](https://github.com/MrKorshunov/nirs-satellite/pull/35) фиксирует соответствие локального и опубликованного дерева и проверки финального SHA. Интеграция начинается отдельным решением после приёмки |
+| Проверенный коммит в PR №35, основная ветка и следующие этапы | [PR №35](https://github.com/MrKorshunov/nirs-satellite/pull/35) фиксирует соответствие локального и опубликованного дерева и проверки финального SHA. Интеграция начинается отдельным решением после приёмки |
 
 Причина экстремальной аномалии исторического времени остаётся неизвестной. Проверка с воспроизведённым внутренним лимитом отделила небольшое превышение нативного вызова от времени построения модели. Проверяемое устранение последствий обеспечено контролем вычислений из отдельного процесса. [Диагностический JSON](../../experiments/rocha_stage01/results/deadline_controls/diagnostic-original.json)
