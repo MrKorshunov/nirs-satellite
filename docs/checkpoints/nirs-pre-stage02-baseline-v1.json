@@ -1,0 +1,599 @@
+{
+  "id": "nirs-pre-stage02-baseline-v1",
+  "date": "2026-12-05",
+  "curator_checkpoint": "НИР-005",
+  "status": "READY FOR STAGE 02 REVIEW",
+  "repository": "https://github.com/MrKorshunov/nirs-satellite",
+  "stage02_started": false,
+  "stage02_start_authority": "chief curator",
+  "original_main_sha": "65ea011cd9a74db5d83b3c342cc809fe138a07f2",
+  "main_sha": "b0a0d5323b4bd8c591e2fac4cf740486b2df983c",
+  "main_tree": "3f1f9742a49f58846dd49efacbebfbf45463dd6a",
+  "checkpoint_ref": "refs/heads/nirs-pre-stage02-baseline-v1",
+  "checkpoint_url": "https://github.com/MrKorshunov/nirs-satellite/tree/nirs-pre-stage02-baseline-v1",
+  "report_url": "https://github.com/MrKorshunov/nirs-satellite/blob/checkpoints/nirs-pre-stage02-evidence-v1/docs/checkpoints/nirs-pre-stage02-consolidation-report.md",
+  "stage02_handoff": "https://github.com/MrKorshunov/nirs-satellite/blob/b0a0d5323b4bd8c591e2fac4cf740486b2df983c/docs/research/ROCHA_STAGE02_HANDOFF.md",
+  "runtime": {
+    "os": "Windows 10 22H2, build 19045, x64",
+    "python": "3.13.17",
+    "basilisk": "2.12.2",
+    "solver": {
+      "name": "HiGHS via SciPy optimize.milp",
+      "version": "1.12.0",
+      "threads": 1,
+      "random_seed": 0
+    },
+    "dependency_versions": {
+      "bsk": "2.12.2",
+      "bsk-opnav": "2.12.2",
+      "scipy": "1.17.1",
+      "numpy": "2.4.6",
+      "astropy": "8.0.3",
+      "astropy-iers-data": "0.2026.11.23.0.35.53",
+      "shapely": "2.1.2",
+      "pyproj": "3.7.2",
+      "matplotlib": "3.10.9",
+      "Pillow": "12.2.0"
+    },
+    "dependency_files": [
+      "science_requirements.txt",
+      "experiments/rocha_stage01/requirements.txt"
+    ],
+    "numerical_test_environment": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1"
+    }
+  },
+  "pull_requests": [
+    {
+      "number": 35,
+      "url": "https://github.com/MrKorshunov/nirs-satellite/pull/35",
+      "initial_base": "main",
+      "initial_base_sha": "65ea011cd9a74db5d83b3c342cc809fe138a07f2",
+      "initial_head": "research/stage01-rocha-single-spacecraft",
+      "initial_head_sha": "bdd04a6771ab64b29d2d4a1551b2639c8ec1209d",
+      "verified_merge_head": "bdd04a6771ab64b29d2d4a1551b2639c8ec1209d",
+      "merge_commit": "90a91e204792e7cfc561312f288dad40d09d56c2",
+      "initial_ci_runs": [
+        47440078675
+      ]
+    },
+    {
+      "number": 32,
+      "url": "https://github.com/MrKorshunov/nirs-satellite/pull/32",
+      "initial_base": "main",
+      "initial_base_sha": "65ea011cd9a74db5d83b3c342cc809fe138a07f2",
+      "initial_head": "research/esa-orbit-validation",
+      "initial_head_sha": "96948ba8bc58a6a159a15d8d80623efc0f63a66c",
+      "verified_merge_head": "96948ba8bc58a6a159a15d8d80623efc0f63a66c",
+      "merge_commit": "6dedc8176521c4fa4a4b94140117251cc0d67107",
+      "initial_ci_runs": [
+        46294220324,
+        46294220270
+      ]
+    },
+    {
+      "number": 33,
+      "url": "https://github.com/MrKorshunov/nirs-satellite/pull/33",
+      "initial_base": "research/esa-orbit-validation",
+      "initial_base_sha": "96948ba8bc58a6a159a15d8d80623efc0f63a66c",
+      "initial_head": "feature/mission05-final-ballistics",
+      "initial_head_sha": "4d3875efc0678925cc887fc95c09038a9d0e031b",
+      "verified_merge_head": "4d3875efc0678925cc887fc95c09038a9d0e031b",
+      "merge_commit": "e98f62525b2ecf0b12160554364c5503c180c27b",
+      "initial_ci_runs": [
+        46311364572,
+        46311364569,
+        46311364522,
+        46311364515
+      ]
+    },
+    {
+      "number": 34,
+      "url": "https://github.com/MrKorshunov/nirs-satellite/pull/34",
+      "initial_base": "feature/mission05-final-ballistics",
+      "initial_base_sha": "4d3875efc0678925cc887fc95c09038a9d0e031b",
+      "initial_head": "research/scheduling-literature-review",
+      "initial_head_sha": "5c3beda02dc0b5f303dc364b6f126dacee9af5d6",
+      "verified_merge_head": "333c981af548023ee74090b6638b3506ee891a29",
+      "merge_commit": "b0a0d5323b4bd8c591e2fac4cf740486b2df983c",
+      "initial_ci_runs": [
+        46494520669
+      ]
+    }
+  ],
+  "source_checkpoints": [
+    {
+      "ref": "checkpoints/nir-005-pre-consolidation-main",
+      "sha": "65ea011cd9a74db5d83b3c342cc809fe138a07f2"
+    },
+    {
+      "ref": "checkpoints/rocha-stage01-verified-baseline-v1",
+      "sha": "bdd04a6771ab64b29d2d4a1551b2639c8ec1209d"
+    },
+    {
+      "ref": "checkpoints/nir-005-pr-32",
+      "sha": "96948ba8bc58a6a159a15d8d80623efc0f63a66c"
+    },
+    {
+      "ref": "checkpoints/nir-005-pr-33",
+      "sha": "4d3875efc0678925cc887fc95c09038a9d0e031b"
+    },
+    {
+      "ref": "checkpoints/nir-005-pr-34",
+      "sha": "5c3beda02dc0b5f303dc364b6f126dacee9af5d6"
+    }
+  ],
+  "planner": {
+    "id": "rocha-stage01-verified-baseline-v1",
+    "accepted_sha": "bdd04a6771ab64b29d2d4a1551b2639c8ec1209d",
+    "accepted_under": "НИР-005",
+    "source_tree": "bece788888618a9643eddfd2f91268718ed229ed",
+    "control_manifest": "https://github.com/MrKorshunov/nirs-satellite/blob/bdd04a6771ab64b29d2d4a1551b2639c8ec1209d/experiments/rocha_stage01/control_manifest.json",
+    "benchmark": {
+      "source": "https://github.com/yurerocha/IAEOSSP",
+      "commit": "4eff110d5d6a151f4a591f9b0e3ddf07f0d216ad",
+      "checked_git_blobs": 10,
+      "article_doi": "10.1016/j.cor.2025.107212",
+      "horizons_seconds": [
+        86400,
+        172800
+      ]
+    },
+    "methods": [
+      "fifo",
+      "fifo_star",
+      "original_full",
+      "improved_full",
+      "improved_reduced",
+      "mbh_reduced"
+    ],
+    "scheduled_baseline": "mbh_reduced",
+    "archive": {
+      "records": 159,
+      "revalidated": 145,
+      "rejected": 6,
+      "missing": 8,
+      "historical_budget_overruns": 10,
+      "valid_within_historical_budget": 135,
+      "hourly_series_accepted": 8,
+      "mean_absolute_percent_deviation_from_journal_table_4": 1.556946,
+      "recomputed_by": "independent schedule replay of archived output; no new solver series",
+      "comparison": "https://github.com/MrKorshunov/nirs-satellite/blob/b0a0d5323b4bd8c591e2fac4cf740486b2df983c/experiments/rocha_stage01/results/audit/comparison.csv",
+      "archive_url": "https://github.com/MrKorshunov/nirs-satellite/blob/b0a0d5323b4bd8c591e2fac4cf740486b2df983c/experiments/rocha_stage01/results/audit/schedules.zip"
+    }
+  },
+  "orbit_validation": {
+    "source": "https://github.com/MrKorshunov/nirs-satellite/blob/b0a0d5323b4bd8c591e2fac4cf740486b2df983c/experiments/esa_orbit_validation/results/research_20261129/run_manifest.json",
+    "scope": "ESA Swarm A/B/C, 9 intervals, 3 dates; partial and correlated",
+    "original_zip_sha256_verified": 36,
+    "sp3_day_cadence_checks": 18,
+    "auxiliary_hashes_verified": {
+      "iers_tables": 1,
+      "nasa_omni_files": 7,
+      "naif_kernels": 4,
+      "ggm05g_source": 1
+    },
+    "f_p95_endpoint_m": {
+      "21600": 93.6035028391192,
+      "43200": 343.9476726752694,
+      "86400": 1358.7207237044238
+    },
+    "target_horizon_s": 21600,
+    "control": {
+      "spacecraft": "Swarm-A",
+      "epoch_gpst": "2014-01-11T00:00:00",
+      "duration_s": 21600,
+      "step_s": 10,
+      "endpoint_error_m": 50.97716489,
+      "matches_archive": true
+    },
+    "metric_source": "https://github.com/MrKorshunov/nirs-satellite/blob/b0a0d5323b4bd8c591e2fac4cf740486b2df983c/experiments/esa_orbit_validation/results/research_20261129/model_horizon_summary.csv"
+  },
+  "physical": {
+    "profile": "F / research_high_fidelity",
+    "profiles_retained": [
+      "legacy_point_mass",
+      "j2"
+    ],
+    "model": {
+      "force_model": "research_high_fidelity",
+      "earth_gravity": "CSR GGM05G fully-normalized zero-tide degree/order 50",
+      "gravity_coefficients_sha256": "9FFB32B6C155197A9F05CBE13EE4DC31B036C6F5E3F23ADBE39F52230F4BF6AD",
+      "spacecraft_parameters": {
+        "spacecraft_mass_kg": 10,
+        "hub_inertia_diag_kg_m2": [
+          0.12,
+          0.16,
+          0.2
+        ],
+        "effective_drag_area_m2": 0.2,
+        "drag_coefficient": 2.2,
+        "effective_srp_area_m2": 0.2,
+        "reflectivity_coefficient": 1.3,
+        "parameter_status": "TEMPORARY_ENGINEERING_ASSUMPTION; 10 kg synthetic Mission 05 body, not ESA Swarm or flight hardware"
+      },
+      "epoch_utc": "2026-11-11T20:35:59.964000Z",
+      "integration_step_s": 1,
+      "eop": {
+        "path": "experiments/esa_orbit_validation/data/eop/finals2000A.all",
+        "sha256": "341B52348EA8CE02CA137744A7072C60504FC27D69A2A57B02D891DAAA8CCFE4",
+        "samples": 21601,
+        "cadence_s": 1,
+        "source_time_scale": "UTC"
+      },
+      "earth_orientation_source": "Astropy PrecessedGeocentric + frozen IERS finals2000A.all",
+      "sun_moon_ephemeris": "NAIF DE430 in J2000 with Earth origin",
+      "spice_sha256": {
+        "naif0012.tls": "678E32BDB5A744117A467CD9601CD6B373F0E9BC9BBDE1371D5EEE39600A039B",
+        "de430.bsp": "6E1B277C5F07135A84950604B83E56B736BE696A7F3560BCDDB1D4AEB944FCA1",
+        "de-403-masses.tpc": "5CD68FCD3F59DDC21ED8BBAD3A341126B8E092A29AC8F0AE585DB718AF8E7468",
+        "pck00010.tpc": "59468328349AA730D18BF1F8D7E86EFE6E40B75DFB921908F99321B3A7A701D2"
+      },
+      "space_weather": {
+        "model": "constant engineering assumption; not historical space weather",
+        "ap_24_0": 4,
+        "ap_3h_bins": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "f107_81day_sfu": 100,
+        "f107_previous_day_sfu": 100,
+        "provenance": "TEMPORARY_ENGINEERING_ASSUMPTION; replace with NASA OMNI history for dated research runs"
+      },
+      "atmosphere": "NRLMSISE-00, zero thermospheric wind, Earth co-rotation",
+      "limitations": [
+        "Spacecraft effective areas and aerodynamic/optical coefficients are provisional engineering assumptions.",
+        "Constant Ap/F10.7, when selected, is not historical or forecast space weather.",
+        "The force model does not include aerodynamic or radiation-pressure torque.",
+        "Mission payload, antenna, battery and coverage parameters remain synthetic."
+      ],
+      "srp_shadow_source": "same Basilisk Eclipse.shadowFactor used by solar power",
+      "earth_message_final_eop_matrix_max_delta": 0,
+      "earth_message_matches_final_eop_epoch": true,
+      "neutral_density_min_kg_m3": 1.5750391481502784e-13,
+      "neutral_density_mean_kg_m3": 3.54956749955663e-13,
+      "neutral_density_max_kg_m3": 7.142638949938205e-13,
+      "drag_force_mean_n": 0.000004126205790425474,
+      "drag_force_max_n": 0.000008302206254830941,
+      "drag_relative_speed_mean_m_s": 7267.605768725518,
+      "drag_force_nonzero": true,
+      "srp_force_mean_n": 7.639893300080822e-7,
+      "srp_force_max_n": 0.000001204463010094172,
+      "srp_force_nonzero": true,
+      "sun_visible_fraction_min": 0,
+      "sun_visible_fraction_mean": 0.634359175515896,
+      "eclipse_steps": 7929,
+      "sunlight_observed": true,
+      "srp_force_nonzero_when_sunlit": true,
+      "srp_power_shadow_max_delta": 0,
+      "force_integrity_passed": true
+    },
+    "configuration_sha256": {
+      "inputs/physical/mission_mixed_demo.json": "8556934d198261c9c6f0dabd9d0b9f5e91d9c157ef85799af0e5b3a87770930f",
+      "inputs/physical/orbit.json": "c454634a17c724ab85f0f9440012c9f309e22ace7ff9c0b1e5451b097164bbea",
+      "inputs/physical/earth_target.json": "de29720615d45877f915e5ed003ab035f55aaacbe8955a789c2e74c4cd8d7ba6",
+      "inputs/physical/adcs_wheels.json": "289e3bd56883a7d729d15cddc387e23796e80cade65114aebdd7686cf66d16c8",
+      "inputs/physical/power.json": "422c3d50cd6b8dd89e20d57dbd0200e8b4648e183ac5d92ea9bb8516eace3fd2",
+      "inputs/physical/camera_storage_radio_research_1s.json": "25ca3e3cf21c11e19d1ead244565e5ea5efa2d05ff99bbc427be18579bdcc221",
+      "inputs/physical/territories.json": "ac25de535c92a6e26b24028543431de84e498bb9a38ef9b235f949b8aeae4840"
+    },
+    "mixed_6h": {
+      "duration_s": 21600,
+      "sample_count": 21601,
+      "step_s": 1,
+      "completed_tasks": 3,
+      "generated_bits": 16480000,
+      "transmitted_bits": 16640000,
+      "conservation_error_bits": -160000,
+      "max_stored_bits": 14400000,
+      "memory_capacity_bits": 32000000,
+      "battery_initial_wh": 65,
+      "battery_final_wh": 62.61557811195483,
+      "battery_minimum_wh": 56.64529944272395,
+      "battery_reserve_wh": 5,
+      "checks_passed": true,
+      "mission_complete": true
+    },
+    "scenarios": [
+      {
+        "id": "TARGET_01_IMAGE",
+        "kind": "point",
+        "status": "completed"
+      },
+      {
+        "id": "TARGET_02_IMAGE",
+        "kind": "point",
+        "status": "completed"
+      },
+      {
+        "id": "CORRIDOR_ALPHA_SWATH",
+        "kind": "strip",
+        "status": "completed"
+      }
+    ],
+    "strip_samples": 12,
+    "convergence": [
+      {
+        "step_s": 10,
+        "reference_step_s": 1,
+        "position_difference_max_m": 34.1034934735066,
+        "velocity_difference_max_m_s": 0.03761890901583362,
+        "within_tolerance": false
+      },
+      {
+        "step_s": 5,
+        "reference_step_s": 1,
+        "position_difference_max_m": 8.303800373118962,
+        "velocity_difference_max_m_s": 0.009161112194215813,
+        "within_tolerance": false
+      },
+      {
+        "step_s": 2.5,
+        "reference_step_s": 1,
+        "position_difference_max_m": 1.8244841611104226,
+        "velocity_difference_max_m_s": 0.0020133110561065836,
+        "within_tolerance": false
+      },
+      {
+        "step_s": 1.25,
+        "reference_step_s": 1,
+        "position_difference_max_m": 0.19668707891836737,
+        "velocity_difference_max_m_s": 0.00021711490014079471,
+        "within_tolerance": true
+      }
+    ],
+    "fine_step_gate_passed": true,
+    "vizard": {
+      "version": "2.4",
+      "verified_playback": true,
+      "sha256": "1d876c126193795fe3c41962139f6a62eb8e5fd9f53903eec765feb46225b29a",
+      "bytes": 1545558,
+      "matched_viewed_recording": true
+    },
+    "local_telemetry_files": [
+      {
+        "name": "ballistics_summary.json",
+        "sha256": "10e39f790268165e7352f2943bae3d5630a97873524f9a61b931d74f083a2658",
+        "bytes": 3459
+      },
+      {
+        "name": "execution_program_used.json",
+        "sha256": "ab2b379040b3735de9203cc80e5e5e5708cc991502c7b12f24fd741934881974",
+        "bytes": 2449
+      },
+      {
+        "name": "mission03_events.json",
+        "sha256": "c12570160a6be16c12690acd874c0d94b1c6db17e57fa42d041f43996ce6cee7",
+        "bytes": 5670
+      },
+      {
+        "name": "mission03_groundtrack.csv",
+        "sha256": "c8cd7892b5bc45fb214e0a3ae4b17a366832ebe0e093fd71bed2ca00a3d17d18",
+        "bytes": 2005448
+      },
+      {
+        "name": "mission03_states.csv",
+        "sha256": "a925910230251085f6f74e941c66fab75ff35d5a60b8dc09595aebe996462482",
+        "bytes": 3959903
+      },
+      {
+        "name": "mission03_strip_footprints.csv",
+        "sha256": "b11fea28c76e411611ba856e2eb893c7e797a8cd0c047a1fc742d4969074ea81",
+        "bytes": 2626
+      },
+      {
+        "name": "mission03_summary.json",
+        "sha256": "4301496bd38c34688fd02d1b10be6d7337a4aaa001cbf6583b43b39514c85a5c",
+        "bytes": 13113
+      },
+      {
+        "name": "mission05_coverage.json",
+        "sha256": "6781a9c0fb939df89dae3dd44c7d443c407f78dcea949eb0f6c2a9fdd4d7d907",
+        "bytes": 1606
+      },
+      {
+        "name": "mission05_footprints.geojson",
+        "sha256": "68fe016974d42d1ab384c0dbf241797d086ac02ba6606b32895633c0702a7579",
+        "bytes": 6981
+      },
+      {
+        "name": "power_states.csv",
+        "sha256": "ddd409bca1f02e0bc0ce136eaffac1d9da20994dbdacbdcb351b830f7094bf99",
+        "bytes": 1374992
+      },
+      {
+        "name": "power_summary.json",
+        "sha256": "73d03d293d789c789abab52b1ae614e8448ec7a0a764bddad12adb5e737ab11a",
+        "bytes": 799
+      },
+      {
+        "name": "territories_used.json",
+        "sha256": "8b5066ea1720313d24c7756efb98ee8342d393a4f895bb1f6808a12fc7fa37d2",
+        "bytes": 1498
+      }
+    ]
+  },
+  "local_verification": {
+    "syntax": "passed",
+    "total": {
+      "passed": 171,
+      "failed": 0,
+      "skipped": 0
+    },
+    "stage01": {
+      "passed": 27,
+      "failed": 0,
+      "skipped": 0,
+      "subset_of": "total"
+    },
+    "deadline": {
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "subset_of": "stage01"
+    },
+    "mission02": {
+      "duration_s": 1080,
+      "comparisons": 24,
+      "passed": true
+    },
+    "mission03": {
+      "duration_s": 720,
+      "captures": [
+        1,
+        1
+      ],
+      "passed": true
+    },
+    "mission04": {
+      "duration_s": 720,
+      "captures": [
+        1,
+        1,
+        12
+      ],
+      "passed": true
+    },
+    "mission05_legacy": {
+      "passed": 16,
+      "failed": 0,
+      "skipped": 0
+    },
+    "documentation": {
+      "required_files_checked": 10,
+      "publication_registry_entries": 18,
+      "sensitivity_scores_recomputed": 24,
+      "original_pdf_and_8_figures_byte_identity": true
+    },
+    "environment_dependencies": "pip check passed; pinned requirement resolution checked offline against the installed environment"
+  },
+  "github_actions": {
+    "final_head_sha": "b0a0d5323b4bd8c591e2fac4cf740486b2df983c",
+    "runs": [
+      {
+        "id": 47505046803,
+        "url": "https://github.com/MrKorshunov/nirs-satellite/actions/runs/47505046803",
+        "workflow": "Python checks",
+        "conclusion": "success",
+        "jobs": [
+          {
+            "id": 145627309177,
+            "name": "basilisk-windows-unicode-path",
+            "conclusion": "success"
+          },
+          {
+            "id": 145627309335,
+            "name": "basilisk-orbit-smoke",
+            "conclusion": "success"
+          },
+          {
+            "id": 145627309342,
+            "name": "stage01-deadlines-windows",
+            "conclusion": "success"
+          },
+          {
+            "id": 145627309349,
+            "name": "unit-tests",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "id": 47505046790,
+        "url": "https://github.com/MrKorshunov/nirs-satellite/actions/runs/47505046790",
+        "workflow": "Mission05 scientific readiness - physical schedule, WGS84, UTC and stress acceptance",
+        "conclusion": "success",
+        "jobs": [
+          {
+            "id": 145627309198,
+            "name": "numerical-geo-time-and-plan",
+            "conclusion": "success"
+          },
+          {
+            "id": 145627423346,
+            "name": "full-physics-windows-vizard",
+            "conclusion": "success"
+          },
+          {
+            "id": 145627423350,
+            "name": "full-physics-linux",
+            "conclusion": "success"
+          }
+        ]
+      }
+    ],
+    "tests_on_linux_with_all_dependencies": {
+      "passed": 171,
+      "skipped": 0,
+      "stage01_passed": 27
+    },
+    "stage01_tests_on_windows": {
+      "passed": 27,
+      "skipped": 0
+    },
+    "mission05_acceptance_on_linux_and_windows": {
+      "passed_each": 16,
+      "skipped_each": 0
+    },
+    "mission05_separate_numeric_job": {
+      "reported_tests": 44,
+      "passed": 42,
+      "skipped": 2,
+      "reason": "Basilisk not installed in the numeric-only job",
+      "tests_also_executed_by_full_suite": [
+        "test_point_mass_and_j2_return_same_initial_state",
+        "test_time_oriented_degree_10_harmonics_short_run"
+      ]
+    },
+    "last_physical_change_before_docs": {
+      "sha": "e98f62525b2ecf0b12160554364c5503c180c27b",
+      "mission03_run_id": 47504359713,
+      "mission04_run_id": 47504359783
+    }
+  },
+  "reproduction": {
+    "handoff": "docs/research/ROCHA_STAGE02_HANDOFF.md",
+    "commands": [
+      "python -m pip install \"bsk[all,examples]==2.12.2\" -r science_requirements.txt -r experiments/rocha_stage01/requirements.txt",
+      "python -m compileall -q nirs_satellite experiments tests archive docs/research",
+      "python -m unittest discover -s tests -v",
+      "python -m unittest discover -s tests -p \"test_rocha_stage01*.py\" -v",
+      "python -m unittest discover -s tests -p \"test_rocha_stage01_timing.py\" -v",
+      "python -m experiments.esa_orbit_validation.fetch_auxiliary_data",
+      "python -m experiments.mission_02.run --duration-hours 0.3 --step-s 10 --output-name baseline_v1_mission02",
+      "python -m experiments.mission_03.acceptance --viz",
+      "python -m experiments.mission_03.orbit_convergence --output results/baseline_v1_f_convergence",
+      "python -m experiments.mission_03.run --config inputs/physical/mission_mixed_demo.json --force-model research_high_fidelity --space-weather-mode constant --duration-hours 6 --viz-mode file --viz-step-s 10 --output-name baseline_v1_f_6h --require-all-complete"
+    ],
+    "iers": "Use the frozen finals2000A.all file at the path recorded in physical.model.eop; compare SHA-256 before reproduction.",
+    "esa_access": "Official Swarm ZIP files are external and remain subject to ESA access conditions. Match the hashes in orbit_validation.source.",
+    "vizard": "Set NIRS_VIZ_DIR to a writable Windows folder before running with --viz or --viz-mode file."
+  },
+  "limitations": [
+    "ESA Swarm statistics apply to the nine selected intervals across three dates; there is correlation in the sample and no independent holdout.",
+    "The 24 h Swarm p95 exceeds the 500 m screening threshold. The Swarm accuracy estimate does not quantify the accuracy of the synthetic Mission 05 spacecraft.",
+    "The synthetic spacecraft and the constant-weather engineering scenario use provisional characteristics. F2 equivalence is unconfirmed.",
+    "The six-hour radio balance residual is -160000 bits under the current discrete telemetry tolerance; precise plan–actual accounting remains an integration question.",
+    "Stage 01 uses an independently implemented MBH and diagnostic slew coefficients. The exact author settings and MBH code remain unavailable; optimality on the large benchmarks and benefits of the future energy-aware variant remain unproved.",
+    "The original SHA-256 of archived comparison.csv and verification.json describes the CRLF bytes. The historical control manifest is preserved."
+  ]
+}
