@@ -20,6 +20,8 @@ def radio_window_open(cfg:dict,t:float)->bool:
     windows=cfg.get("downlink_windows")
     if windows is None:
         return True  # absent means only physical station/power limits apply
+    if cfg.get("interval_contract") == "right_edge":
+        return any(float(v["start_s"]) < t <= float(v["end_s"]) for v in windows)
     return any(float(v["start_s"])<=t<float(v["end_s"]) for v in windows)
 
 def validate_windows(cfg:dict,step_s:float)->None:

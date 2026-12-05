@@ -1,0 +1,40 @@
+name: Stage 02 Basilisk integration
+on:
+  pull_request:
+    paths:
+      - 'experiments/stage02_integration/**'
+      - 'experiments/mission_03/**'
+      - 'experiments/adcs_02/**'
+      - 'tests/test_stage02_integration.py'
+      - '.github/workflows/stage02.yml'
+jobs:
+  stage02-physical:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install pinned scientific dependencies
+        run: python -m pip install "bsk[all,examples]==2.12.2" -r science_requirements.txt -r experiments/rocha_stage01/requirements.txt
+      - name: Stage mission EOP and pinned NAIF inputs
+        run: python -m experiments.stage02_integration.prepare_data
+      - name: Run integration and deadline unit tests
+        run: python -m unittest tests.test_stage02_integration tests.test_rocha_stage01_timing -v
+      - name: Execute each control scenario in Basilisk F
+        run: |
+          python -m experiments.stage02_integration.run --case S01 --budget 60 --methods fifo_star mbh_reduced original_full improved_full --output results/stage02/S01
+          for number in 02 03 04 05 06 07; do
+            python -m experiments.stage02_integration.run --case S${number} --budget 60 --output results/stage02/S${number}
+          done
+          python -m experiments.stage02_integration.verify results/stage02
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage02-control-evidence
+          path: results/stage02/
+          if-no-files-found: warn
