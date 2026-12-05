@@ -12,16 +12,23 @@ def task_window(task:dict)->tuple[float,float]:
     stop=float(task.get("planned_end_s",task["deadline_s"]))
     return start,stop
 
-def within_task_window(task:dict,t:float)->bool:
+def right_edge_contains(start:float, stop:float, time:float)->bool:
+    """Compare on Basilisk's nanosecond clock, including the completion tick."""
+    tick = round(time * 1e9)
+    return round(start * 1e9) < tick <= round(stop * 1e9)
+
+def within_task_window(task:dict,t:float,*,right_edge:bool=False)->bool:
     start,stop=task_window(task)
-    return max(start,float(task.get("release_s",0)))<=t<=min(stop,float(task["deadline_s"]))
+    start = max(start, float(task.get("release_s", 0)))
+    stop = min(stop, float(task["deadline_s"]))
+    return right_edge_contains(start, stop, t) if right_edge else start <= t <= stop
 
 def radio_window_open(cfg:dict,t:float)->bool:
     windows=cfg.get("downlink_windows")
     if windows is None:
         return True  # absent means only physical station/power limits apply
     if cfg.get("interval_contract") == "right_edge":
-        return any(float(v["start_s"]) < t <= float(v["end_s"]) for v in windows)
+        return any(right_edge_contains(float(v["start_s"]), float(v["end_s"]), t) for v in windows)
     return any(float(v["start_s"])<=t<float(v["end_s"]) for v in windows)
 
 def validate_windows(cfg:dict,step_s:float)->None:

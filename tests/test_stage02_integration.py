@@ -5,7 +5,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from experiments.mission_03.data_balance import partition_step
-from experiments.mission_03.timeline import radio_window_open
+from experiments.mission_03.timeline import radio_window_open, within_task_window
 from experiments.rocha_stage01.benchmark import DATA, load_resources, load_scenario
 from experiments.rocha_stage01.planner import plan
 from experiments.rocha_stage01.validate import Activity
@@ -69,6 +69,16 @@ class PhysicalContractTests(unittest.TestCase):
         self.assertEqual(mapping[0]["conversion"], "no_complete_cell")
         window = program["downlink_windows"][0]
         self.assertEqual((window["start_s"], window["end_s"]), (141, 190))
+
+    def test_completion_tick_uses_the_integer_basilisk_clock(self):
+        task = {"release_s": 450, "deadline_s": 500, "planned_start_s": 475, "planned_end_s": 476}
+        config = {"interval_contract": "right_edge", "downlink_windows": [{"start_s": 475, "end_s": 476}]}
+        tick = 476_000_000_000 * 1e-9
+        self.assertGreater(tick, 476)
+        self.assertTrue(within_task_window(task, tick, right_edge=True))
+        self.assertTrue(radio_window_open(config, tick))
+        self.assertFalse(radio_window_open(config, 475_000_000_000 * 1e-9))
+        self.assertFalse(radio_window_open(config, 476_000_000_001 * 1e-9))
 
     def test_rejects_bad_geometry_identifiers_and_nonphysical_inputs(self):
         with self.assertRaisesRegex(ValueError, "clock"):

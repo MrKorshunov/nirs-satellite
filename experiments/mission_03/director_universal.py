@@ -306,9 +306,8 @@ class UniversalMissionDirector(sysModel.SysModel):
         # Commands issued after Basilisk module update apply to the NEXT
         # physical sample. Test that next sample, not the old state timestamp.
         next_camera_time=t+self.step
-        camera_window=job is not None and within_task_window(job,next_camera_time)
-        if camera_window and self.cfg.get("interval_contract") == "right_edge":
-            camera_window = next_camera_time > task_window(job)[0] + 1e-8
+        camera_window = job is not None and within_task_window(
+            job, next_camera_time, right_edge=self.cfg.get("interval_contract") == "right_edge")
         memory_ok=storage_bits+8*product_bytes<=cap_bits+1
         geometry_ok=kind!="strip" or self._strip_eligible
         imaging_allowed=(job is not None and self.allowed and camera_window

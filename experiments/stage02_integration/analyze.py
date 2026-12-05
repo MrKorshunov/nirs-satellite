@@ -8,6 +8,7 @@ from pathlib import Path
 import numpy as np
 
 from .adapter import J_PER_WH, CLOCK_EPS
+from experiments.mission_03.timeline import right_edge_contains
 
 
 def _csv(path):
@@ -46,7 +47,7 @@ def power_balance(path, capacity_wh):
     }
 
 
-def compare(directory: Path, mapping, step, capacity_wh):
+def compare(directory: Path, mapping, step, capacity_wh, capture):
     physical = json.loads((directory / "mission03_summary.json").read_text(encoding="utf-8"))
     points = {row["id"]: row for row in physical["tasks"]}
     radio = _csv(directory / "data_ledger.csv")
@@ -75,21 +76,25 @@ def compare(directory: Path, mapping, step, capacity_wh):
                 status = "missed"
                 candidates = range(round(start / step) + 1, round(end / step) + 1)
                 blockers = detail["blocker_samples"]
+                mrp_limit = capture["maximum_attitude_mrp_error"]
+                rate_limit = capture["maximum_rate_error_rad_s"]
+                errors = [(math.hypot(*(float(guidance[index][f"sigma_BR_{j}"]) for j in (1, 2, 3))),
+                           math.hypot(*(float(guidance[index][f"omega_BR_B_rad_s_{j}"]) for j in (1, 2, 3))))
+                          for index in candidates]
                 if blockers.get("energy_reserve") and physical["power_disabled_segments"]:
                     reason = "physical_energy_gate"
                 elif not any(int(clock[index]["target_access"]) for index in candidates):
                     reason = "target_without_access_during_execution"
                 elif blockers.get("onboard_memory_full"):
                     reason = "physical_memory_gate"
-                else:
+                elif all(mrp >= mrp_limit or rate >= rate_limit for mrp, rate in errors):
                     reason = "physical_attitude_or_rate_gate"
+                else:
+                    reason = "capture_not_explained_by_recorded_gates"
                 operation["observed_gate"] = {
                     "access_ticks": sum(int(clock[index]["target_access"]) for index in candidates),
-                    "min_mrp_error": min(math.hypot(*(float(guidance[index][f"sigma_BR_{j}"])
-                                                      for j in (1, 2, 3))) for index in candidates),
-                    "min_body_rate_error_rad_s": min(math.hypot(*(
-                        float(guidance[index][f"omega_BR_B_rad_s_{j}"]) for j in (1, 2, 3)))
-                        for index in candidates),
+                    "min_mrp_error": min(mrp for mrp, _ in errors),
+                    "min_body_rate_error_rad_s": min(rate for _, rate in errors),
                 }
             operation.update(status=status, reason=reason, executor_reason=detail["reason"],
                              actual_start_s=times[0] - step if times else None,
@@ -97,7 +102,7 @@ def compare(directory: Path, mapping, step, capacity_wh):
                              actual_bits=detail["generated_bits"])
         elif start is not None:
             window = [(time, requested, sent) for time, requested, sent in steps
-                      if start < time <= end + CLOCK_EPS]
+                      if right_edge_contains(start, end, time)]
             times = [time for time, _, sent in window if sent > 1e-6]
             delivered = sum(sent for _, _, sent in window)
             requested = sum(requested for _, requested, _ in window)

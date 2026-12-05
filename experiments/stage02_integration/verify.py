@@ -46,7 +46,9 @@ def verify_case(root, case):
             assert min(op["actual_start_s"] for op in useful) < 3600, (case, method)
             assert max(op["actual_end_s"] for op in useful) >= 18000, (case, method)
             assert data["memory_max_bits"] > 0 and data["energy"]["initial_j"] != data["energy"]["final_j"]
-            assert all(op["reason"] or op["status"] == "completed" for op in data["operations"])
+            assert all(op["status"] == "completed" or
+                       op["reason"] not in (None, "capture_not_explained_by_recorded_gates")
+                       for op in data["operations"])
         print(f"PASS {case} {method}: observations={count}, delivered_bits={delivered:.0f}")
 
 

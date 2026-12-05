@@ -177,7 +177,7 @@ def run_case(name, methods, budget, directory, *, horizon=None, viz=False):
         elapsed = simulate(directory, f"stage02_{name}_{method}", out / "physical", case["horizon_s"],
                            program=out / "program.json", viz=viz)
         started = perf_counter()
-        metrics = compare(out / "physical", mapping, inputs.step, power["battery_capacity_wh"])
+        metrics = compare(out / "physical", mapping, inputs.step, power["battery_capacity_wh"], camera["capture"])
         metrics.update(mathematical_status="valid", solver_status=snapshot.solver.status,
                        mathematical_objective=verification.objective,
                        mathematical_observations=verification.observations,
