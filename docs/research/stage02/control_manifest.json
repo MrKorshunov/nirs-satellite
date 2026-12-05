@@ -1,0 +1,129 @@
+{
+  "version": "nirs-stage02-integration-v1",
+  "status": "awaiting_curator_acceptance",
+  "pr": 36,
+  "source": {
+    "baseline": "b0a0d5323b4bd8c591e2fac4cf740486b2df983c",
+    "science_tree": "e213a586bd0b78261225a904bb5e3ae8d54a63c7",
+    "local_source_commit": "8c10a428c209f90dd63b6eb3efc24c6d0180983f",
+    "published_source_commit": "6145bd22466f28ff6aaaa5c4652629651c19949f",
+    "comparison": "identical source trees; commit metadata differs",
+    "final_publication_ref": "refs/heads/research/stage02-basilisk-integration"
+  },
+  "execution": {
+    "epoch_utc": "2026-11-11T20:35:59.964Z",
+    "profile": "research_high_fidelity",
+    "main_horizon_s": 21600,
+    "step_s": 1,
+    "python": "3.13.17",
+    "basilisk": "2.12.2",
+    "scipy": "1.17.1",
+    "highs": "1.12.0",
+    "budget_seconds": 60,
+    "eop_sha256": "341b52348ea8ce02ca137744a7072c60504fc27d69a2a57b02d891daaa8ccfe4"
+  },
+  "cases": {
+    "S01": {
+      "relative_file": "evidence/S01.json",
+      "planner_inputs_sha256": "89831514ab52acab65aaf4d40876c32a849ee575769419f24b39a3504541b2bc",
+      "sha256": "bd8ca140872c96a9a12671c73e5ccbd8ec3cfe6a4b022649d47f20cd7c8985c3"
+    },
+    "S02": {
+      "relative_file": "evidence/S02.json",
+      "planner_inputs_sha256": "cfed1b9745e50aa78c64a05b08e316c69a4acce4943f2b1b97df810370a96284",
+      "sha256": "85b0728a4c860f407ffe52d855bc0548e2fc233731a7a5e6dd534dc61eb16dab"
+    },
+    "S03": {
+      "relative_file": "evidence/S03.json",
+      "planner_inputs_sha256": "d5353f290fdffc8dcd70256799ca1f3a3e1402e1f99a55bcc3646e77acb45eb4",
+      "sha256": "60f4039625aa72330678af18384645e9f767ce5fc632d953c4aa319e29eaf108"
+    },
+    "S04": {
+      "relative_file": "evidence/S04.json",
+      "planner_inputs_sha256": "9c8d20da0c1d1c8e7d55c6370d8ce2a5b9455a2097b3d5e97d6cc0ed2917fc70",
+      "sha256": "0ea4c24c52a145204d382c0941c0d023f15ea6dd8ca05b8be3ba70c4797bd89c"
+    },
+    "S05": {
+      "relative_file": "evidence/S05.json",
+      "planner_inputs_sha256": "aa7ed824cc60b5ebfa7a99b66082234016445fb66ae9038fb2649b59e1e90446",
+      "sha256": "4de4abe643ba44ba9d3a0e5ec709be26e00f27baa9bc482458e20001c8423af0"
+    },
+    "S06": {
+      "relative_file": "evidence/S06.json",
+      "planner_inputs_sha256": "0a1899daf14672ae71db8f188c6068ddd57de082128aaad78d31d1a60e78e0a3",
+      "sha256": "96409e4534eb7ade18e042be3c6148c7a9628418984dd3d6ed6f6118c5b81d2e"
+    },
+    "S07": {
+      "relative_file": "evidence/S07.json",
+      "planner_inputs_sha256": "95db9298f5c4db68bcf2d839a708291db1885d36472ee0f1de92f720e898430c",
+      "sha256": "b200ff76564156661e1e28cd1bf0b31121989b680087174b0ee2760431f6fa2e"
+    }
+  },
+  "regression": {
+    "unit_tests": {
+      "passed": 180,
+      "failed": 0,
+      "skipped": 0
+    },
+    "stage01": {
+      "passed": 27,
+      "failed": 0,
+      "skipped": 0
+    },
+    "legacy_passed": 16,
+    "legacy_total": 16
+  },
+  "evidence_storage": {
+    "local_windows_archive": {
+      "name": "NIRS_stage02_raw_evidence.zip",
+      "sha256": "d906ac1d964d7a1cf7ae72ef672da8b5b1618b2a881447e376b29a61e8bcdb6c",
+      "bytes": 25566985,
+      "layout": "stage02-clock/S01..S07, vizard/, auxiliary/, logs/, mixed F references",
+      "access": "owner archive supplied with the report"
+    },
+    "github_linux_reproduction": {
+      "source_workflow_run": 47575267446,
+      "name": "stage02-control-evidence",
+      "final_sha_checks": "https://github.com/MrKorshunov/nirs-satellite/pull/36/checks"
+    }
+  },
+  "vizard": {
+    "files_created": {
+      "stage02_S07_fifo_star.bin": {
+        "bytes": 2485687,
+        "sha256": "69dcef1279509b053eec154bf9d789af911293f11d30973036acf485bf0790f5"
+      },
+      "stage02_S07_mbh_reduced.bin": {
+        "bytes": 2388358,
+        "sha256": "36d7cc1ff54101e6cde0caf8c2f2dff90cbb9731d52dbac07cfc7a8c359f250b"
+      }
+    },
+    "application_opening": "attempted_before_playback",
+    "reason": "Windows Vizard startup could not write its settings or custom-model directory",
+    "visual_viewing_completed": false
+  },
+  "files_sha256": {
+    "README.md": "35fb1308965224df64f5c5edad5839c33d6e03fc270d99df1240912885a82d47",
+    "acceptance.md": "a4a257e030b09520ea3ab71b52f50b2b80d1878869c002dcac6cb96d830f67d8",
+    "handoff.md": "730e13121168fef725c3ef8d5b01c2d31c7e3c439664de599791ce84bd5355ba",
+    "instructor_report.md": "53434e04674fb5eeb7151c2628df29b90dca4dc2d6237ae5bc2deba19fd03666",
+    "instructor_report.pdf": "6ed64896850b3e4b1c1b6b13a99cb1a6c40fb05375c45a10b041ccbbb51766b4",
+    "technical_report.md": "db1995a47fb84cfe3131b65c22c66176ccb8f7aea798d929e524ec5d5ec355d0",
+    "technical_report.pdf": "023609fbd03e6cbf5cbb631a103a033d3902f47054188edbdf7a7804b927852a",
+    "build_evidence.py": "bbfc6eb4290231ef0e441a8daf194a27ad441f5bb4620e700895cc7646d14e36",
+    "render_report.py": "73c6c273b8b855579a786b495dbdb265dc5e97dfd537531d3f82e1d5f0fe5615",
+    "run_table.csv": "46f31c8ff649d4e2912fd9a77e772df2bef153efde25073c7704976857b56ac6",
+    "regression.json": "794615c518863af65d87aa40856a4c77b71060394e05a9d72c15df47a737a552",
+    "pre_stage02_baseline.json": "88c64ca13289c72d791bd64c1c9076fdf83a8b6d688e08f16b52a2e2878b6628",
+    "timeline.png": "1ec64938b8fbe354c4b11ef3701d3cd16b7aa338c3f43c9fecdacf8b4dcf20d3",
+    "resources.png": "d727715a92fc0de97611bb24d7e18b8110528dc2ed3c0005bb7a4209e7efc65a",
+    "power.png": "d28ae4e5f993da25e764ac8fd83984385dadb3fd6de4215926086869d978ff8d",
+    "evidence/S01.json": "bd8ca140872c96a9a12671c73e5ccbd8ec3cfe6a4b022649d47f20cd7c8985c3",
+    "evidence/S02.json": "85b0728a4c860f407ffe52d855bc0548e2fc233731a7a5e6dd534dc61eb16dab",
+    "evidence/S03.json": "60f4039625aa72330678af18384645e9f767ce5fc632d953c4aa319e29eaf108",
+    "evidence/S04.json": "0ea4c24c52a145204d382c0941c0d023f15ea6dd8ca05b8be3ba70c4797bd89c",
+    "evidence/S05.json": "4de4abe643ba44ba9d3a0e5ec709be26e00f27baa9bc482458e20001c8423af0",
+    "evidence/S06.json": "96409e4534eb7ade18e042be3c6148c7a9628418984dd3d6ed6f6118c5b81d2e",
+    "evidence/S07.json": "b200ff76564156661e1e28cd1bf0b31121989b680087174b0ee2760431f6fa2e"
+  }
+}

@@ -1,0 +1,1680 @@
+{
+  "manifest": {
+    "scenario": "S05",
+    "epoch_utc": "2026-11-11T20:35:59.964Z",
+    "profile": "research_high_fidelity",
+    "horizon_s": 720,
+    "step_s": 1.0,
+    "source": {
+      "commit": "8c10a428c209f90dd63b6eb3efc24c6d0180983f",
+      "tree": "e213a586bd0b78261225a904bb5e3ae8d54a63c7",
+      "status": "",
+      "platform": "Windows-10-10.0.19045-SP0",
+      "python": "3.13.17 (tags/v3.13.17:64e080d, Oct 21 2026, 14:08:53) [MSC v.1944 64 bit (AMD64)]",
+      "logical_processes_available": 8,
+      "packages": {
+        "bsk": "2.12.2",
+        "numpy": "2.4.6",
+        "scipy": "1.17.1",
+        "shapely": "2.1.2",
+        "pyproj": "3.7.2",
+        "astropy": "8.0.3",
+        "matplotlib": "3.10.9"
+      },
+      "solver": {
+        "backend": "HiGHS via scipy.optimize.milp",
+        "version": "1.12.0",
+        "threads": 1,
+        "seed": 0,
+        "relative_gap": 0.0
+      }
+    },
+    "physical_source_sha256": {
+      "orbit": "c454634a17c724ab85f0f9440012c9f309e22ace7ff9c0b1e5451b097164bbea",
+      "power": "422c3d50cd6b8dd89e20d57dbd0200e8b4648e183ac5d92ea9bb8516eace3fd2",
+      "wheels": "289e3bd56883a7d729d15cddc387e23796e80cade65114aebdd7686cf66d16c8",
+      "regions": "ac25de535c92a6e26b24028543431de84e498bb9a38ef9b235f949b8aeae4840",
+      "camera": "25ca3e3cf21c11e19d1ead244565e5ea5efa2d05ff99bbc427be18579bdcc221",
+      "config": "8556934d198261c9c6f0dabd9d0b9f5e91d9c157ef85799af0e5b3a87770930f",
+      "scenario_catalog": "ebe0e222916f581bf3183adffd4b3f9650b73f0e249ad616451bea4c6b5c91e7"
+    },
+    "planner_inputs_sha256": "aa7ed824cc60b5ebfa7a99b66082234016445fb66ae9038fb2649b59e1e90446",
+    "geometry_wall_s": 9.57382360000338,
+    "input_preparation_s": 0.02132990000245627,
+    "methods": {
+      "fifo_star": {
+        "observations_executed": 0,
+        "value_executed": 0,
+        "duration_s": 720.0,
+        "last_observation_s": null,
+        "status": "complete",
+        "memory_max_bits": 0.0,
+        "physical_checks_passed": true,
+        "force_model": "research_high_fidelity",
+        "vizard_created": false,
+        "mathematical_status": "valid",
+        "solver_status": "optimal",
+        "mathematical_objective": 0.0,
+        "mathematical_observations": 0,
+        "mathematical_value": 0.0,
+        "mathematical_delivered_mbit": 0.0,
+        "mathematical_final_storage_mbit": 0.0,
+        "mathematical_final_operations_energy_wh": 59.050000000000004,
+        "planning_s": 1.4612789999955567,
+        "physical_process_s": 8.372784199993475,
+        "analysis_export_s": 0.08640640000521671
+      },
+      "mbh_reduced": {
+        "observations_executed": 0,
+        "value_executed": 0,
+        "duration_s": 720.0,
+        "last_observation_s": null,
+        "status": "complete",
+        "memory_max_bits": 0.0,
+        "physical_checks_passed": true,
+        "force_model": "research_high_fidelity",
+        "vizard_created": false,
+        "mathematical_status": "valid",
+        "solver_status": "heuristic",
+        "mathematical_objective": 0.0,
+        "mathematical_observations": 0,
+        "mathematical_value": 0.0,
+        "mathematical_delivered_mbit": 0.0,
+        "mathematical_final_storage_mbit": 0.0,
+        "mathematical_final_operations_energy_wh": 59.050000000000004,
+        "planning_s": 4.838901700000861,
+        "physical_process_s": 8.738750699994853,
+        "analysis_export_s": 0.09804650000296533
+      }
+    },
+    "files_sha256": {
+      "adcs_config.json": "289e3bd56883a7d729d15cddc387e23796e80cade65114aebdd7686cf66d16c8",
+      "camera_config.json": "25ca3e3cf21c11e19d1ead244565e5ea5efa2d05ff99bbc427be18579bdcc221",
+      "case.json": "58139f00f46f57964c90b97e5943c5ecb7451f007268ec5be2f1cdc3ee230adf",
+      "executor_config.json": "b8ee1fb1a3c2630a67e96163e865fd02ae289f9e8f669bb08521aec49d68010a",
+      "fifo_star/conversion.json": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+      "fifo_star/metrics.json": "5ba105fef881a4379d6e37c683a7d1effe539230c1bd56c815fb68f57b3413ec",
+      "fifo_star/physical/adcs_trace.csv": "a798771b9f54a068efe6fc6a22b34dacadacdb7ce572a2829e18fc4a1ef6d43e",
+      "fifo_star/physical/ballistics_summary.json": "d4f7fb408b5415d662d43630bf00211f5b785bc50c5b2807cdf7ec4a852309d9",
+      "fifo_star/physical/data_ledger.csv": "7818ba282db776f1b26ff119034be521184c651be401ee6536cdeb922bbe985a",
+      "fifo_star/physical/execution_program_used.json": "16433d0afb87381405d013eeb9591f37963970fadbbf535966e25204d7a9094c",
+      "fifo_star/physical/mission03_dataflow.png": "3ed7eabf7e5e60f3ffc504e5c37b9e0f7dc0799e2af34ffde2404b133a78e937",
+      "fifo_star/physical/mission03_events.json": "a6c2360a5d41e4f8376d0348be008737ca461ddcead6cb4c7aadfac30c6cd2e4",
+      "fifo_star/physical/mission03_groundtrack.csv": "f2dd7ff3fbf6076c5c13231eb11e83e661fed9c31e8344fcf7c8d87b4845b030",
+      "fifo_star/physical/mission03_states.csv": "b5d554acea3dc5ab18744b49727014710771cfa81f93960e758e350782541137",
+      "fifo_star/physical/mission03_strip_footprints.csv": "b7e23ce2115ddb45adad6acde282f768f8e7bfce1cfa48c07330b2abca0ca849",
+      "fifo_star/physical/mission03_summary.json": "6b16e0b78e65b853cdac83b5148e75739c3f9d6053d5a1574f3a1c200443a579",
+      "fifo_star/physical/mission05_coverage.json": "6c797851b0f5e59907eac5a1ed46b1a03e9aa5a974609e4412c63a4e5bf6aea7",
+      "fifo_star/physical/mission05_footprints.geojson": "c3311fccb903ee2126af2cf493ed98daa5daa7b7962f5344a25e397e46cbd3c4",
+      "fifo_star/physical/power_states.csv": "87dfdf3bcd04a06bbcb272956ff590663eae11110d037b3310517e68bda55bb6",
+      "fifo_star/physical/power_states.png": "6de057e12690a7c5487b87a2bd80f051918691a98822f43c5094a3c61810d5f6",
+      "fifo_star/physical/power_summary.json": "c8deb371f5eff70b9a1f9d7080a333426195a9ce0e340a282314e10eb72edf30",
+      "fifo_star/physical/territories_used.json": "8b5066ea1720313d24c7756efb98ee8342d393a4f895bb1f6808a12fc7fa37d2",
+      "fifo_star/physical.log": "81beaf489d6058070e6f537823440cc17299a937614d73a3453d1e3deba53393",
+      "fifo_star/program.json": "7393d5c42fe19a86385450738c92f110889d61dbef7b4fdbc161d9ccc1f98bd5",
+      "fifo_star/schedule.json": "0ed65924aca958764a412196f4086de2b032c202d6b631d9f52217c3ccceb60d",
+      "fifo_star/supervision.json": "ac8ccc8621215f934336e027ee9e8c57c2c3f7ed5cd5ed27767ba2a8dc4e4902",
+      "fifo_star/validation.json": "2e31b42c9cd60b2b8ac8378987dfca91d883d513dec9ecca402eaa4bb6470047",
+      "geometry/ballistics_summary.json": "d4f7fb408b5415d662d43630bf00211f5b785bc50c5b2807cdf7ec4a852309d9",
+      "geometry/data_ledger.csv": "7818ba282db776f1b26ff119034be521184c651be401ee6536cdeb922bbe985a",
+      "geometry/execution_program_used.json": "5bae9b5e3696b821ff4ae6895f7b1e8b3508152f5441e2042962e3071aa0ce53",
+      "geometry/geometry.csv": "8bbd6fa4af227cb37036849c6c8597e12b01476186b423e8314dc15f05378e16",
+      "geometry/mission03_dataflow.png": "3ed7eabf7e5e60f3ffc504e5c37b9e0f7dc0799e2af34ffde2404b133a78e937",
+      "geometry/mission03_events.json": "a6c2360a5d41e4f8376d0348be008737ca461ddcead6cb4c7aadfac30c6cd2e4",
+      "geometry/mission03_groundtrack.csv": "f2dd7ff3fbf6076c5c13231eb11e83e661fed9c31e8344fcf7c8d87b4845b030",
+      "geometry/mission03_states.csv": "b5d554acea3dc5ab18744b49727014710771cfa81f93960e758e350782541137",
+      "geometry/mission03_strip_footprints.csv": "b7e23ce2115ddb45adad6acde282f768f8e7bfce1cfa48c07330b2abca0ca849",
+      "geometry/mission03_summary.json": "5ac554fbb47884b189a5a8206649e2eb65cbfb02a292ac68f281c2dfa71476e4",
+      "geometry/mission05_coverage.json": "6c797851b0f5e59907eac5a1ed46b1a03e9aa5a974609e4412c63a4e5bf6aea7",
+      "geometry/mission05_footprints.geojson": "c3311fccb903ee2126af2cf493ed98daa5daa7b7962f5344a25e397e46cbd3c4",
+      "geometry/power_states.csv": "87dfdf3bcd04a06bbcb272956ff590663eae11110d037b3310517e68bda55bb6",
+      "geometry/power_states.png": "6de057e12690a7c5487b87a2bd80f051918691a98822f43c5094a3c61810d5f6",
+      "geometry/power_summary.json": "c8deb371f5eff70b9a1f9d7080a333426195a9ce0e340a282314e10eb72edf30",
+      "geometry/territories_used.json": "8b5066ea1720313d24c7756efb98ee8342d393a4f895bb1f6808a12fc7fa37d2",
+      "geometry.log": "81beaf489d6058070e6f537823440cc17299a937614d73a3453d1e3deba53393",
+      "mbh_reduced/conversion.json": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+      "mbh_reduced/metrics.json": "1a164356a71e912e3d4f70d53e721f94e09f65399e02d5db973b12cf4af13700",
+      "mbh_reduced/physical/adcs_trace.csv": "a798771b9f54a068efe6fc6a22b34dacadacdb7ce572a2829e18fc4a1ef6d43e",
+      "mbh_reduced/physical/ballistics_summary.json": "d4f7fb408b5415d662d43630bf00211f5b785bc50c5b2807cdf7ec4a852309d9",
+      "mbh_reduced/physical/data_ledger.csv": "7818ba282db776f1b26ff119034be521184c651be401ee6536cdeb922bbe985a",
+      "mbh_reduced/physical/execution_program_used.json": "16433d0afb87381405d013eeb9591f37963970fadbbf535966e25204d7a9094c",
+      "mbh_reduced/physical/mission03_dataflow.png": "3ed7eabf7e5e60f3ffc504e5c37b9e0f7dc0799e2af34ffde2404b133a78e937",
+      "mbh_reduced/physical/mission03_events.json": "a6c2360a5d41e4f8376d0348be008737ca461ddcead6cb4c7aadfac30c6cd2e4",
+      "mbh_reduced/physical/mission03_groundtrack.csv": "f2dd7ff3fbf6076c5c13231eb11e83e661fed9c31e8344fcf7c8d87b4845b030",
+      "mbh_reduced/physical/mission03_states.csv": "b5d554acea3dc5ab18744b49727014710771cfa81f93960e758e350782541137",
+      "mbh_reduced/physical/mission03_strip_footprints.csv": "b7e23ce2115ddb45adad6acde282f768f8e7bfce1cfa48c07330b2abca0ca849",
+      "mbh_reduced/physical/mission03_summary.json": "3025b13e6cbdf3fbe73ebb697256dd233421041a26956fa3d368e533843228a6",
+      "mbh_reduced/physical/mission05_coverage.json": "6c797851b0f5e59907eac5a1ed46b1a03e9aa5a974609e4412c63a4e5bf6aea7",
+      "mbh_reduced/physical/mission05_footprints.geojson": "c3311fccb903ee2126af2cf493ed98daa5daa7b7962f5344a25e397e46cbd3c4",
+      "mbh_reduced/physical/power_states.csv": "87dfdf3bcd04a06bbcb272956ff590663eae11110d037b3310517e68bda55bb6",
+      "mbh_reduced/physical/power_states.png": "6de057e12690a7c5487b87a2bd80f051918691a98822f43c5094a3c61810d5f6",
+      "mbh_reduced/physical/power_summary.json": "c8deb371f5eff70b9a1f9d7080a333426195a9ce0e340a282314e10eb72edf30",
+      "mbh_reduced/physical/territories_used.json": "8b5066ea1720313d24c7756efb98ee8342d393a4f895bb1f6808a12fc7fa37d2",
+      "mbh_reduced/physical.log": "81beaf489d6058070e6f537823440cc17299a937614d73a3453d1e3deba53393",
+      "mbh_reduced/program.json": "7393d5c42fe19a86385450738c92f110889d61dbef7b4fdbc161d9ccc1f98bd5",
+      "mbh_reduced/schedule.json": "21d316c8114a7aaec1e37ff815af0bb5ff1bb76c95eea94ddac9e2162c6b5e6e",
+      "mbh_reduced/supervision.json": "de7e14d072039d0ec0b1c17cbc75532495c10007098d0792cacd3472506c8736",
+      "mbh_reduced/validation.json": "2e31b42c9cd60b2b8ac8378987dfca91d883d513dec9ecca402eaa4bb6470047",
+      "planner_inputs.json": "aa7ed824cc60b5ebfa7a99b66082234016445fb66ae9038fb2649b59e1e90446",
+      "sites.json": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f"
+    }
+  },
+  "inputs": {
+    "case": {
+      "horizon_s": 720,
+      "observations": [],
+      "radio": []
+    },
+    "camera_config": {
+      "scenario_id": "mission05_research_physics_one_second_cadence",
+      "provenance": "SYNTHETIC engineering cadence for high-fidelity force-model runs; not a camera specification",
+      "capture": {
+        "product_name": "TARGET_01_IMAGE",
+        "product_bytes": 1000000,
+        "maximum_products_per_run": 1,
+        "maximum_attitude_mrp_error": 0.02181661564992912,
+        "maximum_rate_error_rad_s": 0.01,
+        "assumed_exposure_duration_s": 1.0
+      },
+      "storage": {
+        "partition_name": "TARGET_01_IMAGE",
+        "capacity_bytes": 4000000,
+        "initial_bytes": 0
+      },
+      "downlink": {
+        "rate_bits_per_s": 160000,
+        "packet_bytes": 10000,
+        "ground_station": {
+          "name": "SYNTHETIC_GS_01",
+          "latitude_deg": 12,
+          "longitude_deg": 45,
+          "altitude_m": 0,
+          "minimum_elevation_deg": 10,
+          "maximum_range_m": -1
+        }
+      },
+      "limitations": [
+        "One-second integration and exposure cadence is a temporary engineering setting for computationally practical force-model tests",
+        "One synthetic product, no real camera pixels or camera optics",
+        "Spherical target/station geometry, ideal navigation and no receiver acknowledgement",
+        "Storage, radio, battery and thermal parameters remain synthetic"
+      ]
+    },
+    "executor_config": {
+      "scenario_id": "stage02_S05",
+      "provenance": "SYNTHETIC validated physical execution of fixed-order point + nadir along-track strip tasks; no optimal scheduling",
+      "control_step_s": 5,
+      "default_duration_hours": 0.2,
+      "reserve_wh": 5,
+      "reserve_guard_wh": 0.15,
+      "battery_reenable_hysteresis_wh": 0.5,
+      "execution_policy": "provided_order_only",
+      "tasks": [],
+      "model_limitations": [
+        "Order is fixed, not optimized; future scheduling algorithms submit task programs via --program",
+        "Strip lines are synthetic data bytes per physical timestep, not rendered optical pixels",
+        "Footprint represented by spherical subsatellite point and approximate nadir FOV half-width on a local tangent plane",
+        "Strip geometric coverage is area-preserving WGS84 polygon-clipped union of approximate nadir rectangle cells, not actual camera pixels",
+        "No cloud cover, terrain, imaging smear or radiometric correction",
+        "UTC epoch anchored using approximate GMST; lacks UT1/EOP if dut1=0, frame precession/nutation/polar motion",
+        "Physical Basilisk reaction wheels, antenna/station geometry, storage data stream and eclipse/solar/battery integrated together"
+      ],
+      "epoch_utc": "2026-11-11T20:35:59.964Z",
+      "dut1_seconds": 0,
+      "earth_orientation_model": "approx_GMST_IAU1982_UTC_and_DUT1",
+      "downlink_windows": []
+    },
+    "adcs_config": {
+      "scenario_id": "adcs_02_basilisk_real_reaction_wheel_state_effector",
+      "provenance": "SYNTHETIC physical reaction-wheel dynamics demonstrator; NOT flight-calibrated",
+      "initial_sigma_BN_mrp": [
+        0.3,
+        -0.18,
+        0.12
+      ],
+      "initial_omega_BN_B_rad_s": [
+        0,
+        0,
+        0
+      ],
+      "instrument_boresight_B": [
+        0,
+        0,
+        1
+      ],
+      "feedback_gain_K_Nm": 0.1,
+      "rate_gain_P_Nm_s": 0.2,
+      "integral_gain_Ki": -1,
+      "minimum_sample_step_s": 0.01,
+      "maximum_sample_step_s": 1,
+      "suggested_step_s": 0.5,
+      "readiness_boresight_max_deg": 5,
+      "readiness_tracking_rate_max_rad_s": 0.01,
+      "assumptions": [
+        "Basilisk reactionWheelStateEffector and rwMotorTorque coupled to rigid-body dynamics",
+        "Three orthogonal custom synthetic balanced reaction wheels",
+        "Torque and speed saturations are enabled; no real wheel datasheet",
+        "Ideal simpleNav, no sensor noise or momentum dumping",
+        "Boresight and target Earth geometry same as ADCS01",
+        "Battery/solar-panel physical models remain separate"
+      ],
+      "rw": {
+        "spin_inertia_kg_m2": 0.0005,
+        "max_torque_nm": 0.01,
+        "max_momentum_nms": 0.05,
+        "max_speed_rpm": 950,
+        "initial_speed_rpm": 0,
+        "number_of_wheels": 3
+      }
+    },
+    "sites": [],
+    "planner_inputs": {
+      "scenario": {
+        "name": "S05",
+        "days": 0,
+        "target_count": 0,
+        "station_count": 1,
+        "observation_duration": 1.0,
+        "sunlight": [],
+        "tasks": [],
+        "horizon_seconds": 720
+      },
+      "resources": {
+        "observation_roll": [
+          0.0,
+          0.0
+        ],
+        "download_roll": [
+          0.0,
+          0.0
+        ],
+        "storage_capacity": 32.0,
+        "storage_initial": 0.0,
+        "observation_rate": 8.0,
+        "download_rate": 0.16,
+        "energy_capacity": 74.05,
+        "energy_initial": 59.050000000000004,
+        "solar_rate": 0.0,
+        "observation_energy": 0.003611111111111111,
+        "download_energy": 0.004166666666666667,
+        "published_pose_energy": 0.0
+      },
+      "setup": {
+        "observation_pitch": 0.0,
+        "download_pitch": 0.0,
+        "observation_roll_seconds_per_degree": 0.0,
+        "observation_pitch_seconds_per_degree": 0.0,
+        "download_roll_seconds_per_degree": 0.0,
+        "download_pitch_seconds_per_degree": 0.0,
+        "observation_offset": 0.0,
+        "download_offset": 0.0
+      },
+      "epoch": "2026-11-11T20:35:59.964Z",
+      "step": 1.0,
+      "station": "SYNTHETIC_GS_01",
+      "bindings": {},
+      "power_budget": {
+        "battery_initial_wh": 65,
+        "battery_capacity_wh": 80,
+        "reserved_wh": 5.15,
+        "preallocated_bus_wh": 0.8,
+        "operations_initial_wh": 59.050000000000004,
+        "solar_credit_w": 0.0
+      }
+    }
+  },
+  "results": {
+    "fifo_star": {
+      "schedule": {
+        "solver": {
+          "status": "optimal",
+          "status_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "path": [
+            0,
+            1
+          ],
+          "activities": [],
+          "objective": -0.0,
+          "upper_bound": -0.0,
+          "mip_gap": 0.0,
+          "seconds": 0.00405000000318978,
+          "variables": 9,
+          "binary_variables": 1,
+          "constraints": 2
+        },
+        "activities": [],
+        "validation": {
+          "objective": 0.0,
+          "observations": 0,
+          "reward": 0.0,
+          "downloaded": 0.0,
+          "storage_final": 0.0,
+          "energy_final": 59.050000000000004,
+          "violations": []
+        },
+        "original_validation": {
+          "objective": 0.0,
+          "observations": 0,
+          "reward": 0.0,
+          "downloaded": 0.0,
+          "storage_final": 0.0,
+          "energy_final": 59.050000000000004,
+          "violations": []
+        },
+        "graph_mode": null,
+        "graph_nodes": null,
+        "arcs": null,
+        "checked_at": 105649.9665223
+      },
+      "validation": {
+        "objective": 0.0,
+        "observations": 0,
+        "reward": 0.0,
+        "downloaded": 0.0,
+        "storage_final": 0.0,
+        "energy_final": 59.050000000000004,
+        "violations": []
+      },
+      "program": {
+        "schema_version": 1,
+        "epoch_utc": "2026-11-11T20:35:59.964Z",
+        "interval_contract": "right_edge",
+        "provenance": "SYNTHETIC Mission 05 execution of independently validated Rocha schedule",
+        "execution_policy": "provided_order_only",
+        "tasks": [],
+        "downlink_windows": []
+      },
+      "conversion": [],
+      "supervision": {
+        "method": "fifo_star",
+        "shared_inputs_sha256": "aa7ed824cc60b5ebfa7a99b66082234016445fb66ae9038fb2649b59e1e90446",
+        "budget_s": 60.0,
+        "status": "completed",
+        "reason": null,
+        "search_decision_s": 1.4612789999955567,
+        "cleanup_s": 0.00013580000086221844,
+        "overall_wall_s": 1.46382459999586,
+        "phases_s": {
+          "graph_s": 3.139999171253294e-05,
+          "model_s": 0.0006759999960195273,
+          "completed_native_s": 0.00405000000318978,
+          "verification_s": 6.580000626854599e-05
+        },
+        "native_calls": [
+          {
+            "start_s": 1.3377454000001308,
+            "deadline_s": 60.000014599994756,
+            "finished_s": 1.3449770000006538
+          }
+        ],
+        "trace": [],
+        "selected": "result"
+      },
+      "metrics": {
+        "operations": [],
+        "observations_executed": 0,
+        "value_executed": 0,
+        "duration_s": 720.0,
+        "last_observation_s": null,
+        "status": "complete",
+        "information": {
+          "initial_bits": 0.0,
+          "generated_bits": 0.0,
+          "final_bits": 0.0,
+          "radio_requested_bits": 0.0,
+          "delivered_bits": 0.0,
+          "unfulfilled_radio_request_bits": 0.0,
+          "documented_losses_bits": 0.0,
+          "unexplained_bits": 0.0,
+          "max_partition_error_bits": 0.0,
+          "clipped_samples": []
+        },
+        "energy": {
+          "solar_j": 0.0,
+          "bus_j": 2880.0,
+          "imager_j": 0.0,
+          "radio_j": 0.0,
+          "initial_j": 234000.0,
+          "final_j": 231120.0,
+          "minimum_wh": 64.2,
+          "consumed_j": 2880.0,
+          "capacity_spill_j": 0.0,
+          "unmet_net_load_j": 0.0,
+          "wheel_electrical_energy_j": null,
+          "wheel_electrical_energy_status": "не определена на этапе 2",
+          "max_step_residual_j": 5.820766091346741e-11,
+          "max_power_residual_w": 0.0,
+          "balance_ok": true
+        },
+        "resources": {
+          "memory_capacity": false,
+          "power_capacity": false,
+          "reserve_threshold": false,
+          "memory_gate_ticks": 0,
+          "reserve_block_control_samples": 0
+        },
+        "memory_max_bits": 0.0,
+        "physical_checks_passed": true,
+        "force_model": "research_high_fidelity",
+        "vizard_created": false,
+        "mathematical_status": "valid",
+        "solver_status": "optimal",
+        "mathematical_objective": 0.0,
+        "mathematical_observations": 0,
+        "mathematical_value": 0.0,
+        "mathematical_delivered_mbit": 0.0,
+        "mathematical_final_storage_mbit": 0.0,
+        "mathematical_final_operations_energy_wh": 59.050000000000004,
+        "planning_s": 1.4612789999955567,
+        "physical_process_s": 8.372784199993475
+      },
+      "physical_summary": {
+        "model": "One continuous Basilisk physical mission with provided-order point/strip task execution",
+        "provenance": "SYNTHETIC. No optimizer, no camera pixel images.",
+        "tasks": [],
+        "task_count": 0,
+        "completed_tasks": 0,
+        "mission_complete": true,
+        "mission_outcome": "complete",
+        "epoch": {
+          "epoch_utc": "2026-11-11T20:35:59.964000Z",
+          "dut1_seconds": 0.0,
+          "gmst_start_deg": 359.9999969145283,
+          "model": "Astropy PrecessedGeocentric + frozen IERS finals2000A.all",
+          "reference_frame_warning": "IERS EOP-based Earth orientation is used; orbit, payload and hardware parameters remain a synthetic research scenario.",
+          "utc_is_not_UT1": true
+        },
+        "epoch_orientation_error_deg": 0.3445501504962465,
+        "utc_end": "2026-11-11T20:47:59.964Z",
+        "planned_downlink_windows": [],
+        "coverage": {
+          "regions": {
+            "CORRIDOR_ALPHA": {
+              "region_id": "CORRIDOR_ALPHA",
+              "region_area_m2": 513554973670.35266,
+              "covered_area_m2": 0.0,
+              "covered_percent": 0.0,
+              "uncovered_area_m2": 513554973670.35266
+            },
+            "CORRIDOR_BETA": {
+              "region_id": "CORRIDOR_BETA",
+              "region_area_m2": 571602355738.5796,
+              "covered_area_m2": 0.0,
+              "covered_percent": 0.0,
+              "uncovered_area_m2": 571602355738.5796
+            }
+          },
+          "task_coverage": {},
+          "total_region_area_m2": 1085157329408.9323,
+          "total_covered_area_m2": 0.0,
+          "method": "WGS84_LAEA; union per task and region; clip cell rectangles; zero overlap double count",
+          "limitations": [
+            "Geometric estimated coverage from synthetic Basilisk camera data and rectangle cells, not verified pixels",
+            "Cross-track width uses flat-surface h*tan(FOV/2) and nadir simplification; no exact ray/ellipsoid optics",
+            "UTC/Earth orientation accuracy depends on supplied DUT1 and simplified Basilisk GMST orientation",
+            "Tiny footprint positioning errors from camera pointing and spherical Basilisk ground locations remain"
+          ]
+        },
+        "geometry_errors": [],
+        "physical_target_switch_count": 0,
+        "sample_count": 721,
+        "step_s": 1.0,
+        "duration_s": 720.0,
+        "actual_capture_max_boresight_error_deg": null,
+        "physical_wheel_max_rpm": 575.3551080811613,
+        "physical_wheel_limit_rpm": 950.0,
+        "generated_bits": 0.0,
+        "transmitted_bits": 0.0,
+        "final_stored_bits": 0.0,
+        "max_stored_bits": 0.0,
+        "memory_capacity_bits": 32000000.0,
+        "conservation_error_bits": 0.0,
+        "data_balance": {
+          "initial_bits": 0.0,
+          "generated_bits": 0.0,
+          "final_bits": 0.0,
+          "radio_requested_bits": 0.0,
+          "delivered_bits": 0.0,
+          "unfulfilled_radio_request_bits": 0.0,
+          "documented_losses_bits": 0.0,
+          "unexplained_bits": 0.0,
+          "max_partition_error_bits": 0.0,
+          "clipped_samples": []
+        },
+        "battery_initial_wh": 65.0,
+        "battery_final_wh": 64.2,
+        "battery_minimum_wh": 64.2,
+        "battery_reserve_wh": 5.0,
+        "power_enabled_segments": 145,
+        "power_disabled_segments": 0,
+        "strip_samples": 0,
+        "approx_swath_sample_area_m2": 0,
+        "station_tx_samples": 0,
+        "checks": {
+          "physical_generated_bytes_match_event_log": true,
+          "actual_boresight_for_every_line": true,
+          "only_visible_ground_targets_imaged": true,
+          "actual_downlink_has_ground_contact": true,
+          "wheel_speed_within_limit": true,
+          "storage_within_capacity": true,
+          "data_conservation": true,
+          "battery_within_capacity": true,
+          "battery_reserve_not_violated": true,
+          "nonnegative_image_rate_and_negative_tx": true,
+          "radio_transmits_only_inside_planned_windows": true,
+          "coverage_union_bounded_by_region_area": true,
+          "all_actual_strip_lines_intersect_territory": true,
+          "geometry_callbacks_without_exceptions": true,
+          "ballistic_force_integrity": true,
+          "eop_orientation_message_matches_history": true
+        },
+        "checks_passed": true,
+        "vizard_file": null,
+        "vizard_created": false,
+        "limitations": [
+          "Every strip sample is synthetic bytes generated by real Basilisk simpleInstrument, not an optical image",
+          "Swath intersection uses sampled nadir ground track and approximate cross-track FOV around a spherical Earth",
+          "No polygon-clipped pixel-level coverage or actual georeferencing precision; sample area is approximate",
+          "Only an externally provided fixed-order program is executed; no optimization or automatic scheduling",
+          "Physical pointing, wheel dynamics, storage, transmitter access and battery power states are integrated",
+          "SimpleNav is ideal; link is fixed-rate and has no receiver ACK or bit-error model",
+          "WGS84 equal-area geometric swath-union coverage, not actual optical pixels or verified image quality",
+          "Spacecraft effective areas and aerodynamic/optical coefficients are provisional engineering assumptions.",
+          "Constant Ap/F10.7, when selected, is not historical or forecast space weather.",
+          "The force model does not include aerodynamic or radiation-pressure torque.",
+          "Mission payload, antenna, battery and coverage parameters remain synthetic."
+        ],
+        "physical_model": {
+          "force_model": "research_high_fidelity",
+          "earth_gravity": "CSR GGM05G fully-normalized zero-tide degree/order 50",
+          "gravity_coefficients_sha256": "9FFB32B6C155197A9F05CBE13EE4DC31B036C6F5E3F23ADBE39F52230F4BF6AD",
+          "spacecraft_parameters": {
+            "spacecraft_mass_kg": 10.0,
+            "hub_inertia_diag_kg_m2": [
+              0.12,
+              0.16,
+              0.2
+            ],
+            "effective_drag_area_m2": 0.2,
+            "drag_coefficient": 2.2,
+            "effective_srp_area_m2": 0.2,
+            "reflectivity_coefficient": 1.3,
+            "parameter_status": "TEMPORARY_ENGINEERING_ASSUMPTION; 10 kg synthetic Mission 05 body, not ESA Swarm or flight hardware"
+          },
+          "epoch_utc": "2026-11-11T20:35:59.964000Z",
+          "integration_step_s": 1.0,
+          "eop": {
+            "path": "experiments/esa_orbit_validation/data/eop/finals2000A.all",
+            "sha256": "341B52348EA8CE02CA137744A7072C60504FC27D69A2A57B02D891DAAA8CCFE4",
+            "samples": 721,
+            "cadence_s": 1.0,
+            "source_time_scale": "UTC"
+          },
+          "earth_orientation_source": "Astropy PrecessedGeocentric + frozen IERS finals2000A.all",
+          "sun_moon_ephemeris": "NAIF DE430 in J2000 with Earth origin",
+          "spice_sha256": {
+            "naif0012.tls": "678E32BDB5A744117A467CD9601CD6B373F0E9BC9BBDE1371D5EEE39600A039B",
+            "de430.bsp": "6E1B277C5F07135A84950604B83E56B736BE696A7F3560BCDDB1D4AEB944FCA1",
+            "de-403-masses.tpc": "5CD68FCD3F59DDC21ED8BBAD3A341126B8E092A29AC8F0AE585DB718AF8E7468",
+            "pck00010.tpc": "59468328349AA730D18BF1F8D7E86EFE6E40B75DFB921908F99321B3A7A701D2"
+          },
+          "space_weather": {
+            "model": "constant engineering assumption; not historical space weather",
+            "ap_24_0": 4.0,
+            "ap_3h_bins": [
+              4.0,
+              4.0,
+              4.0,
+              4.0,
+              4.0,
+              4.0,
+              4.0,
+              4.0,
+              4.0,
+              4.0,
+              4.0,
+              4.0,
+              4.0,
+              4.0,
+              4.0,
+              4.0,
+              4.0,
+              4.0,
+              4.0,
+              4.0
+            ],
+            "f107_81day_sfu": 100.0,
+            "f107_previous_day_sfu": 100.0,
+            "provenance": "TEMPORARY_ENGINEERING_ASSUMPTION; replace with NASA OMNI history for dated research runs"
+          },
+          "atmosphere": "NRLMSISE-00, zero thermospheric wind, Earth co-rotation",
+          "limitations": [
+            "Spacecraft effective areas and aerodynamic/optical coefficients are provisional engineering assumptions.",
+            "Constant Ap/F10.7, when selected, is not historical or forecast space weather.",
+            "The force model does not include aerodynamic or radiation-pressure torque.",
+            "Mission payload, antenna, battery and coverage parameters remain synthetic."
+          ],
+          "srp_shadow_source": "same Basilisk Eclipse.shadowFactor used by solar power",
+          "earth_message_final_eop_matrix_max_delta": 0.0,
+          "earth_message_matches_final_eop_epoch": true,
+          "neutral_density_min_kg_m3": 1.6750324981733834e-13,
+          "neutral_density_mean_kg_m3": 1.719511109453621e-13,
+          "neutral_density_max_kg_m3": 1.8246996875213054e-13,
+          "drag_force_mean_n": 1.996401588552423e-06,
+          "drag_force_max_n": 2.1194381304672696e-06,
+          "drag_relative_speed_mean_m_s": 7264.556353217357,
+          "drag_force_nonzero": true,
+          "srp_force_mean_n": 0.0,
+          "srp_force_max_n": 0.0,
+          "srp_force_nonzero": false,
+          "sun_visible_fraction_min": 0.0,
+          "sun_visible_fraction_mean": 0.0,
+          "eclipse_steps": 721,
+          "sunlight_observed": false,
+          "srp_force_nonzero_when_sunlit": true,
+          "srp_power_shadow_max_delta": 0.0,
+          "force_integrity_passed": true
+        }
+      },
+      "ballistics": {
+        "force_model": "research_high_fidelity",
+        "earth_gravity": "CSR GGM05G fully-normalized zero-tide degree/order 50",
+        "gravity_coefficients_sha256": "9FFB32B6C155197A9F05CBE13EE4DC31B036C6F5E3F23ADBE39F52230F4BF6AD",
+        "spacecraft_parameters": {
+          "spacecraft_mass_kg": 10.0,
+          "hub_inertia_diag_kg_m2": [
+            0.12,
+            0.16,
+            0.2
+          ],
+          "effective_drag_area_m2": 0.2,
+          "drag_coefficient": 2.2,
+          "effective_srp_area_m2": 0.2,
+          "reflectivity_coefficient": 1.3,
+          "parameter_status": "TEMPORARY_ENGINEERING_ASSUMPTION; 10 kg synthetic Mission 05 body, not ESA Swarm or flight hardware"
+        },
+        "epoch_utc": "2026-11-11T20:35:59.964000Z",
+        "integration_step_s": 1.0,
+        "eop": {
+          "sha256": "341B52348EA8CE02CA137744A7072C60504FC27D69A2A57B02D891DAAA8CCFE4",
+          "samples": 721,
+          "cadence_s": 1.0,
+          "source_time_scale": "UTC"
+        },
+        "earth_orientation_source": "Astropy PrecessedGeocentric + frozen IERS finals2000A.all",
+        "sun_moon_ephemeris": "NAIF DE430 in J2000 with Earth origin",
+        "spice_sha256": {
+          "naif0012.tls": "678E32BDB5A744117A467CD9601CD6B373F0E9BC9BBDE1371D5EEE39600A039B",
+          "de430.bsp": "6E1B277C5F07135A84950604B83E56B736BE696A7F3560BCDDB1D4AEB944FCA1",
+          "de-403-masses.tpc": "5CD68FCD3F59DDC21ED8BBAD3A341126B8E092A29AC8F0AE585DB718AF8E7468",
+          "pck00010.tpc": "59468328349AA730D18BF1F8D7E86EFE6E40B75DFB921908F99321B3A7A701D2"
+        },
+        "space_weather": {
+          "model": "constant engineering assumption; not historical space weather",
+          "ap_24_0": 4.0,
+          "ap_3h_bins": [
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0
+          ],
+          "f107_81day_sfu": 100.0,
+          "f107_previous_day_sfu": 100.0,
+          "provenance": "TEMPORARY_ENGINEERING_ASSUMPTION; replace with NASA OMNI history for dated research runs"
+        },
+        "atmosphere": "NRLMSISE-00, zero thermospheric wind, Earth co-rotation",
+        "limitations": [
+          "Spacecraft effective areas and aerodynamic/optical coefficients are provisional engineering assumptions.",
+          "Constant Ap/F10.7, when selected, is not historical or forecast space weather.",
+          "The force model does not include aerodynamic or radiation-pressure torque.",
+          "Mission payload, antenna, battery and coverage parameters remain synthetic."
+        ],
+        "srp_shadow_source": "same Basilisk Eclipse.shadowFactor used by solar power",
+        "earth_message_final_eop_matrix_max_delta": 0.0,
+        "earth_message_matches_final_eop_epoch": true,
+        "neutral_density_min_kg_m3": 1.6750324981733834e-13,
+        "neutral_density_mean_kg_m3": 1.719511109453621e-13,
+        "neutral_density_max_kg_m3": 1.8246996875213054e-13,
+        "drag_force_mean_n": 1.996401588552423e-06,
+        "drag_force_max_n": 2.1194381304672696e-06,
+        "drag_relative_speed_mean_m_s": 7264.556353217357,
+        "drag_force_nonzero": true,
+        "srp_force_mean_n": 0.0,
+        "srp_force_max_n": 0.0,
+        "srp_force_nonzero": false,
+        "sun_visible_fraction_min": 0.0,
+        "sun_visible_fraction_mean": 0.0,
+        "eclipse_steps": 721,
+        "sunlight_observed": false,
+        "srp_force_nonzero_when_sunlit": true,
+        "srp_power_shadow_max_delta": 0.0,
+        "force_integrity_passed": true
+      },
+      "execution_log": "MISSION 03 physical dynamics: 720.0s at 1.0s; 0 sequential physical tasks; battery gate every 5s; universal=True\nMISSION03: Basilisk started: one continuous ExecuteSimulation\nMISSION03: physical propagation finished; checking evidence\nMISSION03 PHYSICAL: {\"captures\": [], \"retarget_s\": [], \"generated_MB\": 0.0, \"transmitted_MB\": 0.0, \"battery_minimum_wh\": 64.2, \"force_model\": \"research_high_fidelity\", \"force_integrity\": true, \"checks_passed\": true, \"vizard\": null}\n",
+      "events": [
+        {
+          "t_s": 0.0,
+          "event": "idle_program",
+          "utc_iso8601": "2026-11-11T20:35:59.964Z"
+        },
+        {
+          "t_s": 0.0,
+          "event": "camera_off",
+          "task": null,
+          "utc_iso8601": "2026-11-11T20:35:59.964Z"
+        },
+        {
+          "t_s": 0.0,
+          "event": "radio_off",
+          "utc_iso8601": "2026-11-11T20:35:59.964Z"
+        }
+      ]
+    },
+    "mbh_reduced": {
+      "schedule": {
+        "solver": {
+          "status": "heuristic",
+          "status_message": "See per-neighborhood solver statuses",
+          "path": [
+            0,
+            1
+          ],
+          "activities": [],
+          "objective": 0.0,
+          "upper_bound": -0.0,
+          "mip_gap": 0.0,
+          "seconds": 0.39352169999619946,
+          "variables": 9,
+          "binary_variables": 1,
+          "constraints": 4
+        },
+        "activities": [],
+        "validation": {
+          "objective": 0.0,
+          "observations": 0,
+          "reward": 0.0,
+          "downloaded": 0.0,
+          "storage_final": 0.0,
+          "energy_final": 59.050000000000004,
+          "violations": []
+        },
+        "original_validation": {
+          "objective": 0.0,
+          "observations": 0,
+          "reward": 0.0,
+          "downloaded": 0.0,
+          "storage_final": 0.0,
+          "energy_final": 59.050000000000004,
+          "violations": []
+        },
+        "graph_mode": "reduced",
+        "graph_nodes": 2,
+        "arcs": 1,
+        "checked_at": 105660.4934293
+      },
+      "validation": {
+        "objective": 0.0,
+        "observations": 0,
+        "reward": 0.0,
+        "downloaded": 0.0,
+        "storage_final": 0.0,
+        "energy_final": 59.050000000000004,
+        "violations": []
+      },
+      "program": {
+        "schema_version": 1,
+        "epoch_utc": "2026-11-11T20:35:59.964Z",
+        "interval_contract": "right_edge",
+        "provenance": "SYNTHETIC Mission 05 execution of independently validated Rocha schedule",
+        "execution_policy": "provided_order_only",
+        "tasks": [],
+        "downlink_windows": []
+      },
+      "conversion": [],
+      "supervision": {
+        "method": "mbh_reduced",
+        "shared_inputs_sha256": "aa7ed824cc60b5ebfa7a99b66082234016445fb66ae9038fb2649b59e1e90446",
+        "budget_s": 60.0,
+        "status": "completed",
+        "reason": null,
+        "search_decision_s": 4.838901700000861,
+        "cleanup_s": 0.00028330000350251794,
+        "overall_wall_s": 4.9070407999970485,
+        "phases_s": {
+          "graph_s": 7.26999860489741e-05,
+          "model_s": 0.001185900007840246,
+          "verification_s": 0.004036299971630797,
+          "completed_native_s": 0.07688039999629837
+        },
+        "native_calls": [
+          {
+            "start_s": 1.5646498999994947,
+            "deadline_s": 4.639721494735568,
+            "finished_s": 1.5711994000012055
+          },
+          {
+            "start_s": 1.5794028999953298,
+            "deadline_s": 4.824717249997775,
+            "finished_s": 1.5843924000073457
+          },
+          {
+            "start_s": 1.59669859999849,
+            "deadline_s": 5.031347376469057,
+            "finished_s": 1.601492200003122
+          },
+          {
+            "start_s": 1.6083345000079134,
+            "deadline_s": 5.257544293752289,
+            "finished_s": 1.6162633000058122
+          },
+          {
+            "start_s": 1.623986699996749,
+            "deadline_s": 5.515396826667711,
+            "finished_s": 1.6296740999969188
+          },
+          {
+            "start_s": 1.6363628999970388,
+            "deadline_s": 5.804972757134237,
+            "finished_s": 1.6416305000020657
+          },
+          {
+            "start_s": 1.6557313999946928,
+            "deadline_s": 6.143036215376924,
+            "finished_s": 1.661352800001623
+          },
+          {
+            "start_s": 1.6680322000029264,
+            "deadline_s": 6.528751283331076,
+            "finished_s": 1.674928499996895
+          },
+          {
+            "start_s": 1.6824406999949133,
+            "deadline_s": 6.983627345456625,
+            "finished_s": 1.688838100002613
+          },
+          {
+            "start_s": 1.7002940999955172,
+            "deadline_s": 7.529929019990959,
+            "finished_s": 1.7068474999978207
+          },
+          {
+            "start_s": 1.716326099995058,
+            "deadline_s": 8.191688399994746,
+            "finished_s": 1.7225608000007924
+          },
+          {
+            "start_s": 1.7348703000025125,
+            "deadline_s": 9.016849324994837,
+            "finished_s": 1.7479744000011124
+          },
+          {
+            "start_s": 1.7560522999992827,
+            "deadline_s": 5.915992428563186,
+            "finished_s": 1.7635715000069467
+          },
+          {
+            "start_s": 1.7717692000005627,
+            "deadline_s": 6.2505365384567995,
+            "finished_s": 1.784887300003902
+          },
+          {
+            "start_s": 1.7922147000062978,
+            "deadline_s": 11.493275233340682,
+            "finished_s": 1.798958200000925
+          },
+          {
+            "start_s": 1.8070652000023983,
+            "deadline_s": 13.445206900010817,
+            "finished_s": 1.8187246000015875
+          },
+          {
+            "start_s": 1.8299950000073295,
+            "deadline_s": 5.4653299312485615,
+            "finished_s": 1.835856399993645
+          },
+          {
+            "start_s": 1.8439482999965549,
+            "deadline_s": 5.720732453337405,
+            "finished_s": 1.8501383999973768
+          },
+          {
+            "start_s": 1.860614799996256,
+            "deadline_s": 6.013107164297253,
+            "finished_s": 1.8662445999943884
+          },
+          {
+            "start_s": 1.8738169999996899,
+            "deadline_s": 6.344278492309968,
+            "finished_s": 1.8800652000063565
+          },
+          {
+            "start_s": 1.8891676000057487,
+            "deadline_s": 21.259047366664163,
+            "finished_s": 1.8952849000052083
+          },
+          {
+            "start_s": 1.9026398999994854,
+            "deadline_s": 16.426774649997242,
+            "finished_s": 1.908623199997237
+          },
+          {
+            "start_s": 1.9161406000057468,
+            "deadline_s": 21.277239133327384,
+            "finished_s": 1.921665000001667
+          },
+          {
+            "start_s": 1.9334100999985822,
+            "deadline_s": 60.000004000001354,
+            "finished_s": 1.9430731000029482
+          }
+        ],
+        "trace": [
+          {
+            "operator": "initial",
+            "alpha_percent": null,
+            "free_arcs": 1,
+            "solver_status": "optimal",
+            "candidate_objective": -0.0,
+            "candidate_violations": [],
+            "incumbent_objective": 0.0,
+            "budget_s": 3.075571894736832,
+            "solve_s": 0.0035265999904368073,
+            "process_cpu_s": 0.015625,
+            "elapsed_s": 0.02539450000040233
+          },
+          {
+            "operator": "N1",
+            "alpha_percent": 60,
+            "free_arcs": 1,
+            "solver_status": "optimal",
+            "candidate_objective": -0.0,
+            "candidate_violations": [],
+            "incumbent_objective": 0.0,
+            "budget_s": 3.245605849999669,
+            "solve_s": 0.0023834999883547425,
+            "process_cpu_s": 0.0,
+            "elapsed_s": 0.040116499993018806
+          },
+          {
+            "operator": "N1",
+            "alpha_percent": 60,
+            "free_arcs": 1,
+            "solver_status": "optimal",
+            "candidate_objective": -0.0,
+            "candidate_violations": [],
+            "incumbent_objective": 0.0,
+            "budget_s": 3.4355430764707684,
+            "solve_s": 0.0022393999970518053,
+            "process_cpu_s": 0.015625,
+            "elapsed_s": 0.05474500000127591
+          },
+          {
+            "operator": "N1",
+            "alpha_percent": 70,
+            "free_arcs": 1,
+            "solver_status": "optimal",
+            "candidate_objective": -0.0,
+            "candidate_violations": [],
+            "incumbent_objective": 0.0,
+            "budget_s": 3.649497893749867,
+            "solve_s": 0.0023970000038389117,
+            "process_cpu_s": 0.015625,
+            "elapsed_s": 0.0705457000003662
+          },
+          {
+            "operator": "N1",
+            "alpha_percent": 70,
+            "free_arcs": 1,
+            "solver_status": "optimal",
+            "candidate_objective": -0.0,
+            "candidate_violations": [],
+            "incumbent_objective": 0.0,
+            "budget_s": 3.8917582266663278,
+            "solve_s": 0.0027123000036226586,
+            "process_cpu_s": 0.0,
+            "elapsed_s": 0.08277759999327827
+          },
+          {
+            "operator": "N1",
+            "alpha_percent": 80,
+            "free_arcs": 1,
+            "solver_status": "optimal",
+            "candidate_objective": -0.0,
+            "candidate_violations": [],
+            "incumbent_objective": 0.0,
+            "budget_s": 4.168849157142437,
+            "solve_s": 0.0026935999921988696,
+            "process_cpu_s": 0.0,
+            "elapsed_s": 0.09809020000102464
+          },
+          {
+            "operator": "N1",
+            "alpha_percent": 80,
+            "free_arcs": 1,
+            "solver_status": "optimal",
+            "candidate_objective": -0.0,
+            "candidate_violations": [],
+            "incumbent_objective": 0.0,
+            "budget_s": 4.488082315384347,
+            "solve_s": 0.002706999992369674,
+            "process_cpu_s": 0.0,
+            "elapsed_s": 0.11434899999585468
+          },
+          {
+            "operator": "N1",
+            "alpha_percent": 90,
+            "free_arcs": 1,
+            "solver_status": "optimal",
+            "candidate_objective": -0.0,
+            "candidate_violations": [],
+            "incumbent_objective": 0.0,
+            "budget_s": 4.8610237833333185,
+            "solve_s": 0.0026082999975187704,
+            "process_cpu_s": 0.0,
+            "elapsed_s": 0.12805729999672621
+          },
+          {
+            "operator": "N1",
+            "alpha_percent": 90,
+            "free_arcs": 1,
+            "solver_status": "optimal",
+            "candidate_objective": -0.0,
+            "candidate_violations": [],
+            "incumbent_objective": 0.0,
+            "budget_s": 5.301643645454368,
+            "solve_s": 0.0025621999957365915,
+            "process_cpu_s": 0.0,
+            "elapsed_s": 0.1453713999944739
+          },
+          {
+            "operator": "N1",
+            "alpha_percent": 100,
+            "free_arcs": 1,
+            "solver_status": "optimal",
+            "candidate_objective": -0.0,
+            "candidate_violations": [],
+            "incumbent_objective": 0.0,
+            "budget_s": 5.830009520000021,
+            "solve_s": 0.003042299998924136,
+            "process_cpu_s": 0.0,
+            "elapsed_s": 0.16163249999226537
+          },
+          {
+            "operator": "N1",
+            "alpha_percent": 100,
+            "free_arcs": 1,
+            "solver_status": "optimal",
+            "candidate_objective": -0.0,
+            "candidate_violations": [],
+            "incumbent_objective": 0.0,
+            "budget_s": 6.47604069999943,
+            "solve_s": 0.002955199990537949,
+            "process_cpu_s": 0.0,
+            "elapsed_s": 0.1776209999952698
+          },
+          {
+            "operator": "N5",
+            "alpha_percent": null,
+            "free_arcs": 1,
+            "solver_status": "optimal",
+            "candidate_objective": -0.0,
+            "candidate_violations": [],
+            "incumbent_objective": 0.0,
+            "budget_s": 7.283315225000479,
+            "solve_s": 0.006174099995405413,
+            "process_cpu_s": 0.015625,
+            "elapsed_s": 0.20208289999573026
+          },
+          {
+            "operator": "N6",
+            "alpha_percent": null,
+            "free_arcs": 0,
+            "solver_status": "optimal",
+            "candidate_objective": -0.0,
+            "candidate_violations": [],
+            "incumbent_objective": 0.0,
+            "budget_s": 4.160309328571851,
+            "solve_s": 0.003051499996217899,
+            "process_cpu_s": 0.015625,
+            "elapsed_s": 0.21775840000191238
+          },
+          {
+            "operator": "N6",
+            "alpha_percent": null,
+            "free_arcs": 0,
+            "solver_status": "optimal",
+            "candidate_objective": -0.0,
+            "candidate_violations": [],
+            "incumbent_objective": 0.0,
+            "budget_s": 4.479123038461414,
+            "solve_s": 0.004890900003374554,
+            "process_cpu_s": 0.0,
+            "elapsed_s": 0.23838809999870136
+          },
+          {
+            "operator": "N2",
+            "alpha_percent": null,
+            "free_arcs": 1,
+            "solver_status": "optimal",
+            "candidate_objective": -0.0,
+            "candidate_violations": [],
+            "incumbent_objective": 0.0,
+            "budget_s": 9.701347233332248,
+            "solve_s": 0.003147399998852052,
+            "process_cpu_s": 0.0,
+            "elapsed_s": 0.25285879999864846
+          },
+          {
+            "operator": "N5",
+            "alpha_percent": null,
+            "free_arcs": 1,
+            "solver_status": "optimal",
+            "candidate_objective": -0.0,
+            "candidate_violations": [],
+            "incumbent_objective": 0.0,
+            "budget_s": 11.638701299999957,
+            "solve_s": 0.005867900006705895,
+            "process_cpu_s": 0.015625,
+            "elapsed_s": 0.27625110000371933
+          },
+          {
+            "operator": "N3",
+            "alpha_percent": null,
+            "free_arcs": 0,
+            "solver_status": "optimal",
+            "candidate_objective": -0.0,
+            "candidate_violations": [],
+            "incumbent_objective": 0.0,
+            "budget_s": 3.635645531249793,
+            "solve_s": 0.002528500001062639,
+            "process_cpu_s": 0.015625,
+            "elapsed_s": 0.29026840000005905
+          },
+          {
+            "operator": "N3",
+            "alpha_percent": null,
+            "free_arcs": 0,
+            "solver_status": "optimal",
+            "candidate_objective": -0.0,
+            "candidate_violations": [],
+            "incumbent_objective": 0.0,
+            "budget_s": 3.8770913533332836,
+            "solve_s": 0.002881300009903498,
+            "process_cpu_s": 0.0,
+            "elapsed_s": 0.3061115000018617
+          },
+          {
+            "operator": "N3",
+            "alpha_percent": null,
+            "free_arcs": 0,
+            "solver_status": "optimal",
+            "candidate_objective": -0.0,
+            "candidate_violations": [],
+            "incumbent_objective": 0.0,
+            "budget_s": 4.152838864285774,
+            "solve_s": 0.0026802000065799803,
+            "process_cpu_s": 0.0,
+            "elapsed_s": 0.31937939999625087
+          },
+          {
+            "operator": "N3",
+            "alpha_percent": null,
+            "free_arcs": 0,
+            "solver_status": "optimal",
+            "candidate_objective": -0.0,
+            "candidate_violations": [],
+            "incumbent_objective": 0.0,
+            "budget_s": 4.471311492308114,
+            "solve_s": 0.0031070000113686547,
+            "process_cpu_s": 0.0,
+            "elapsed_s": 0.3334705000015674
+          },
+          {
+            "operator": "N5",
+            "alpha_percent": null,
+            "free_arcs": 1,
+            "solver_status": "optimal",
+            "candidate_objective": -0.0,
+            "candidate_violations": [],
+            "incumbent_objective": 0.0,
+            "budget_s": 19.370484066666297,
+            "solve_s": 0.0024252000002888963,
+            "process_cpu_s": 0.0,
+            "elapsed_s": 0.3489024000009522
+          },
+          {
+            "operator": "N3",
+            "alpha_percent": null,
+            "free_arcs": 0,
+            "solver_status": "optimal",
+            "candidate_objective": -0.0,
+            "candidate_violations": [],
+            "incumbent_objective": 0.0,
+            "budget_s": 14.524412049999228,
+            "solve_s": 0.0028298999968683347,
+            "process_cpu_s": 0.0,
+            "elapsed_s": 0.36210169999685604
+          },
+          {
+            "operator": "N3",
+            "alpha_percent": null,
+            "free_arcs": 0,
+            "solver_status": "optimal",
+            "candidate_objective": -0.0,
+            "candidate_violations": [],
+            "incumbent_objective": 0.0,
+            "budget_s": 19.361386133333628,
+            "solve_s": 0.0024111000093398616,
+            "process_cpu_s": 0.0,
+            "elapsed_s": 0.3780430000042543
+          },
+          {
+            "operator": "N3",
+            "alpha_percent": null,
+            "free_arcs": 1,
+            "solver_status": "optimal",
+            "candidate_objective": -0.0,
+            "candidate_violations": [],
+            "incumbent_objective": 0.0,
+            "budget_s": 58.067181200007326,
+            "solve_s": 0.0050580000097397715,
+            "process_cpu_s": 0.0,
+            "elapsed_s": 0.39627919999475125
+          }
+        ],
+        "selected": "result"
+      },
+      "metrics": {
+        "operations": [],
+        "observations_executed": 0,
+        "value_executed": 0,
+        "duration_s": 720.0,
+        "last_observation_s": null,
+        "status": "complete",
+        "information": {
+          "initial_bits": 0.0,
+          "generated_bits": 0.0,
+          "final_bits": 0.0,
+          "radio_requested_bits": 0.0,
+          "delivered_bits": 0.0,
+          "unfulfilled_radio_request_bits": 0.0,
+          "documented_losses_bits": 0.0,
+          "unexplained_bits": 0.0,
+          "max_partition_error_bits": 0.0,
+          "clipped_samples": []
+        },
+        "energy": {
+          "solar_j": 0.0,
+          "bus_j": 2880.0,
+          "imager_j": 0.0,
+          "radio_j": 0.0,
+          "initial_j": 234000.0,
+          "final_j": 231120.0,
+          "minimum_wh": 64.2,
+          "consumed_j": 2880.0,
+          "capacity_spill_j": 0.0,
+          "unmet_net_load_j": 0.0,
+          "wheel_electrical_energy_j": null,
+          "wheel_electrical_energy_status": "не определена на этапе 2",
+          "max_step_residual_j": 5.820766091346741e-11,
+          "max_power_residual_w": 0.0,
+          "balance_ok": true
+        },
+        "resources": {
+          "memory_capacity": false,
+          "power_capacity": false,
+          "reserve_threshold": false,
+          "memory_gate_ticks": 0,
+          "reserve_block_control_samples": 0
+        },
+        "memory_max_bits": 0.0,
+        "physical_checks_passed": true,
+        "force_model": "research_high_fidelity",
+        "vizard_created": false,
+        "mathematical_status": "valid",
+        "solver_status": "heuristic",
+        "mathematical_objective": 0.0,
+        "mathematical_observations": 0,
+        "mathematical_value": 0.0,
+        "mathematical_delivered_mbit": 0.0,
+        "mathematical_final_storage_mbit": 0.0,
+        "mathematical_final_operations_energy_wh": 59.050000000000004,
+        "planning_s": 4.838901700000861,
+        "physical_process_s": 8.738750699994853
+      },
+      "physical_summary": {
+        "model": "One continuous Basilisk physical mission with provided-order point/strip task execution",
+        "provenance": "SYNTHETIC. No optimizer, no camera pixel images.",
+        "tasks": [],
+        "task_count": 0,
+        "completed_tasks": 0,
+        "mission_complete": true,
+        "mission_outcome": "complete",
+        "epoch": {
+          "epoch_utc": "2026-11-11T20:35:59.964000Z",
+          "dut1_seconds": 0.0,
+          "gmst_start_deg": 359.9999969145283,
+          "model": "Astropy PrecessedGeocentric + frozen IERS finals2000A.all",
+          "reference_frame_warning": "IERS EOP-based Earth orientation is used; orbit, payload and hardware parameters remain a synthetic research scenario.",
+          "utc_is_not_UT1": true
+        },
+        "epoch_orientation_error_deg": 0.3445501504962465,
+        "utc_end": "2026-11-11T20:47:59.964Z",
+        "planned_downlink_windows": [],
+        "coverage": {
+          "regions": {
+            "CORRIDOR_ALPHA": {
+              "region_id": "CORRIDOR_ALPHA",
+              "region_area_m2": 513554973670.35266,
+              "covered_area_m2": 0.0,
+              "covered_percent": 0.0,
+              "uncovered_area_m2": 513554973670.35266
+            },
+            "CORRIDOR_BETA": {
+              "region_id": "CORRIDOR_BETA",
+              "region_area_m2": 571602355738.5796,
+              "covered_area_m2": 0.0,
+              "covered_percent": 0.0,
+              "uncovered_area_m2": 571602355738.5796
+            }
+          },
+          "task_coverage": {},
+          "total_region_area_m2": 1085157329408.9323,
+          "total_covered_area_m2": 0.0,
+          "method": "WGS84_LAEA; union per task and region; clip cell rectangles; zero overlap double count",
+          "limitations": [
+            "Geometric estimated coverage from synthetic Basilisk camera data and rectangle cells, not verified pixels",
+            "Cross-track width uses flat-surface h*tan(FOV/2) and nadir simplification; no exact ray/ellipsoid optics",
+            "UTC/Earth orientation accuracy depends on supplied DUT1 and simplified Basilisk GMST orientation",
+            "Tiny footprint positioning errors from camera pointing and spherical Basilisk ground locations remain"
+          ]
+        },
+        "geometry_errors": [],
+        "physical_target_switch_count": 0,
+        "sample_count": 721,
+        "step_s": 1.0,
+        "duration_s": 720.0,
+        "actual_capture_max_boresight_error_deg": null,
+        "physical_wheel_max_rpm": 575.3551080811613,
+        "physical_wheel_limit_rpm": 950.0,
+        "generated_bits": 0.0,
+        "transmitted_bits": 0.0,
+        "final_stored_bits": 0.0,
+        "max_stored_bits": 0.0,
+        "memory_capacity_bits": 32000000.0,
+        "conservation_error_bits": 0.0,
+        "data_balance": {
+          "initial_bits": 0.0,
+          "generated_bits": 0.0,
+          "final_bits": 0.0,
+          "radio_requested_bits": 0.0,
+          "delivered_bits": 0.0,
+          "unfulfilled_radio_request_bits": 0.0,
+          "documented_losses_bits": 0.0,
+          "unexplained_bits": 0.0,
+          "max_partition_error_bits": 0.0,
+          "clipped_samples": []
+        },
+        "battery_initial_wh": 65.0,
+        "battery_final_wh": 64.2,
+        "battery_minimum_wh": 64.2,
+        "battery_reserve_wh": 5.0,
+        "power_enabled_segments": 145,
+        "power_disabled_segments": 0,
+        "strip_samples": 0,
+        "approx_swath_sample_area_m2": 0,
+        "station_tx_samples": 0,
+        "checks": {
+          "physical_generated_bytes_match_event_log": true,
+          "actual_boresight_for_every_line": true,
+          "only_visible_ground_targets_imaged": true,
+          "actual_downlink_has_ground_contact": true,
+          "wheel_speed_within_limit": true,
+          "storage_within_capacity": true,
+          "data_conservation": true,
+          "battery_within_capacity": true,
+          "battery_reserve_not_violated": true,
+          "nonnegative_image_rate_and_negative_tx": true,
+          "radio_transmits_only_inside_planned_windows": true,
+          "coverage_union_bounded_by_region_area": true,
+          "all_actual_strip_lines_intersect_territory": true,
+          "geometry_callbacks_without_exceptions": true,
+          "ballistic_force_integrity": true,
+          "eop_orientation_message_matches_history": true
+        },
+        "checks_passed": true,
+        "vizard_file": null,
+        "vizard_created": false,
+        "limitations": [
+          "Every strip sample is synthetic bytes generated by real Basilisk simpleInstrument, not an optical image",
+          "Swath intersection uses sampled nadir ground track and approximate cross-track FOV around a spherical Earth",
+          "No polygon-clipped pixel-level coverage or actual georeferencing precision; sample area is approximate",
+          "Only an externally provided fixed-order program is executed; no optimization or automatic scheduling",
+          "Physical pointing, wheel dynamics, storage, transmitter access and battery power states are integrated",
+          "SimpleNav is ideal; link is fixed-rate and has no receiver ACK or bit-error model",
+          "WGS84 equal-area geometric swath-union coverage, not actual optical pixels or verified image quality",
+          "Spacecraft effective areas and aerodynamic/optical coefficients are provisional engineering assumptions.",
+          "Constant Ap/F10.7, when selected, is not historical or forecast space weather.",
+          "The force model does not include aerodynamic or radiation-pressure torque.",
+          "Mission payload, antenna, battery and coverage parameters remain synthetic."
+        ],
+        "physical_model": {
+          "force_model": "research_high_fidelity",
+          "earth_gravity": "CSR GGM05G fully-normalized zero-tide degree/order 50",
+          "gravity_coefficients_sha256": "9FFB32B6C155197A9F05CBE13EE4DC31B036C6F5E3F23ADBE39F52230F4BF6AD",
+          "spacecraft_parameters": {
+            "spacecraft_mass_kg": 10.0,
+            "hub_inertia_diag_kg_m2": [
+              0.12,
+              0.16,
+              0.2
+            ],
+            "effective_drag_area_m2": 0.2,
+            "drag_coefficient": 2.2,
+            "effective_srp_area_m2": 0.2,
+            "reflectivity_coefficient": 1.3,
+            "parameter_status": "TEMPORARY_ENGINEERING_ASSUMPTION; 10 kg synthetic Mission 05 body, not ESA Swarm or flight hardware"
+          },
+          "epoch_utc": "2026-11-11T20:35:59.964000Z",
+          "integration_step_s": 1.0,
+          "eop": {
+            "path": "experiments/esa_orbit_validation/data/eop/finals2000A.all",
+            "sha256": "341B52348EA8CE02CA137744A7072C60504FC27D69A2A57B02D891DAAA8CCFE4",
+            "samples": 721,
+            "cadence_s": 1.0,
+            "source_time_scale": "UTC"
+          },
+          "earth_orientation_source": "Astropy PrecessedGeocentric + frozen IERS finals2000A.all",
+          "sun_moon_ephemeris": "NAIF DE430 in J2000 with Earth origin",
+          "spice_sha256": {
+            "naif0012.tls": "678E32BDB5A744117A467CD9601CD6B373F0E9BC9BBDE1371D5EEE39600A039B",
+            "de430.bsp": "6E1B277C5F07135A84950604B83E56B736BE696A7F3560BCDDB1D4AEB944FCA1",
+            "de-403-masses.tpc": "5CD68FCD3F59DDC21ED8BBAD3A341126B8E092A29AC8F0AE585DB718AF8E7468",
+            "pck00010.tpc": "59468328349AA730D18BF1F8D7E86EFE6E40B75DFB921908F99321B3A7A701D2"
+          },
+          "space_weather": {
+            "model": "constant engineering assumption; not historical space weather",
+            "ap_24_0": 4.0,
+            "ap_3h_bins": [
+              4.0,
+              4.0,
+              4.0,
+              4.0,
+              4.0,
+              4.0,
+              4.0,
+              4.0,
+              4.0,
+              4.0,
+              4.0,
+              4.0,
+              4.0,
+              4.0,
+              4.0,
+              4.0,
+              4.0,
+              4.0,
+              4.0,
+              4.0
+            ],
+            "f107_81day_sfu": 100.0,
+            "f107_previous_day_sfu": 100.0,
+            "provenance": "TEMPORARY_ENGINEERING_ASSUMPTION; replace with NASA OMNI history for dated research runs"
+          },
+          "atmosphere": "NRLMSISE-00, zero thermospheric wind, Earth co-rotation",
+          "limitations": [
+            "Spacecraft effective areas and aerodynamic/optical coefficients are provisional engineering assumptions.",
+            "Constant Ap/F10.7, when selected, is not historical or forecast space weather.",
+            "The force model does not include aerodynamic or radiation-pressure torque.",
+            "Mission payload, antenna, battery and coverage parameters remain synthetic."
+          ],
+          "srp_shadow_source": "same Basilisk Eclipse.shadowFactor used by solar power",
+          "earth_message_final_eop_matrix_max_delta": 0.0,
+          "earth_message_matches_final_eop_epoch": true,
+          "neutral_density_min_kg_m3": 1.6750324981733834e-13,
+          "neutral_density_mean_kg_m3": 1.719511109453621e-13,
+          "neutral_density_max_kg_m3": 1.8246996875213054e-13,
+          "drag_force_mean_n": 1.996401588552423e-06,
+          "drag_force_max_n": 2.1194381304672696e-06,
+          "drag_relative_speed_mean_m_s": 7264.556353217357,
+          "drag_force_nonzero": true,
+          "srp_force_mean_n": 0.0,
+          "srp_force_max_n": 0.0,
+          "srp_force_nonzero": false,
+          "sun_visible_fraction_min": 0.0,
+          "sun_visible_fraction_mean": 0.0,
+          "eclipse_steps": 721,
+          "sunlight_observed": false,
+          "srp_force_nonzero_when_sunlit": true,
+          "srp_power_shadow_max_delta": 0.0,
+          "force_integrity_passed": true
+        }
+      },
+      "ballistics": {
+        "force_model": "research_high_fidelity",
+        "earth_gravity": "CSR GGM05G fully-normalized zero-tide degree/order 50",
+        "gravity_coefficients_sha256": "9FFB32B6C155197A9F05CBE13EE4DC31B036C6F5E3F23ADBE39F52230F4BF6AD",
+        "spacecraft_parameters": {
+          "spacecraft_mass_kg": 10.0,
+          "hub_inertia_diag_kg_m2": [
+            0.12,
+            0.16,
+            0.2
+          ],
+          "effective_drag_area_m2": 0.2,
+          "drag_coefficient": 2.2,
+          "effective_srp_area_m2": 0.2,
+          "reflectivity_coefficient": 1.3,
+          "parameter_status": "TEMPORARY_ENGINEERING_ASSUMPTION; 10 kg synthetic Mission 05 body, not ESA Swarm or flight hardware"
+        },
+        "epoch_utc": "2026-11-11T20:35:59.964000Z",
+        "integration_step_s": 1.0,
+        "eop": {
+          "sha256": "341B52348EA8CE02CA137744A7072C60504FC27D69A2A57B02D891DAAA8CCFE4",
+          "samples": 721,
+          "cadence_s": 1.0,
+          "source_time_scale": "UTC"
+        },
+        "earth_orientation_source": "Astropy PrecessedGeocentric + frozen IERS finals2000A.all",
+        "sun_moon_ephemeris": "NAIF DE430 in J2000 with Earth origin",
+        "spice_sha256": {
+          "naif0012.tls": "678E32BDB5A744117A467CD9601CD6B373F0E9BC9BBDE1371D5EEE39600A039B",
+          "de430.bsp": "6E1B277C5F07135A84950604B83E56B736BE696A7F3560BCDDB1D4AEB944FCA1",
+          "de-403-masses.tpc": "5CD68FCD3F59DDC21ED8BBAD3A341126B8E092A29AC8F0AE585DB718AF8E7468",
+          "pck00010.tpc": "59468328349AA730D18BF1F8D7E86EFE6E40B75DFB921908F99321B3A7A701D2"
+        },
+        "space_weather": {
+          "model": "constant engineering assumption; not historical space weather",
+          "ap_24_0": 4.0,
+          "ap_3h_bins": [
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0
+          ],
+          "f107_81day_sfu": 100.0,
+          "f107_previous_day_sfu": 100.0,
+          "provenance": "TEMPORARY_ENGINEERING_ASSUMPTION; replace with NASA OMNI history for dated research runs"
+        },
+        "atmosphere": "NRLMSISE-00, zero thermospheric wind, Earth co-rotation",
+        "limitations": [
+          "Spacecraft effective areas and aerodynamic/optical coefficients are provisional engineering assumptions.",
+          "Constant Ap/F10.7, when selected, is not historical or forecast space weather.",
+          "The force model does not include aerodynamic or radiation-pressure torque.",
+          "Mission payload, antenna, battery and coverage parameters remain synthetic."
+        ],
+        "srp_shadow_source": "same Basilisk Eclipse.shadowFactor used by solar power",
+        "earth_message_final_eop_matrix_max_delta": 0.0,
+        "earth_message_matches_final_eop_epoch": true,
+        "neutral_density_min_kg_m3": 1.6750324981733834e-13,
+        "neutral_density_mean_kg_m3": 1.719511109453621e-13,
+        "neutral_density_max_kg_m3": 1.8246996875213054e-13,
+        "drag_force_mean_n": 1.996401588552423e-06,
+        "drag_force_max_n": 2.1194381304672696e-06,
+        "drag_relative_speed_mean_m_s": 7264.556353217357,
+        "drag_force_nonzero": true,
+        "srp_force_mean_n": 0.0,
+        "srp_force_max_n": 0.0,
+        "srp_force_nonzero": false,
+        "sun_visible_fraction_min": 0.0,
+        "sun_visible_fraction_mean": 0.0,
+        "eclipse_steps": 721,
+        "sunlight_observed": false,
+        "srp_force_nonzero_when_sunlit": true,
+        "srp_power_shadow_max_delta": 0.0,
+        "force_integrity_passed": true
+      },
+      "execution_log": "MISSION 03 physical dynamics: 720.0s at 1.0s; 0 sequential physical tasks; battery gate every 5s; universal=True\nMISSION03: Basilisk started: one continuous ExecuteSimulation\nMISSION03: physical propagation finished; checking evidence\nMISSION03 PHYSICAL: {\"captures\": [], \"retarget_s\": [], \"generated_MB\": 0.0, \"transmitted_MB\": 0.0, \"battery_minimum_wh\": 64.2, \"force_model\": \"research_high_fidelity\", \"force_integrity\": true, \"checks_passed\": true, \"vizard\": null}\n",
+      "events": [
+        {
+          "t_s": 0.0,
+          "event": "idle_program",
+          "utc_iso8601": "2026-11-11T20:35:59.964Z"
+        },
+        {
+          "t_s": 0.0,
+          "event": "camera_off",
+          "task": null,
+          "utc_iso8601": "2026-11-11T20:35:59.964Z"
+        },
+        {
+          "t_s": 0.0,
+          "event": "radio_off",
+          "utc_iso8601": "2026-11-11T20:35:59.964Z"
+        }
+      ]
+    }
+  }
+}
