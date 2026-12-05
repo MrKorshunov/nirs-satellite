@@ -1,0 +1,536 @@
+{
+  "summary": {
+    "instance": "T400_S1_G1_H1",
+    "method": "mbh_reduced",
+    "horizon_h": 24.0,
+    "agile": true,
+    "formulation": "improved",
+    "graph": "reduced",
+    "graph_nodes": 153,
+    "arcs": 2094,
+    "objective": 1670.0,
+    "candidate_objective": 1670.0,
+    "observations": 32,
+    "reward": 1100.0,
+    "downloaded": 570.0,
+    "violations": 0,
+    "original_formulation_violations": 0,
+    "seconds": 60.03309090000039,
+    "solver_seconds": 60.02917660000094,
+    "variables": 2706,
+    "binary_variables": 2094,
+    "constraints": 8122,
+    "status": "heuristic",
+    "solver_status": "heuristic",
+    "upper_bound": 3359.986494014614,
+    "relative_gap": 1.0119679604877927,
+    "bound_scope": "improved/reduced",
+    "published_objective": 1770.0,
+    "published_column": "mbh",
+    "delta_objective": -100.0,
+    "delta_percent": -5.649717514124294,
+    "published_precision_match": false
+  },
+  "solver_message": "See per-neighborhood solver statuses",
+  "validation": {
+    "objective": 1670.0,
+    "observations": 32,
+    "reward": 1100.0,
+    "downloaded": 570.0,
+    "storage_final": 390.0,
+    "energy_final": 500.0,
+    "violations": []
+  },
+  "original_validation": {
+    "objective": 1670.0,
+    "observations": 32,
+    "reward": 1100.0,
+    "downloaded": 570.0,
+    "storage_final": 390.0,
+    "energy_final": 500.0,
+    "violations": []
+  },
+  "schedule": [
+    {
+      "task": 17,
+      "start": 11547.0,
+      "duration": 30.0
+    },
+    {
+      "task": 59,
+      "start": 22886.0,
+      "duration": 30.0
+    },
+    {
+      "task": 58,
+      "start": 23034.0,
+      "duration": 30.0
+    },
+    {
+      "task": 69,
+      "start": 23532.0,
+      "duration": 30.0
+    },
+    {
+      "task": 91,
+      "start": 28802.0,
+      "duration": 30.0
+    },
+    {
+      "task": 103,
+      "start": 28892.0,
+      "duration": 30.0
+    },
+    {
+      "task": 12,
+      "start": 29027.0,
+      "duration": 30.0
+    },
+    {
+      "task": 71,
+      "start": 29107.0,
+      "duration": 30.0
+    },
+    {
+      "task": 93,
+      "start": 29226.0,
+      "duration": 30.0
+    },
+    {
+      "task": 95,
+      "start": 29308.0,
+      "duration": 30.0
+    },
+    {
+      "task": 36,
+      "start": 34151.0,
+      "duration": 30.0
+    },
+    {
+      "task": 98,
+      "start": 34675.0,
+      "duration": 30.0
+    },
+    {
+      "task": 72,
+      "start": 34777.0,
+      "duration": 30.0
+    },
+    {
+      "task": 32,
+      "start": 34811.0,
+      "duration": 30.0
+    },
+    {
+      "task": 54,
+      "start": 34894.0,
+      "duration": 30.0
+    },
+    {
+      "task": 70,
+      "start": 34976.0,
+      "duration": 30.0
+    },
+    {
+      "task": 134,
+      "start": 47500.0,
+      "duration": 365.0
+    },
+    {
+      "task": 47,
+      "start": 50831.0,
+      "duration": 30.0
+    },
+    {
+      "task": 90,
+      "start": 50945.0,
+      "duration": 30.0
+    },
+    {
+      "task": 39,
+      "start": 51041.0,
+      "duration": 30.0
+    },
+    {
+      "task": 135,
+      "start": 53037.0,
+      "duration": 205.0
+    },
+    {
+      "task": 3,
+      "start": 56309.0,
+      "duration": 30.0
+    },
+    {
+      "task": 74,
+      "start": 56888.0,
+      "duration": 30.0
+    },
+    {
+      "task": 33,
+      "start": 57035.0,
+      "duration": 30.0
+    },
+    {
+      "task": 44,
+      "start": 57317.0,
+      "duration": 30.0
+    },
+    {
+      "task": 57,
+      "start": 57355.0,
+      "duration": 30.0
+    },
+    {
+      "task": 120,
+      "start": 57485.0,
+      "duration": 30.0
+    },
+    {
+      "task": 118,
+      "start": 62647.0,
+      "duration": 30.0
+    },
+    {
+      "task": 87,
+      "start": 62927.0,
+      "duration": 30.0
+    },
+    {
+      "task": 80,
+      "start": 63024.0,
+      "duration": 30.0
+    },
+    {
+      "task": 15,
+      "start": 68617.0,
+      "duration": 30.0
+    },
+    {
+      "task": 61,
+      "start": 68736.0,
+      "duration": 30.0
+    },
+    {
+      "task": 35,
+      "start": 68857.0,
+      "duration": 30.0
+    },
+    {
+      "task": 130,
+      "start": 84835.0,
+      "duration": 30.0
+    }
+  ],
+  "graph_path": [
+    0,
+    137,
+    17,
+    139,
+    59,
+    58,
+    69,
+    141,
+    91,
+    103,
+    12,
+    71,
+    93,
+    95,
+    36,
+    98,
+    72,
+    32,
+    54,
+    70,
+    145,
+    134,
+    47,
+    90,
+    39,
+    135,
+    3,
+    74,
+    33,
+    44,
+    57,
+    120,
+    118,
+    87,
+    80,
+    15,
+    61,
+    35,
+    130,
+    136
+  ],
+  "mbh": [
+    {
+      "operator": "initial",
+      "alpha_percent": null,
+      "free_arcs": 2094,
+      "solver_status": "limit",
+      "candidate_objective": 120.0,
+      "candidate_violations": [],
+      "incumbent_objective": 120.0,
+      "budget_s": 3.1557327157895902,
+      "solve_s": 3.1805309999981546
+    },
+    {
+      "operator": "N1",
+      "alpha_percent": 60,
+      "free_arcs": 189,
+      "solver_status": "optimal",
+      "candidate_objective": 550.000001,
+      "candidate_violations": [],
+      "incumbent_objective": 550.0,
+      "budget_s": 3.1543016833333644,
+      "solve_s": 1.0692172999988543
+    },
+    {
+      "operator": "N1",
+      "alpha_percent": 60,
+      "free_arcs": 278,
+      "solver_status": "optimal",
+      "candidate_objective": 1070.0,
+      "candidate_violations": [],
+      "incumbent_objective": 1070.0,
+      "budget_s": 3.2768492647059353,
+      "solve_s": 2.4341854999984207
+    },
+    {
+      "operator": "N1",
+      "alpha_percent": 70,
+      "free_arcs": 424,
+      "solver_status": "limit",
+      "candidate_objective": 1510.0,
+      "candidate_violations": [],
+      "incumbent_objective": 1509.9999999999993,
+      "budget_s": 3.3294097937500737,
+      "solve_s": 3.362288400003308
+    },
+    {
+      "operator": "N1",
+      "alpha_percent": 70,
+      "free_arcs": 529,
+      "solver_status": "limit",
+      "candidate_objective": null,
+      "candidate_violations": null,
+      "incumbent_objective": 1509.9999999999993,
+      "budget_s": 3.327099566666584,
+      "solve_s": 3.3384599999990314
+    },
+    {
+      "operator": "N1",
+      "alpha_percent": 80,
+      "free_arcs": 592,
+      "solver_status": "limit",
+      "candidate_objective": 1590.0,
+      "candidate_violations": [],
+      "incumbent_objective": 1590.0,
+      "budget_s": 3.326219821428562,
+      "solve_s": 3.3470910000032745
+    },
+    {
+      "operator": "N1",
+      "alpha_percent": 80,
+      "free_arcs": 658,
+      "solver_status": "limit",
+      "candidate_objective": 1305.0,
+      "candidate_violations": [],
+      "incumbent_objective": 1590.0,
+      "budget_s": 3.3244624076922684,
+      "solve_s": 3.3468229999998584
+    },
+    {
+      "operator": "N1",
+      "alpha_percent": 90,
+      "free_arcs": 731,
+      "solver_status": "limit",
+      "candidate_objective": 1245.0,
+      "candidate_violations": [],
+      "incumbent_objective": 1590.0,
+      "budget_s": 3.3224454166665964,
+      "solve_s": 3.3609930999991775
+    },
+    {
+      "operator": "N1",
+      "alpha_percent": 90,
+      "free_arcs": 731,
+      "solver_status": "limit",
+      "candidate_objective": 1245.0,
+      "candidate_violations": [],
+      "incumbent_objective": 1590.0,
+      "budget_s": 3.318778018181712,
+      "solve_s": 3.3411015999990923
+    },
+    {
+      "operator": "N1",
+      "alpha_percent": 100,
+      "free_arcs": 801,
+      "solver_status": "limit",
+      "candidate_objective": null,
+      "candidate_violations": null,
+      "incumbent_objective": 1590.0,
+      "budget_s": 3.316367100000207,
+      "solve_s": 3.417444800001249
+    },
+    {
+      "operator": "N1",
+      "alpha_percent": 100,
+      "free_arcs": 801,
+      "solver_status": "limit",
+      "candidate_objective": null,
+      "candidate_violations": null,
+      "incumbent_objective": 1590.0,
+      "budget_s": 3.3050139888889842,
+      "solve_s": 3.3278874999996333
+    },
+    {
+      "operator": "N5",
+      "alpha_percent": null,
+      "free_arcs": 45,
+      "solver_status": "optimal",
+      "candidate_objective": 1590.0,
+      "candidate_violations": [],
+      "incumbent_objective": 1590.0,
+      "budget_s": 3.3020186749999993,
+      "solve_s": 0.03596470000047702
+    },
+    {
+      "operator": "N6",
+      "alpha_percent": null,
+      "free_arcs": 845,
+      "solver_status": "limit",
+      "candidate_objective": 900.0,
+      "candidate_violations": [],
+      "incumbent_objective": 1590.0,
+      "budget_s": 1.8841538285713406,
+      "solve_s": 1.9028749999997672
+    },
+    {
+      "operator": "N6",
+      "alpha_percent": null,
+      "free_arcs": 966,
+      "solver_status": "limit",
+      "candidate_objective": 1670.000001,
+      "candidate_violations": [],
+      "incumbent_objective": 1670.0,
+      "budget_s": 1.8826011923077972,
+      "solve_s": 1.9027914999969653
+    },
+    {
+      "operator": "N2",
+      "alpha_percent": null,
+      "free_arcs": 2094,
+      "solver_status": "limit",
+      "candidate_objective": 120.0,
+      "candidate_violations": [],
+      "incumbent_objective": 1670.0,
+      "budget_s": 3.76157046666655,
+      "solve_s": 3.7903363999976136
+    },
+    {
+      "operator": "N5",
+      "alpha_percent": null,
+      "free_arcs": 47,
+      "solver_status": "optimal",
+      "candidate_objective": 1670.0,
+      "candidate_violations": [],
+      "incumbent_objective": 1670.0,
+      "budget_s": 3.7556125399998566,
+      "solve_s": 0.05147370000122464
+    },
+    {
+      "operator": "N3",
+      "alpha_percent": null,
+      "free_arcs": 368,
+      "solver_status": "optimal",
+      "candidate_objective": 1670.0,
+      "candidate_violations": [],
+      "incumbent_objective": 1670.0,
+      "budget_s": 1.1702661374999934,
+      "solve_s": 0.8094544999985374
+    },
+    {
+      "operator": "N3",
+      "alpha_percent": null,
+      "free_arcs": 368,
+      "solver_status": "limit",
+      "candidate_objective": 1670.0,
+      "candidate_violations": [],
+      "incumbent_objective": 1670.0,
+      "budget_s": 1.1942117733332756,
+      "solve_s": 1.2104988999999478
+    },
+    {
+      "operator": "N3",
+      "alpha_percent": null,
+      "free_arcs": 458,
+      "solver_status": "optimal",
+      "candidate_objective": 1670.0,
+      "candidate_violations": [],
+      "incumbent_objective": 1670.0,
+      "budget_s": 1.1929285428572516,
+      "solve_s": 0.20899809999900754
+    },
+    {
+      "operator": "N3",
+      "alpha_percent": null,
+      "free_arcs": 438,
+      "solver_status": "limit",
+      "candidate_objective": 1670.0000010000074,
+      "candidate_violations": [],
+      "incumbent_objective": 1670.0,
+      "budget_s": 1.2684766384616244,
+      "solve_s": 1.2852308000001358
+    },
+    {
+      "operator": "N5",
+      "alpha_percent": null,
+      "free_arcs": 47,
+      "solver_status": "optimal",
+      "candidate_objective": 1670.0,
+      "candidate_violations": [],
+      "incumbent_objective": 1670.0,
+      "budget_s": 5.067798200000349,
+      "solve_s": 0.0358087999993586
+    },
+    {
+      "operator": "N3",
+      "alpha_percent": null,
+      "free_arcs": 845,
+      "solver_status": "limit",
+      "candidate_objective": 980.0,
+      "candidate_violations": [],
+      "incumbent_objective": 1670.0,
+      "budget_s": 3.791423399999985,
+      "solve_s": 3.811740599998302
+    },
+    {
+      "operator": "N3",
+      "alpha_percent": null,
+      "free_arcs": 966,
+      "solver_status": "limit",
+      "candidate_objective": 1670.000001,
+      "candidate_violations": [],
+      "incumbent_objective": 1670.0,
+      "budget_s": 3.7841332999996666,
+      "solve_s": 3.8055848000003607
+    },
+    {
+      "operator": "N3",
+      "alpha_percent": null,
+      "free_arcs": 2094,
+      "solver_status": "limit",
+      "candidate_objective": 120.0,
+      "candidate_violations": [],
+      "incumbent_objective": 1670.0,
+      "budget_s": 7.545184700000391,
+      "solve_s": 7.573208500001783
+    }
+  ],
+  "candidate_stage_objective_seconds": null,
+  "candidate_stage_upper_bound_seconds": null,
+  "candidate_stage_gap": null
+}

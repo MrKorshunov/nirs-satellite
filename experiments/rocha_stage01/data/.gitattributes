@@ -1,0 +1,4 @@
+# The Git blob manifest is checked against on-disk bytes on all platforms.
+LICENSE -text
+benchmark/*.inst -text -whitespace
+benchmark/parameters.txt -text -whitespace

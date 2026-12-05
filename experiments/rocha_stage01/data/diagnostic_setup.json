@@ -1,0 +1,14 @@
+{
+  "name": "unverified-maneuver-coefficients",
+  "provenance": "Explicit diagnostic assumptions. The public benchmark supplies roll limits, but does not identify pitch limits, slew coefficients or fixed setup offsets for the published runs.",
+  "setup": {
+    "observation_pitch": 30,
+    "download_pitch": 70,
+    "observation_roll_seconds_per_degree": 1,
+    "observation_pitch_seconds_per_degree": 1,
+    "download_roll_seconds_per_degree": 1,
+    "download_pitch_seconds_per_degree": 1,
+    "observation_offset": 0,
+    "download_offset": 0
+  }
+}

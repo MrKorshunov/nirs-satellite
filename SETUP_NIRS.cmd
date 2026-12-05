@@ -40,6 +40,9 @@ if errorlevel 1 goto fail
 echo Installing scientific, WGS84 and Earth-orientation dependencies...
 ".venv\Scripts\python.exe" -m pip install -r science_requirements.txt
 if errorlevel 1 goto fail
+echo Installing pinned Stage 01 planner dependencies...
+".venv\Scripts\python.exe" -m pip install -r experiments\rocha_stage01\requirements.txt
+if errorlevel 1 goto fail
 echo Checking Basilisk and the graphical interface...
 ".venv\Scripts\python.exe" -c "import Basilisk, tkinter; print('Basilisk + Tkinter OK')"
 if errorlevel 1 goto fail
