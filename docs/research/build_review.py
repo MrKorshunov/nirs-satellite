@@ -54,7 +54,7 @@ def score(ratings, weights):
 
 
 with (ROOT / "algorithm_selection.csv").open("w", encoding="utf-8-sig", newline="") as f:
-    writer = csv.writer(f)
+    writer = csv.writer(f, lineterminator="\n")
     writer.writerow(["approach", "source_id", "dynamic_slew", "physical_resources", "research_extension", "compute_score", "reproducibility", "mission05_fit", *SCENARIOS])
     for name, ratings, source in SCORES:
         writer.writerow([name, source, *ratings, *(f"{score(ratings, weights):.2f}" for weights in SCENARIOS.values())])
