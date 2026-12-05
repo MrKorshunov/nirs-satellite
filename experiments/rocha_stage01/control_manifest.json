@@ -1,0 +1,178 @@
+{
+  "id": "rocha-stage01-verified-baseline-v1",
+  "acceptance": "pending_curator",
+  "source_local_commit": "9b992bd16f003e89080e1a69430f2ba8b0fb0d0b",
+  "source_local_tree": "b8a2e020ad299b2ba3affce06fa5c337c92318c4",
+  "source_sha256_normalized_lf": {
+    "benchmark.py": "32f61b4d74f694906f3ac93e972951a1b1ae526334391dcc8836fbfd4a1deb36",
+    "graph.py": "3d00d7cd4f399028a442f7d85435e2dbad6b8157cdae55c6e516a166b1a178ce",
+    "heuristics.py": "309fd11d599a2da993a046edeb9629ef52ae834ede0879bed43a5c4dd8428810",
+    "milp.py": "efc20ac56473edf26be29acba7f67dafcd9ad66b547c8ae486fdcfdbf8b29c15",
+    "planner.py": "c4fb9720eff8158aaa5de96df0241efcdd3e118263a5c41d75a7f5c0e63c39a7",
+    "run.py": "3af59919b24d4dce1b266bb3beeeb7ccd942c55e7c33ccc246549eac8b69792c",
+    "timing.py": "52369f4a6dd265a6a190caec3c34b9918b8041d91fdf51fa14310bb3f2ef2511",
+    "validate.py": "d757e156a26dd93e8c890bf1a3a37abac58adaa11a97d1c5e4d51bc2a8af85cb"
+  },
+  "benchmark": {
+    "repository": "https://github.com/yurerocha/IAEOSSP",
+    "commit": "4eff110d5d6a151f4a591f9b0e3ddf07f0d216ad",
+    "files": [
+      {
+        "path": "LICENSE",
+        "git_blob": "bdf23a0d6a12ef84234d7c294ee6b9ba3d0ebb73",
+        "bytes": 1067
+      },
+      {
+        "path": "benchmark/T200_S1_G1_H1.inst",
+        "git_blob": "23178f8c09d005a60d03099e30453c3a97196759",
+        "bytes": 3145
+      },
+      {
+        "path": "benchmark/T200_S1_G1_H2.inst",
+        "git_blob": "1f42f568146255d0e875a519608d20cfa417c4c7",
+        "bytes": 4780
+      },
+      {
+        "path": "benchmark/T200_S1_G2_H1.inst",
+        "git_blob": "d4887bb054dab07063c8f60e0170671aa118fbd8",
+        "bytes": 3179
+      },
+      {
+        "path": "benchmark/T200_S1_G2_H2.inst",
+        "git_blob": "311ad10962ab6c00fbfb86095708b9e289bbcfdf",
+        "bytes": 4866
+      },
+      {
+        "path": "benchmark/T400_S1_G1_H1.inst",
+        "git_blob": "d9cef0ef26ea8895a39d3d688d82533bd9470d53",
+        "bytes": 5102
+      },
+      {
+        "path": "benchmark/T400_S1_G1_H2.inst",
+        "git_blob": "55d2ea13d983c800289270c369dddf4be349421a",
+        "bytes": 8093
+      },
+      {
+        "path": "benchmark/T400_S1_G2_H1.inst",
+        "git_blob": "e360a76c187cd07d566168badca167d1dbc40644",
+        "bytes": 5136
+      },
+      {
+        "path": "benchmark/T400_S1_G2_H2.inst",
+        "git_blob": "bee48e65363bf6226545339944a6fd3f14bfadcb",
+        "bytes": 8179
+      },
+      {
+        "path": "benchmark/parameters.txt",
+        "git_blob": "a874d996b4d143d9c624b4f156960af8184613bc",
+        "bytes": 577
+      }
+    ]
+  },
+  "diagnostic_setup": {
+    "path": "data/diagnostic_setup.json",
+    "sha256": "beb8a4e97ec35eb93b9710ec355a7b72429ac488fa0e84544650824bd08754b6",
+    "value": {
+      "name": "unverified-maneuver-coefficients",
+      "provenance": "Explicit diagnostic assumptions. The public benchmark supplies roll limits, but does not identify pitch limits, slew coefficients or fixed setup offsets for the published runs.",
+      "setup": {
+        "observation_pitch": 30,
+        "download_pitch": 70,
+        "observation_roll_seconds_per_degree": 1,
+        "observation_pitch_seconds_per_degree": 1,
+        "download_roll_seconds_per_degree": 1,
+        "download_pitch_seconds_per_degree": 1,
+        "observation_offset": 0,
+        "download_offset": 0
+      }
+    }
+  },
+  "algorithms": {
+    "primary": {
+      "method": "mbh_reduced",
+      "formulation": "improved",
+      "graph": "reduced",
+      "operator_order": "initial; N1 alpha 60,70,80,90,100 twice each; N5; N6 two partitions; N2; N5; N3 four partitions; N5; N3 two then one partition",
+      "implemented_generator": "heuristics.mbh"
+    },
+    "comparator": "fifo_star",
+    "control": [
+      "original_full",
+      "improved_full",
+      "improved_reduced"
+    ],
+    "scope": "one civilian agile Earth observation spacecraft"
+  },
+  "runtime": {
+    "python": "3.13.17 (tags/v3.13.17:64e080d, Oct 21 2026, 14:08:53) [MSC v.1944 64 bit (AMD64)]",
+    "windows_runner": "Windows-10-10.0.19045-SP0",
+    "reference_linux": "GitHub Actions ubuntu-latest Python 3.13",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "highs": "1.12.0",
+    "matplotlib": "3.10.9",
+    "solver": {
+      "threads": 1,
+      "random_seed": 0,
+      "presolve": "HiGHS default",
+      "mbh_relative_gap": 0.0,
+      "absolute_gap": "HiGHS default"
+    },
+    "relative_gap": 0.0,
+    "parallel_control_processes": 3,
+    "logical_cpus": 8,
+    "installed_ram_gib": 16
+  },
+  "budget_policy": {
+    "version": 1,
+    "clock": "perf_counter",
+    "startup_inside_budget": true,
+    "poll_s": 0.02,
+    "technical_tolerance_s": 0.25,
+    "reap_grace_s": 0.25,
+    "native_return_reserve_max_s": 0.3
+  },
+  "inputs": {
+    "scenario": "benchmark.Scenario",
+    "formats": "data/benchmark/*.inst, parameters.txt, diagnostic_setup.json",
+    "article_horizon_s": [
+      86400,
+      172800
+    ],
+    "observation_duration_s": 30
+  },
+  "outputs": {
+    "activities": "[{task,start,duration}] in seconds since scenario start",
+    "formats": "summary.csv, run_manifest.json, per-case JSON and MBH JSONL, output_timings.jsonl",
+    "status": "termination plus independent schedule_status; no numeric objective for missing or rejected schedule"
+  },
+  "validation": {
+    "python": "validate.validate and validate.validate_path",
+    "epsilon": 1e-05,
+    "acceptance": "explicit verification before monotonic deadline; route and resource replay, preserve receipt in parent"
+  },
+  "historical": {
+    "published_commit": "3ae000043b7cd9a7a18d62f108fd7f433e8e0816",
+    "solver_source_captured_locally": "a7e1f4a0be8ce99f5512b0331d41d6190f3a61ef",
+    "launch_note": "hourly run predates snapshot; source captured in the same working tree; legacy manifests lack per-source fingerprints",
+    "schedules_zip_sha256": "f3d72c5dcf1c1acb49485ad5c68383aa87b43af5a090f018dbb3c1a367661fa9",
+    "comparison_csv_sha256": "5194dff8e6cbd88809635f1fe24bf25428b841b45091d6eaf76c55271757b0ea",
+    "verification_json_sha256": "572cd2d035cda90200948081be6eb1c5460951784d0ac107598ae072ccd33b20",
+    "accepted_in_legacy_budget": 135,
+    "records": 159,
+    "valid_schedules": 145,
+    "overruns": 10,
+    "hour_series_name": "mbh3600_repeat",
+    "hour_series_count": 8
+  },
+  "commands": {
+    "setup": "python -m pip install -r experiments/rocha_stage01/requirements.txt",
+    "tests": "python -m unittest discover -s tests -p test_rocha_stage01*.py -v",
+    "10s": "python -m experiments.rocha_stage01.run --setup experiments/rocha_stage01/data/diagnostic_setup.json --instances T200_S1_G1_H1 --methods fifo_star improved_reduced --seconds 10 --fifo-seconds 10 --mbh-seconds 10 --output results/control10",
+    "60s": "python -m experiments.rocha_stage01.run --setup experiments/rocha_stage01/data/diagnostic_setup.json --instances T400_S1_G2_H2 --methods mbh_reduced --seconds 60 --fifo-seconds 60 --mbh-seconds 60 --output results/control60",
+    "120s": "python -m experiments.rocha_stage01.run --setup experiments/rocha_stage01/data/diagnostic_setup.json --instances T400_S1_G1_H2 --methods original_full --seconds 120 --fifo-seconds 120 --mbh-seconds 120 --output results/control120",
+    "diagnosis": "python -m experiments.rocha_stage01.diagnose_budget --setup experiments/rocha_stage01/data/diagnostic_setup.json --output results/diagnostic-original.json",
+    "reports": "python -m experiments.rocha_stage01.final_report --output results/stage01-report-rebuild"
+  },
+  "source_published_commit": "e5c188f8455b0fb8a41a17866e53ef2be41599e1"
+}

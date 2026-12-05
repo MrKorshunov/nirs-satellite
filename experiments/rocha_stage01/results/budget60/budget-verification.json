@@ -1,0 +1,65 @@
+{
+  "benchmark_commit": "4eff110d5d6a151f4a591f9b0e3ddf07f0d216ad",
+  "short_seconds": 18.0,
+  "long_seconds": 60.0,
+  "verified_original_blobs": 10,
+  "method": "mbh_reduced",
+  "per_scenario": {
+    "T200_S1_G1_H1": {
+      "improved_violations": [],
+      "original_violations": [],
+      "grouped_graph_violations": [],
+      "full_graph_violations": [],
+      "nonempty_schedule": true
+    },
+    "T200_S1_G2_H1": {
+      "improved_violations": [],
+      "original_violations": [],
+      "grouped_graph_violations": [],
+      "full_graph_violations": [],
+      "nonempty_schedule": true
+    },
+    "T200_S1_G1_H2": {
+      "improved_violations": [],
+      "original_violations": [],
+      "grouped_graph_violations": [],
+      "full_graph_violations": [],
+      "nonempty_schedule": true
+    },
+    "T200_S1_G2_H2": {
+      "improved_violations": [],
+      "original_violations": [],
+      "grouped_graph_violations": [],
+      "full_graph_violations": [],
+      "nonempty_schedule": true
+    },
+    "T400_S1_G1_H1": {
+      "improved_violations": [],
+      "original_violations": [],
+      "grouped_graph_violations": [],
+      "full_graph_violations": [],
+      "nonempty_schedule": true
+    },
+    "T400_S1_G2_H1": {
+      "improved_violations": [],
+      "original_violations": [],
+      "grouped_graph_violations": [],
+      "full_graph_violations": [],
+      "nonempty_schedule": true
+    },
+    "T400_S1_G1_H2": {
+      "improved_violations": [],
+      "original_violations": [],
+      "grouped_graph_violations": [],
+      "full_graph_violations": [],
+      "nonempty_schedule": true
+    },
+    "T400_S1_G2_H2": {
+      "improved_violations": [],
+      "original_violations": [],
+      "grouped_graph_violations": [],
+      "full_graph_violations": [],
+      "nonempty_schedule": true
+    }
+  }
+}

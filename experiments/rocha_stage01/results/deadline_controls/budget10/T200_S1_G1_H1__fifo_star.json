@@ -1,0 +1,226 @@
+{
+  "summary": {
+    "instance": "T200_S1_G1_H1",
+    "method": "fifo_star",
+    "horizon_h": 24.0,
+    "agile": true,
+    "formulation": "improved",
+    "graph": null,
+    "graph_nodes": null,
+    "arcs": null,
+    "objective": 1300.0,
+    "candidate_objective": null,
+    "observations": 26,
+    "reward": 760.0,
+    "downloaded": 540.0,
+    "violations": 0,
+    "original_formulation_violations": 0,
+    "seconds": 2.6846961000010197,
+    "solver_seconds": 0.017938900000444846,
+    "budget_s": 10.0,
+    "budget_overrun": false,
+    "accepted_s": 1.4603768000015407,
+    "cleanup_s": 9.32000002649147e-05,
+    "overall_s": 2.7068323000021337,
+    "termination": "completed",
+    "schedule_status": "accepted",
+    "checkpoint_recovered": false,
+    "worker_exitcode": 0,
+    "forced_exit": false,
+    "variables": 43,
+    "binary_variables": 15,
+    "constraints": 22,
+    "status": "heuristic",
+    "solver_status": "optimal",
+    "lower_bound": 1300.0,
+    "upper_bound": null,
+    "relative_gap": null,
+    "optimality_verified": false,
+    "bound_scope": null,
+    "published_objective": 1250.0,
+    "published_column": "fifo_star",
+    "delta_objective": 50.0,
+    "delta_percent": 4.0,
+    "published_precision_match": false
+  },
+  "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+  "termination_reason": null,
+  "phases_s": {
+    "graph_s": 4.569999873638153e-05,
+    "model_s": 0.0006886999981361441,
+    "completed_native_s": 0.017938900000444846,
+    "verification_s": 0.023962700019183103
+  },
+  "native_calls": [
+    {
+      "start_s": 1.2996287000023585,
+      "deadline_s": 10.000003500001185,
+      "finished_s": 1.3204372000000149
+    }
+  ],
+  "validation": {
+    "objective": 1300.0,
+    "observations": 26,
+    "reward": 760.0,
+    "downloaded": 540.0,
+    "storage_final": 240.0,
+    "energy_final": 500.0,
+    "violations": []
+  },
+  "original_validation": {
+    "objective": 1300.0,
+    "observations": 26,
+    "reward": 760.0,
+    "downloaded": 540.0,
+    "storage_final": 240.0,
+    "energy_final": 500.0,
+    "violations": []
+  },
+  "schedule": [
+    {
+      "task": 28,
+      "start": 11330.0,
+      "duration": 30.0
+    },
+    {
+      "task": 29,
+      "start": 11433.0,
+      "duration": 30.0
+    },
+    {
+      "task": 56,
+      "start": 11472.0,
+      "duration": 30.0
+    },
+    {
+      "task": 50,
+      "start": 11537.0,
+      "duration": 30.0
+    },
+    {
+      "task": 16,
+      "start": 11584.434782608696,
+      "duration": 30.0
+    },
+    {
+      "task": 11,
+      "start": 17851.0,
+      "duration": 30.0
+    },
+    {
+      "task": 49,
+      "start": 22797.0,
+      "duration": 30.0
+    },
+    {
+      "task": 59,
+      "start": 22886.0,
+      "duration": 30.0
+    },
+    {
+      "task": 41,
+      "start": 22944.478260869564,
+      "duration": 30.0
+    },
+    {
+      "task": 19,
+      "start": 22985.67406506537,
+      "duration": 30.0
+    },
+    {
+      "task": 51,
+      "start": 23040.387351778656,
+      "duration": 30.0
+    },
+    {
+      "task": 43,
+      "start": 23101.307971014492,
+      "duration": 30.0
+    },
+    {
+      "task": 13,
+      "start": 23255.0,
+      "duration": 30.0
+    },
+    {
+      "task": 8,
+      "start": 23293.0,
+      "duration": 30.0
+    },
+    {
+      "task": 69,
+      "start": 23532.0,
+      "duration": 30.0
+    },
+    {
+      "task": 62,
+      "start": 23575.0,
+      "duration": 30.0
+    },
+    {
+      "task": 72,
+      "start": 47500.0,
+      "duration": 365.0
+    },
+    {
+      "task": 47,
+      "start": 50831.0,
+      "duration": 30.0
+    },
+    {
+      "task": 39,
+      "start": 51041.0,
+      "duration": 30.0
+    },
+    {
+      "task": 73,
+      "start": 53037.0,
+      "duration": 175.0
+    },
+    {
+      "task": 3,
+      "start": 56309.0,
+      "duration": 30.0
+    },
+    {
+      "task": 33,
+      "start": 57035.0,
+      "duration": 30.0
+    },
+    {
+      "task": 44,
+      "start": 57317.0,
+      "duration": 30.0
+    },
+    {
+      "task": 2,
+      "start": 57353.608695652176,
+      "duration": 30.0
+    },
+    {
+      "task": 1,
+      "start": 57428.0,
+      "duration": 30.0
+    },
+    {
+      "task": 15,
+      "start": 68617.0,
+      "duration": 30.0
+    },
+    {
+      "task": 48,
+      "start": 68676.0,
+      "duration": 30.0
+    },
+    {
+      "task": 67,
+      "start": 68856.0,
+      "duration": 30.0
+    }
+  ],
+  "graph_path": null,
+  "mbh": [],
+  "candidate_stage_objective_seconds": 1663.0,
+  "candidate_stage_upper_bound_seconds": 1663.0,
+  "candidate_stage_gap": 0.0
+}

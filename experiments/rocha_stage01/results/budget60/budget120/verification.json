@@ -1,0 +1,10 @@
+{
+  "instance": "T400_S1_G2_H2",
+  "objective": 4329.999999999999,
+  "checks": {
+    "original": [],
+    "improved": [],
+    "full_graph": [],
+    "reduced_graph": []
+  }
+}

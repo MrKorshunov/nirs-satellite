@@ -1,0 +1,79 @@
+{
+  "benchmark_blobs_verified": true,
+  "records": 72,
+  "candidate_schedules_replayed": 64,
+  "accepted_schedule_paths_full_graph": [
+    {
+      "scenario": "T200_S1_G1_H1",
+      "objective": 1460.0,
+      "graph": "full",
+      "valid_formulations": [
+        "original",
+        "improved"
+      ]
+    },
+    {
+      "scenario": "T200_S1_G2_H1",
+      "objective": 1920.0000000000002,
+      "graph": "full",
+      "valid_formulations": [
+        "original",
+        "improved"
+      ]
+    },
+    {
+      "scenario": "T200_S1_G1_H2",
+      "objective": 3120.0,
+      "graph": "full",
+      "valid_formulations": [
+        "original",
+        "improved"
+      ]
+    },
+    {
+      "scenario": "T200_S1_G2_H2",
+      "objective": 3550.0000000000086,
+      "graph": "full",
+      "valid_formulations": [
+        "original",
+        "improved"
+      ]
+    },
+    {
+      "scenario": "T400_S1_G1_H1",
+      "objective": 1670.0,
+      "graph": "full",
+      "valid_formulations": [
+        "original",
+        "improved"
+      ]
+    },
+    {
+      "scenario": "T400_S1_G2_H1",
+      "objective": 2060.0,
+      "graph": "full",
+      "valid_formulations": [
+        "original",
+        "improved"
+      ]
+    },
+    {
+      "scenario": "T400_S1_G1_H2",
+      "objective": 2969.9999999999973,
+      "graph": "full",
+      "valid_formulations": [
+        "original",
+        "improved"
+      ]
+    },
+    {
+      "scenario": "T400_S1_G2_H2",
+      "objective": 4120.0,
+      "graph": "full",
+      "valid_formulations": [
+        "original",
+        "improved"
+      ]
+    }
+  ]
+}

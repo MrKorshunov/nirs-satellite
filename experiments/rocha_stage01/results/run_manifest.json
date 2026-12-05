@@ -1,0 +1,58 @@
+{
+  "benchmark": "https://github.com/yurerocha/IAEOSSP",
+  "benchmark_commit": "4eff110d5d6a151f4a591f9b0e3ddf07f0d216ad",
+  "setup_profile": {
+    "name": "unverified-maneuver-coefficients",
+    "provenance": "Explicit diagnostic assumptions. The public benchmark supplies roll limits, but does not identify pitch limits, slew coefficients or fixed setup offsets for the published runs.",
+    "setup": {
+      "observation_pitch": 30,
+      "download_pitch": 70,
+      "observation_roll_seconds_per_degree": 1,
+      "observation_pitch_seconds_per_degree": 1,
+      "download_roll_seconds_per_degree": 1,
+      "download_pitch_seconds_per_degree": 1,
+      "observation_offset": 0,
+      "download_offset": 0
+    }
+  },
+  "article_doi": "10.1016/j.cor.2025.107212",
+  "status": "diagnostic unless the setup profile is independently verified against author inputs",
+  "python": "3.13.17 (tags/v3.13.17:64e080d, Oct 21 2026, 14:08:53) [MSC v.1944 64 bit (AMD64)]",
+  "scipy": "1.17.1",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "highs": "1.12.0",
+  "milp_seconds": 10.0,
+  "mbh_seconds": 18.0,
+  "fifo_candidate_seconds": 10,
+  "relative_solver_gap": 0.0,
+  "methods": [
+    "fifo",
+    "fifo_star",
+    "original_full",
+    "improved_full",
+    "improved_reduced",
+    "improved_singleton",
+    "mbh_reduced",
+    "mbh_singleton",
+    "cms_mip_reduced"
+  ],
+  "instances": [
+    "T200_S1_G1_H1",
+    "T200_S1_G1_H2",
+    "T200_S1_G2_H1",
+    "T200_S1_G2_H2",
+    "T400_S1_G1_H1",
+    "T400_S1_G1_H2",
+    "T400_S1_G2_H1",
+    "T400_S1_G2_H2"
+  ],
+  "computing_host": {
+    "architecture": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+    "logical_processors": "8"
+  },
+  "selection_of_runs": {
+    "unchanged_methods": "Main run with the specified budgets on all eight instances.",
+    "improved_singleton_and_mbh_singleton": "Re-run sequentially with the same budgets after correcting the dummy time domain for overlapping windows.",
+    "final_replay": "Every available schedule and every available graph path independently rechecked using the final implementation."
+  }
+}
