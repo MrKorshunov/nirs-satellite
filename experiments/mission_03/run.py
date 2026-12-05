@@ -326,9 +326,11 @@ def main():
                         help="External ordered task program JSON. No optimization inside executor.")
     parser.add_argument("--require-all-complete",action="store_true",
                         help="Fail when a physical point/strip task did not complete")
-    parser.add_argument("--duration-hours",type=float)
-    parser.add_argument("--orbits",type=float,
-                        help="Run this many orbital periods, rounded up to a whole physical step")
+    duration = parser.add_mutually_exclusive_group()
+    duration.add_argument("--duration-hours",type=float)
+    duration.add_argument("--duration-seconds",type=float)
+    duration.add_argument("--orbits",type=float,
+                          help="Run this many orbital periods, rounded up to a whole physical step")
     parser.add_argument("--force-model",choices=sorted(BALLISTIC_PROFILES),
                         help="Translational force profile; defaults to orbit.json")
     parser.add_argument("--epoch-utc",
@@ -336,6 +338,12 @@ def main():
     parser.add_argument("--space-weather-mode",choices=("constant","nasa_omni_history"),
                         help="Override the research profile's explicit MSIS input source")
     parser.add_argument("--output-name",default="mission03_two_targets")
+    parser.add_argument("--output-directory", type=Path,
+                        help="Fresh output directory for an automated run")
+    parser.add_argument("--opportunity-sites", type=Path,
+                        help="Record independent GroundLocation access for a supplied point catalog")
+    parser.add_argument("--adcs-trace", action="store_true",
+                        help="Export spacecraft state and reaction-wheel torque telemetry")
     parser.add_argument("--viz-mode",choices=("file","off"),default="file")
     parser.add_argument("--viz-step-s",type=float,default=10)
     parser.add_argument("--require-two-captures",action="store_true",
@@ -361,6 +369,10 @@ def main():
              "provenance":supplied["provenance"]}
         if "downlink_windows" in supplied:
             cfg["downlink_windows"]=supplied["downlink_windows"]
+        if supplied.get("interval_contract") not in (None, "right_edge"):
+            parser.error("Unknown program interval contract")
+        if supplied.get("interval_contract") == "right_edge":
+            cfg["interval_contract"] = "right_edge"
     region_cfg,region_sha=_read(args.regions)
     universal=(args.program is not None or cfg.get("execution_policy")=="provided_order_only"
                or len(cfg["tasks"])!=2 or any(
@@ -391,8 +403,6 @@ def main():
                  storage_bytes=int(mission_cfg["storage"]["capacity_bytes"]),
                  initial_energy_wh=float(power_cfg["battery_initial_wh"]))
         region_index={}
-    if args.orbits is not None and args.duration_hours is not None:
-        parser.error("Choose either --orbits or --duration-hours")
     if args.orbits is not None:
         if not math.isfinite(args.orbits) or args.orbits <= 0:
             parser.error("--orbits must be finite and positive")
@@ -400,19 +410,31 @@ def main():
         period_s=2.0*math.pi*math.sqrt(semi_major_axis**3/3.986004415e14)
         horizon_s=math.ceil(period_s*args.orbits/step)*step
         hours=horizon_s/3600.0
+    elif args.duration_seconds is not None:
+        horizon_s = args.duration_seconds
+        hours = horizon_s / 3600.
     else:
         hours=cfg["default_duration_hours"] if args.duration_hours is None else args.duration_hours
         horizon_s=hours*3600.0
-    if not math.isfinite(hours) or not (0.2<=hours<=24):
-        parser.error("Mission05 supports 0.2–24 simulation hours")
-    if not math.isclose(horizon_s/step,round(horizon_s/step),abs_tol=1e-8):
+    if not math.isfinite(hours) or not (2 * step <= horizon_s <= 86400):
+        parser.error("Mission05 supports two physical steps through 24 simulation hours")
+    if args.duration_seconds is None and hours < .2:
+        parser.error("Legacy duration options support 0.2–24 simulation hours")
+    if not math.isclose(horizon_s/step,round(horizon_s/step),abs_tol=1e-8,rel_tol=0):
         parser.error("Horizon must be a multiple of physical step")
+    if cfg.get("interval_contract") == "right_edge":
+        if any(job["deadline_s"] > horizon_s for job in cfg["tasks"]) or any(
+                win["end_s"] > horizon_s for win in cfg.get("downlink_windows", [])):
+            parser.error("Strict program exceeds the physical horizon")
+        if any(win.get("station_id") != mission_cfg["downlink"]["ground_station"]["name"]
+               for win in cfg.get("downlink_windows", [])):
+            parser.error("Strict program uses a ground station outside the configured data chain")
     control_step=float(cfg["control_step_s"])
     if args.viz_mode=="file" and (
             args.viz_step_s<step or
             not math.isclose(args.viz_step_s/step,round(args.viz_step_s/step),abs_tol=1e-8)):
         parser.error("Vizard step must be a whole multiple of physical step")
-    out=ROOT/"results"/args.output_name
+    out=args.output_directory or ROOT/"results"/args.output_name
     if out.exists():
         parser.error("Existing result directory: choose a new --output-name")
     out.mkdir(parents=True)
@@ -509,6 +531,10 @@ def main():
             0 if any(j["id"]==first_partition for j in cfg["tasks"]) else 1)
         if cfg["tasks"]:
             data.instrument_model.nodeDataName=cfg["tasks"][0]["id"]
+        if cfg.get("interval_contract") == "right_edge":
+            data.controller_model.attErrTolerance = -1.
+            data.controller_model.rateErrTolerance = -1.
+            data.transmitter_model.nodeBaudRate = 0.
     else:
         data.storage_model.addPartition(cfg["tasks"][1]["id"])
         data.transmitter_model.numBuffers=2
@@ -523,6 +549,15 @@ def main():
     access_rec=target.accessOutMsgs[0].recorder()
     for rec in (sc_rec,ground_rec,access_rec):
         sim.AddModelToTask(task,rec,ModelPriority=0)
+    probes = None
+    if args.opportunity_sites is not None:
+        from experiments.mission_03.geometry_probe import attach_probes
+        sites, _ = _read(args.opportunity_sites)
+        probes = attach_probes(sim, task, sc, earth_message, orbit["reference_radius_m"], sites)
+    trace = None
+    if args.adcs_trace:
+        from experiments.adcs_02.integration import attach_trace
+        trace = attach_trace(sim, task, adcs)
 
     bin_path=None
     viz=None
@@ -575,6 +610,12 @@ def main():
     sim.ConfigureStopTime(macros.sec2nano(horizon_s))
     sim.ExecuteSimulation()
     print("MISSION03: physical propagation finished; checking evidence",flush=True)
+    if probes is not None:
+        from experiments.mission_03.geometry_probe import write_probes
+        write_probes(out, probes, data.station_access_rec, power.eclipse_rec)
+    if trace is not None:
+        from experiments.adcs_02.integration import write_trace
+        write_trace(out, sc_rec, adcs, trace)
     if universal:
         director.finalize(horizon_s)
     events=director.events

@@ -33,6 +33,8 @@ class ADCSComponents:
     nav_recorder: object
     guidance_msg: object
     rw_recorder: object
+    mixer: object
+    wheels: object
 
 
 def _triplet(name: str, value: object) -> list[float]:
@@ -42,6 +44,38 @@ def _triplet(name: str, value: object) -> list[float]:
     if any(not math.isfinite(x) for x in v):
         raise ValueError(f"Non-finite {name}")
     return v
+
+
+def attach_trace(sim, task, adcs):
+    command = adcs.mixer.rwMotorTorqueOutMsg.recorder()
+    wheels = tuple(msg.recorder() for msg in adcs.wheels.rwOutMsgs)
+    for recorder in (command, *wheels):
+        sim.AddModelToTask(task, recorder, ModelPriority=0)
+    return command, wheels
+
+
+def write_trace(output, state, adcs, trace):
+    import csv
+    import numpy as np
+
+    command, wheels = trace
+    time_ns = state.times()
+    for recorder in (command, adcs.rw_recorder, adcs.torque_recorder, *wheels):
+        if not np.array_equal(time_ns, recorder.times()):
+            raise AssertionError("ADCS trace clock differs from spacecraft clock")
+    vectors = [
+        ("sigma_BN", state.sigma_BN),
+        ("omega_BN_B_rad_s", state.omega_BN_B),
+        ("body_torque_cmd_Nm", adcs.torque_recorder.torqueRequestBody),
+        ("wheel_speed_rad_s", adcs.rw_recorder.wheelSpeeds[:, :len(wheels)]),
+        ("wheel_torque_cmd_Nm", command.motorTorque[:, :len(wheels)]),
+        ("wheel_torque_applied_Nm", np.column_stack([wheel.u_current for wheel in wheels])),
+    ]
+    with (output / "adcs_trace.csv").open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.writer(stream)
+        writer.writerow(["time_s", *(f"{name}_{i+1}" for name, array in vectors
+                                     for i in range(array.shape[1]))])
+        writer.writerows(np.column_stack([time_ns / 1e9, *(array for _, array in vectors)]))
 
 
 def validate_adcs_config(config: dict, step_s: float) -> None:
@@ -184,4 +218,6 @@ def attach(
         nav_recorder=nav_rec,
         guidance_msg=guidance.attGuidOutMsg,
         rw_recorder=rw_rec,
+        mixer=mixer,
+        wheels=wheels,
     )

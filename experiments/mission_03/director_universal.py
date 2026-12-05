@@ -17,6 +17,7 @@ from experiments.mission_03.swath_geometry import (
 )
 from experiments.mission_03.timeline import task_window, radio_window_open, within_task_window
 from experiments.mission_03.coverage import LiveStripGeometry
+from experiments.mission_03.data_balance import partition_step
 
 class UniversalMissionDirector(sysModel.SysModel):
     def __init__(self, *, cfg, regions, data, target, power, spacecraft,
@@ -63,6 +64,8 @@ class UniversalMissionDirector(sysModel.SysModel):
         self._last_radio=None
         self._strip_eligible=False
         self._last_subpoint=None
+        self.data_ledger = []
+        self._previous_partitions = {}
 
     def Reset(self,CurrentSimNanos):
         self._next_control_ns=0
@@ -157,6 +160,19 @@ class UniversalMissionDirector(sysModel.SysModel):
         self.ground_track.append({"t_s":t,"lat_deg":lat_trace,"lon_deg":lon_trace,
                                   "altitude_m":h_trace,"task":job["id"] if job else None})
         baud=float(self.data.instrument_model.nodeDataOutMsg.read().baudRate)
+        camera = self.data.instrument_model.nodeDataOutMsg.read()
+        radio = self.data.transmitter_model.nodeDataOutMsg.read()
+        memory = self.data.storage_model.storageUnitDataOutMsg.read()
+        partitions = dict(zip(memory.storedDataName, memory.storedData, strict=True))
+        if CurrentSimNanos:
+            generated = max(0., baud * self.step)
+            requested = max(0., -radio.baudRate * self.step)
+            delivered, error = partition_step(
+                self._previous_partitions, partitions,
+                camera.dataName, generated, radio.dataName, requested)
+            self.data_ledger.append((t, camera.dataName, generated, radio.dataName,
+                                     requested, delivered, memory.storageLevel, error))
+        self._previous_partitions = partitions
 
         # Only a REAL Basilisk DataNodeUsage positive data impulse qualifies as
         # an image line. The director never fabricates successful captures.
@@ -220,7 +236,10 @@ class UniversalMissionDirector(sysModel.SysModel):
         while self._task() is not None:
             current=self._task()
             _,planned_end=task_window(current)
-            if t<=min(planned_end,float(current["deadline_s"]))+1e-8:
+            end = min(planned_end, float(current["deadline_s"]))
+            strict = self.cfg.get("interval_contract") == "right_edge"
+            expired = t >= end - 1e-8 if strict else t > end + 1e-8
+            if not expired:
                 break
             samples=self.capture_count[current["id"]]
             minimum=int(current.get("min_samples",1))
@@ -288,6 +307,8 @@ class UniversalMissionDirector(sysModel.SysModel):
         # physical sample. Test that next sample, not the old state timestamp.
         next_camera_time=t+self.step
         camera_window=job is not None and within_task_window(job,next_camera_time)
+        if camera_window and self.cfg.get("interval_contract") == "right_edge":
+            camera_window = next_camera_time > task_window(job)[0] + 1e-8
         memory_ok=storage_bits+8*product_bytes<=cap_bits+1
         geometry_ok=kind!="strip" or self._strip_eligible
         imaging_allowed=(job is not None and self.allowed and camera_window
@@ -301,6 +322,8 @@ class UniversalMissionDirector(sysModel.SysModel):
             if imaging_allowed and not bool(self.target.accessOutMsgs[0].read().hasAccess):
                 reasons.append("no_ground_target_access")
             for reason in reasons:
+                if self.cfg.get("interval_contract") == "right_edge" and not camera_window:
+                    continue
                 counts=self.blocked[job["id"]]
                 counts[reason]=counts.get(reason,0)+1
         self.data.controller_model.attErrTolerance=(
