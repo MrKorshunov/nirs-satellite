@@ -1,0 +1,515 @@
+{
+  "status": "screening_not_met",
+  "criteria": [
+    {
+      "model": "point_mass",
+      "criterion": "p95_position_600s",
+      "measured": 4056.9630028111774,
+      "limit": 10.0,
+      "passed": false,
+      "sample_count": 9
+    },
+    {
+      "model": "point_mass",
+      "criterion": "p95_position_1800s",
+      "measured": 31692.26538518233,
+      "limit": 30.0,
+      "passed": false,
+      "sample_count": 9
+    },
+    {
+      "model": "point_mass",
+      "criterion": "p95_position_one_orbit",
+      "measured": 148235.85941461733,
+      "limit": 100.0,
+      "passed": false,
+      "sample_count": 9
+    },
+    {
+      "model": "point_mass",
+      "criterion": "p95_position_21600s",
+      "measured": 592020.2385451618,
+      "limit": 250.0,
+      "passed": false,
+      "sample_count": 9
+    },
+    {
+      "model": "point_mass",
+      "criterion": "p95_position_43200s",
+      "measured": 1156354.5215801946,
+      "limit": 500.0,
+      "passed": false,
+      "sample_count": 9
+    },
+    {
+      "model": "point_mass",
+      "criterion": "p95_position_86400s",
+      "measured": 2239533.2241204367,
+      "limit": 500.0,
+      "passed": false,
+      "sample_count": 9
+    },
+    {
+      "model": "j2_only",
+      "criterion": "p95_position_600s",
+      "measured": 36.212563609867956,
+      "limit": 10.0,
+      "passed": false,
+      "sample_count": 9
+    },
+    {
+      "model": "j2_only",
+      "criterion": "p95_position_1800s",
+      "measured": 205.05206612261986,
+      "limit": 30.0,
+      "passed": false,
+      "sample_count": 9
+    },
+    {
+      "model": "j2_only",
+      "criterion": "p95_position_one_orbit",
+      "measured": 1104.1142007322221,
+      "limit": 100.0,
+      "passed": false,
+      "sample_count": 9
+    },
+    {
+      "model": "j2_only",
+      "criterion": "p95_position_21600s",
+      "measured": 2787.5195964572968,
+      "limit": 250.0,
+      "passed": false,
+      "sample_count": 9
+    },
+    {
+      "model": "j2_only",
+      "criterion": "p95_position_43200s",
+      "measured": 3865.596458315571,
+      "limit": 500.0,
+      "passed": false,
+      "sample_count": 9
+    },
+    {
+      "model": "j2_only",
+      "criterion": "p95_position_86400s",
+      "measured": 8153.2848403525,
+      "limit": 500.0,
+      "passed": false,
+      "sample_count": 9
+    },
+    {
+      "model": "ggm05g_10",
+      "criterion": "p95_position_600s",
+      "measured": 5.37928071181781,
+      "limit": 10.0,
+      "passed": true,
+      "sample_count": 9
+    },
+    {
+      "model": "ggm05g_10",
+      "criterion": "p95_position_1800s",
+      "measured": 42.55929189679251,
+      "limit": 30.0,
+      "passed": false,
+      "sample_count": 9
+    },
+    {
+      "model": "ggm05g_10",
+      "criterion": "p95_position_one_orbit",
+      "measured": 68.5660543083206,
+      "limit": 100.0,
+      "passed": true,
+      "sample_count": 9
+    },
+    {
+      "model": "ggm05g_10",
+      "criterion": "p95_position_21600s",
+      "measured": 195.1398892585236,
+      "limit": 250.0,
+      "passed": true,
+      "sample_count": 9
+    },
+    {
+      "model": "ggm05g_10",
+      "criterion": "p95_position_43200s",
+      "measured": 507.8214337995611,
+      "limit": 500.0,
+      "passed": false,
+      "sample_count": 9
+    },
+    {
+      "model": "ggm05g_10",
+      "criterion": "p95_position_86400s",
+      "measured": 1308.250853968028,
+      "limit": 500.0,
+      "passed": false,
+      "sample_count": 9
+    },
+    {
+      "model": "ggm05g_20",
+      "criterion": "p95_position_600s",
+      "measured": 1.437895540068601,
+      "limit": 10.0,
+      "passed": true,
+      "sample_count": 9
+    },
+    {
+      "model": "ggm05g_20",
+      "criterion": "p95_position_1800s",
+      "measured": 12.74825651298571,
+      "limit": 30.0,
+      "passed": true,
+      "sample_count": 9
+    },
+    {
+      "model": "ggm05g_20",
+      "criterion": "p95_position_one_orbit",
+      "measured": 33.67873242678511,
+      "limit": 100.0,
+      "passed": true,
+      "sample_count": 9
+    },
+    {
+      "model": "ggm05g_20",
+      "criterion": "p95_position_21600s",
+      "measured": 153.15293944860036,
+      "limit": 250.0,
+      "passed": true,
+      "sample_count": 9
+    },
+    {
+      "model": "ggm05g_20",
+      "criterion": "p95_position_43200s",
+      "measured": 512.6192506336585,
+      "limit": 500.0,
+      "passed": false,
+      "sample_count": 9
+    },
+    {
+      "model": "ggm05g_20",
+      "criterion": "p95_position_86400s",
+      "measured": 1841.2732649965646,
+      "limit": 500.0,
+      "passed": false,
+      "sample_count": 9
+    },
+    {
+      "model": "ggm05g_50",
+      "criterion": "p95_position_600s",
+      "measured": 0.2789478403770471,
+      "limit": 10.0,
+      "passed": true,
+      "sample_count": 9
+    },
+    {
+      "model": "ggm05g_50",
+      "criterion": "p95_position_1800s",
+      "measured": 2.875038436439732,
+      "limit": 30.0,
+      "passed": true,
+      "sample_count": 9
+    },
+    {
+      "model": "ggm05g_50",
+      "criterion": "p95_position_one_orbit",
+      "measured": 16.409688222193765,
+      "limit": 100.0,
+      "passed": true,
+      "sample_count": 9
+    },
+    {
+      "model": "ggm05g_50",
+      "criterion": "p95_position_21600s",
+      "measured": 129.74488614871396,
+      "limit": 250.0,
+      "passed": true,
+      "sample_count": 9
+    },
+    {
+      "model": "ggm05g_50",
+      "criterion": "p95_position_43200s",
+      "measured": 462.58103866524823,
+      "limit": 500.0,
+      "passed": true,
+      "sample_count": 9
+    },
+    {
+      "model": "ggm05g_50",
+      "criterion": "p95_position_86400s",
+      "measured": 1778.5120145132448,
+      "limit": 500.0,
+      "passed": false,
+      "sample_count": 9
+    },
+    {
+      "model": "ggm05g_100",
+      "criterion": "p95_position_600s",
+      "measured": 0.2683071887866954,
+      "limit": 10.0,
+      "passed": true,
+      "sample_count": 9
+    },
+    {
+      "model": "ggm05g_100",
+      "criterion": "p95_position_1800s",
+      "measured": 2.956062938418484,
+      "limit": 30.0,
+      "passed": true,
+      "sample_count": 9
+    },
+    {
+      "model": "ggm05g_100",
+      "criterion": "p95_position_one_orbit",
+      "measured": 16.431077423945425,
+      "limit": 100.0,
+      "passed": true,
+      "sample_count": 9
+    },
+    {
+      "model": "ggm05g_100",
+      "criterion": "p95_position_21600s",
+      "measured": 131.1585669977995,
+      "limit": 250.0,
+      "passed": true,
+      "sample_count": 9
+    },
+    {
+      "model": "ggm05g_100",
+      "criterion": "p95_position_43200s",
+      "measured": 458.37685556817326,
+      "limit": 500.0,
+      "passed": true,
+      "sample_count": 9
+    },
+    {
+      "model": "ggm05g_100",
+      "criterion": "p95_position_86400s",
+      "measured": 1769.246913924677,
+      "limit": 500.0,
+      "passed": false,
+      "sample_count": 9
+    },
+    {
+      "model": "ggm05g_50_drag",
+      "criterion": "p95_position_600s",
+      "measured": 0.2792302232068397,
+      "limit": 10.0,
+      "passed": true,
+      "sample_count": 9
+    },
+    {
+      "model": "ggm05g_50_drag",
+      "criterion": "p95_position_1800s",
+      "measured": 2.8437246350784284,
+      "limit": 30.0,
+      "passed": true,
+      "sample_count": 9
+    },
+    {
+      "model": "ggm05g_50_drag",
+      "criterion": "p95_position_one_orbit",
+      "measured": 14.546348962855681,
+      "limit": 100.0,
+      "passed": true,
+      "sample_count": 9
+    },
+    {
+      "model": "ggm05g_50_drag",
+      "criterion": "p95_position_21600s",
+      "measured": 104.88705009860614,
+      "limit": 250.0,
+      "passed": true,
+      "sample_count": 9
+    },
+    {
+      "model": "ggm05g_50_drag",
+      "criterion": "p95_position_43200s",
+      "measured": 364.93678337699225,
+      "limit": 500.0,
+      "passed": true,
+      "sample_count": 9
+    },
+    {
+      "model": "ggm05g_50_drag",
+      "criterion": "p95_position_86400s",
+      "measured": 1386.9171673110595,
+      "limit": 500.0,
+      "passed": false,
+      "sample_count": 9
+    },
+    {
+      "model": "ggm05g_50_drag_3body",
+      "criterion": "p95_position_600s",
+      "measured": 0.23795924030436605,
+      "limit": 10.0,
+      "passed": true,
+      "sample_count": 9
+    },
+    {
+      "model": "ggm05g_50_drag_3body",
+      "criterion": "p95_position_1800s",
+      "measured": 1.9769409069078143,
+      "limit": 30.0,
+      "passed": true,
+      "sample_count": 9
+    },
+    {
+      "model": "ggm05g_50_drag_3body",
+      "criterion": "p95_position_one_orbit",
+      "measured": 11.319665799701482,
+      "limit": 100.0,
+      "passed": true,
+      "sample_count": 9
+    },
+    {
+      "model": "ggm05g_50_drag_3body",
+      "criterion": "p95_position_21600s",
+      "measured": 93.93246412520026,
+      "limit": 250.0,
+      "passed": true,
+      "sample_count": 9
+    },
+    {
+      "model": "ggm05g_50_drag_3body",
+      "criterion": "p95_position_43200s",
+      "measured": 344.5858313497754,
+      "limit": 500.0,
+      "passed": true,
+      "sample_count": 9
+    },
+    {
+      "model": "ggm05g_50_drag_3body",
+      "criterion": "p95_position_86400s",
+      "measured": 1358.5280845698237,
+      "limit": 500.0,
+      "passed": false,
+      "sample_count": 9
+    },
+    {
+      "model": "ggm05g_50_drag_3body_srp",
+      "criterion": "p95_position_600s",
+      "measured": 0.23657429864519652,
+      "limit": 10.0,
+      "passed": true,
+      "sample_count": 9
+    },
+    {
+      "model": "ggm05g_50_drag_3body_srp",
+      "criterion": "p95_position_1800s",
+      "measured": 1.9592229733191444,
+      "limit": 30.0,
+      "passed": true,
+      "sample_count": 9
+    },
+    {
+      "model": "ggm05g_50_drag_3body_srp",
+      "criterion": "p95_position_one_orbit",
+      "measured": 11.27901161981072,
+      "limit": 100.0,
+      "passed": true,
+      "sample_count": 9
+    },
+    {
+      "model": "ggm05g_50_drag_3body_srp",
+      "criterion": "p95_position_21600s",
+      "measured": 93.6035028391192,
+      "limit": 250.0,
+      "passed": true,
+      "sample_count": 9
+    },
+    {
+      "model": "ggm05g_50_drag_3body_srp",
+      "criterion": "p95_position_43200s",
+      "measured": 343.9476726752694,
+      "limit": 500.0,
+      "passed": true,
+      "sample_count": 9
+    },
+    {
+      "model": "ggm05g_50_drag_3body_srp",
+      "criterion": "p95_position_86400s",
+      "measured": 1358.7207237044238,
+      "limit": 500.0,
+      "passed": false,
+      "sample_count": 9
+    }
+  ],
+  "step_sensitivity_passed": false,
+  "criteria_pass_by_model": {
+    "point_mass": false,
+    "j2_only": false,
+    "ggm05g_10": false,
+    "ggm05g_20": false,
+    "ggm05g_50": false,
+    "ggm05g_100": false,
+    "ggm05g_50_drag": false,
+    "ggm05g_50_drag_3body": false,
+    "ggm05g_50_drag_3body_srp": false
+  },
+  "sensitivity_pass_by_model": {
+    "point_mass": true,
+    "j2_only": false,
+    "ggm05g_10": false,
+    "ggm05g_20": false,
+    "ggm05g_50": false,
+    "ggm05g_100": false,
+    "ggm05g_50_drag": false,
+    "ggm05g_50_drag_3body": false,
+    "ggm05g_50_drag_3body_srp": false
+  },
+  "models_meeting_both_screen_and_sensitivity": [],
+  "selected_model": null,
+  "step_sensitivity_max_position_change_m": 106.54743984783359,
+  "model_comparison_hypothesis": {
+    "improved_intervals": 9,
+    "required_intervals": 6,
+    "total_intervals": 9,
+    "supported": true
+  },
+  "limitations": "Three date clusters and A/C correlation prevent a claim of nine statistically independent realizations. For the force sequence only the 10 s step was run; these models do not have step-sensitivity approval. No independent GMAT/Orekit propagation or 72 h validation was run.",
+  "step_refinement_2p5s_vs_1p25s": {
+    "status": "completed",
+    "model": "ggm05g_50",
+    "interval_count": 9,
+    "comparisons": 45,
+    "passed": 45,
+    "all_passed": true,
+    "max_position_change_m": 6.690329491988473,
+    "rows_by_horizon": {
+      "one_orbit": {
+        "count": 9,
+        "passed": 9,
+        "max_position_change_m": 0.4379356295247093,
+        "limit_m": 5.0
+      },
+      "10800s": {
+        "count": 9,
+        "passed": 9,
+        "max_position_change_m": 0.8767978875318971,
+        "limit_m": 10.0
+      },
+      "21600s": {
+        "count": 9,
+        "passed": 9,
+        "max_position_change_m": 1.7532637971063094,
+        "limit_m": 10.0
+      },
+      "43200s": {
+        "count": 9,
+        "passed": 9,
+        "max_position_change_m": 3.4760185642880104,
+        "limit_m": 10.0
+      },
+      "86400s": {
+        "count": 9,
+        "passed": 9,
+        "max_position_change_m": 6.690329491988473,
+        "limit_m": 25.0
+      }
+    },
+    "selection_sha256": "85b94e8069081432000f0533978ad2d076aae111df157f43b16059d424736024",
+    "eop_sha256": "341b52348ea8ce02ca137744a7072c60504fc27d69a2a57b02d891daaa8ccfe4",
+    "addendum_sha256": "aba3b1fad9f70d9d17f312d09193720881c4bab19be05dc392b5546d8d2a8d5a",
+    "results_sha256": "c1176627fbf53ba5b024de0959fe2f7fdde9a25c1f6a887cd5d460fb9dbb770b"
+  }
+}

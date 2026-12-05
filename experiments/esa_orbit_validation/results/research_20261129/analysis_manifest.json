@@ -1,0 +1,35 @@
+{
+  "analysis": "endpoint and continuous-trajectory statistics; diagnostic set, no independent holdout",
+  "selection_sha256": "85B94E8069081432000F0533978AD2D076AAE111DF157F43B16059D424736024",
+  "eop_sha256": "341B52348EA8CE02CA137744A7072C60504FC27D69A2A57B02D891DAAA8CCFE4",
+  "metrics_sha256": "C08E989B6ACE3A166234ADB77A92ABE681AF4E3E422432EB055809D8897061C0",
+  "trajectory_sha256": "957ECDBE494E35A3EDA3642DC493741A02FD18B37EFE9C6D14D76F8BBF0D850B",
+  "endpoint_summary_sha256": "62E188D2001E74FD63BDD66EE069A0E5DE263ECFFB97446280F5CAAC6D5F0D70",
+  "trajectory_metrics_sha256": "7151677ED78452ED24F66649BB07314BBA2C87446443C532D92F58994600D508",
+  "orbital_element_endpoints_sha256": "30E258EB6231BFB167894F3A418287CC45D470E29CD53E730B5E65A274455F0B",
+  "independent_two_body_verification_sha256": "68047E09B5B9BFC5A4737E38F588BC35FD51E6EDC692601C0F48C9DE6CADC181",
+  "independent_two_body_csv_sha256": "65955FCC1411483B5F13731BE452C78F6BF31FF02811401AF7EFD1A56C7D26B8",
+  "software": {
+    "python": "3.13.17",
+    "basilisk": "2.12.2",
+    "astropy": "8.0.3",
+    "numpy": "2.4.6",
+    "pyproj": "3.7.2",
+    "matplotlib": "3.10.9"
+  },
+  "distinct_date_clusters": 3,
+  "interval_count": 9,
+  "iid_claim": false,
+  "limitations": [
+    "Three GPST date clusters; A/C are correlated; no independent final holdout.",
+    "Trajectory statistics summarize 10 s samples from one forecast and are temporally correlated.",
+    "Endpoint confidence intervals are not estimated from only three dates."
+  ],
+  "step_refinement_2p5s_vs_1p25s_sha256": "c1176627fbf53ba5b024de0959fe2f7fdde9a25c1f6a887cd5d460fb9dbb770b",
+  "step_refinement_2p5s_vs_1p25s_summary_sha256": "6f79c044f8bcbe8f54742343dd084e28af587d90b3c418d79bffe10266a249a9",
+  "refinement_addendum_sha256": "aba3b1fad9f70d9d17f312d09193720881c4bab19be05dc392b5546d8d2a8d5a",
+  "validation_summary_sha256": "06daa0f5dd98463c89ad03e59aa56d905c7d36223983ea04965a683e0f011eec",
+  "model_horizon_summary_sha256": "df874e755babca63b20412d11b199a7ef97ea6330499251ffdccd4cf550f9e7f",
+  "results_report_sha256": "cf21233592ed0a33523b755caeca9cb0ca22c09420712e63d3504edefafb5d1b",
+  "run_manifest_sha256_after_report": "f9924f02d2b97af92f4ff433703b2d37d02fc46bf429d23d9b4f6ee1a51cf031"
+}

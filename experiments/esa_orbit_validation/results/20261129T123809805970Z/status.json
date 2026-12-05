@@ -1,0 +1,9 @@
+{
+  "status": "results_generated",
+  "run_manifest": "run_manifest.json",
+  "interval_count": 9,
+  "metrics_rows": 180,
+  "aggregate_rows": 40,
+  "validation_status": "passed_screening",
+  "output_directory": "C:\\Users\\user\\Documents\\ChatGPT\\НИРС 2\\nirs-satellite\\experiments\\esa_orbit_validation\\results\\20261129T123809805970Z"
+}

@@ -1,0 +1,37 @@
+{
+  "status": "completed",
+  "geometry": "WGS84 EPSG:4979/4978; geodetic local-up; min elevation copied from Mission 05 synthetic inputs",
+  "targets_and_station": [
+    {
+      "id": "TARGET_01_IMAGE",
+      "site_type": "observation",
+      "lat_deg": 14,
+      "lon_deg": 43,
+      "minimum_elevation_deg": 10
+    },
+    {
+      "id": "TARGET_02_IMAGE",
+      "site_type": "observation",
+      "lat_deg": 14.7,
+      "lon_deg": 43.35,
+      "minimum_elevation_deg": 10
+    },
+    {
+      "id": "SYNTHETIC_GS_01",
+      "site_type": "communications",
+      "lat_deg": 12,
+      "lon_deg": 45,
+      "minimum_elevation_deg": 10
+    }
+  ],
+  "interval_model_site_rows": 243,
+  "model_site_summary_rows": 27,
+  "boundary_crossing_method": "linear interpolation of signed elevation margin across 10 s samples; report 10 s source-grid spacing",
+  "access_window_files": [
+    "access_window_summary.csv",
+    "access_windows.csv",
+    "access_window_matches.csv",
+    "access_window_model_summary.csv"
+  ],
+  "interpretation": "Mission inputs are explicitly synthetic; this validates geometric sensitivity only, not a real camera, antenna, or hardware requirement."
+}

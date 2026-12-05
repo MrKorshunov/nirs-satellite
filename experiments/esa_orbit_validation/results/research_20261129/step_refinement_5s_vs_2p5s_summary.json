@@ -1,0 +1,22 @@
+{
+  "status": "completed",
+  "intervals": 9,
+  "models": {
+    "ggm05g_50": {
+      "comparisons": 81,
+      "passed": 75,
+      "max_position_change_m": 26.738907929161638,
+      "all_passed": false
+    },
+    "ggm05g_100": {
+      "comparisons": 81,
+      "passed": 75,
+      "max_position_change_m": 26.739040970902042,
+      "all_passed": false
+    }
+  },
+  "source_10s_vs_5s_sha256": "05d508e00754c9801e7f2bb269a6517bd7c187a9d4fe9ed9f24849ed446a4aae",
+  "source_metrics_sha256": "02f311f8ac86978224149fdf54e1936c2fc217e6cd2fc547aabb1c9ec4825ba5",
+  "fine_refinement_sha256": "b7b0d14c1117e51c69aed62f30f8281e9a96e411b33052ed8c871d52a5c52efa",
+  "eop_sha256": "341b52348ea8ce02ca137744a7072c60504fc27d69a2a57b02d891daaa8ccfe4"
+}

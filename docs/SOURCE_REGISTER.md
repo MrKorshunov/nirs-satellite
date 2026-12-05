@@ -35,6 +35,30 @@
 
 Начальный `scenarios/demo.json` полностью синтетический. Ни одно его значение не является валидацией реального КА.
 
+## Орбитальный скрининг по ESA Swarm (29.11.2026)
+
+| Тема | Первичный источник | Применение и ограничение |
+|---|---|---|
+| Swarm precise orbit COM/VAL | [ESA SP3xCOM_2_ catalogue and DOI 10.57780/esa-8579355](https://swarm-disc.github.io/product-catalogue-tools/SW_SP3xCOM_2_.html); [Swarm DISS](https://swarm-diss.eo.esa.int/#swarm/Level2daily/Latest_baselines/POD/RD) | Официальные ITRF/GPST COM эфемериды и VAL metadata; SP3 solution is a reference product, not truth. Raw archives are retained locally under the accepted access terms. |
+| Земная ориентация | [IERS finals2000A.all](https://datacenter.iers.org/products/eop/rapid/standard/) | UT1−UTC and pole motion used in the frame transformation. The exact local file hash is recorded per run. |
+| Поле тяжести | [CSR GGM05G ICGEM archive](https://download.csr.utexas.edu/pub/grace/GGM05/), [CSR notes](https://download.csr.utexas.edu/pub/grace/GGM05/GGM05_Notes.pdf) | Fully normalized zero-tide coefficients, degrees 10/20/50/100. CSR notes describe GGM05G as a GRACE/GOCE satellite combination and caution against truncation beyond about degree 210 without smoothing. |
+| Solar/geomagnetic activity for drag | [NASA OMNI data description](https://omniweb.gsfc.nasa.gov/omniweb/html/ow_data.html), [OMNI2 hourly archive](https://cdaweb.gsfc.nasa.gov/pub/data/omni/low_res_omni/extended/) | Historical 3-hour ap and F10.7 files downloaded locally; source/year hashes and derived 23-input MSIS records are in the run manifest. Swarm mass/area/Cd are proxy assumptions, not Mission 05 parameters. |
+| Sun/Moon ephemeris | [NAIF generic SPK kernels](https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/) | Local DE430, leap-second and planetary constants kernels. Basilisk SpiceInterface states were checked against direct CSPICE queries with the same kernels; this is interface consistency, not independent orbit validation. |
+| Drag and atmospheric scheduling | [Basilisk dragDynamicEffector documentation](https://avslab.github.io/basilisk/develop/Documentation/simulation/dynamics/dragEffector/dragDynamicEffector.html) | Atmosphere density, wind and dynamic-effector UpdateState are explicitly scheduled; force and density diagnostics verify nonzero loads. |
+
+### Planning horizon evidence
+
+The literature uses different horizons for different operations; it does not
+establish one universal 24-hour requirement. Wang et al. describe a typical
+one-day scheduling horizon in a particular constellation problem
+([paper](https://www.sciencedirect.com/science/article/pii/S0360835211000702)).
+Qiu et al. formulate dynamic Earth-observation planning with rolling horizons
+([DOI 10.1155/2013/304047](https://doi.org/10.1155/2013/304047)). The CP 2025
+agile scheduling paper describes a few-hour rolling horizon
+([paper](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.CP.2025.3)).
+Accordingly, this project tests 24 hours as a day-ahead planning case, while
+retaining shorter replanning intervals as a separate algorithmic decision.
+
 ## Отбор библиотек
 1. Подтвердить лицензию и совместимость окружения.
 2. Запустить официальный пример без изменения физической модели.

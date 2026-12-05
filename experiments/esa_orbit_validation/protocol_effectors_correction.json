@@ -1,0 +1,28 @@
+{
+  "id": "esa-force-effector-scheduling-correction-2026-11-29",
+  "registered_utc": "2026-11-29T17:24:59Z",
+  "reason": "Post-run inspection showed that Basilisk dynamic effectors were attached to the spacecraft but their UpdateState methods were not scheduled. The first A-F run therefore had zero applied drag and SRP state contributions and is retained only as a superseded diagnostic attempt.",
+  "correction": [
+    "Schedule DragDynamicEffector.UpdateState after the atmosphere and wind publishers and before spacecraft integration.",
+    "Schedule ExtForceTorque.UpdateState after the SRP force publisher and before spacecraft integration.",
+    "Record neutral density, atmosphere-relative speed, body-frame drag force, commanded SRP, and applied SRP force."
+  ],
+  "unchanged": [
+    "ESA selection and forecast start epochs",
+    "registered horizons, thresholds, metrics, and model sequence",
+    "force parameters and historical NASA OMNI input",
+    "no criteria or model parameter tuning after viewing the first result"
+  ],
+  "verification_before_full_rerun": {
+    "interval": "first registered Swarm-A interval",
+    "horizon_s": 600,
+    "step_s": 10,
+    "mean_neutral_density_kg_m3": 1.1544859052401111e-12,
+    "mean_atmosphere_relative_speed_m_s": 7585.251241842958,
+    "mean_drag_force_body_n": 2.3249877269932656e-5,
+    "max_position_change_vs_gravity_only_m": 0.008291412499212098,
+    "mean_srp_applied_force_n": 4.271840724419556e-6,
+    "max_position_change_when_adding_srp_over_600s_m": 0.001671439456484808
+  },
+  "action": "Rerun the complete registered 10-second A-F screening in a new result folder, then regenerate windows, independent two-body checks, summaries, and hashes. Reuse the already-completed gravity-only step-convergence outputs because this correction does not change the gravity propagator."
+}

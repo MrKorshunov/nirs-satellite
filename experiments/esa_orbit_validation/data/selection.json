@@ -1,0 +1,117 @@
+{
+  "status": "ready",
+  "protocol": "../protocol.json",
+  "selection_date": "2026-11-29",
+  "selection_method": "Three calendar days selected before evaluating Basilisk residuals; each of Swarm-A/B/C is represented on each day. A contiguous following-day SP3xCOM_2_ and matching SP3xVAL_2_ archive is staged for each selected interval to provide the exact t=24 h boundary state.",
+  "quality_review_scope": "All nine matching SP3xVAL_2_ reports were inspected. Each archive reports Product_Err=0 and Quality_Indicator=000. Pages 2 (post-fit residuals/empirical acceleration) and 6 (ephemeris comparison) show continuous plots without an obvious step or discontinuity. The report does not provide a definitive maneuver flag; this is documented report screening, not proof that no maneuver occurred. The nine following-day boundary reports were machine-screened from their ESA XML headers for Product_Err=0 and Quality_Indicator=000; their validation plots were not visually reviewed, and they do not establish maneuver absence.",
+  "intervals": [
+    {
+      "spacecraft": "A",
+      "sp3_file": "data/raw/SW_OPER_SP3ACOM_2__20140110T235944_20140111T235944_0201.ZIP",
+      "quality_file": "data/raw/SW_OPER_SP3AVAL_2__20140110T235944_20140111T235944_0201.ZIP",
+      "gps_epoch": "2014-01-11T00:00:00",
+      "quality_decision": "accepted",
+      "quality_notes": "Official matching SP3xVAL_2_ report: Product_Err=0, Quality_Indicator=000; pages 2 and 6 visually reviewed with no obvious discontinuity. The SP3xCOM_2_ member contains 8640 10-second epochs with no gaps or invalid states. Maneuver exclusion is limited to this report screening; no explicit maneuver flag is supplied.",
+      "boundary_sp3_file": "data/raw/SW_OPER_SP3ACOM_2__20140111T235944_20140112T235944_0201.ZIP",
+      "boundary_quality_file": "data/raw/SW_OPER_SP3AVAL_2__20140111T235944_20140112T235944_0201.ZIP",
+      "boundary_quality_decision": "accepted_header_screen",
+      "boundary_quality_notes": "Machine-readable ESA VAL header confirms Product_Err=0 and Quality_Indicator=000. First COM state is exactly 24 h after the forecast epoch and closes the 10 s interval across the daily file boundary. Validation plots were not visually reviewed; no definitive maneuver flag is supplied."
+    },
+    {
+      "spacecraft": "A",
+      "sp3_file": "data/raw/SW_OPER_SP3ACOM_2__20160110T235943_20160111T235943_0201.ZIP",
+      "quality_file": "data/raw/SW_OPER_SP3AVAL_2__20160110T235943_20160111T235943_0201.ZIP",
+      "gps_epoch": "2016-01-11T00:00:00",
+      "quality_decision": "accepted",
+      "quality_notes": "Official matching SP3xVAL_2_ report: Product_Err=0, Quality_Indicator=000; pages 2 and 6 visually reviewed with no obvious discontinuity. The SP3xCOM_2_ member contains 8640 10-second epochs with no gaps or invalid states. Maneuver exclusion is limited to this report screening; no explicit maneuver flag is supplied.",
+      "boundary_sp3_file": "data/raw/SW_OPER_SP3ACOM_2__20160111T235943_20160112T235943_0201.ZIP",
+      "boundary_quality_file": "data/raw/SW_OPER_SP3AVAL_2__20160111T235943_20160112T235943_0201.ZIP",
+      "boundary_quality_decision": "accepted_header_screen",
+      "boundary_quality_notes": "Machine-readable ESA VAL header confirms Product_Err=0 and Quality_Indicator=000. First COM state is exactly 24 h after the forecast epoch and closes the 10 s interval across the daily file boundary. Validation plots were not visually reviewed; no definitive maneuver flag is supplied."
+    },
+    {
+      "spacecraft": "A",
+      "sp3_file": "data/raw/SW_OPER_SP3ACOM_2__20180110T235942_20180111T235942_0201.ZIP",
+      "quality_file": "data/raw/SW_OPER_SP3AVAL_2__20180110T235942_20180111T235942_0201.ZIP",
+      "gps_epoch": "2018-01-11T00:00:00",
+      "quality_decision": "accepted",
+      "quality_notes": "Official matching SP3xVAL_2_ report: Product_Err=0, Quality_Indicator=000; pages 2 and 6 visually reviewed with no obvious discontinuity. The SP3xCOM_2_ member contains 8640 10-second epochs with no gaps or invalid states. Maneuver exclusion is limited to this report screening; no explicit maneuver flag is supplied.",
+      "boundary_sp3_file": "data/raw/SW_OPER_SP3ACOM_2__20180111T235942_20180112T235942_0201.ZIP",
+      "boundary_quality_file": "data/raw/SW_OPER_SP3AVAL_2__20180111T235942_20180112T235942_0201.ZIP",
+      "boundary_quality_decision": "accepted_header_screen",
+      "boundary_quality_notes": "Machine-readable ESA VAL header confirms Product_Err=0 and Quality_Indicator=000. First COM state is exactly 24 h after the forecast epoch and closes the 10 s interval across the daily file boundary. Validation plots were not visually reviewed; no definitive maneuver flag is supplied."
+    },
+    {
+      "spacecraft": "B",
+      "sp3_file": "data/raw/SW_OPER_SP3BCOM_2__20140110T235944_20140111T235944_0201.ZIP",
+      "quality_file": "data/raw/SW_OPER_SP3BVAL_2__20140110T235944_20140111T235944_0201.ZIP",
+      "gps_epoch": "2014-01-11T00:00:00",
+      "quality_decision": "accepted",
+      "quality_notes": "Official matching SP3xVAL_2_ report: Product_Err=0, Quality_Indicator=000; pages 2 and 6 visually reviewed with no obvious discontinuity. The SP3xCOM_2_ member contains 8640 10-second epochs with no gaps or invalid states. Maneuver exclusion is limited to this report screening; no explicit maneuver flag is supplied.",
+      "boundary_sp3_file": "data/raw/SW_OPER_SP3BCOM_2__20140111T235944_20140112T235944_0201.ZIP",
+      "boundary_quality_file": "data/raw/SW_OPER_SP3BVAL_2__20140111T235944_20140112T235944_0201.ZIP",
+      "boundary_quality_decision": "accepted_header_screen",
+      "boundary_quality_notes": "Machine-readable ESA VAL header confirms Product_Err=0 and Quality_Indicator=000. First COM state is exactly 24 h after the forecast epoch and closes the 10 s interval across the daily file boundary. Validation plots were not visually reviewed; no definitive maneuver flag is supplied."
+    },
+    {
+      "spacecraft": "B",
+      "sp3_file": "data/raw/SW_OPER_SP3BCOM_2__20160110T235943_20160111T235943_0201.ZIP",
+      "quality_file": "data/raw/SW_OPER_SP3BVAL_2__20160110T235943_20160111T235943_0201.ZIP",
+      "gps_epoch": "2016-01-11T00:00:00",
+      "quality_decision": "accepted",
+      "quality_notes": "Official matching SP3xVAL_2_ report: Product_Err=0, Quality_Indicator=000; pages 2 and 6 visually reviewed with no obvious discontinuity. The SP3xCOM_2_ member contains 8640 10-second epochs with no gaps or invalid states. Maneuver exclusion is limited to this report screening; no explicit maneuver flag is supplied.",
+      "boundary_sp3_file": "data/raw/SW_OPER_SP3BCOM_2__20160111T235943_20160112T235943_0201.ZIP",
+      "boundary_quality_file": "data/raw/SW_OPER_SP3BVAL_2__20160111T235943_20160112T235943_0201.ZIP",
+      "boundary_quality_decision": "accepted_header_screen",
+      "boundary_quality_notes": "Machine-readable ESA VAL header confirms Product_Err=0 and Quality_Indicator=000. First COM state is exactly 24 h after the forecast epoch and closes the 10 s interval across the daily file boundary. Validation plots were not visually reviewed; no definitive maneuver flag is supplied."
+    },
+    {
+      "spacecraft": "B",
+      "sp3_file": "data/raw/SW_OPER_SP3BCOM_2__20180110T235942_20180111T235942_0201.ZIP",
+      "quality_file": "data/raw/SW_OPER_SP3BVAL_2__20180110T235942_20180111T235942_0201.ZIP",
+      "gps_epoch": "2018-01-11T00:00:00",
+      "quality_decision": "accepted",
+      "quality_notes": "Official matching SP3xVAL_2_ report: Product_Err=0, Quality_Indicator=000; pages 2 and 6 visually reviewed with no obvious discontinuity. The SP3xCOM_2_ member contains 8640 10-second epochs with no gaps or invalid states. Maneuver exclusion is limited to this report screening; no explicit maneuver flag is supplied.",
+      "boundary_sp3_file": "data/raw/SW_OPER_SP3BCOM_2__20180111T235942_20180112T235942_0201.ZIP",
+      "boundary_quality_file": "data/raw/SW_OPER_SP3BVAL_2__20180111T235942_20180112T235942_0201.ZIP",
+      "boundary_quality_decision": "accepted_header_screen",
+      "boundary_quality_notes": "Machine-readable ESA VAL header confirms Product_Err=0 and Quality_Indicator=000. First COM state is exactly 24 h after the forecast epoch and closes the 10 s interval across the daily file boundary. Validation plots were not visually reviewed; no definitive maneuver flag is supplied."
+    },
+    {
+      "spacecraft": "C",
+      "sp3_file": "data/raw/SW_OPER_SP3CCOM_2__20140110T235944_20140111T235944_0201.ZIP",
+      "quality_file": "data/raw/SW_OPER_SP3CVAL_2__20140110T235944_20140111T235944_0201.ZIP",
+      "gps_epoch": "2014-01-11T00:00:00",
+      "quality_decision": "accepted",
+      "quality_notes": "Official matching SP3xVAL_2_ report: Product_Err=0, Quality_Indicator=000; pages 2 and 6 visually reviewed with no obvious discontinuity. The SP3xCOM_2_ member contains 8640 10-second epochs with no gaps or invalid states. Maneuver exclusion is limited to this report screening; no explicit maneuver flag is supplied.",
+      "boundary_sp3_file": "data/raw/SW_OPER_SP3CCOM_2__20140111T235944_20140112T235944_0201.ZIP",
+      "boundary_quality_file": "data/raw/SW_OPER_SP3CVAL_2__20140111T235944_20140112T235944_0201.ZIP",
+      "boundary_quality_decision": "accepted_header_screen",
+      "boundary_quality_notes": "Machine-readable ESA VAL header confirms Product_Err=0 and Quality_Indicator=000. First COM state is exactly 24 h after the forecast epoch and closes the 10 s interval across the daily file boundary. Validation plots were not visually reviewed; no definitive maneuver flag is supplied."
+    },
+    {
+      "spacecraft": "C",
+      "sp3_file": "data/raw/SW_OPER_SP3CCOM_2__20160110T235943_20160111T235943_0201.ZIP",
+      "quality_file": "data/raw/SW_OPER_SP3CVAL_2__20160110T235943_20160111T235943_0201.ZIP",
+      "gps_epoch": "2016-01-11T00:00:00",
+      "quality_decision": "accepted",
+      "quality_notes": "Official matching SP3xVAL_2_ report: Product_Err=0, Quality_Indicator=000; pages 2 and 6 visually reviewed with no obvious discontinuity. The SP3xCOM_2_ member contains 8640 10-second epochs with no gaps or invalid states. Maneuver exclusion is limited to this report screening; no explicit maneuver flag is supplied.",
+      "boundary_sp3_file": "data/raw/SW_OPER_SP3CCOM_2__20160111T235943_20160112T235943_0201.ZIP",
+      "boundary_quality_file": "data/raw/SW_OPER_SP3CVAL_2__20160111T235943_20160112T235943_0201.ZIP",
+      "boundary_quality_decision": "accepted_header_screen",
+      "boundary_quality_notes": "Machine-readable ESA VAL header confirms Product_Err=0 and Quality_Indicator=000. First COM state is exactly 24 h after the forecast epoch and closes the 10 s interval across the daily file boundary. Validation plots were not visually reviewed; no definitive maneuver flag is supplied."
+    },
+    {
+      "spacecraft": "C",
+      "sp3_file": "data/raw/SW_OPER_SP3CCOM_2__20180110T235942_20180111T235942_0201.ZIP",
+      "quality_file": "data/raw/SW_OPER_SP3CVAL_2__20180110T235942_20180111T235942_0201.ZIP",
+      "gps_epoch": "2018-01-11T00:00:00",
+      "quality_decision": "accepted",
+      "quality_notes": "Official matching SP3xVAL_2_ report: Product_Err=0, Quality_Indicator=000; pages 2 and 6 visually reviewed with no obvious discontinuity. The SP3xCOM_2_ member contains 8640 10-second epochs with no gaps or invalid states. Maneuver exclusion is limited to this report screening; no explicit maneuver flag is supplied.",
+      "boundary_sp3_file": "data/raw/SW_OPER_SP3CCOM_2__20180111T235942_20180112T235942_0201.ZIP",
+      "boundary_quality_file": "data/raw/SW_OPER_SP3CVAL_2__20180111T235942_20180112T235942_0201.ZIP",
+      "boundary_quality_decision": "accepted_header_screen",
+      "boundary_quality_notes": "Machine-readable ESA VAL header confirms Product_Err=0 and Quality_Indicator=000. First COM state is exactly 24 h after the forecast epoch and closes the 10 s interval across the daily file boundary. Validation plots were not visually reviewed; no definitive maneuver flag is supplied."
+    }
+  ]
+}

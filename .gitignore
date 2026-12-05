@@ -29,6 +29,17 @@ orbit_error.txt
 # Generated simulation results are not source code.
 /results/
 
+# ESA data and IERS tables are staged locally; manifests record their hashes.
+experiments/esa_orbit_validation/data/raw/
+experiments/esa_orbit_validation/data/eop/
+experiments/esa_orbit_validation/data/omni/*.dat
+experiments/esa_orbit_validation/data/spice/*.bsp
+experiments/esa_orbit_validation/data/spice/*.tls
+experiments/esa_orbit_validation/data/spice/*.tpc
+
+# Full Swarm runs contain large local trajectories; only compact reviewed outputs are staged.
+experiments/esa_orbit_validation/results/2026*/
+
 # Local backups created by the desktop input editor
 /inputs/**/*.json.bak
 /inputs/**/*.json.tmp

@@ -1,0 +1,49 @@
+{
+  "status": "passed_screening",
+  "criteria": [
+    {
+      "criterion": "j2_p95_position_60s",
+      "measured": 0.41664086798026395,
+      "limit": 100.0,
+      "passed": true,
+      "sample_count": 9
+    },
+    {
+      "criterion": "j2_p95_position_300s",
+      "measured": 9.96309089803987,
+      "limit": 500.0,
+      "passed": true,
+      "sample_count": 9
+    },
+    {
+      "criterion": "j2_p95_position_600s",
+      "measured": 36.089341684261086,
+      "limit": 1000.0,
+      "passed": true,
+      "sample_count": 9
+    },
+    {
+      "criterion": "j2_p95_position_1800s",
+      "measured": 203.5714452206947,
+      "limit": 5000.0,
+      "passed": true,
+      "sample_count": 9
+    },
+    {
+      "criterion": "j2_p95_position_one_orbit",
+      "measured": 1094.9230733459246,
+      "limit": 20000.0,
+      "passed": true,
+      "sample_count": 9
+    }
+  ],
+  "step_sensitivity_passed": true,
+  "step_sensitivity_max_position_change_m": 0.015550550213889094,
+  "model_comparison_hypothesis": {
+    "improved_intervals": 9,
+    "required_intervals": 6,
+    "total_intervals": 9,
+    "supported": true
+  },
+  "limitations": "Screening applies only to this partial ballistic protocol; it does not establish full Mission 05 validity."
+}
