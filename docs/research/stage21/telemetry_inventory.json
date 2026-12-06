@@ -1,0 +1,4629 @@
+{
+  "compact_archives": {
+    "E01-12": {
+      "filename": "E01-12.zip",
+      "size_bytes": 255178,
+      "sha256": "4e8f58e094dba6140aaefb0c4a1880da788d29e3b0ae5e760f3b197052519eeb",
+      "members": 145
+    },
+    "E01-06": {
+      "filename": "E01-06.zip",
+      "size_bytes": 84432,
+      "sha256": "2acf1707992f00bb57b7f037d6879b860152a93883e31c51d83809ea2e653bd8",
+      "members": 55
+    },
+    "E02-A60": {
+      "filename": "E02-A60.zip",
+      "size_bytes": 102511,
+      "sha256": "3388ae204fc48e2814294ea3b7891fc24917c6b17bab449ee545bd6c89fafcc5",
+      "members": 55
+    },
+    "E02-A90": {
+      "filename": "E02-A90.zip",
+      "size_bytes": 104017,
+      "sha256": "574ce069dae3c26e490c9ae3b519353dc69f914a614ee645dc49a2b79c4254fd",
+      "members": 55
+    },
+    "E02-B60": {
+      "filename": "E02-B60.zip",
+      "size_bytes": 102352,
+      "sha256": "e78ce1938192930c96acb9346eaf7facc9e55039734d498b41bc601d9c20cfb5",
+      "members": 55
+    },
+    "E02-B90": {
+      "filename": "E02-B90.zip",
+      "size_bytes": 103173,
+      "sha256": "6b03d668db035ac962ae252a9a3be0ee3c15d06da2004e95bdabacb1366dbfa0",
+      "members": 55
+    },
+    "E03-U": {
+      "filename": "E03-U.zip",
+      "size_bytes": 101974,
+      "sha256": "084883b5181874866053904566718636485280a6ebd2790582595e29ecff96dc",
+      "members": 55
+    },
+    "E03-C": {
+      "filename": "E03-C.zip",
+      "size_bytes": 102258,
+      "sha256": "9b97aaa42ec73423269beefafe1c966451e397c029e447454fbae890c295208b",
+      "members": 55
+    },
+    "E04-64": {
+      "filename": "E04-64.zip",
+      "size_bytes": 91665,
+      "sha256": "1c6fce685e5c930e4ed6999c17181c1b88088b5abba3bd53164b09fe28fff2df",
+      "members": 55
+    },
+    "E04-128": {
+      "filename": "E04-128.zip",
+      "size_bytes": 98133,
+      "sha256": "56e3e38ae97598cafca3198054391d3e8176a7f17d849c0b6078649f43ac3320",
+      "members": 55
+    },
+    "E05-05": {
+      "filename": "E05-05.zip",
+      "size_bytes": 81300,
+      "sha256": "60113cf087ef3efff0a40b549d9937f5fb05ba2cd0448adde88962c5e1d0cd2b",
+      "members": 55
+    },
+    "E05-10": {
+      "filename": "E05-10.zip",
+      "size_bytes": 91511,
+      "sha256": "c77d52b399aeb91f966e0642f8cfe33f88d45309a6e47e3cd61eac8d4e4cf25d",
+      "members": 55
+    },
+    "E06-06": {
+      "filename": "E06-06.zip",
+      "size_bytes": 89866,
+      "sha256": "7624a808f78758078813df10fb193416634f7d6a3524196519894225d08bc4be",
+      "members": 56
+    },
+    "E06-12": {
+      "filename": "E06-12.zip",
+      "size_bytes": 100534,
+      "sha256": "42d50800d471c86115e438c509804003bf84759ee2e741cdba7795198b9131e9",
+      "members": 56
+    }
+  },
+  "replays": {
+    "E01-12/60/fifo/physical": {
+      "scenario": "E01-12",
+      "source_directory": "results/stage21/E01-12/60/fifo/physical",
+      "primary": {
+        "method": "fifo",
+        "budget_s": 60
+      },
+      "plans": [
+        {
+          "method": "fifo",
+          "budget_s": 60
+        },
+        {
+          "method": "fifo_star",
+          "budget_s": 60
+        },
+        {
+          "method": "fifo",
+          "budget_s": 20
+        },
+        {
+          "method": "fifo_star",
+          "budget_s": 20
+        },
+        {
+          "method": "fifo",
+          "budget_s": 180
+        },
+        {
+          "method": "fifo_star",
+          "budget_s": 180
+        }
+      ],
+      "files": {
+        "mission03_summary.json": {
+          "source_sha256": "1297bc4afc98d377b9847bbddd3d06a61b4a3e6830ae0e8c8952cfad9ae8d1ec",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_events.json": {
+          "source_sha256": "f50eed26ce504eba808cb2eb8800349f6ee60f2d3f47b3a11f80feade80f94dc",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_states.csv": {
+          "source_sha256": "90acf4cffc410384b152115d79334d9e0245e341c68d330fc1ff3756595f0d65",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "power_states.csv": {
+          "source_sha256": "0c7649ab57b11606b48b20b6aee561c98264f435cb9dc4dd4cbe7a0219e63b86",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "data_ledger.csv": {
+          "source_sha256": "76e0fe75f74df98e7d000eb93fda81ef6ca39055e4b5d868ba55372345412ab7",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "adcs_trace.csv": {
+          "source_sha256": "258394cadfaf8fbc85a924a56783bf00ab48595f9111669a8ceb47be2da4aa4e",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "execution_program_used.json": {
+          "source_sha256": "2597d585d73660e8385fd318e54d96c61de795c2bb819b4732e706fb755224b1",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        }
+      }
+    },
+    "E01-12/60/original_full/physical": {
+      "scenario": "E01-12",
+      "source_directory": "results/stage21/E01-12/60/original_full/physical",
+      "primary": {
+        "method": "original_full",
+        "budget_s": 60
+      },
+      "plans": [
+        {
+          "method": "original_full",
+          "budget_s": 60
+        }
+      ],
+      "files": {
+        "mission03_summary.json": {
+          "source_sha256": "1826fb6596272e52df1eff0e82a720f3c6197382786b57f64a612bcd6e1f640b",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_events.json": {
+          "source_sha256": "59fa2ec6305588f247d2081a597a23becd953d9f66e70b8ce8c1a94b2c3c6a0f",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_states.csv": {
+          "source_sha256": "c738d2cbc5d0dbea8d041d994887496e25c6f37ed4bbef6e18cf0f3ef5a3deef",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "power_states.csv": {
+          "source_sha256": "fb88b4250a691180c3df34bf02ae07a9f9011317b1dd41f5f4e095458818a87e",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "data_ledger.csv": {
+          "source_sha256": "356c3e92c143ad4e5daf0e86e5b2400e31bcdc5ea5ac1347f35dab1f867b8375",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "adcs_trace.csv": {
+          "source_sha256": "40246ce9db461cb42afc2e72bd5f27358f8e8e2a3253ea5c9ebc9f5fd9c3ee50",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "execution_program_used.json": {
+          "source_sha256": "48f8bf7161acd556d5c004e17b78df37730d7012cfbc5f3adbb2fc87a9f0e628",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        }
+      }
+    },
+    "E01-12/60/improved_full/physical": {
+      "scenario": "E01-12",
+      "source_directory": "results/stage21/E01-12/60/improved_full/physical",
+      "primary": {
+        "method": "improved_full",
+        "budget_s": 60
+      },
+      "plans": [
+        {
+          "method": "improved_full",
+          "budget_s": 60
+        }
+      ],
+      "files": {
+        "mission03_summary.json": {
+          "source_sha256": "9bb8414c6fc8502c01f09bd71c9ac3ca4441cde2c018438b962f4836bf15ea39",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_events.json": {
+          "source_sha256": "ddcd5fc67933cc6ffb928925f313f976d0d654a52442ca78997ba0bdc428ac39",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_states.csv": {
+          "source_sha256": "bbd5984898854fe4de1d31dad648bd80e8b5b72a5ef8ac93861c08b88bc218a5",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "power_states.csv": {
+          "source_sha256": "248468fe47ea36004e99fea9187490936835b0802b361c73f01cb22d3df11289",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "data_ledger.csv": {
+          "source_sha256": "d21f013d5186827bba8514288a5a28b206ddb63c427c5e9f19fe6eebe372ba21",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "adcs_trace.csv": {
+          "source_sha256": "886cf4880c8d56736b08db0984c6f971711d1ef0dd51a6a59484046b52681a2c",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "execution_program_used.json": {
+          "source_sha256": "db2cb9e1dfdc0ad038b3433cd104477264b2d8bd4446b0ef1283494bf4ae69a2",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        }
+      }
+    },
+    "E01-12/60/mbh_reduced/physical_retry": {
+      "scenario": "E01-12",
+      "source_directory": "results/stage21/E01-12/60/mbh_reduced/physical_retry",
+      "primary": {
+        "method": "mbh_reduced",
+        "budget_s": 60
+      },
+      "plans": [
+        {
+          "method": "mbh_reduced",
+          "budget_s": 60
+        }
+      ],
+      "files": {
+        "mission03_summary.json": {
+          "source_sha256": "775b4d1f5c02ad6400a847e7a792edf6cf44f5e7b6e23406e71cc584e19b0937",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": true
+        },
+        "mission03_events.json": {
+          "source_sha256": "2c4dea24f499f2265aa0f252b7b637c407ddac8abb32931cca395574844421ee",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_states.csv": {
+          "source_sha256": "8e236a7a63b4056415f9455807fae771cf6160e77e02df953c906d965060424f",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "power_states.csv": {
+          "source_sha256": "5a24c6215742433c86a20a1bdd5f19167f1ccd410078e49077cb02002143bca4",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "data_ledger.csv": {
+          "source_sha256": "3183083c72a3ae88d70c86a384b1903a7dbd397364d2ee72de1effd48666baf1",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "adcs_trace.csv": {
+          "source_sha256": "bba43e5000b1e4759f9c4bd8ef299fecdb31959d4da8dffa8c5125893af4953c",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "execution_program_used.json": {
+          "source_sha256": "5f0e1b3798b15adc7d3820ff78a672ff99b9d3c67a1378aaa6daadb5463ac7c1",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        }
+      }
+    },
+    "E01-12/20/original_full/physical": {
+      "scenario": "E01-12",
+      "source_directory": "results/stage21/E01-12/20/original_full/physical",
+      "primary": {
+        "method": "original_full",
+        "budget_s": 20
+      },
+      "plans": [
+        {
+          "method": "original_full",
+          "budget_s": 20
+        }
+      ],
+      "files": {
+        "mission03_summary.json": {
+          "source_sha256": "24bbcaa57cfd5aa399668fd42c1fa599a256a4c703f69c80e8795d1e36ddde51",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_events.json": {
+          "source_sha256": "3926cfdefff127925efae67fb95f0c6a6cdb6bb8c39c1df7d6dc64a4a70b515b",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_states.csv": {
+          "source_sha256": "154c2074d50edbc05e2e509543532c119b3d9c87a6298158f92d25d0b735aae3",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "power_states.csv": {
+          "source_sha256": "8dc4f5f6772f0acf1a7637c2d625be62f02e2e9ea634bd6b87d7878cfc61ee33",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "data_ledger.csv": {
+          "source_sha256": "588b76969979e6c48c7213d05e1a0a771ac33190e0a49edec8cd455f80d5b09f",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "adcs_trace.csv": {
+          "source_sha256": "9d8e33ec69d1406718245fd5fa5d8a5ca8f63e93f526c276797e7c7e44d7f1f1",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "execution_program_used.json": {
+          "source_sha256": "b357261c399cfc3ebfdb8a69d82a88803689a225baea82455d9ca7538508cb44",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        }
+      }
+    },
+    "E01-12/20/improved_full/physical": {
+      "scenario": "E01-12",
+      "source_directory": "results/stage21/E01-12/20/improved_full/physical",
+      "primary": {
+        "method": "improved_full",
+        "budget_s": 20
+      },
+      "plans": [
+        {
+          "method": "improved_full",
+          "budget_s": 20
+        }
+      ],
+      "files": {
+        "mission03_summary.json": {
+          "source_sha256": "289ab24a37e7f6442894a752c10973a341e2f94afeb176a26f48072a6f1f29cb",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_events.json": {
+          "source_sha256": "086e2e8cf1e7acb1d9966741497cbfaaa1bcd54e32a953a206b0dc09b68751d9",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_states.csv": {
+          "source_sha256": "cc2912c7f42f1f8b50e043c77986248f564c03b4f195c3df2217ffdf0321c69e",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "power_states.csv": {
+          "source_sha256": "d18c2448598f76564709d35c2ae64c6b32eda7b298785ea206d851beae3ce830",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "data_ledger.csv": {
+          "source_sha256": "d77c39704e0b55dd05a9c63cf63586bcbb89266fa51238cd297e20cc15daf0cc",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "adcs_trace.csv": {
+          "source_sha256": "0fe5387b73d8c2d11e2164df6ffb7457f89a81a9078f5d365b9bd5440843d30f",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "execution_program_used.json": {
+          "source_sha256": "6c86dd88428819e8295b2f6fbdd25f79fb8aed5820ddb1ae324b1cef1b404499",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        }
+      }
+    },
+    "E01-12/20/mbh_reduced/physical": {
+      "scenario": "E01-12",
+      "source_directory": "results/stage21/E01-12/20/mbh_reduced/physical",
+      "primary": {
+        "method": "mbh_reduced",
+        "budget_s": 20
+      },
+      "plans": [
+        {
+          "method": "mbh_reduced",
+          "budget_s": 20
+        }
+      ],
+      "files": {
+        "mission03_summary.json": {
+          "source_sha256": "88bcc45c868beb2832513e3f6eb6ecb91008da97fbfc3b563b3bba60bb7a7483",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_events.json": {
+          "source_sha256": "d574ab5f70b36ff84c5e4c2db37b816d9b1fb30fe74c20d29ff9d72ba418f0d2",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_states.csv": {
+          "source_sha256": "bca20cef73c10da3b1bbbf0a7f0aed2ddb694143f580d355563ac44c9c4755cc",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "power_states.csv": {
+          "source_sha256": "98702ceb3cd8b894fa48594509dd49ab05cefb1585e946c26c71fdebc8051006",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "data_ledger.csv": {
+          "source_sha256": "c8c008d53887b0674187bdf0662748bbeb16865753fc0fca0646a400f927561c",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "adcs_trace.csv": {
+          "source_sha256": "ae8ce0fbf2328b7035dbcccc554019c0f251f3b7cb0733467296364fb9a7ca95",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "execution_program_used.json": {
+          "source_sha256": "501e6bd0412e05258ec58e000b01d7f1fc7c77f676cd3c660498105cf43328ba",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        }
+      }
+    },
+    "E01-12/180/original_full/physical": {
+      "scenario": "E01-12",
+      "source_directory": "results/stage21/E01-12/180/original_full/physical",
+      "primary": {
+        "method": "original_full",
+        "budget_s": 180
+      },
+      "plans": [
+        {
+          "method": "original_full",
+          "budget_s": 180
+        }
+      ],
+      "files": {
+        "mission03_summary.json": {
+          "source_sha256": "97f153e0fdf597e3b66a2477ae04073ecc5352fa2c9cf2c15e702cc25b9e4434",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_events.json": {
+          "source_sha256": "3fe40d980cb1bff6b8f5fcd119ed712246ba06d1257ab56ce5d38db97defd638",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_states.csv": {
+          "source_sha256": "7c89ac13a1bb985ef428d555a38d57aa6e01a8a131106935d88398b7fd581eb2",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "power_states.csv": {
+          "source_sha256": "3935698dbc903296b9cb8a131746f392805f1f1f64db0ac898acc837e2b1ee08",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "data_ledger.csv": {
+          "source_sha256": "fc30d921555b930a4b7fa8514c3afaba06ed6ed0716849b2787db331831e3873",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "adcs_trace.csv": {
+          "source_sha256": "2938e26c2395b2426b473e55ac0c68dc36139bef83b373f19a297d9ab6ade0fe",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "execution_program_used.json": {
+          "source_sha256": "239897c3aeb718c2298b25ac0b9248e557c6b92de33a8eb9f37adff471413c5f",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        }
+      }
+    },
+    "E01-12/180/improved_full/physical": {
+      "scenario": "E01-12",
+      "source_directory": "results/stage21/E01-12/180/improved_full/physical",
+      "primary": {
+        "method": "improved_full",
+        "budget_s": 180
+      },
+      "plans": [
+        {
+          "method": "improved_full",
+          "budget_s": 180
+        }
+      ],
+      "files": {
+        "mission03_summary.json": {
+          "source_sha256": "c1ad0c28c78d2b7213a66bfb084f62a83926cedb6e4918025eecec876fcebd2a",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_events.json": {
+          "source_sha256": "ef58d446c211e790acda49f1d1a06f18c9d68103017b41d08f45fb93381e9717",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_states.csv": {
+          "source_sha256": "71fd4cdfb9a9d0ed23064d26b4ff82270c833a23c04c7c10dc39bcf4a760e5c6",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "power_states.csv": {
+          "source_sha256": "08c32824a9735a1d91d2661fadd1de25d0ef5cc572990b8d3ccd86c4f926fe5d",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "data_ledger.csv": {
+          "source_sha256": "0fdeca8077370cc4d7938702a24f554204a1f933b250088b92f600555a3c72f0",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "adcs_trace.csv": {
+          "source_sha256": "4d8be49bc16638ecb2251289de0c7670467f389328def4283502ac8b03fa81e1",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "execution_program_used.json": {
+          "source_sha256": "b8f1f36dba6838629c941239367ccc3f6614ffa263f30ab1f963ce35d92f46a1",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        }
+      }
+    },
+    "E01-12/180/mbh_reduced/physical": {
+      "scenario": "E01-12",
+      "source_directory": "results/stage21/E01-12/180/mbh_reduced/physical",
+      "primary": {
+        "method": "mbh_reduced",
+        "budget_s": 180
+      },
+      "plans": [
+        {
+          "method": "mbh_reduced",
+          "budget_s": 180
+        }
+      ],
+      "files": {
+        "mission03_summary.json": {
+          "source_sha256": "3d95786b8425f0531d7dd4ee5a3fd5a82b461be741253c8713e4c113709101d0",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_events.json": {
+          "source_sha256": "f38dbbe79fa8718854584b17e0344374036c2cfd676117d62f793b3490097c23",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_states.csv": {
+          "source_sha256": "ed94cae53b8201023715eb45a660a12581850f66e2dfd11d1c9faa440c122dc2",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "power_states.csv": {
+          "source_sha256": "36992cdd2cfd7d3e0fb3f1c230bc046a09444664789055b76e971333b7abae98",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "data_ledger.csv": {
+          "source_sha256": "6b07c51ae892166a3a302404fa5bd159aa87246b03fae2af52ddd88a9af0fdcc",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "adcs_trace.csv": {
+          "source_sha256": "d6a027e08625221ec0fab3ba236d87bb215a0f9f840209fbefcfe4e92be89887",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "execution_program_used.json": {
+          "source_sha256": "b20d914b9b27e753c073fb762c5ce0e9e49f86588c41fa0477b77d0917a90179",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        }
+      }
+    },
+    "E01-06/60/fifo/physical": {
+      "scenario": "E01-06",
+      "source_directory": "results/stage21/E01-06/60/fifo/physical",
+      "primary": {
+        "method": "fifo",
+        "budget_s": 60
+      },
+      "plans": [
+        {
+          "method": "fifo",
+          "budget_s": 60
+        },
+        {
+          "method": "fifo_star",
+          "budget_s": 60
+        }
+      ],
+      "files": {
+        "mission03_summary.json": {
+          "source_sha256": "67535343b571873b0117ddc7aa09d47dae0e287d868be49f9d8d1e46127d3809",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_events.json": {
+          "source_sha256": "2a0c1b9b7a624bdc3144b252f2329f165b0c15d858a5209d4857aa98f450ff93",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_states.csv": {
+          "source_sha256": "ebff667e2a0acd32ceae46c2e32416d821569934a5860420ef8c3f6568764ae5",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "power_states.csv": {
+          "source_sha256": "8b204c69b8d3b75a7d3d52ff13f700ee69f919496b03bc7f193505af0b6c75aa",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "data_ledger.csv": {
+          "source_sha256": "aa8863b75cf1eebbda134ad731964607275d909d143cc4c5fdf3cd5a85850eb4",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "adcs_trace.csv": {
+          "source_sha256": "8e463c5ab1ed1af86ee66e223b0992658df93701968f22a4fe8fc943b5d4e343",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "execution_program_used.json": {
+          "source_sha256": "8220acb3c70f788ff2655f3927ed83b0a7a746f5b7f3fa320e6410fe23868573",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        }
+      }
+    },
+    "E01-06/60/original_full/physical": {
+      "scenario": "E01-06",
+      "source_directory": "results/stage21/E01-06/60/original_full/physical",
+      "primary": {
+        "method": "original_full",
+        "budget_s": 60
+      },
+      "plans": [
+        {
+          "method": "original_full",
+          "budget_s": 60
+        }
+      ],
+      "files": {
+        "mission03_summary.json": {
+          "source_sha256": "81ea4595ad1d174a5c2cf121f966e5b310cc0148c12ddd9ec3c0bca7c1e43e1d",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_events.json": {
+          "source_sha256": "6b5be52cfd37961e3df882bab99022bdb49fb9f211dfbdc48bd422b2c870e295",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_states.csv": {
+          "source_sha256": "a507ac683667ee79e560a620f6a9171d8c0ba09037c34c00f2baee192b53bf8a",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "power_states.csv": {
+          "source_sha256": "7e669a38b1f072ac5088541957ba254ffddf7e889ab6f59bc5bf97d97a03efc3",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "data_ledger.csv": {
+          "source_sha256": "67e45e3f7879a909bdf2539289a067c7dfd5ca8ff1ba7a23e29b1fa80870ba49",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "adcs_trace.csv": {
+          "source_sha256": "74e06e5db77d88089c1d75d7e548f8a5091ffc832ca0dd868c6ee91cf6a74013",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "execution_program_used.json": {
+          "source_sha256": "329a9ef4eda88b062bacb0d850f614a6c28e73c5e8b3d1b3485cf470783bca2e",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        }
+      }
+    },
+    "E01-06/60/improved_full/physical": {
+      "scenario": "E01-06",
+      "source_directory": "results/stage21/E01-06/60/improved_full/physical",
+      "primary": {
+        "method": "improved_full",
+        "budget_s": 60
+      },
+      "plans": [
+        {
+          "method": "improved_full",
+          "budget_s": 60
+        }
+      ],
+      "files": {
+        "mission03_summary.json": {
+          "source_sha256": "8b9f0e9222f3043ef1b5c5242f0fffc5c9ad78c68bd995dcc72e6a1ec591a4e0",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_events.json": {
+          "source_sha256": "8d4af8957dda770575d0de04666091460f709e1d496e935e68efc3f873dbf81c",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_states.csv": {
+          "source_sha256": "bd2df304618f6328fcf93adf5d8e2c1e09f07eaeb3da8d7c4406b57969aaea57",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "power_states.csv": {
+          "source_sha256": "85a462469861e26607ec58da88b14387154cd9a0f826d25a7597be48ee4d6153",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "data_ledger.csv": {
+          "source_sha256": "c3bbf960351710c4e5929689505fcf8a5aa283f398e7c0186590e90d11586f0d",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "adcs_trace.csv": {
+          "source_sha256": "d4e96a0472a2cdf5cdb7f56a0267f1a35495c9ad6af984f016097634eb103211",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "execution_program_used.json": {
+          "source_sha256": "d86e15814e55317820fec1b6ebc072957625e064270bd1995ac9c1eb45226add",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        }
+      }
+    },
+    "E01-06/60/mbh_reduced/physical": {
+      "scenario": "E01-06",
+      "source_directory": "results/stage21/E01-06/60/mbh_reduced/physical",
+      "primary": {
+        "method": "mbh_reduced",
+        "budget_s": 60
+      },
+      "plans": [
+        {
+          "method": "mbh_reduced",
+          "budget_s": 60
+        }
+      ],
+      "files": {
+        "mission03_summary.json": {
+          "source_sha256": "a2288947f4f6fc45025e2eb3bb314a66e96ba40dfac6cc0a903be4dd2f4e10f2",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_events.json": {
+          "source_sha256": "73b1be2faf87d328519f7c4bf1ec8b3b3a58e4b9f176908f1891549de35f9774",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_states.csv": {
+          "source_sha256": "274ab0d4c084dea865923d98b2536c3e339ddb905491e0d2f0343a8508a8de40",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "power_states.csv": {
+          "source_sha256": "da22aeb6d89884acebe36a6e8ab406317d42df8482d1a50f8813b6a9bcdf1a39",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "data_ledger.csv": {
+          "source_sha256": "d3c9b33cdac6933be7eb27c629f3fe9bd8faa201dcdfdf39cc39b5eb7a06d00b",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "adcs_trace.csv": {
+          "source_sha256": "9365233af44acf24c4b3e72b885881c4e69721f7a458ee5400d60b91d75704d0",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "execution_program_used.json": {
+          "source_sha256": "64900defd79ddfe7b89ba1319eb2a01385c314de0269a94a91dc1047cfdb97da",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        }
+      }
+    },
+    "E02-A60/60/fifo/physical": {
+      "scenario": "E02-A60",
+      "source_directory": "results/stage21/E02-A60/60/fifo/physical",
+      "primary": {
+        "method": "fifo",
+        "budget_s": 60
+      },
+      "plans": [
+        {
+          "method": "fifo",
+          "budget_s": 60
+        },
+        {
+          "method": "fifo_star",
+          "budget_s": 60
+        }
+      ],
+      "files": {
+        "mission03_summary.json": {
+          "source_sha256": "95088153bab819a4695ba8925cb85132201271fddb49606b22af19ba0791adad",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_events.json": {
+          "source_sha256": "f9a726e99889f5300917f215b983620ed215e0e55e2f86e847cdbb493a794932",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_states.csv": {
+          "source_sha256": "e618cb959863b5aaa9de912562da8a500b41a167af03303ebac0efce3016e1b3",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "power_states.csv": {
+          "source_sha256": "f53b90a9b073f47847070d40bd56df8910b5ec8b239b2bcb49138fc3fa7944b1",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "data_ledger.csv": {
+          "source_sha256": "da21d1a3e04627dd77de4361dc712329e5eb8a1e83d291343353f85852d5d6a0",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "adcs_trace.csv": {
+          "source_sha256": "81e310bccba94dd7392e50e567a6c8fbc9a88f9025cad282ebe29ddf555ecff2",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "execution_program_used.json": {
+          "source_sha256": "2042c2adbe247895ad26cac12f2fb5558e1bf8e8ce799b57484ae2fce24be712",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        }
+      }
+    },
+    "E02-A60/60/original_full/physical": {
+      "scenario": "E02-A60",
+      "source_directory": "results/stage21/E02-A60/60/original_full/physical",
+      "primary": {
+        "method": "original_full",
+        "budget_s": 60
+      },
+      "plans": [
+        {
+          "method": "original_full",
+          "budget_s": 60
+        }
+      ],
+      "files": {
+        "mission03_summary.json": {
+          "source_sha256": "d78a642873320ca6854464f8a9296f614c409c29e4628f1cac6aeb8a05554208",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_events.json": {
+          "source_sha256": "f62dd0c38dd5dc9ab1b9b7802057a08256d6a880c9fb71d3e1ab45149c12caf5",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_states.csv": {
+          "source_sha256": "0c35ce910d9d09138ee6b53becede7902b48ce6f2bd24055e66eae7c4063f709",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "power_states.csv": {
+          "source_sha256": "d88fa4d4b19492dd61833d6382084b429a11815e2c1dadcd9f7356d3cc945b3e",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "data_ledger.csv": {
+          "source_sha256": "9e01ba8bd4b6f6b1e0be1d2375d8c7f27ad406c5acc12a696b96ae077c5df6fe",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "adcs_trace.csv": {
+          "source_sha256": "32b0ce1e313ec8ffcf4900ee21793ffb9e8ff7ec33862f7f982d1bc1ad22d401",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "execution_program_used.json": {
+          "source_sha256": "bba90316e6dc761c3219280ee3a9560b0e9793e4d12ceea49f617e506987c687",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        }
+      }
+    },
+    "E02-A60/60/improved_full/physical": {
+      "scenario": "E02-A60",
+      "source_directory": "results/stage21/E02-A60/60/improved_full/physical",
+      "primary": {
+        "method": "improved_full",
+        "budget_s": 60
+      },
+      "plans": [
+        {
+          "method": "improved_full",
+          "budget_s": 60
+        }
+      ],
+      "files": {
+        "mission03_summary.json": {
+          "source_sha256": "e28ab9f7c00c912a8fbccd4a090d0fe5cc07cd40fbdff83ad1fc47292372aa07",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_events.json": {
+          "source_sha256": "049f3e7d3e64d2c703065c78c145d00a016b29aa73d78c5b32e44e039ce2847d",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_states.csv": {
+          "source_sha256": "7a1f97ed30006f8a66a68c192cf4392d5dcfa07e82d024b2bf5fcd43d5aaf3b3",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "power_states.csv": {
+          "source_sha256": "620812804e04dc287061b5435fa976643cec3c207c76b849617f71ebfe8e69ce",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "data_ledger.csv": {
+          "source_sha256": "9ced6a91eb73d35e5197331b5b31b5e1d8a32a087f74107b6f8d8375df903bdd",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "adcs_trace.csv": {
+          "source_sha256": "30d4b7164a581884c422481c9256116838bb13cddbf2f9277c81f7f601611291",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "execution_program_used.json": {
+          "source_sha256": "dba4bb85d7980a2cb52b095a39fa048915a4f9355cf87fe6fcad5c99032d8f26",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        }
+      }
+    },
+    "E02-A60/60/mbh_reduced/physical": {
+      "scenario": "E02-A60",
+      "source_directory": "results/stage21/E02-A60/60/mbh_reduced/physical",
+      "primary": {
+        "method": "mbh_reduced",
+        "budget_s": 60
+      },
+      "plans": [
+        {
+          "method": "mbh_reduced",
+          "budget_s": 60
+        }
+      ],
+      "files": {
+        "mission03_summary.json": {
+          "source_sha256": "863796c35ecbde63193ecde2ad4dbb8e6e8094872578cda317b8435044ae4ff3",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_events.json": {
+          "source_sha256": "7f185eda92bdbd907045c890b7a9f6186995da5461a0d9fbf4a0a6039d585730",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_states.csv": {
+          "source_sha256": "25a9fc53232616bb9183dde618a28a44381e4b32d2cff0b7142e134ea6bcaf40",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "power_states.csv": {
+          "source_sha256": "462340bbc3452febdf17cf1c3a46abba51c8f68208898bd612d010ca92c77935",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "data_ledger.csv": {
+          "source_sha256": "b3e7f4cb88fec49ee046e566694771170fbccfd46a37fb19996a79b7fb98fb91",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "adcs_trace.csv": {
+          "source_sha256": "970fd5a55bfef28eb31a635903de6560f7f80fb329f0b53b0eb52103a5d9b977",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "execution_program_used.json": {
+          "source_sha256": "a4f36f3d487e68314a83345650b3f3bb1badc06d3d64e5bf3988bb31cd1b35bd",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        }
+      }
+    },
+    "E02-A90/60/fifo/physical": {
+      "scenario": "E02-A90",
+      "source_directory": "results/stage21/E02-A90/60/fifo/physical",
+      "primary": {
+        "method": "fifo",
+        "budget_s": 60
+      },
+      "plans": [
+        {
+          "method": "fifo",
+          "budget_s": 60
+        },
+        {
+          "method": "fifo_star",
+          "budget_s": 60
+        }
+      ],
+      "files": {
+        "mission03_summary.json": {
+          "source_sha256": "cec82978fef661b907fc41283b32d97ab63bdaf0086bd6d543c1e2835bada354",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_events.json": {
+          "source_sha256": "5e569dd66fc617d1cab342e1f897484946f2c857b38deaef8fe6c2ece2d7b762",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_states.csv": {
+          "source_sha256": "51f7c8cf7795c50c668c8930eec46cf35452d0a6bb62e3eed178d1b6902ae605",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "power_states.csv": {
+          "source_sha256": "7edabc324b699381e568450600fca7ca68b5aeafe657131bc416e83d750f2b04",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "data_ledger.csv": {
+          "source_sha256": "46705d132a239a1336699738a238e98f7aa39b8cc01f245ddaad9d4d83fd75c7",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "adcs_trace.csv": {
+          "source_sha256": "aaf6d591add78a279073eb3413cdf112d9ba53d21cdffd3ebde4a3e68e048cc4",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "execution_program_used.json": {
+          "source_sha256": "e42afb827d031a30d11e38bb03a3e4f034e6caeb592a235caf7da41cf2c6f5a1",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        }
+      }
+    },
+    "E02-A90/60/original_full/physical": {
+      "scenario": "E02-A90",
+      "source_directory": "results/stage21/E02-A90/60/original_full/physical",
+      "primary": {
+        "method": "original_full",
+        "budget_s": 60
+      },
+      "plans": [
+        {
+          "method": "original_full",
+          "budget_s": 60
+        }
+      ],
+      "files": {
+        "mission03_summary.json": {
+          "source_sha256": "ce4513433df5002b256b39a69a03c685d60116886cd7a9df697df61b657ac079",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_events.json": {
+          "source_sha256": "896906376bf21960a66a3041b3d57b048feba5173d7a07e5e9c0b729fbbbb303",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_states.csv": {
+          "source_sha256": "f26a4da0f56457309c2574ddeb07b3a8852da69fc60873539c1d69e019f4902e",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "power_states.csv": {
+          "source_sha256": "6029c1b2493cb0f4f172647042d85c4ef7d34a09440597192fc6a1718eaebe99",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "data_ledger.csv": {
+          "source_sha256": "cde88b529f051f8784de5c013882601545f5f436047d23b212abbbf213f5f76b",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "adcs_trace.csv": {
+          "source_sha256": "087f1a2f8ac6183b586046945385806b54498f8193aaacaa4541c484285537cc",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "execution_program_used.json": {
+          "source_sha256": "bc5e8c145f18a3d4b23556f6503fad78a345723fd9096910cd875482d6ccbccf",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        }
+      }
+    },
+    "E02-A90/60/improved_full/physical": {
+      "scenario": "E02-A90",
+      "source_directory": "results/stage21/E02-A90/60/improved_full/physical",
+      "primary": {
+        "method": "improved_full",
+        "budget_s": 60
+      },
+      "plans": [
+        {
+          "method": "improved_full",
+          "budget_s": 60
+        }
+      ],
+      "files": {
+        "mission03_summary.json": {
+          "source_sha256": "2820a8cedcdec8d16c177dbfcae6a3b16b4e2c35e71d8c281beaa0f5edca64b4",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_events.json": {
+          "source_sha256": "8da8c901592a32ef08f33be390da16aeaa08c4dcd264c36e18bac116cfa06f4f",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_states.csv": {
+          "source_sha256": "f1342365a9d1b343d88eb7ecda6635cfa02e89c560dfbf2a4ecfd543573e3795",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "power_states.csv": {
+          "source_sha256": "91d61077170af0c4cf1a1155b975719a577fef490e4a345584e6020c8426d62b",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "data_ledger.csv": {
+          "source_sha256": "a3f9966f329febceb09e55108e8401dcd01b2757ae9943cffb31ab69beec5de2",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "adcs_trace.csv": {
+          "source_sha256": "1c18cbcee883b3540bfa3ae04ce5cb835fd64108262d54e2d4b7706003f3707d",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "execution_program_used.json": {
+          "source_sha256": "d80dbb19ce1cbd6fe384d83423ffb82bf4b831b137424487044e3d53617cf652",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        }
+      }
+    },
+    "E02-A90/60/mbh_reduced/physical": {
+      "scenario": "E02-A90",
+      "source_directory": "results/stage21/E02-A90/60/mbh_reduced/physical",
+      "primary": {
+        "method": "mbh_reduced",
+        "budget_s": 60
+      },
+      "plans": [
+        {
+          "method": "mbh_reduced",
+          "budget_s": 60
+        }
+      ],
+      "files": {
+        "mission03_summary.json": {
+          "source_sha256": "7e6d1047d27aa5b97201dd7945bc66c2fac995bc18fee5cda15e21d48cf3b55f",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_events.json": {
+          "source_sha256": "e8da95d9c27ec0f17197a51d38c2b2eec6d72fc4e56e8ede1e10757837edafda",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_states.csv": {
+          "source_sha256": "9610ca9ab39d8e83cbcb3fd39adce2ca1eaed6f4ef710bc0c4b3788a6adea536",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "power_states.csv": {
+          "source_sha256": "0b38a9c316b926fd1c17b4a79e6ff6f108a045e9892c0f0ad092a977ef4bfd78",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "data_ledger.csv": {
+          "source_sha256": "edb49349a6a12cf32651623aa4d2ab8c402edb6d1a41b3d6d25ac29790ebf3a7",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "adcs_trace.csv": {
+          "source_sha256": "db7e66ef5a5ba45c16f4d646feefbb10f66ecdce8deab8f7ee3385cd16bc6ddb",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "execution_program_used.json": {
+          "source_sha256": "ea27b17c4c84eed03ef48f6d1dfa7f8db9dbfca146b8715be99084335ed8500b",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        }
+      }
+    },
+    "E02-B60/60/fifo/physical": {
+      "scenario": "E02-B60",
+      "source_directory": "results/stage21/E02-B60/60/fifo/physical",
+      "primary": {
+        "method": "fifo",
+        "budget_s": 60
+      },
+      "plans": [
+        {
+          "method": "fifo",
+          "budget_s": 60
+        },
+        {
+          "method": "fifo_star",
+          "budget_s": 60
+        }
+      ],
+      "files": {
+        "mission03_summary.json": {
+          "source_sha256": "ed0f779326eb8ffbe6eaf8a2b01f7ea2db82fb55971fb827e098e18ffdf6ea59",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_events.json": {
+          "source_sha256": "c19c9079bcabcf41bb6649b44b096a762ed9e47600d1327bcd5e0ee29ca4b8f7",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_states.csv": {
+          "source_sha256": "21402b7ddaebecbec64fa7f23a87d290dd7e5699fc1eddaefa911e57a6e3b3a7",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "power_states.csv": {
+          "source_sha256": "8a2b841766a4e2ae083f258f6b7449f5e4133da9cc5f3ee6201d0476608a5b4c",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "data_ledger.csv": {
+          "source_sha256": "74de68a8a8edf1ac502936827d083fcf05d8c7b83194725869637cb18163d60a",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "adcs_trace.csv": {
+          "source_sha256": "61b783d44022fdc8930e74b2bd5ea2386c2dd25aef4d219b1c4996106b8685b2",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "execution_program_used.json": {
+          "source_sha256": "b23486547e3973ae75d4cf60034471b90c4ea6339b259ef574ad25ed0d5c9729",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        }
+      }
+    },
+    "E02-B60/60/original_full/physical": {
+      "scenario": "E02-B60",
+      "source_directory": "results/stage21/E02-B60/60/original_full/physical",
+      "primary": {
+        "method": "original_full",
+        "budget_s": 60
+      },
+      "plans": [
+        {
+          "method": "original_full",
+          "budget_s": 60
+        }
+      ],
+      "files": {
+        "mission03_summary.json": {
+          "source_sha256": "9cae4b6ea715e2ab1d3ee99f5255c94c571b2ed66fa209f11ddbde906ce39ca5",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_events.json": {
+          "source_sha256": "c3bba634770825a2338b536e223956db1e98b5514779fe656952ffe537b423ad",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_states.csv": {
+          "source_sha256": "a13e95f7e3b6e4edcbfa5a8410eeba1e8dc36234f065e34563781a5c15b21560",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "power_states.csv": {
+          "source_sha256": "2af24c868bba790d44545ba6abb57eb7e39036d7540341a365547cec1f145ad0",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "data_ledger.csv": {
+          "source_sha256": "19648da24e25263abe25c2df04cc4dbecec9c0f046dc5fe8c323a7583ec556b8",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "adcs_trace.csv": {
+          "source_sha256": "d9b9c0dae3553ca968c463a615cc1964f86b9efb3e211eea99ce9788a00be08b",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "execution_program_used.json": {
+          "source_sha256": "f39aff686c55c9f6b0056d47387bea884ad863d327abd49664b316ac93cc3c62",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        }
+      }
+    },
+    "E02-B60/60/improved_full/physical": {
+      "scenario": "E02-B60",
+      "source_directory": "results/stage21/E02-B60/60/improved_full/physical",
+      "primary": {
+        "method": "improved_full",
+        "budget_s": 60
+      },
+      "plans": [
+        {
+          "method": "improved_full",
+          "budget_s": 60
+        }
+      ],
+      "files": {
+        "mission03_summary.json": {
+          "source_sha256": "bbf03e7df2776588c5307f63fe28710ae2f1b6ea578f460f5e61c2683d9db75b",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_events.json": {
+          "source_sha256": "39ac65c04e24fb2420cacc05904a19ecb1166c729b183da55418a1e284a9c76b",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_states.csv": {
+          "source_sha256": "8471c9a86c08b2900821a6e51ed5e8cf29264aa9f5e6ce97536d7a2437cdd055",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "power_states.csv": {
+          "source_sha256": "f0dcdc426be350f41846e842b71b5ff1be59373c7eea1869de3903ebd54bcde1",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "data_ledger.csv": {
+          "source_sha256": "7339f02aea8d23f4d3b57a29c93461794b64249930faad8be6575c801cad9c60",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "adcs_trace.csv": {
+          "source_sha256": "34f729c7fe5b60e72d76172704a4388a02699ec0834a91cdf8e735ea14aee043",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "execution_program_used.json": {
+          "source_sha256": "12e681dc241d27b8f2e39eb4d131d79c3928287162eee5417a80e22e0036fb4d",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        }
+      }
+    },
+    "E02-B60/60/mbh_reduced/physical": {
+      "scenario": "E02-B60",
+      "source_directory": "results/stage21/E02-B60/60/mbh_reduced/physical",
+      "primary": {
+        "method": "mbh_reduced",
+        "budget_s": 60
+      },
+      "plans": [
+        {
+          "method": "mbh_reduced",
+          "budget_s": 60
+        }
+      ],
+      "files": {
+        "mission03_summary.json": {
+          "source_sha256": "0995b9416448424ea052ac16c0ff818f7cb20d17e12071c578d91d78f7480831",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_events.json": {
+          "source_sha256": "e0081da43cca279eafc273221fdcc17a7448ead9c2de35cba7af7d8e99094258",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_states.csv": {
+          "source_sha256": "e1355885183d9251466683fcc1d07e8c44f97458e304d59b319e7189fce245e8",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "power_states.csv": {
+          "source_sha256": "8376d6526280ed8a6719ce90bf5959b70da841c1c53d44bf0269038d8ea640e3",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "data_ledger.csv": {
+          "source_sha256": "8a2ec78be9d70bf38f202285f1cb780b37f2709b98ef0cb68b6234a3de1902df",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "adcs_trace.csv": {
+          "source_sha256": "c429b792054c5bd98f1c6baf6cf99f04a2b8ea6b0c2ba6bb50dc15408b775a18",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "execution_program_used.json": {
+          "source_sha256": "69068605ccbe03ca53946d3950cce96dc490a9fc975ad24522cf334430d2c6f7",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        }
+      }
+    },
+    "E02-B90/60/fifo/physical": {
+      "scenario": "E02-B90",
+      "source_directory": "results/stage21/E02-B90/60/fifo/physical",
+      "primary": {
+        "method": "fifo",
+        "budget_s": 60
+      },
+      "plans": [
+        {
+          "method": "fifo",
+          "budget_s": 60
+        },
+        {
+          "method": "fifo_star",
+          "budget_s": 60
+        }
+      ],
+      "files": {
+        "mission03_summary.json": {
+          "source_sha256": "b08bfa307bbba58172906fbcebe6736c75f7b25bf28cdd5911adffe00df5c383",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_events.json": {
+          "source_sha256": "4fb28d7bcfdf6c9e0f7bb3547bc923c2838bd31d8102124a639142f7bb3ec800",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_states.csv": {
+          "source_sha256": "dbb96453e9d33c8709fb5e23d6393d036991877a36892098a3fc5dd70c6ad50f",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "power_states.csv": {
+          "source_sha256": "49800248a5f7ea649e8c6b38b7c7e3e87032a5aa55d725f5a47b82c687f8f9bd",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "data_ledger.csv": {
+          "source_sha256": "dd8ff4306d3276660de1ebc79b21c05377c85379837a4e90c746c371dd581c64",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "adcs_trace.csv": {
+          "source_sha256": "fc6a9fb6e13fa3d0315ba1ff5a3bde28c74f0e1299a2b1682efe812d08904b4a",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "execution_program_used.json": {
+          "source_sha256": "e843826a1a875f3a48cdff749e63f9582c28649dc0277aaba87f8c1b3138aa1b",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        }
+      }
+    },
+    "E02-B90/60/original_full/physical": {
+      "scenario": "E02-B90",
+      "source_directory": "results/stage21/E02-B90/60/original_full/physical",
+      "primary": {
+        "method": "original_full",
+        "budget_s": 60
+      },
+      "plans": [
+        {
+          "method": "original_full",
+          "budget_s": 60
+        }
+      ],
+      "files": {
+        "mission03_summary.json": {
+          "source_sha256": "e5bbf53a5ecd5a969277e8c2f194e6da1659f2dc55e7ea46220442332a095cad",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_events.json": {
+          "source_sha256": "8f22debddf6b51bba29f43efc13a769e1b1ac546f907a6b979ea29c3b83b67c3",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_states.csv": {
+          "source_sha256": "b3c5275251dc1cac0177987d4bf47909dbde04f13461306ce08fa486cfb402ea",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "power_states.csv": {
+          "source_sha256": "6d80fdde3ec66be8e4984bc22e88b4c78ee97a63f5efa00e1a45300b6e592ae1",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "data_ledger.csv": {
+          "source_sha256": "8386683925664b70e8d62070c6c51ce5dc5da0c4b315d7b23aef3af280e1d9c5",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "adcs_trace.csv": {
+          "source_sha256": "f123a50446b4790c2d5d529355aa86f5b8b978aa2c1f2bf549b2865927c6e2e3",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "execution_program_used.json": {
+          "source_sha256": "a295cfe19d072c19ae179f42582dbc42be7f4430af93b72f768294c4bb67defa",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        }
+      }
+    },
+    "E02-B90/60/improved_full/physical": {
+      "scenario": "E02-B90",
+      "source_directory": "results/stage21/E02-B90/60/improved_full/physical",
+      "primary": {
+        "method": "improved_full",
+        "budget_s": 60
+      },
+      "plans": [
+        {
+          "method": "improved_full",
+          "budget_s": 60
+        }
+      ],
+      "files": {
+        "mission03_summary.json": {
+          "source_sha256": "48662946128b8a0beb68fb6bc5855a8d68ecdbf59e162d4be49e62d8ebf248dc",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_events.json": {
+          "source_sha256": "c239602a356d0954ab37f4f48947c5efab3599798658fac49c422e9ab813562b",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_states.csv": {
+          "source_sha256": "ee31fffb89076dc0e2e19d08908b0b9bf3cc75423a147bc7b53e31b7bc03141c",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "power_states.csv": {
+          "source_sha256": "770c592af47806b7e9d52468c0ba0d02adae66cbea81c5a01ea1efb6da3df426",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "data_ledger.csv": {
+          "source_sha256": "5d6aabc0a00799a893edd53e31eb62d6e04b88a1d11033d893def0432b2dd8bb",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "adcs_trace.csv": {
+          "source_sha256": "774310357671caf888588f51e893e3d28bdd0476603c4d98d5152c8c9500b906",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "execution_program_used.json": {
+          "source_sha256": "1d1c25c34bc6380b2f10b0cb333509d626129e9acc31a6b4dacb72f4aa61e955",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        }
+      }
+    },
+    "E02-B90/60/mbh_reduced/physical": {
+      "scenario": "E02-B90",
+      "source_directory": "results/stage21/E02-B90/60/mbh_reduced/physical",
+      "primary": {
+        "method": "mbh_reduced",
+        "budget_s": 60
+      },
+      "plans": [
+        {
+          "method": "mbh_reduced",
+          "budget_s": 60
+        }
+      ],
+      "files": {
+        "mission03_summary.json": {
+          "source_sha256": "afa6b42084c512ce50ce136631c637662dc636e919feb8d715e88818690443a6",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_events.json": {
+          "source_sha256": "96a4e81dfb1cdeadc0d47526d79af22078da3c82493260eaee58d55f6414d0db",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_states.csv": {
+          "source_sha256": "b1141521662caf8c9c8208748c436ea6042877ba6becf08174535d384549ac12",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "power_states.csv": {
+          "source_sha256": "6177730b9c15b28a50d7b901045c7480ab674384ef08536284ce70077189424d",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "data_ledger.csv": {
+          "source_sha256": "d07cc0513fc14bb8a6a2b391f11ef43d7b75347d9d00529c62347d6158e5e992",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "adcs_trace.csv": {
+          "source_sha256": "3f4f7a29b7ea79aa11219ce555cf50f99abc587ba849fed8aea7c9f7c46fa50e",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "execution_program_used.json": {
+          "source_sha256": "bcd3dbf6400b5beba77b74707e5b12485885db6cb3aa404d35f199fd99bcd399",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        }
+      }
+    },
+    "E03-U/60/fifo/physical": {
+      "scenario": "E03-U",
+      "source_directory": "results/stage21/E03-U/60/fifo/physical",
+      "primary": {
+        "method": "fifo",
+        "budget_s": 60
+      },
+      "plans": [
+        {
+          "method": "fifo",
+          "budget_s": 60
+        },
+        {
+          "method": "fifo_star",
+          "budget_s": 60
+        }
+      ],
+      "files": {
+        "mission03_summary.json": {
+          "source_sha256": "bb90ef1beb8042146d637961b6c49e873bb9b5db054ba5a4b9c8b8364e1d39b0",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_events.json": {
+          "source_sha256": "f50eed26ce504eba808cb2eb8800349f6ee60f2d3f47b3a11f80feade80f94dc",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_states.csv": {
+          "source_sha256": "90acf4cffc410384b152115d79334d9e0245e341c68d330fc1ff3756595f0d65",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "power_states.csv": {
+          "source_sha256": "0c7649ab57b11606b48b20b6aee561c98264f435cb9dc4dd4cbe7a0219e63b86",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "data_ledger.csv": {
+          "source_sha256": "76e0fe75f74df98e7d000eb93fda81ef6ca39055e4b5d868ba55372345412ab7",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "adcs_trace.csv": {
+          "source_sha256": "258394cadfaf8fbc85a924a56783bf00ab48595f9111669a8ceb47be2da4aa4e",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "execution_program_used.json": {
+          "source_sha256": "2fea9f6fb10f3e9531d45b76674c6e2cb751d71847ba817d2da8dc1296c77435",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        }
+      }
+    },
+    "E03-U/60/original_full/physical": {
+      "scenario": "E03-U",
+      "source_directory": "results/stage21/E03-U/60/original_full/physical",
+      "primary": {
+        "method": "original_full",
+        "budget_s": 60
+      },
+      "plans": [
+        {
+          "method": "original_full",
+          "budget_s": 60
+        }
+      ],
+      "files": {
+        "mission03_summary.json": {
+          "source_sha256": "640f9238f0dcef1d86063c9f0560b20637d4fdba1f6b9609c2cc9e4eda9f38a8",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_events.json": {
+          "source_sha256": "513a54c1ea54d1113556783ac0d19df5cf2c158c25982d57e120740e0854fc6e",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_states.csv": {
+          "source_sha256": "34da32318e503eb6989781468f61e0f0db594cd958464f1a44554bc41ec213ce",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "power_states.csv": {
+          "source_sha256": "64c181779967e14cf81d490038aae521f0cde20116884fb082f4474041959097",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "data_ledger.csv": {
+          "source_sha256": "5f752f878634bcc1fe0f01fb2c1d8e4ad918180e67e757005536fa88f1be8b9d",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "adcs_trace.csv": {
+          "source_sha256": "8fd3788bfd7c31e7664bb089525e8fd8d80a11bbdaa0d2860ebb218d7ede6870",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "execution_program_used.json": {
+          "source_sha256": "a09bccec710d9ac40f674dc96d16b49d44b9b259167ab21e3182a2f723e57e4b",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        }
+      }
+    },
+    "E03-U/60/improved_full/physical": {
+      "scenario": "E03-U",
+      "source_directory": "results/stage21/E03-U/60/improved_full/physical",
+      "primary": {
+        "method": "improved_full",
+        "budget_s": 60
+      },
+      "plans": [
+        {
+          "method": "improved_full",
+          "budget_s": 60
+        }
+      ],
+      "files": {
+        "mission03_summary.json": {
+          "source_sha256": "7d5d2d6ada90e81c3ac8947ae08baa55eb7c75272958901a00ae2da4526fe963",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_events.json": {
+          "source_sha256": "ce9e1d042d65dcfe05bceec70499b466de697c6b87bd2da35754a9fbd68a1ee9",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_states.csv": {
+          "source_sha256": "45a4727cdcaa630061690e8296b640bd4eb07137e35bdfb19a3eedcbae9b1688",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "power_states.csv": {
+          "source_sha256": "c282bb16f8b880a08bdd3911f65a5b23ebf614c166f9cffb2ea45fd09363156f",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "data_ledger.csv": {
+          "source_sha256": "fbe97d2ee0f1d3da0cad07492845955fd3888ee70ad55c4e6d0546388be6cc61",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "adcs_trace.csv": {
+          "source_sha256": "a3efc1089a6e73eba61349c6794c115692a6c378038980812eeec0f2655f64af",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "execution_program_used.json": {
+          "source_sha256": "88f1f0a965f56b759e3a52d8e0c1a871bf1184a70401220505785ea48c5adcfe",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        }
+      }
+    },
+    "E03-U/60/mbh_reduced/physical": {
+      "scenario": "E03-U",
+      "source_directory": "results/stage21/E03-U/60/mbh_reduced/physical",
+      "primary": {
+        "method": "mbh_reduced",
+        "budget_s": 60
+      },
+      "plans": [
+        {
+          "method": "mbh_reduced",
+          "budget_s": 60
+        }
+      ],
+      "files": {
+        "mission03_summary.json": {
+          "source_sha256": "3fa36b0bea6e8b4a44a45481d67d4ef7a3a3ad96033da995c4f387d602a201f0",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_events.json": {
+          "source_sha256": "5a644df5a41cedfc44dd497438d4529645e95e393b5450aa4f084a7496db6aa8",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_states.csv": {
+          "source_sha256": "79cc38dcdef5a1b802d9e66cc0c2177761f5f8a34f66846315cb419c66a8c65d",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "power_states.csv": {
+          "source_sha256": "dec68c2491281ea0933f27dc0d27b2ce02e5b90a3558b3f39f57a89d66eafcf2",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "data_ledger.csv": {
+          "source_sha256": "d28fe3b2a08a56db7d55d7721b26744fc46b28c137c9cbaf41c3a657fe0270e4",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "adcs_trace.csv": {
+          "source_sha256": "e4b48d88f8656bab48923f585634ca805986d5c81010dae55b7e1558e21df4a6",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "execution_program_used.json": {
+          "source_sha256": "b551196df16240a05e0270a72dde1214d4099d73934a9489baea491f4399c9a7",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        }
+      }
+    },
+    "E03-C/60/fifo/physical": {
+      "scenario": "E03-C",
+      "source_directory": "results/stage21/E03-C/60/fifo/physical",
+      "primary": {
+        "method": "fifo",
+        "budget_s": 60
+      },
+      "plans": [
+        {
+          "method": "fifo",
+          "budget_s": 60
+        },
+        {
+          "method": "fifo_star",
+          "budget_s": 60
+        }
+      ],
+      "files": {
+        "mission03_summary.json": {
+          "source_sha256": "9184070267051d2a9f2f3107463a83fc0658325cf9cf80e9a768603ac16690e2",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_events.json": {
+          "source_sha256": "f50eed26ce504eba808cb2eb8800349f6ee60f2d3f47b3a11f80feade80f94dc",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_states.csv": {
+          "source_sha256": "90acf4cffc410384b152115d79334d9e0245e341c68d330fc1ff3756595f0d65",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "power_states.csv": {
+          "source_sha256": "0c7649ab57b11606b48b20b6aee561c98264f435cb9dc4dd4cbe7a0219e63b86",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "data_ledger.csv": {
+          "source_sha256": "76e0fe75f74df98e7d000eb93fda81ef6ca39055e4b5d868ba55372345412ab7",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "adcs_trace.csv": {
+          "source_sha256": "258394cadfaf8fbc85a924a56783bf00ab48595f9111669a8ceb47be2da4aa4e",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "execution_program_used.json": {
+          "source_sha256": "781403ad36f8c0b36a75d1cdc16c63d3ca72e631e8638051ff61844868adf736",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        }
+      }
+    },
+    "E03-C/60/original_full/physical": {
+      "scenario": "E03-C",
+      "source_directory": "results/stage21/E03-C/60/original_full/physical",
+      "primary": {
+        "method": "original_full",
+        "budget_s": 60
+      },
+      "plans": [
+        {
+          "method": "original_full",
+          "budget_s": 60
+        }
+      ],
+      "files": {
+        "mission03_summary.json": {
+          "source_sha256": "dfe7d8a383f360a470641bfac69c6dc8272128ff72d53fa700b2c99f6d0c7a23",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_events.json": {
+          "source_sha256": "c35b8945fd129af9df97f4987006eefa77fb5ee8e3059121789dcfa5714fa8b0",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_states.csv": {
+          "source_sha256": "70ce60ff2cb357c2bfb52ce73e5e0b0badd96811df35671febbbe2d1821c5d13",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "power_states.csv": {
+          "source_sha256": "b6fd867753e638427b5e3e4cb7bcc4b135266fcabbdd5568ef8255ccb1b89b63",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "data_ledger.csv": {
+          "source_sha256": "d183a5b5b53c39dda972f353079a08aa49f59815267b4a71f2bbcdfc2453f66d",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "adcs_trace.csv": {
+          "source_sha256": "2069a0fb870d760191a12bc728ac7fdbc220b9a6d5ce891cc1e1a210aadf3416",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "execution_program_used.json": {
+          "source_sha256": "17ce2a5dbb516955f3d168caeb257c1fe45db142c6b9690f1fd89fe754014d8f",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        }
+      }
+    },
+    "E03-C/60/improved_full/physical": {
+      "scenario": "E03-C",
+      "source_directory": "results/stage21/E03-C/60/improved_full/physical",
+      "primary": {
+        "method": "improved_full",
+        "budget_s": 60
+      },
+      "plans": [
+        {
+          "method": "improved_full",
+          "budget_s": 60
+        }
+      ],
+      "files": {
+        "mission03_summary.json": {
+          "source_sha256": "da3fc276ecdbe3968888b4961bdb0dcccfe0f6e45df1c2a05096dc7ca336277d",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_events.json": {
+          "source_sha256": "60838980a4a8387c2615f8d2f562ca0d2b53dc7840789afd2e46001f625bbc53",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_states.csv": {
+          "source_sha256": "ac002cc67625000b705ef6ea672ec29b95a34dbc90ae6325d8f201862e7f161d",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "power_states.csv": {
+          "source_sha256": "51cb4dd0ae528d3747e2e233f13abb187ffed6cd52cc7907acb01775037a0763",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "data_ledger.csv": {
+          "source_sha256": "47d9fe0fbce45c3e0ed6b31fb313923c08ed59038e3adca3a736e1a87a4b777b",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "adcs_trace.csv": {
+          "source_sha256": "9f2a45b64577316720a10b101ba59a5f4c2e41453462f698823012e110e4e45b",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "execution_program_used.json": {
+          "source_sha256": "5cfc5f069112e22aefb30b866c3a5cccd2c62071759a83d5f8ec8b5a9db66fff",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        }
+      }
+    },
+    "E03-C/60/mbh_reduced/physical": {
+      "scenario": "E03-C",
+      "source_directory": "results/stage21/E03-C/60/mbh_reduced/physical",
+      "primary": {
+        "method": "mbh_reduced",
+        "budget_s": 60
+      },
+      "plans": [
+        {
+          "method": "mbh_reduced",
+          "budget_s": 60
+        }
+      ],
+      "files": {
+        "mission03_summary.json": {
+          "source_sha256": "1eea919cb2fdf1c9267b4d7785a43e3eb10495a823dfb78a3797d68bef77d376",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_events.json": {
+          "source_sha256": "698553ca32c9f792a4430e9142b921517d5c5223d67e10903677fdea43d4b0d7",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_states.csv": {
+          "source_sha256": "427c4238741dadccdb827aa7a17f54f4312ef79a0d033e28bb6d4ca9b0193d8b",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "power_states.csv": {
+          "source_sha256": "5a052af2b83e4779a5a3fb172a5f01b0666b6c4816651ef94384cd4357c935e2",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "data_ledger.csv": {
+          "source_sha256": "11ab355a7bf2bb2b39043b308d00269ba40994ade6b29726b46d65c6ba36a0a0",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "adcs_trace.csv": {
+          "source_sha256": "970015ab16f222c2de7d88fc89a4d70d80f1a37fa67e94e3918626a83d508b62",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "execution_program_used.json": {
+          "source_sha256": "7aedfeaf52157f914c5518d3a8ba9daaf4f7c13d924c34e32998cffd1a99c9ad",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        }
+      }
+    },
+    "E04-64/60/fifo/physical": {
+      "scenario": "E04-64",
+      "source_directory": "results/stage21/E04-64/60/fifo/physical",
+      "primary": {
+        "method": "fifo",
+        "budget_s": 60
+      },
+      "plans": [
+        {
+          "method": "fifo",
+          "budget_s": 60
+        },
+        {
+          "method": "fifo_star",
+          "budget_s": 60
+        }
+      ],
+      "files": {
+        "mission03_summary.json": {
+          "source_sha256": "00db549dad0c2de8f18fc8c1a5f12a197c0e25448b18b2f4fea57c07decf7c9e",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_events.json": {
+          "source_sha256": "a0a4ca441202d171e55a60662fde75e297ef1652531982fb501cd8e5d5e53303",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_states.csv": {
+          "source_sha256": "d49d46aa98eee2d2f5a42d7e3da5fd72790deaa692dbf4f8435d74ff11cb0f05",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "power_states.csv": {
+          "source_sha256": "a2d1389e05a95ff354e35db02e01a91c0d517a18a1147a7304739616957a8ee6",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "data_ledger.csv": {
+          "source_sha256": "356c54bf163c207df29643eb6876b969e5767ab98baaee51fa214cfcfb6385d7",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "adcs_trace.csv": {
+          "source_sha256": "514422fafcb9e52d06d7fe573588cbca152ebdf4059c515e3dd28e56c94fcee5",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "execution_program_used.json": {
+          "source_sha256": "a6dc80a9e69c0b3b77a6fbbe043a12b3f9a50495270c4c30881fe808e34b499b",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        }
+      }
+    },
+    "E04-64/60/original_full/physical": {
+      "scenario": "E04-64",
+      "source_directory": "results/stage21/E04-64/60/original_full/physical",
+      "primary": {
+        "method": "original_full",
+        "budget_s": 60
+      },
+      "plans": [
+        {
+          "method": "original_full",
+          "budget_s": 60
+        }
+      ],
+      "files": {
+        "mission03_summary.json": {
+          "source_sha256": "a875c1ae47569f53d22deccddbd7b1acd5158fdead1c67096c5288398a18b5df",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_events.json": {
+          "source_sha256": "5ad270e82665931dde74cd60462bcb9fce3146a93aef1dc54fe3ddcf1dfb3924",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_states.csv": {
+          "source_sha256": "72284f710f36d43376467a84f773be235036822417f830c522787223a4dce0fe",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "power_states.csv": {
+          "source_sha256": "d27007b44b73bcfa529f89121895f0a193d6cc353efa082af2668be954171c01",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "data_ledger.csv": {
+          "source_sha256": "bd87f06f4ce440ef57a67fca5188c7450186451a1cb265b43536407716294c5e",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "adcs_trace.csv": {
+          "source_sha256": "866aa89cfae99af68c636960c8b8e7f360942180b1536f1371d2e4c686f4196a",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "execution_program_used.json": {
+          "source_sha256": "0b3da79edab2f124f934b48ce7e223fb11aa62f1d65c989aaed58d2f49b8881c",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        }
+      }
+    },
+    "E04-64/60/improved_full/physical": {
+      "scenario": "E04-64",
+      "source_directory": "results/stage21/E04-64/60/improved_full/physical",
+      "primary": {
+        "method": "improved_full",
+        "budget_s": 60
+      },
+      "plans": [
+        {
+          "method": "improved_full",
+          "budget_s": 60
+        }
+      ],
+      "files": {
+        "mission03_summary.json": {
+          "source_sha256": "c3e36113f83bf243f2c023adc0a8a7c5e092f6aa5e8b5836133c9f0b48c22de1",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_events.json": {
+          "source_sha256": "f5fde4db8004d9939458698f11eecf3231a656f200094da30bcc75bf0ab423e4",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_states.csv": {
+          "source_sha256": "9219f3207b15844c4e85b2d53cfc63ca0761b21e3cf1d82463b5b10c06c2a40c",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "power_states.csv": {
+          "source_sha256": "1cb700a4db65357f352544ec0b2523ef53b1c5cd471dc3ed8b7cd960b6f0a8dd",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "data_ledger.csv": {
+          "source_sha256": "03f449170dc87e554e5c037b55368bb671e37b428d6e0d947073b9a147457768",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "adcs_trace.csv": {
+          "source_sha256": "65c458a70e3dd42c0fcc739a2c71aa27fddcb64fa431f38edc83c71d0371a9fb",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "execution_program_used.json": {
+          "source_sha256": "b5d6924eb8e51d5fd5977818358a809319085be987fc3ff49a01f091b868270a",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        }
+      }
+    },
+    "E04-64/60/mbh_reduced/physical": {
+      "scenario": "E04-64",
+      "source_directory": "results/stage21/E04-64/60/mbh_reduced/physical",
+      "primary": {
+        "method": "mbh_reduced",
+        "budget_s": 60
+      },
+      "plans": [
+        {
+          "method": "mbh_reduced",
+          "budget_s": 60
+        }
+      ],
+      "files": {
+        "mission03_summary.json": {
+          "source_sha256": "015097201eda7c453620e0bb06b69b36efbb95d010cf2204a1559d5dafc1ff90",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_events.json": {
+          "source_sha256": "99641297874c20d5c22756995689b0ba5bc5644dbc592b53130efe7be874308b",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_states.csv": {
+          "source_sha256": "08b1df40abc10dda17680183b09efdf573f0b33aa7a65c8f49ebb4010c02fcb8",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "power_states.csv": {
+          "source_sha256": "25151207870bf3c74ebaf6d0646a7b1210c1708d515e51df672c02f002a58b77",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "data_ledger.csv": {
+          "source_sha256": "70465a3716f5166693f1b50076a2a25a1be1be78d8d7be3e8ecac86b515253ac",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "adcs_trace.csv": {
+          "source_sha256": "48634cbd005eca6c183f59dfe41ba374016f00b7536696e9e958776a858cb525",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "execution_program_used.json": {
+          "source_sha256": "8cc32f9fd0e5ec3e141731e580447ba58711e55d01e64bba460e7b09af9557bf",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        }
+      }
+    },
+    "E04-128/60/fifo/physical": {
+      "scenario": "E04-128",
+      "source_directory": "results/stage21/E04-128/60/fifo/physical",
+      "primary": {
+        "method": "fifo",
+        "budget_s": 60
+      },
+      "plans": [
+        {
+          "method": "fifo",
+          "budget_s": 60
+        },
+        {
+          "method": "fifo_star",
+          "budget_s": 60
+        }
+      ],
+      "files": {
+        "mission03_summary.json": {
+          "source_sha256": "8c91cbc1a6d9c104abd249bd624c6dd1a5bd4bb1a31bb439b0bd61fe871fc466",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_events.json": {
+          "source_sha256": "9d82365401e704d2e38b1ca5224d5e3a80e77079af4393406bc45ff07335e3b2",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_states.csv": {
+          "source_sha256": "03937410e8d24f060abfe3866a02d5e6342996c95c6d098cf4b008e9578a457b",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "power_states.csv": {
+          "source_sha256": "76b6b56affafd57ecde39b8059c37c3494308725348af436419921d739be13e9",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "data_ledger.csv": {
+          "source_sha256": "2daa14c4d28eab7f0081f28b2a94d4a050c659d43d1ec5c7f1020db431791c78",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "adcs_trace.csv": {
+          "source_sha256": "97f9efd5985ca88f88e4914f74692d5511db804ff7294773085b1a555b6ceeca",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "execution_program_used.json": {
+          "source_sha256": "7bc9a200888ee9dedd12d9f343c96500fd285bb184d9f84a7ec22e9129dfcfaa",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        }
+      }
+    },
+    "E04-128/60/original_full/physical": {
+      "scenario": "E04-128",
+      "source_directory": "results/stage21/E04-128/60/original_full/physical",
+      "primary": {
+        "method": "original_full",
+        "budget_s": 60
+      },
+      "plans": [
+        {
+          "method": "original_full",
+          "budget_s": 60
+        }
+      ],
+      "files": {
+        "mission03_summary.json": {
+          "source_sha256": "5933a802e5cdd49da02309bc0f727fcf7cddfeb680275dfe6f54e44d75f8667d",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_events.json": {
+          "source_sha256": "b20f6c74347f1cbaaca480337c578b537342ed3fbce755a3282a456aefafcb53",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_states.csv": {
+          "source_sha256": "03f409afa61539bf56d56432c1fc0b701a897693d71da5ba42707d511371dd2c",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "power_states.csv": {
+          "source_sha256": "ad327f20fe9d03a8222ace6c98c232c8161d8f909e6aa01dcada6bc473635ea2",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "data_ledger.csv": {
+          "source_sha256": "7c941743e270d4795dfa010a0fe932bbb472fcbb89e5394b1a1dbb6318f3720d",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "adcs_trace.csv": {
+          "source_sha256": "e1fc08f7a2e519d3536de0024590e984c66d006866ab0d663bbe1841d15a9cb7",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "execution_program_used.json": {
+          "source_sha256": "c810d90b3445c05fe458c041e84697e92b1c6bfacab45c8f2cad7128f84c2dcd",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        }
+      }
+    },
+    "E04-128/60/improved_full/physical": {
+      "scenario": "E04-128",
+      "source_directory": "results/stage21/E04-128/60/improved_full/physical",
+      "primary": {
+        "method": "improved_full",
+        "budget_s": 60
+      },
+      "plans": [
+        {
+          "method": "improved_full",
+          "budget_s": 60
+        }
+      ],
+      "files": {
+        "mission03_summary.json": {
+          "source_sha256": "7719966d204d2ea75edfae6db8c2810125118a169f392d8131cca8ada4788af9",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_events.json": {
+          "source_sha256": "d18fb259c0ddf93f1f49c63fa020c1907400ba72fd6d9b0d3a331296520e1753",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_states.csv": {
+          "source_sha256": "281f4d7457e4c2ff8098434b0a89bb30f0f0473f0b06ec340274a607d698fa04",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "power_states.csv": {
+          "source_sha256": "e9808323501d396b481b379150d63cd39b68fa64bc3d38c42a17288d49e1ae51",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "data_ledger.csv": {
+          "source_sha256": "81be294cf8fa4a4e6ca6628a29f23217aa0b1c41a2ae42d6d402895cee693080",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "adcs_trace.csv": {
+          "source_sha256": "38cb20888cede451830cefe00646676c5c5e4fda7eb5fc2c9aa9b89c563c2f1f",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "execution_program_used.json": {
+          "source_sha256": "890420ade9c9e490715ca5daf16e27de98a283ab986f2a1a087d96868b8f1a9b",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        }
+      }
+    },
+    "E04-128/60/mbh_reduced/physical": {
+      "scenario": "E04-128",
+      "source_directory": "results/stage21/E04-128/60/mbh_reduced/physical",
+      "primary": {
+        "method": "mbh_reduced",
+        "budget_s": 60
+      },
+      "plans": [
+        {
+          "method": "mbh_reduced",
+          "budget_s": 60
+        }
+      ],
+      "files": {
+        "mission03_summary.json": {
+          "source_sha256": "4fd16a79dc731eaaa06438d04a7bac99286f9ec1597d33806fb0a9c1a9c0a1d1",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_events.json": {
+          "source_sha256": "3d26b317de4585d8c538401128863e677b93626a90f98748a6c83188c08ae2cc",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_states.csv": {
+          "source_sha256": "f1f9986a02dc1cd9bd46c6c852a80533f301b81e9776d7bddd3f50a1f05b2e14",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "power_states.csv": {
+          "source_sha256": "7807a129073bc92c7839a993ca298ffb19b617470d064ec70dd3c32806887be1",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "data_ledger.csv": {
+          "source_sha256": "963b24c7eeb225fc9252b9f5fedb041fa590c25977c1d7047dbca2b0437a696b",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "adcs_trace.csv": {
+          "source_sha256": "6acac65b25e11e8e1b931ce338a6ca916edb6d020cf93aa462386712351dd8dc",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "execution_program_used.json": {
+          "source_sha256": "23d309f502397bc7d0fac5bf2201cefbd0e81f39c30ac15ef85104c4681c7306",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        }
+      }
+    },
+    "E05-05/60/fifo/physical": {
+      "scenario": "E05-05",
+      "source_directory": "results/stage21/E05-05/60/fifo/physical",
+      "primary": {
+        "method": "fifo",
+        "budget_s": 60
+      },
+      "plans": [
+        {
+          "method": "fifo",
+          "budget_s": 60
+        },
+        {
+          "method": "fifo_star",
+          "budget_s": 60
+        }
+      ],
+      "files": {
+        "mission03_summary.json": {
+          "source_sha256": "2a3e42a3c37e84279bead9e68d5f88601ca32096b46d7c352c7752cefb57b7bc",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_events.json": {
+          "source_sha256": "b50a9730ae82c479528951b074579c1558a4a9fcb3ef43cc1ad68ee3e228f789",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_states.csv": {
+          "source_sha256": "0f9ce5f1ff3c1f1e9373a80199561420ca63bb95a33f59e6ea5ed0ba2644256a",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "power_states.csv": {
+          "source_sha256": "6dc27b88926270007eca80f9b5b9d46b444c39a1616cb013cdd5d74ca96639d1",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "data_ledger.csv": {
+          "source_sha256": "2b41782f2d469bbc49237b2f3f5e63ea66c6b670d42d82ec5aa6cca7bdeea4f3",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "adcs_trace.csv": {
+          "source_sha256": "45db4d3756dcf57217e0110fa5ec775710a2e77947c3caaac0265c0102d254a7",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "execution_program_used.json": {
+          "source_sha256": "a182d6588150f9647add964e56c7c47e2bd3a7afae645a595689955463417022",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        }
+      }
+    },
+    "E05-05/60/original_full/physical": {
+      "scenario": "E05-05",
+      "source_directory": "results/stage21/E05-05/60/original_full/physical",
+      "primary": {
+        "method": "original_full",
+        "budget_s": 60
+      },
+      "plans": [
+        {
+          "method": "original_full",
+          "budget_s": 60
+        }
+      ],
+      "files": {
+        "mission03_summary.json": {
+          "source_sha256": "c1b744f1ecf166f06d1687a89ceba3524820b308feb27cd5094e6dffb84ea879",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_events.json": {
+          "source_sha256": "42a789ec9503d772b2ec463c15bc9e20a3d36646df8568a930f21b79b17a5343",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_states.csv": {
+          "source_sha256": "e4e575401ed2e8984cbb0d172022f210d18c7f377c5a96bbf20892539db4ce39",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "power_states.csv": {
+          "source_sha256": "fdf17b3d7084a3d728629c03649784bf3507e02e95757eca527660b96cbf1b69",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "data_ledger.csv": {
+          "source_sha256": "795db91855ca3b87775a8f37205f9b186ed16889811a049360ac270efa0d7f33",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "adcs_trace.csv": {
+          "source_sha256": "9c5fe1326e4839d0f82b274e8df6299fe6108c1014a192d307d07061ef74ece0",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "execution_program_used.json": {
+          "source_sha256": "be6e9e2c1be176f7adabff634ef57503de3c43e25f4139f7cc128a79f85bd2e0",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        }
+      }
+    },
+    "E05-05/60/improved_full/physical": {
+      "scenario": "E05-05",
+      "source_directory": "results/stage21/E05-05/60/improved_full/physical",
+      "primary": {
+        "method": "improved_full",
+        "budget_s": 60
+      },
+      "plans": [
+        {
+          "method": "improved_full",
+          "budget_s": 60
+        }
+      ],
+      "files": {
+        "mission03_summary.json": {
+          "source_sha256": "4a78d73a6fc9418e7773302f41ef7cbbf8702c7a7f93908da545e137cb22a396",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_events.json": {
+          "source_sha256": "5615a4b82d096211e8391dbfb1b6c349f6306604149de42a3edf90183b5833c9",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_states.csv": {
+          "source_sha256": "216711b1c353149e472c8f0067d037fa37188a580caf977f5c747b08906b36ee",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "power_states.csv": {
+          "source_sha256": "a9ae47904e23e30d22fdd5302aa5e96a2f00baec4f997f3b40f25f06bbc7f0e0",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "data_ledger.csv": {
+          "source_sha256": "efcdaac9262e46de60fd5577230b4458fa541c1dec19c97b7b965031b8958fad",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "adcs_trace.csv": {
+          "source_sha256": "b3e04fdfb38c80cd8b4150b888a23613f3ce0ae0e42451f10baa97cc779b3762",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "execution_program_used.json": {
+          "source_sha256": "caad1ff1d01f96df68aa72529028eae1120a810ae016c499f856e626bc4c3bf3",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        }
+      }
+    },
+    "E05-05/60/mbh_reduced/physical": {
+      "scenario": "E05-05",
+      "source_directory": "results/stage21/E05-05/60/mbh_reduced/physical",
+      "primary": {
+        "method": "mbh_reduced",
+        "budget_s": 60
+      },
+      "plans": [
+        {
+          "method": "mbh_reduced",
+          "budget_s": 60
+        }
+      ],
+      "files": {
+        "mission03_summary.json": {
+          "source_sha256": "8afa5385e2b2a742b5bbe9587dc87494c8a56af36fcad200bee7e6874a0c5bdf",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_events.json": {
+          "source_sha256": "596239135286435f32bb091bf9c7fe5fbd03142e1f17f5a0c673a2a995fe1238",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_states.csv": {
+          "source_sha256": "a75c8a52253e00444e1647582f59c9c803b18f39ccfd5fda955052c518f007ca",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "power_states.csv": {
+          "source_sha256": "74907151a0633b58c945ffb79ca86f9d0b1c3c188c6838dd115ce348da6b0f35",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "data_ledger.csv": {
+          "source_sha256": "b266e1ec379d05b33c9aeb32725513b572d7c30730482578c855da0dfcfad30b",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "adcs_trace.csv": {
+          "source_sha256": "3d34c2a0c137eedd53878e5a037217c038ebd3d1b5c49a86840dd679a2ab161d",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "execution_program_used.json": {
+          "source_sha256": "d091ccfdf2b7c41e9cbd9de95ddeeb99e349f0317804bf5fa6f2cfaf3dfaeef6",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        }
+      }
+    },
+    "E05-10/60/fifo/physical": {
+      "scenario": "E05-10",
+      "source_directory": "results/stage21/E05-10/60/fifo/physical",
+      "primary": {
+        "method": "fifo",
+        "budget_s": 60
+      },
+      "plans": [
+        {
+          "method": "fifo",
+          "budget_s": 60
+        },
+        {
+          "method": "fifo_star",
+          "budget_s": 60
+        }
+      ],
+      "files": {
+        "mission03_summary.json": {
+          "source_sha256": "344c0fdfd6c3b7c0894f1ac4b2143767cbd1777d6c36e5cea1d09130731679ef",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_events.json": {
+          "source_sha256": "d063856b3e081a7087572db50d6feb8ff0cae9dbef9d80db5c5bd9cf10b1ca86",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_states.csv": {
+          "source_sha256": "aaec7fcfb63e51db4f5dc5ede67fae1e0d4091d5f0f4667b05b0230a1c912b12",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "power_states.csv": {
+          "source_sha256": "20b22d54c35207af86c6b924f98fdc18a6ce26bb6a119b1c4362cd3005bc86e0",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "data_ledger.csv": {
+          "source_sha256": "7f1d000fc9b26fdee98198308c3f3b63c474407e57e6e2e154bf2657085d13de",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "adcs_trace.csv": {
+          "source_sha256": "66d87fd05331d3db559ecd0f0c26aba8594fc50108c9b0e4acf5dba2fc2d9c4f",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "execution_program_used.json": {
+          "source_sha256": "0a9ec385ebefbee797a48a45b24c3b2c734b04b2d7ec226fd0d4fa5d41b4e4f0",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        }
+      }
+    },
+    "E05-10/60/original_full/physical": {
+      "scenario": "E05-10",
+      "source_directory": "results/stage21/E05-10/60/original_full/physical",
+      "primary": {
+        "method": "original_full",
+        "budget_s": 60
+      },
+      "plans": [
+        {
+          "method": "original_full",
+          "budget_s": 60
+        }
+      ],
+      "files": {
+        "mission03_summary.json": {
+          "source_sha256": "c2e24f7cee0ca36b292b6163d95e1ba2e7da689e6abdf4f66088edc2d430f173",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_events.json": {
+          "source_sha256": "8bef735626a680e1b41fe412f31521f2a7fe7287c4ef3565d1939a5ed1c65c83",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_states.csv": {
+          "source_sha256": "0f14b72cafcf71beae3be8966a7b2d97d2ffc710a21b0571f90b22f03da884f3",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "power_states.csv": {
+          "source_sha256": "dbb058607eb99aa8036fd9ce84be8e0c41ccbacdfa132ae6f4cc466313185c59",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "data_ledger.csv": {
+          "source_sha256": "9cbcb6a33418fc2ebf40f20196b0f39eba4231864e718783a53629a93e59bf30",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "adcs_trace.csv": {
+          "source_sha256": "64b6f588129a2a46200e7706b9dac01e647d4c7fa7f121cc514955099202810f",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "execution_program_used.json": {
+          "source_sha256": "fe9b892e1625cd3fa1312bdc8e85aec300abd8463b7aaba898b29f10abd5c47e",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        }
+      }
+    },
+    "E05-10/60/improved_full/physical": {
+      "scenario": "E05-10",
+      "source_directory": "results/stage21/E05-10/60/improved_full/physical",
+      "primary": {
+        "method": "improved_full",
+        "budget_s": 60
+      },
+      "plans": [
+        {
+          "method": "improved_full",
+          "budget_s": 60
+        }
+      ],
+      "files": {
+        "mission03_summary.json": {
+          "source_sha256": "a00dbbf45dab83b04f18519a56d1198ccb2c345601a3fa5f3e822665c86b349f",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_events.json": {
+          "source_sha256": "fe1dbaacedf1eef37194f0c13acbdb4108e7d1e2f8abbda219639a7e1efcb431",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_states.csv": {
+          "source_sha256": "87abe9e167f5f77226da2f451f97ff1b37554dcdc2e62f90819b044f4d4afde2",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "power_states.csv": {
+          "source_sha256": "9558b0ba6e838c5e3c1dbe905c185edf203e529d343ae19678c6e7b8376f3298",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "data_ledger.csv": {
+          "source_sha256": "dbf384ffbcee0af7e8960b8daa3b0b4044cb631ef195d3d32d208d7d097828a7",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "adcs_trace.csv": {
+          "source_sha256": "27cb3a5e4453ce9107500fd040681eb100b1be0ce62623143349ee068c55fd2b",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "execution_program_used.json": {
+          "source_sha256": "536e416c6b55f425bd9147e1bec4679babba19d0aae986264b6f689c1bb2afd8",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        }
+      }
+    },
+    "E05-10/60/mbh_reduced/physical": {
+      "scenario": "E05-10",
+      "source_directory": "results/stage21/E05-10/60/mbh_reduced/physical",
+      "primary": {
+        "method": "mbh_reduced",
+        "budget_s": 60
+      },
+      "plans": [
+        {
+          "method": "mbh_reduced",
+          "budget_s": 60
+        }
+      ],
+      "files": {
+        "mission03_summary.json": {
+          "source_sha256": "3cf4417d8f9be06042f502bb87e6115fcb5eb999583564be7740f3079429a60b",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_events.json": {
+          "source_sha256": "90fe370d749b7b8402f00dc9a766bbe6a69ae7edc9fc3c9416401aff96d8366a",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_states.csv": {
+          "source_sha256": "82cd5ef4982095013ad662cd0f2290bee3fd44b84ece080044799b9fc67e1301",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "power_states.csv": {
+          "source_sha256": "08b7fba9b3e7d75fda75b117708b35b6a5ed256a72468b4bdc191070343cc4d2",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "data_ledger.csv": {
+          "source_sha256": "f8a0d66f385ae7c94faec9248ee9714bb07ca4adc6a6a892ada7ff989b6f2291",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "adcs_trace.csv": {
+          "source_sha256": "ed44366a1e040b0af83e393cf19d05c43d5ef04400ab880a81d8c38974daede4",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "execution_program_used.json": {
+          "source_sha256": "cf1dd5e9a40f4712d77fa07a16c1849492ae6ad4e88f91773e9a1a2bb5300804",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        }
+      }
+    },
+    "E06-06/60/fifo/physical": {
+      "scenario": "E06-06",
+      "source_directory": "results/stage21/E06-06/60/fifo/physical",
+      "primary": {
+        "method": "fifo",
+        "budget_s": 60
+      },
+      "plans": [
+        {
+          "method": "fifo",
+          "budget_s": 60
+        },
+        {
+          "method": "fifo_star",
+          "budget_s": 60
+        }
+      ],
+      "files": {
+        "mission03_summary.json": {
+          "source_sha256": "eeb434d30868f7dfe862c5cc5860f77390ef9f246db4fc178987592947fa068d",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_events.json": {
+          "source_sha256": "1c53233031297d21d08b24f3a07a078eca3bd1fc46d47268c5eb55d5fda68b08",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_states.csv": {
+          "source_sha256": "2268808eab99ab9cf9a73d1482ea3ca3389d451c7a43f8a6c20d585ec5a63591",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "power_states.csv": {
+          "source_sha256": "6649c2a0896b746c25b8f3f399e14570dadea9d17e3b93546635a29ccc2b93de",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "data_ledger.csv": {
+          "source_sha256": "033c16531fe67b13be68ec597fe9132f4ed14197f873c81909ab616a06d3e5a4",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "adcs_trace.csv": {
+          "source_sha256": "4fbbc1d950db7047cbcd3bafa025aac329ff856032aba7d00f4c9c785a197147",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "execution_program_used.json": {
+          "source_sha256": "db5027170415afc7a7741ee3f957dedbe45cf2e357926ee72c0e5660395f19f0",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        }
+      }
+    },
+    "E06-06/60/original_full/physical": {
+      "scenario": "E06-06",
+      "source_directory": "results/stage21/E06-06/60/original_full/physical",
+      "primary": {
+        "method": "original_full",
+        "budget_s": 60
+      },
+      "plans": [
+        {
+          "method": "original_full",
+          "budget_s": 60
+        }
+      ],
+      "files": {
+        "mission03_summary.json": {
+          "source_sha256": "2b089ae6036ad1deab54548cfc770921af5b663f1ea3c24568e72aaecd5eb836",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_events.json": {
+          "source_sha256": "6f0ccf324807f555c20d531b4d0f1a93139933ea172dffac509bf83435dd1e27",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_states.csv": {
+          "source_sha256": "488062513c2bc6a3e68797165b5f58a00e87f300d9207b4c75fa1aa1566e68bb",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "power_states.csv": {
+          "source_sha256": "e07dad1cd764cbf7ca34e9791a72b307ca9e41902cd4511dc318117b69225c43",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "data_ledger.csv": {
+          "source_sha256": "1477ae5f7887fc1ff9469dbd8c4aa0cc1ba66dfa5ff480d2cf25cc49f70d35d9",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "adcs_trace.csv": {
+          "source_sha256": "91468c05fa629d90bc6f04b454b794bde3e0f2a35d846ca0916364e5f0e7b68b",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "execution_program_used.json": {
+          "source_sha256": "528c903eb09e46d4671af293380c0da6f9df0c7bf58ebd60e00a251d62bc3d14",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        }
+      }
+    },
+    "E06-06/60/improved_full/physical": {
+      "scenario": "E06-06",
+      "source_directory": "results/stage21/E06-06/60/improved_full/physical",
+      "primary": {
+        "method": "improved_full",
+        "budget_s": 60
+      },
+      "plans": [
+        {
+          "method": "improved_full",
+          "budget_s": 60
+        }
+      ],
+      "files": {
+        "mission03_summary.json": {
+          "source_sha256": "0595d0c61c8d0b96da500eee6ee53b6a85c5d704a5ac5a708827cdf6890f462d",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_events.json": {
+          "source_sha256": "eaeaba667cdb1e89bc33ce234406c38718a63dbaf2af0446de0a836efc32a09a",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_states.csv": {
+          "source_sha256": "8038dc911c82088e723be4daa3d4deafcecc5ae202c3d277ce3c80e81502d05a",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "power_states.csv": {
+          "source_sha256": "68a565749051038767a424136c723723dd532ee23fa19023ff7dbcf9d75ea119",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "data_ledger.csv": {
+          "source_sha256": "fed73446e68ba204c1cd3837b7268d4fda4fa4b1db756d1a343133fded70181b",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "adcs_trace.csv": {
+          "source_sha256": "6c287feaabcdbab2411c376b5688574702eb320390c939ab6e330373edac20fd",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "execution_program_used.json": {
+          "source_sha256": "dd7528a12dcf10d7af119af9ecfe1d5622e0a5f4593117ee6e980310a5b1e095",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        }
+      }
+    },
+    "E06-06/60/mbh_reduced/physical": {
+      "scenario": "E06-06",
+      "source_directory": "results/stage21/E06-06/60/mbh_reduced/physical",
+      "primary": {
+        "method": "mbh_reduced",
+        "budget_s": 60
+      },
+      "plans": [
+        {
+          "method": "mbh_reduced",
+          "budget_s": 60
+        }
+      ],
+      "files": {
+        "mission03_summary.json": {
+          "source_sha256": "7fcf6df728fc5fa05ce4dbaebc959f65b2b6abf80c402ff00285bf1d2c526322",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_events.json": {
+          "source_sha256": "7b280f07fb663c14c9d68a3a101cf196437a2072b97fe4a7b5a28b34d7bb7eb4",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_states.csv": {
+          "source_sha256": "db1ef87ffd1c848e099288e66196e3c1a8ec6fdd5a0d3fea718b575e56d02dc7",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "power_states.csv": {
+          "source_sha256": "2a70492d4589b9c2acd5130b59b07f63e8ccab74ca42bc4a60c5f35b778d9467",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "data_ledger.csv": {
+          "source_sha256": "5356f1eb2281e11e74e2a16d5538c94f3182cfa78b3ac28a795b2e3d67215baf",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "adcs_trace.csv": {
+          "source_sha256": "d0cfa9b1e9f7fadc817c9968f9c62e4fb5edb14a7d24c540eec9c6378dbf76c0",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "execution_program_used.json": {
+          "source_sha256": "2b5f2c4d6d070663721708d59a62c359f98fa72d761f211c0cf8c10bc2db0174",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        }
+      }
+    },
+    "E06-12/60/fifo/physical": {
+      "scenario": "E06-12",
+      "source_directory": "results/stage21/E06-12/60/fifo/physical",
+      "primary": {
+        "method": "fifo",
+        "budget_s": 60
+      },
+      "plans": [
+        {
+          "method": "fifo",
+          "budget_s": 60
+        },
+        {
+          "method": "fifo_star",
+          "budget_s": 60
+        }
+      ],
+      "files": {
+        "mission03_summary.json": {
+          "source_sha256": "eb611950c1fbe51156cee9ebd118738f8ba93101337fa909f74d2ce9bde4ebe3",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_events.json": {
+          "source_sha256": "4a5688fc30b64a4b3c0cca79c13217b0f59ddecdc0f5806c2ce88c067beb725d",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_states.csv": {
+          "source_sha256": "d0698ab3b4be7d6dcbc2da3c7f61c7e7a7d052f31095a6fa804165019e8fc5a7",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "power_states.csv": {
+          "source_sha256": "44dffa8668ecebca4b3558dead436e07da491863dd03c968654542b7c794956c",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "data_ledger.csv": {
+          "source_sha256": "0c7a704a767be3dbba569a9918912a2b020b94453320026d4a240c8b928e0499",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "adcs_trace.csv": {
+          "source_sha256": "93dcd2a68f44a934186e40b60e27dda63a57f3d761349225c0ec886be389dfb8",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "execution_program_used.json": {
+          "source_sha256": "153fadc69e8bfacdd2da99b60a51dc022c3b7f40c720ee8eeb6871b81e62a8c8",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        }
+      }
+    },
+    "E06-12/60/original_full/physical": {
+      "scenario": "E06-12",
+      "source_directory": "results/stage21/E06-12/60/original_full/physical",
+      "primary": {
+        "method": "original_full",
+        "budget_s": 60
+      },
+      "plans": [
+        {
+          "method": "original_full",
+          "budget_s": 60
+        }
+      ],
+      "files": {
+        "mission03_summary.json": {
+          "source_sha256": "f31acbd7eedeb05c39609ec4e951254b64d14e7de78d6f54c97fb654f8c2c748",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_events.json": {
+          "source_sha256": "e9b664590d046990805fc35d1339b9a55b8fd8c2fef65555c636b4dff798fda1",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_states.csv": {
+          "source_sha256": "6d6faf7f9e85e12f89aa8ed92babe13d7c85eeaa85d9db328f3eee64a21fff41",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "power_states.csv": {
+          "source_sha256": "712a0fb9f5d56a72880b6adca3177f11d3cbd321f136260607f44a1e994e760b",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "data_ledger.csv": {
+          "source_sha256": "bcb3b3109e7e565a02f89cd9eead210374f136b4cbe8a3d2854d74555c9e46cc",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "adcs_trace.csv": {
+          "source_sha256": "eafc587abe288fa60380cafb03099a6b8c1e83a84e01841e981b183adde0bff1",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "execution_program_used.json": {
+          "source_sha256": "61c407ad934313fbfcd409a93120d97b689dabb201ddff0cb3663ef52df3b0c4",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        }
+      }
+    },
+    "E06-12/60/improved_full/physical": {
+      "scenario": "E06-12",
+      "source_directory": "results/stage21/E06-12/60/improved_full/physical",
+      "primary": {
+        "method": "improved_full",
+        "budget_s": 60
+      },
+      "plans": [
+        {
+          "method": "improved_full",
+          "budget_s": 60
+        }
+      ],
+      "files": {
+        "mission03_summary.json": {
+          "source_sha256": "a04458328bbd61794cd68fdbcfd272c5671102d533ac1b284999ce6b8550499e",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_events.json": {
+          "source_sha256": "ac493b21ff3148b52d6d9a6db50b9549802bcc71b866b86b187de0ea24312a19",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_states.csv": {
+          "source_sha256": "2ea342df58d14c60248e2bed74ca31a6321cf3ec47f64a944418de89ca436906",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "power_states.csv": {
+          "source_sha256": "cce4871d1c256c0218d0d6f43dd3da45fac3cfb254938054a44d7a1add0bbad5",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "data_ledger.csv": {
+          "source_sha256": "16df5740eabb3112b031a807614b0007fec9ed3718e4a675d30e5f067080c5fd",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "adcs_trace.csv": {
+          "source_sha256": "24e9b2d4dc1b8376cba9b35f6341e3f1f9ed6f39fbcc014320cb4af675ebf7f4",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "execution_program_used.json": {
+          "source_sha256": "90357f63fb15d95366dab969b2ed3fa566f8fcb91f7dc3518e2a5e7ae1441079",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        }
+      }
+    },
+    "E06-12/60/mbh_reduced/physical": {
+      "scenario": "E06-12",
+      "source_directory": "results/stage21/E06-12/60/mbh_reduced/physical",
+      "primary": {
+        "method": "mbh_reduced",
+        "budget_s": 60
+      },
+      "plans": [
+        {
+          "method": "mbh_reduced",
+          "budget_s": 60
+        }
+      ],
+      "files": {
+        "mission03_summary.json": {
+          "source_sha256": "493efdc0462154687ddafda4cff1f8f319a38b171675b46ab7b25361a9b1fefe",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_events.json": {
+          "source_sha256": "12b591eb6652b131598098b2d119ccfd737871962e7a70425926df49e579d2e6",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": true,
+          "compact_local_paths_redacted": false
+        },
+        "mission03_states.csv": {
+          "source_sha256": "79497709235164e46361fc5af2e228a53e5812e69befd9ef2c059414cfa5490f",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "power_states.csv": {
+          "source_sha256": "b5d3d46041f690e4d6744d97f2651d23fa39aa26fa4ec3033c24b763f7fec802",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "data_ledger.csv": {
+          "source_sha256": "ecd70180b55db3c72e51e88bd0f54d1c3e7d845572db14ac1ed7cccb24ee15e7",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "adcs_trace.csv": {
+          "source_sha256": "0771a6de34f8c76c2ec22d6bef5397a7c38d5a0a3575ff373973ee67fb6572e9",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        },
+        "execution_program_used.json": {
+          "source_sha256": "7ed711942810a7c5cf84e8fe6fbeb043b7169024751b2020be9b2ebcbcc5281c",
+          "verified_original_available": false,
+          "original_size_bytes": null,
+          "hash_mismatch": false,
+          "compact_archive_member": false,
+          "compact_local_paths_redacted": null
+        }
+      }
+    }
+  },
+  "replays_total": 62,
+  "complete_original_replays_verified": 0,
+  "recovery": "Use the original results/stage21 directory from the host of the original series. Verify SHA-256 before packaging. A new reconstruction must keep separate provenance."
+}
