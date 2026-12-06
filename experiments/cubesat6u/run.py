@@ -9,12 +9,15 @@ from pathlib import Path
 import numpy as np
 
 from experiments.stage02_integration.adapter import make_inputs
-from experiments.stage02_integration.run import METHODS, execute_methods, sha256, simulate, source_state, write
+from experiments.stage02_integration.run import (
+    METHODS as STAGE02_METHODS, execute_methods, sha256, simulate, source_state, write,
+)
 from .catalog import make_catalog, opportunity_table
 from .profile import PROFILE, ROOT, configurations, mode_loads, read
 
 
 CATALOG = ROOT / "inputs/research/cubesat6u_catalog.json"
+METHODS = (*STAGE02_METHODS, "fifo")
 SOLAR_DERATING = 0.75
 ORIENTATION_CONTINGENCY_WH = 6.
 

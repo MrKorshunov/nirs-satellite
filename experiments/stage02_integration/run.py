@@ -27,7 +27,7 @@ from .analyze import compare, power_balance, reserve_audit
 ROOT = Path(__file__).resolve().parents[2]
 CATALOG = Path(__file__).with_name("scenarios.json")
 PROFILE = "research_high_fidelity"
-METHODS = ("fifo_star", "mbh_reduced", "original_full", "improved_full", "fifo")
+METHODS = ("fifo_star", "mbh_reduced", "original_full", "improved_full")
 PHYSICAL = {
     "orbit": input_path("orbit"),
     "power": input_path("power"),
