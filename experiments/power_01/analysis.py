@@ -35,14 +35,18 @@ def analyse_run(*, times, components, output: Path):
         raise AssertionError("Electrical loads produced energy")
     if np.min(data["shadow"]) < -0.001 or np.max(data["shadow"])>1.001:
         raise AssertionError("Basilisk eclipse factor outside [0,1]")
-    if np.max(np.abs((data["panel_w"]+data["base_w"]+
-                     data["imaging_w"]+data["transmitter_w"])-data["net_w"]))>1e-5:
+    terminal_net = data["panel_w"] + data["base_w"] + data["imaging_w"] + data["transmitter_w"]
+    eta = np.sqrt(components.config.get("cycle_efficiency", 1.))
+    expected_net = np.where(terminal_net >= 0, terminal_net * eta, terminal_net / eta)
+    if np.max(np.abs(expected_net-data["net_w"]))>1e-5:
         raise AssertionError("Basilisk battery netPower does not match connected modules")
     solar_wh = float(np.trapezoid(data["panel_w"],ts)/3600)
     used_wh = float(-np.trapezoid(
         data["base_w"]+data["imaging_w"]+data["transmitter_w"],ts)/3600)
     result={
-        "model":"Basilisk Eclipse, SimpleSolarPanel, SimplePowerSink, SimpleBattery",
+        "model":("Basilisk Eclipse and SimpleBattery, three cosine panels and mode loads"
+                 if hasattr(components, "eps") else
+                 "Basilisk Eclipse, SimpleSolarPanel, SimplePowerSink, SimpleBattery"),
         "samples":len(ts),
         "initial_battery_wh":float(battery[0]/3600),
         "final_battery_wh":float(battery[-1]/3600),

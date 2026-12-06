@@ -85,7 +85,7 @@ class _CannonballSrpPublisher(sysModel.SysModel):
     EARTH_RADIUS_M = 6_378_137.0
 
     def __init__(self, spacecraft_state, sun_state, area_m2: float, mass_kg: float,
-                 reflectivity: float, shadow_message=None):
+                 reflectivity: float, shadow_message=None, project_area=None):
         super().__init__()
         self.ModelTag = "Cannonball-SRP-with-penumbra"
         self.spacecraft_state = spacecraft_state
@@ -94,6 +94,8 @@ class _CannonballSrpPublisher(sysModel.SysModel):
         self.mass_kg = float(mass_kg)
         self.reflectivity = float(reflectivity)
         self.shadow_message = shadow_message
+        self.project_area = project_area
+        self.area_history_m2 = []
         if min(self.area_m2, self.mass_kg, self.reflectivity) <= 0:
             raise ValueError("SRP area, mass, and reflectivity must be positive")
         self.message = messaging.CmdForceInertialMsg()
@@ -143,7 +145,9 @@ class _CannonballSrpPublisher(sysModel.SysModel):
                     self._sun_visible_fraction(r_sc, r_sun))
         fraction = float(np.clip(fraction, 0.0, 1.0))
         pressure = self.SOLAR_FLUX_W_M2 / self.SPEED_OF_LIGHT_M_S
-        force = (-pressure * self.reflectivity * self.area_m2 * fraction
+        area = self.area_m2 if self.project_area is None else self.project_area(spacecraft, to_sun)
+        self.area_history_m2.append(float(area))
+        force = (-pressure * self.reflectivity * area * fraction
                  * (self.AU_M / distance) ** 2 * to_sun / distance)
         payload = messaging.CmdForceInertialMsgPayload()
         payload.forceRequestInertial = force.tolist()

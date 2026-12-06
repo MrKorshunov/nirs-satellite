@@ -1,0 +1,45 @@
+name: CubeSat 6U engineering controls
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  physical:
+    name: Mission 05 F ${{ matrix.hours }} h
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - hours: 6
+            horizon: 21600
+            methods: fifo original_full improved_full
+            protection: --probe-protection
+          - hours: 12
+            horizon: 43200
+            methods: fifo_star mbh_reduced
+            protection: ""
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m pip install "bsk[all,examples]==2.12.2" -r science_requirements.txt -r experiments/rocha_stage01/requirements.txt
+      - run: python -m experiments.stage02_integration.prepare_data
+      - run: python -m unittest tests.test_cubesat6u -v
+      - name: Validate and execute the control plans
+        run: |
+          python -m experiments.cubesat6u.run --horizon ${{ matrix.horizon }} --methods ${{ matrix.methods }} --budget 65 --output results/cubesat6u
+          python -m experiments.cubesat6u.verify results/cubesat6u --reference results/cubesat6u ${{ matrix.protection }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cubesat6u-mission05-${{ matrix.hours }}h
+          path: results/cubesat6u/

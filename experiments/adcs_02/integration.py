@@ -16,7 +16,7 @@ import math
 from pathlib import Path
 
 from Basilisk.architecture import messaging
-from Basilisk.fswAlgorithms import locationPointing, mrpFeedback, rwMotorTorque
+from Basilisk.fswAlgorithms import attTrackingError, locationPointing, mrpFeedback, rwMotorTorque
 from Basilisk.simulation import reactionWheelStateEffector, simpleNav
 from Basilisk.utilities import simIncludeRW
 
@@ -35,6 +35,7 @@ class ADCSComponents:
     rw_recorder: object
     mixer: object
     wheels: object
+    reference: object = None
 
 
 def _triplet(name: str, value: object) -> list[float]:
@@ -167,13 +168,23 @@ def attach(
     navigation.scStateInMsg.subscribeTo(spacecraft.scStateOutMsg)
     sim.AddModelToTask(task, navigation, ModelPriority=120)
 
-    guidance = locationPointing.locationPointing()
-    guidance.ModelTag = "ADCS_GroundLocationPointing"
-    guidance.pHat_B = _triplet("instrument_boresight_B", config["instrument_boresight_B"])
-    guidance.useBoresightRateDamping = 1
-    guidance.scAttInMsg.subscribeTo(navigation.attOutMsg)
-    guidance.scTransInMsg.subscribeTo(navigation.transOutMsg)
-    guidance.locationInMsg.subscribeTo(target.currentGroundStateOutMsg)
+    reference = None
+    if config.get("reference") == "lvlh_point":
+        from experiments.cubesat6u.geometry import PointReference, initialize_reference
+        initialize_reference(spacecraft)
+        reference = PointReference(spacecraft.scStateOutMsg, target.currentGroundStateOutMsg)
+        sim.AddModelToTask(task, reference, ModelPriority=100)
+        guidance = attTrackingError.attTrackingError()
+        guidance.attRefInMsg.subscribeTo(reference.message)
+        guidance.attNavInMsg.subscribeTo(navigation.attOutMsg)
+    else:
+        guidance = locationPointing.locationPointing()
+        guidance.ModelTag = "ADCS_GroundLocationPointing"
+        guidance.pHat_B = _triplet("instrument_boresight_B", config["instrument_boresight_B"])
+        guidance.useBoresightRateDamping = 1
+        guidance.scAttInMsg.subscribeTo(navigation.attOutMsg)
+        guidance.scTransInMsg.subscribeTo(navigation.transOutMsg)
+        guidance.locationInMsg.subscribeTo(target.currentGroundStateOutMsg)
     sim.AddModelToTask(task, guidance, ModelPriority=99)
 
     controller = mrpFeedback.mrpFeedback()
@@ -223,4 +234,5 @@ def attach(
         rw_recorder=rw_rec,
         mixer=mixer,
         wheels=wheels,
+        reference=reference,
     )

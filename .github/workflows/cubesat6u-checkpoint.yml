@@ -1,0 +1,79 @@
+name: Publish NIRS checkpoint tags
+
+on:
+  workflow_run:
+    workflows:
+      - Python checks
+      - Mission03 physical multi-target acceptance
+      - Mission04 universal physical point and strip acceptance
+      - Mission05 scientific readiness - physical schedule, WGS84, UTC and stress acceptance
+      - Stage 02 Basilisk integration
+      - CubeSat 6U engineering controls
+    branches: [main]
+    types: [completed]
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: nirs-checkpoint-${{ github.event.workflow_run.head_sha }}
+
+jobs:
+  publish:
+    if: github.event.workflow_run.event == 'push' && github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    env:
+      HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          fetch-depth: 0
+      - name: Verify the exact main commit and publish immutable milestone tags
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$HEAD_SHA"
+          git fetch origin main --tags
+          test "$(git rev-parse origin/main)" = "$HEAD_SHA" || exit 0
+          if git rev-parse --verify --quiet refs/tags/nirs-cubesat6u-baseline-v1 >/dev/null; then
+            git merge-base --is-ancestor nirs-cubesat6u-baseline-v1 "$HEAD_SHA"
+            exit 0
+          fi
+          git merge-base --is-ancestor fdabd8e47bc4ddb1e817eeb332f9fce1b8056ed2 "$HEAD_SHA"
+          test -f docs/research/cubesat6u_control_manifest.json
+          runs=$(gh run list --commit "$HEAD_SHA" --event push --limit 35 --json workflowName,status,conclusion,databaseId)
+          required=(
+            'Python checks'
+            'Mission03 physical multi-target acceptance'
+            'Mission04 universal physical point and strip acceptance'
+            'Mission05 scientific readiness - physical schedule, WGS84, UTC and stress acceptance'
+            'Stage 02 Basilisk integration'
+            'CubeSat 6U engineering controls'
+          )
+          for name in "${required[@]}"; do
+            run=$(jq -r --arg name "$name" '[.[] | select(.workflowName == $name)][0] // empty | select(.status == "completed" and .conclusion == "success") | .databaseId' <<< "$runs")
+            if [ -z "$run" ]; then
+              echo "Waiting for successful workflow $name; another completion will recheck."
+              exit 0
+            fi
+            if ! gh run view "$run" --json jobs | jq -e '(.jobs | length) > 0 and all(.jobs[]; .status == "completed" and .conclusion == "success")'; then
+              echo "Workflow $name contains a job outside completed/success."
+              exit 0
+            fi
+          done
+          ensure_tag() {
+            local tag="$1" commit="$2"
+            git merge-base --is-ancestor "$commit" "$HEAD_SHA"
+            if git rev-parse --verify --quiet "refs/tags/$tag" >/dev/null; then
+              test "$(git rev-parse "$tag^{commit}")" = "$commit"
+            else
+              git tag "$tag" "$commit"
+            fi
+          }
+          ensure_tag rocha-stage01-verified-baseline-v1 bdd04a6771ab64b29d2d4a1551b2639c8ec1209d
+          ensure_tag nirs-stage02-integration-v1 4d1d6ef093d6f5706575ed15e7f88998804156c8
+          ensure_tag nirs-cubesat6u-baseline-v1 "$HEAD_SHA"
+          git push --atomic origin refs/tags/rocha-stage01-verified-baseline-v1 refs/tags/nirs-stage02-integration-v1 refs/tags/nirs-cubesat6u-baseline-v1
