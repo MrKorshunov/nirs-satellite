@@ -4,9 +4,9 @@
   "pr": 36,
   "source": {
     "baseline": "b0a0d5323b4bd8c591e2fac4cf740486b2df983c",
-    "science_tree": "e213a586bd0b78261225a904bb5e3ae8d54a63c7",
-    "local_source_commit": "8c10a428c209f90dd63b6eb3efc24c6d0180983f",
-    "published_source_commit": "6145bd22466f28ff6aaaa5c4652629651c19949f",
+    "science_tree": "af4213287a0d0ee3a146009999108d6b78f9a08d",
+    "local_source_commit": "dce0a51c2a1e84afb09be500b934bf6cbb7128e9",
+    "published_source_commit": "7c5d15589a94f3289d11286cbb739322369a620a",
     "comparison": "identical source trees; commit metadata differs",
     "final_publication_ref": "refs/heads/research/stage02-basilisk-integration"
   },
@@ -24,44 +24,37 @@
   },
   "cases": {
     "S01": {
-      "relative_file": "evidence/S01.json",
-      "planner_inputs_sha256": "89831514ab52acab65aaf4d40876c32a849ee575769419f24b39a3504541b2bc",
-      "sha256": "bd8ca140872c96a9a12671c73e5ccbd8ec3cfe6a4b022649d47f20cd7c8985c3"
+      "planner_inputs_sha256": "69087f26d7f7eb9b9df4572b2b3f36c797cb5ab3513ac97047ed7de258df89a3",
+      "run_manifest_sha256": "30875fdc1de995f6611956ce14392cd382ee377d2504a6dad40eb7cf66341fb9"
     },
     "S02": {
-      "relative_file": "evidence/S02.json",
-      "planner_inputs_sha256": "cfed1b9745e50aa78c64a05b08e316c69a4acce4943f2b1b97df810370a96284",
-      "sha256": "85b0728a4c860f407ffe52d855bc0548e2fc233731a7a5e6dd534dc61eb16dab"
+      "planner_inputs_sha256": "ac63f10a16ba7dd6f94ce0a1abbb92971c708ce296419bb2281e40eed9ece864",
+      "run_manifest_sha256": "17fe2c646151d9433425cdb9aa7b70c2ea76adb0a46160b08582782bb9482bb6"
     },
     "S03": {
-      "relative_file": "evidence/S03.json",
-      "planner_inputs_sha256": "d5353f290fdffc8dcd70256799ca1f3a3e1402e1f99a55bcc3646e77acb45eb4",
-      "sha256": "60f4039625aa72330678af18384645e9f767ce5fc632d953c4aa319e29eaf108"
+      "planner_inputs_sha256": "a8c4a4340fed2c3ea658f7ff6307468663ed33a7b517fdeb3882375126ef67a5",
+      "run_manifest_sha256": "dcaf59dff437e2ed2f5bdff6e014cb3b8294574db2dfcbd224123c6f0ffdd161"
     },
     "S04": {
-      "relative_file": "evidence/S04.json",
-      "planner_inputs_sha256": "9c8d20da0c1d1c8e7d55c6370d8ce2a5b9455a2097b3d5e97d6cc0ed2917fc70",
-      "sha256": "0ea4c24c52a145204d382c0941c0d023f15ea6dd8ca05b8be3ba70c4797bd89c"
+      "planner_inputs_sha256": "1d7e0aa613c95ca82f5f2760b62551d4595a05c1ee22455d9d30953042e624c5",
+      "run_manifest_sha256": "8af30cefb6929986718ecfcf77cffa6890d96d1a8df8894d376bb877f64faae8"
     },
     "S05": {
-      "relative_file": "evidence/S05.json",
-      "planner_inputs_sha256": "aa7ed824cc60b5ebfa7a99b66082234016445fb66ae9038fb2649b59e1e90446",
-      "sha256": "4de4abe643ba44ba9d3a0e5ec709be26e00f27baa9bc482458e20001c8423af0"
+      "planner_inputs_sha256": "f67cfddb860ff52393643723d98c67101ba4a73bbd6337b9b40cbd4b7ec2fc9c",
+      "run_manifest_sha256": "c97019642a12db9909e81be9786ae8d31129b807a06b597983012b70c1dc92b7"
     },
     "S06": {
-      "relative_file": "evidence/S06.json",
-      "planner_inputs_sha256": "0a1899daf14672ae71db8f188c6068ddd57de082128aaad78d31d1a60e78e0a3",
-      "sha256": "96409e4534eb7ade18e042be3c6148c7a9628418984dd3d6ed6f6118c5b81d2e"
+      "planner_inputs_sha256": "cef120fd7f1692eaea0d67a915164a1661855a8e86848b772d3b8615824f0e04",
+      "run_manifest_sha256": "ff227ebef02ed5dbd0d942bf7022ee1ee6f2bcdc7fcea10cd68ad6b73a19b4dc"
     },
     "S07": {
-      "relative_file": "evidence/S07.json",
-      "planner_inputs_sha256": "95db9298f5c4db68bcf2d839a708291db1885d36472ee0f1de92f720e898430c",
-      "sha256": "b200ff76564156661e1e28cd1bf0b31121989b680087174b0ee2760431f6fa2e"
+      "planner_inputs_sha256": "f0b823d44927c13ffa98f2ca6b62b59a4bc28f9f815c081ae0faa66d04490678",
+      "run_manifest_sha256": "85ddf232cbca434a23dd67d5df3becc06e907816bea0e5a053fa4d3ce916203d"
     }
   },
   "regression": {
     "unit_tests": {
-      "passed": 180,
+      "passed": 183,
       "failed": 0,
       "skipped": 0
     },
@@ -71,59 +64,84 @@
       "skipped": 0
     },
     "legacy_passed": 16,
-    "legacy_total": 16
+    "legacy_total": 16,
+    "stage01_preserved_tree": "f83804872fd01f281e31517a88d0416b2f6613b1"
   },
   "evidence_storage": {
     "local_windows_archive": {
-      "name": "NIRS_stage02_raw_evidence.zip",
-      "sha256": "d906ac1d964d7a1cf7ae72ef672da8b5b1618b2a881447e376b29a61e8bcdb6c",
-      "bytes": 25566985,
-      "layout": "stage02-clock/S01..S07, vizard/, auxiliary/, logs/, mixed F references",
-      "access": "owner archive supplied with the report"
+      "name": "NIRS_stage02_NIR007_evidence.zip",
+      "sha256": "de56fd0bd04e168e83d296555f1cbe4e59722fb45c8556041408d0867d2da430",
+      "bytes": 25058427,
+      "layout": "nir007-final/, nir007-slew/, vizard/, auxiliary/, logs/"
     },
     "github_linux_reproduction": {
-      "source_workflow_run": 47575267446,
       "name": "stage02-control-evidence",
       "final_sha_checks": "https://github.com/MrKorshunov/nirs-satellite/pull/36/checks"
     }
   },
   "vizard": {
-    "files_created": {
+    "files_created_and_visually_viewed": {
       "stage02_S07_fifo_star.bin": {
         "bytes": 2485687,
-        "sha256": "69dcef1279509b053eec154bf9d789af911293f11d30973036acf485bf0790f5"
+        "sha256": "69dcef1279509b053eec154bf9d789af911293f11d30973036acf485bf0790f5",
+        "visually_viewed_vizard_2_4": true
       },
       "stage02_S07_mbh_reduced.bin": {
         "bytes": 2388358,
-        "sha256": "36d7cc1ff54101e6cde0caf8c2f2dff90cbb9731d52dbac07cfc7a8c359f250b"
+        "sha256": "36d7cc1ff54101e6cde0caf8c2f2dff90cbb9731d52dbac07cfc7a8c359f250b",
+        "visually_viewed_vizard_2_4": true
       }
     },
-    "application_opening": "attempted_before_playback",
-    "reason": "Windows Vizard startup could not write its settings or custom-model directory",
-    "visual_viewing_completed": false
+    "application_version": "2.4"
   },
   "files_sha256": {
-    "README.md": "35fb1308965224df64f5c5edad5839c33d6e03fc270d99df1240912885a82d47",
-    "acceptance.md": "a4a257e030b09520ea3ab71b52f50b2b80d1878869c002dcac6cb96d830f67d8",
-    "handoff.md": "730e13121168fef725c3ef8d5b01c2d31c7e3c439664de599791ce84bd5355ba",
-    "instructor_report.md": "53434e04674fb5eeb7151c2628df29b90dca4dc2d6237ae5bc2deba19fd03666",
-    "instructor_report.pdf": "6ed64896850b3e4b1c1b6b13a99cb1a6c40fb05375c45a10b041ccbbb51766b4",
-    "technical_report.md": "db1995a47fb84cfe3131b65c22c66176ccb8f7aea798d929e524ec5d5ec355d0",
-    "technical_report.pdf": "023609fbd03e6cbf5cbb631a103a033d3902f47054188edbdf7a7804b927852a",
+    "README.md": "0e9e2d632e6ab7293e16347d08eb1b27e8ff583bc684eb7a414a5444155c4879",
+    "acceptance.md": "0809e8dc4ac173594a71d3703725590eb18ba4757daede54458f84b68244ca31",
     "build_evidence.py": "bbfc6eb4290231ef0e441a8daf194a27ad441f5bb4620e700895cc7646d14e36",
-    "render_report.py": "73c6c273b8b855579a786b495dbdb265dc5e97dfd537531d3f82e1d5f0fe5615",
-    "run_table.csv": "46f31c8ff649d4e2912fd9a77e772df2bef153efde25073c7704976857b56ac6",
-    "regression.json": "794615c518863af65d87aa40856a4c77b71060394e05a9d72c15df47a737a552",
-    "pre_stage02_baseline.json": "88c64ca13289c72d791bd64c1c9076fdf83a8b6d688e08f16b52a2e2878b6628",
-    "timeline.png": "1ec64938b8fbe354c4b11ef3701d3cd16b7aa338c3f43c9fecdacf8b4dcf20d3",
-    "resources.png": "d727715a92fc0de97611bb24d7e18b8110528dc2ed3c0005bb7a4209e7efc65a",
-    "power.png": "d28ae4e5f993da25e764ac8fd83984385dadb3fd6de4215926086869d978ff8d",
+    "build_nir007.py": "5a6d55010e6a9e883fc5eff9c01004ea1024c52c7a2f3d0d8df4fd3e2815acc7",
     "evidence/S01.json": "bd8ca140872c96a9a12671c73e5ccbd8ec3cfe6a4b022649d47f20cd7c8985c3",
     "evidence/S02.json": "85b0728a4c860f407ffe52d855bc0548e2fc233731a7a5e6dd534dc61eb16dab",
     "evidence/S03.json": "60f4039625aa72330678af18384645e9f767ce5fc632d953c4aa319e29eaf108",
     "evidence/S04.json": "0ea4c24c52a145204d382c0941c0d023f15ea6dd8ca05b8be3ba70c4797bd89c",
     "evidence/S05.json": "4de4abe643ba44ba9d3a0e5ec709be26e00f27baa9bc482458e20001c8423af0",
     "evidence/S06.json": "96409e4534eb7ade18e042be3c6148c7a9628418984dd3d6ed6f6118c5b81d2e",
-    "evidence/S07.json": "b200ff76564156661e1e28cd1bf0b31121989b680087174b0ee2760431f6fa2e"
+    "evidence/S07.json": "b200ff76564156661e1e28cd1bf0b31121989b680087174b0ee2760431f6fa2e",
+    "handoff.md": "c1a8dc09cd60e64f827dbfd6d53dca57e3d5f91f17fdc26e6f277ab67a807835",
+    "instructor_report.md": "6cdfe5d49f08b5b277e2a563f75833213684715e1997c4f77173e225e29a8fd4",
+    "instructor_report.pdf": "a1f641631fea3716f76f5b50c1d5bdb7012c0043df8e7df139f40e97be8ab72b",
+    "nir007/S04_inhibit_probe.json": "f3407fca7e88a4d0234a3cbc4fd9e06b784b671c07be841aa2056606919066cf",
+    "nir007/S07_comparison.json": "30262e8fc68a8f743e813305fb4b61c1d542096a2f107fe83aa728c390a99ace",
+    "nir007/control_results.json": "2044ee1e7520740560627862e93cd7bf6635455699a785860c514fdb684d776b",
+    "nir007/power.png": "cc4c53b076278c2cc2a43ad1bb04e7ca0f7ecfb7755d196d256efd01ef8ec126",
+    "nir007/resources.png": "94a1fd3088cebb6a042b9460ba0537e8519492474233e1f9be48bf8329755c31",
+    "nir007/run_table.csv": "da30a866e69d4430091ecd70bbddbabefdaf3471fe0bdc325883b027a1d0913d",
+    "nir007/slew_control_result.json": "55241d40427b80ae72661f48673c8e87b1f4382ce8fc0f0a38ab2244d4c0129c",
+    "nir007/timeline.png": "de7d40d170ea38f8c95cd1e29c38700b0e158aed2e9323aba540c8e4eb5dabb6",
+    "power.png": "d28ae4e5f993da25e764ac8fd83984385dadb3fd6de4215926086869d978ff8d",
+    "pre_stage02_baseline.json": "88c64ca13289c72d791bd64c1c9076fdf83a8b6d688e08f16b52a2e2878b6628",
+    "regression.json": "794615c518863af65d87aa40856a4c77b71060394e05a9d72c15df47a737a552",
+    "render_report.py": "73c6c273b8b855579a786b495dbdb265dc5e97dfd537531d3f82e1d5f0fe5615",
+    "resources.png": "d727715a92fc0de97611bb24d7e18b8110528dc2ed3c0005bb7a4209e7efc65a",
+    "run_table.csv": "46f31c8ff649d4e2912fd9a77e772df2bef153efde25073c7704976857b56ac6",
+    "technical_report.md": "4761e066ac2f2c02ba6f2ea342bf261811cd29e372cab72ca0a04394250a7552",
+    "technical_report.pdf": "3dcd884016cbcc8b741b086ca4fa7f0470c501ce8e2ce23680aab2f521fc9ef1",
+    "timeline.png": "1ec64938b8fbe354c4b11ef3701d3cd16b7aa338c3f43c9fecdacf8b4dcf20d3"
+  },
+  "previous_stage02": {
+    "commit": "3062450e45dd3cb6271bb6574be1b15a23aa8668",
+    "url": "https://github.com/MrKorshunov/nirs-satellite/tree/3062450e45dd3cb6271bb6574be1b15a23aa8668/docs/research/stage02",
+    "historical_evidence_paths": "evidence/S01.json … evidence/S07.json"
+  },
+  "review_checkpoint": "НИР-007",
+  "transition_policy": {
+    "id": "nirs-stage02-fixed-observation-reserve-v1",
+    "observation_reserve_s": 66,
+    "nominal_physics_step_s": 1,
+    "control_fixture_sha256": "203f909a5316113baf680a72fc598ea1fffc1f332262952e6e53e2394abcde82",
+    "calibration": {
+      "worst_measured_s": 61,
+      "margin_one_control_period_s": 5,
+      "rounding_grid_s": 2
+    }
   }
 }

@@ -1,0 +1,156 @@
+{
+  "fixture_sha256": "203f909a5316113baf680a72fc598ea1fffc1f332262952e6e53e2394abcde82",
+  "adcs_config_sha256": "289e3bd56883a7d729d15cddc387e23796e80cade65114aebdd7686cf66d16c8",
+  "camera_config_sha256": "25ca3e3cf21c11e19d1ead244565e5ea5efa2d05ff99bbc427be18579bdcc221",
+  "worst_settling_s": 61.0,
+  "extra_control_period_s": 5,
+  "rounding_grid_s": 2.0,
+  "fixed_observation_reserve_s": 66.0,
+  "controls": [
+    {
+      "name": "near",
+      "second_target_lat_lon": [
+        14.7,
+        43.35
+      ],
+      "step_s": 1.0,
+      "first": {
+        "settling_s": 58.0,
+        "initial_guidance_error_deg": 86.83770173854171,
+        "confirmation_time_s": 58.0
+      },
+      "transition": {
+        "settling_s": 8.0,
+        "initial_guidance_error_deg": 1.0044178906447025,
+        "confirmation_time_s": 99.0
+      },
+      "assigned_second_s": 91.0,
+      "physical_capture_times_s": [
+        [
+          91.0
+        ],
+        [
+          221.0
+        ]
+      ],
+      "trace_sha256": "524687811c10606007ffa0bb928c6580f9a4d9a96d6d68532bf0f84dd5db9974",
+      "program_sha256": "47e4957e551cf18831c467a67179343e3cd5026731020cc198e8dbb11e7c94c3"
+    },
+    {
+      "name": "west",
+      "second_target_lat_lon": [
+        10,
+        31
+      ],
+      "step_s": 1.0,
+      "first": {
+        "settling_s": 58.0,
+        "initial_guidance_error_deg": 86.83770173854171,
+        "confirmation_time_s": 58.0
+      },
+      "transition": {
+        "settling_s": 58.0,
+        "initial_guidance_error_deg": 59.399192723687094,
+        "confirmation_time_s": 149.0
+      },
+      "assigned_second_s": 91.0,
+      "physical_capture_times_s": [
+        [
+          91.0
+        ],
+        [
+          221.0
+        ]
+      ],
+      "trace_sha256": "fb48c3b4fa2e49e82e6ad714513507fda76947cf4f18ac609d813faf0f48f6bf",
+      "program_sha256": "4b1771cdbda7e9b08df4d3fa7b0d46c87eb8e9681f433f90ac56f66a7638df63"
+    },
+    {
+      "name": "east",
+      "second_target_lat_lon": [
+        10,
+        49
+      ],
+      "step_s": 1.0,
+      "first": {
+        "settling_s": 58.0,
+        "initial_guidance_error_deg": 86.83770173854171,
+        "confirmation_time_s": 58.0
+      },
+      "transition": {
+        "settling_s": 61.0,
+        "initial_guidance_error_deg": 24.370049677253178,
+        "confirmation_time_s": 152.0
+      },
+      "assigned_second_s": 91.0,
+      "physical_capture_times_s": [
+        [
+          91.0
+        ],
+        [
+          221.0
+        ]
+      ],
+      "trace_sha256": "a2c2984e74fe47d468693c27a766caa926f3b522c107e5ea171bb52ecd9748ab",
+      "program_sha256": "ce38cda5bfe4ff3ee7efeeba1a4261ef1fa4eb4275e4ced3d5717e3aac6a50f3"
+    },
+    {
+      "name": "south",
+      "second_target_lat_lon": [
+        1,
+        39
+      ],
+      "step_s": 1.0,
+      "first": {
+        "settling_s": 58.0,
+        "initial_guidance_error_deg": 86.83770173854171,
+        "confirmation_time_s": 58.0
+      },
+      "transition": {
+        "settling_s": 27.0,
+        "initial_guidance_error_deg": 68.78585098242533,
+        "confirmation_time_s": 118.0
+      },
+      "assigned_second_s": 91.0,
+      "physical_capture_times_s": [
+        [
+          91.0
+        ],
+        [
+          221.0
+        ]
+      ],
+      "trace_sha256": "f77df9452fcf5e560e90b0287b38cab50c9811b238a92010a8be262080a4be2a",
+      "program_sha256": "eb6673806f6190daf3c449e387a1e3d772ad0bebc36fc0b6afca3fb859933984"
+    },
+    {
+      "name": "west_half",
+      "second_target_lat_lon": [
+        10,
+        31
+      ],
+      "step_s": 0.5,
+      "first": {
+        "settling_s": 25.5,
+        "initial_guidance_error_deg": 88.66927031770413,
+        "confirmation_time_s": 25.5
+      },
+      "transition": {
+        "settling_s": 22.5,
+        "initial_guidance_error_deg": 59.19209295610701,
+        "confirmation_time_s": 113.0
+      },
+      "assigned_second_s": 90.5,
+      "physical_capture_times_s": [
+        [
+          90.5
+        ],
+        [
+          220.5
+        ]
+      ],
+      "trace_sha256": "a25957151bfe5dfa194bfe6c468300dc6cefecca8fbe8cd9aea96f1a3a5c8ff0",
+      "program_sha256": "4b1771cdbda7e9b08df4d3fa7b0d46c87eb8e9681f433f90ac56f66a7638df63"
+    }
+  ]
+}
