@@ -320,6 +320,9 @@ def main():
                         help="Optional camera/storage/radio profile; defaults to the mode-specific profile")
     parser.add_argument("--adcs-config",type=Path,default=input_path("adcs_wheels"),
                         help="Optional alternate RW/controller config for repeatable limit tests")
+    parser.add_argument("--orbit-config", type=Path, default=input_path("orbit"))
+    parser.add_argument("--power-config", type=Path, default=input_path("power"))
+    parser.add_argument("--record-environment", action="store_true")
     parser.add_argument("--regions",type=Path,default=input_path("territories"),
                         help="Spherical rotating-Earth fixed polygon regions")
     parser.add_argument("--program",type=Path,
@@ -377,7 +380,7 @@ def main():
     universal=(args.program is not None or cfg.get("execution_policy")=="provided_order_only"
                or len(cfg["tasks"])!=2 or any(
                    task.get("kind","point")=="strip" for task in cfg["tasks"]))
-    orbit,orbit_sha=_read(input_path("orbit"))
+    orbit,orbit_sha=_read(args.orbit_config)
     force_model=args.force_model or orbit.get("force_model","legacy_point_mass")
     camera_config_path=(args.camera_config if args.camera_config is not None else
         Path(__file__).resolve().parents[2]/"inputs"/"physical"/
@@ -388,7 +391,7 @@ def main():
             "mode"] = args.space_weather_mode
     geo,geo_sha=_read(input_path("earth_target"))
     adcs_cfg,adcs_sha=_read(args.adcs_config)
-    power_cfg,power_sha=_read(input_path("power"))
+    power_cfg,power_sha=_read(args.power_config)
     mission_cfg,mission_sha=_read(camera_config_path)
     step=float(mission_cfg["capture"]["assumed_exposure_duration_s"])
     time_reference=epoch_metadata(cfg) if universal else None
@@ -403,6 +406,10 @@ def main():
                  storage_bytes=int(mission_cfg["storage"]["capacity_bytes"]),
                  initial_energy_wh=float(power_cfg["battery_initial_wh"]))
         region_index={}
+    point_policy = cfg.get("point_policy")
+    if point_policy and (not universal or force_model != "research_high_fidelity"
+                         or any(job.get("kind", "point") != "point" for job in cfg["tasks"])):
+        parser.error("The CubeSat 6U profile requires point-only Mission 05 with force model F")
     if args.orbits is not None:
         if not math.isfinite(args.orbits) or args.orbits <= 0:
             parser.error("--orbits must be finite and positive")
@@ -510,16 +517,29 @@ def main():
     target.ModelTag="MISSION03_ActiveTarget"
     target.planetRadius=float(orbit["reference_radius_m"])
     _site(first,target)
+    if point_policy:
+        from experiments.cubesat6u.geometry import set_point
+        set_point(target, first["lat_deg"], first["lon_deg"], first["altitude_m"])
     target.addSpacecraftToModel(sc.scStateOutMsg)
     target.planetInMsg.subscribeTo(earth_message)
     sim.AddModelToTask(task,target,ModelPriority=100)
 
     adcs=attach_adcs(sim,task,sc,target,orbit,step,
                      config_path_override=args.adcs_config)
+    access_message = target.accessOutMsgs[0]
+    if point_policy:
+        from experiments.cubesat6u.geometry import OpticalGate
+        gate = OpticalGate(sc.scStateOutMsg, ballistics.sun_message,
+                           target.currentGroundStateOutMsg, earth_message, access_message, point_policy)
+        sim.AddModelToTask(task, gate, ModelPriority=98)
+        access_message = gate.message
     data=attach_datachain(
         sim,task,sc,earth_message,float(orbit["reference_radius_m"]),
-        target.accessOutMsgs[0],adcs.guidance_msg,step,profile="nominal",
+        access_message,adcs.guidance_msg,step,profile="nominal",
         config_path_override=camera_config_path)
+    if point_policy:
+        station = mission_cfg["downlink"]["ground_station"]
+        set_point(data.station_model, station["latitude_deg"], station["longitude_deg"], station["altitude_m"])
     # Create every partition before InitializeSimulation. A real Basilisk
     # transmitter can serve the separate recorded products; no fake buffer.
     if universal:
@@ -538,17 +558,28 @@ def main():
     else:
         data.storage_model.addPartition(cfg["tasks"][1]["id"])
         data.transmitter_model.numBuffers=2
-    power=attach_power(
-        sim,task,sc,earth_message,mission_loads_always_on=False,
-        sun_state_msg=ballistics.sun_message if ballistics is not None else None,
-        model_priority_offset=270 if force_model=="research_high_fidelity" else 0)
+    if point_policy:
+        from experiments.cubesat6u.electrical import attach as attach_cubesat_power
+        power=attach_cubesat_power(sim,task,sc,earth_message,ballistics.sun_message,power_cfg,power_sha)
+    else:
+        power=attach_power(
+            sim,task,sc,earth_message,mission_loads_always_on=False,
+            sun_state_msg=ballistics.sun_message if ballistics is not None else None,
+            model_priority_offset=270 if force_model=="research_high_fidelity" else 0,
+            config_path_override=args.power_config)
     if ballistics is not None:
         ballistics.attach_srp(sim,task,sc,power.eclipse_out_msg)
     sc_rec=sc.scStateOutMsg.recorder()
     ground_rec=target.currentGroundStateOutMsg.recorder()
-    access_rec=target.accessOutMsgs[0].recorder()
+    access_rec=access_message.recorder()
     for rec in (sc_rec,ground_rec,access_rec):
         sim.AddModelToTask(task,rec,ModelPriority=0)
+    if args.record_environment:
+        if ballistics is None or ballistics.sun_message is None:
+            parser.error("Recording the Sun and Earth frame requires force model F")
+        earth_rec, sun_rec = earth_message.recorder(), ballistics.sun_message.recorder()
+        for rec in (earth_rec, sun_rec):
+            sim.AddModelToTask(task, rec, ModelPriority=0)
     probes = None
     if args.opportunity_sites is not None:
         from experiments.mission_03.geometry_probe import attach_probes
@@ -594,7 +625,8 @@ def main():
             default_product_bytes=int(mission_cfg["capture"]["product_bytes"]),
             nominal_att_tol=mission_cfg["capture"]["maximum_attitude_mrp_error"],
             nominal_rate_tol=mission_cfg["capture"]["maximum_rate_error_rad_s"],
-            nominal_radio_bps=mission_cfg["downlink"]["rate_bits_per_s"])
+            nominal_radio_bps=mission_cfg["downlink"]["rate_bits_per_s"],
+            attitude_reference=adcs.reference)
     else:
         from experiments.mission_03.director import PhysicalMissionDirector
         director=PhysicalMissionDirector(
@@ -610,6 +642,9 @@ def main():
     sim.ConfigureStopTime(macros.sec2nano(horizon_s))
     sim.ExecuteSimulation()
     print("MISSION03: physical propagation finished; checking evidence",flush=True)
+    if args.record_environment:
+        from experiments.cubesat6u.geometry import write_environment
+        write_environment(out / "orbit_environment.npz", sc_rec, earth_rec, sun_rec, power.eclipse_rec)
     if probes is not None:
         from experiments.mission_03.geometry_probe import write_probes
         write_probes(out, probes, data.station_access_rec, power.eclipse_rec)
@@ -637,9 +672,9 @@ def main():
             return str(p)
     source_hashes={
         source_key(path):checksum for path,checksum in (
-            (args.config,sha),(input_path("orbit"),orbit_sha),
+            (args.config,sha),(args.orbit_config,orbit_sha),
             (input_path("earth_target"),geo_sha),(args.adcs_config,adcs_sha),
-             (input_path("power"),power_sha),(camera_config_path,mission_sha))
+             (args.power_config,power_sha),(camera_config_path,mission_sha))
     }
     if universal:
         from experiments.mission_03.report_universal import save_results
@@ -664,6 +699,14 @@ def main():
     if ballistics is not None:
         physical_model=ballistics.diagnostics(power.eclipse_rec)
         physical_model["force_model"] = force_model
+        if point_policy:
+            mass = sc.scMassOutMsg.read()
+            inertia = np.asarray(mass.ISC_PntB_B).reshape(3, 3)
+            physical_model["basilisk_total_mass_kg"] = float(mass.massSC)
+            physical_model["basilisk_total_inertia_kg_m2"] = inertia.tolist()
+            physical_model["balanced_wheel_mass_properties_match"] = bool(
+                math.isclose(mass.massSC, orbit["hub_mass_kg"], abs_tol=1e-10, rel_tol=0.)
+                and np.allclose(inertia, np.diag(orbit["hub_inertia_diag_kg_m2"]), atol=1e-10, rtol=0.))
         (out/"ballistics_summary.json").write_text(
             json.dumps(physical_model,ensure_ascii=False,indent=2),encoding="utf-8")
         result["physical_model"] = physical_model
@@ -677,6 +720,8 @@ def main():
             physical_model["force_integrity_passed"])
         result["checks"]["eop_orientation_message_matches_history"] = bool(
             physical_model["earth_message_matches_final_eop_epoch"])
+        if point_policy:
+            result["checks"]["balanced_wheel_mass_properties_match"] = physical_model["balanced_wheel_mass_properties_match"]
         result["checks_passed"] = all(result["checks"].values())
         result["limitations"]=[value for value in result.get("limitations",[])
             if "approximate GMST" not in value and "Two-body orbit" not in value]

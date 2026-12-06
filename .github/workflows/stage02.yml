@@ -1,5 +1,7 @@
 name: Stage 02 Basilisk integration
 on:
+  push:
+    branches: [main]
   pull_request:
     paths:
       - 'experiments/stage02_integration/**'

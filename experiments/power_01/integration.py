@@ -65,8 +65,8 @@ def _valid(cfg):
 
 def attach(sim, task, spacecraft, earth_planet_msg,
            *, mission_loads_always_on: bool = False,
-           sun_state_msg=None, model_priority_offset: int = 0):
-    cfg_bytes=CONFIG.read_bytes()
+           sun_state_msg=None, model_priority_offset: int = 0, config_path_override=None):
+    cfg_bytes=(CONFIG if config_path_override is None else Path(config_path_override)).read_bytes()
     config=json.loads(cfg_bytes)
     _valid(config)
     if sun_state_msg is None:

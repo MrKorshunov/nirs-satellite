@@ -4,7 +4,7 @@
 
 **Тема** — совершенствование алгоритма комплексного планирования работы манёвренного космического аппарата дистанционного зондирования Земли с учётом энергопотребления при переориентации. Исследуется один гражданский КА ДЗЗ. Научная основа — Rocha et al. (2025), DOI [10.1016/j.cor.2025.107212](https://doi.org/10.1016/j.cor.2025.107212).
 
-Этап 1 принят главным куратором по НИР-005. На этапе 2 планировщики FIFO* и MBH сопряжены с Mission 05. Контрольная версия `nirs-stage02-integration-v1` использует профиль F, горизонт 6 ч (21 600 с) и фиксированный резерв перенаведения по НИР-007, ожидает решения куратора. [Запуск и результаты этапа 2](docs/research/stage02/README.md) · [Draft PR №36](https://github.com/MrKorshunov/nirs-satellite/pull/36)
+Этап 1 принят по НИР‑005. Этап 2 принят по НИР‑008 и объединён в [PR № 36](https://github.com/MrKorshunov/nirs-satellite/pull/36). Для инженерной проверки следующей серии используется профиль одиночного CubeSat 6U, орбита F и горизонты 12 и 6 часов. [Входные данные и команды](docs/research/CUBESAT6U_BASELINE.md) · [История этапа 2](docs/research/stage02/README.md)
 
 - [Программа НИР](docs/research/RESEARCH_PROGRAM.md) · [Текущее состояние](docs/PROJECT_STATUS.md)
 - [Орбитальная модель F / research_high_fidelity](docs/MISSION05_STAGE3_RESULTS.md) · [Частичная валидация по ESA Swarm](docs/ESA_SWARM_VALIDATION.md)

@@ -205,11 +205,15 @@ def save_results(*,out:Path,cfg:dict,regions:dict,source_hashes:dict,
     (output/"mission03_events.json").write_text(
         json.dumps(events_with_utc,ensure_ascii=False,indent=2),encoding="utf-8")
     power_report=analyse_power(times=t,components=power,output=output)
-    power_report["limitations"]=[
+    power_report["limitations"] = ([
+        "DE430 solar ephemeris, three assumed one-sided panel normals and a lumped battery",
+        "Mode loads include aggregate iADCS power; motor electrical demand is outside this profile",
+        "Low-SOC protection inhibits instruments and transmission; the necessary standby bus stays on",
+    ] if cfg.get("point_policy") else [
         "Synthetic fixed Sun direction, body-fixed panel and discrete power mode commands",
         "Maneuver-wheel electrical power not hardware-calibrated",
         "Battery reserve is monitored, not a guarantee of never crossing threshold",
-    ]
+    ])
     (output/"power_summary.json").write_text(
         json.dumps(power_report,ensure_ascii=False,indent=2),encoding="utf-8")
     import matplotlib
@@ -280,6 +284,13 @@ def save_results(*,out:Path,cfg:dict,regions:dict,source_hashes:dict,
             "Two-body orbit, no J2/drag, terrain, clouds or detailed optical ray tracing",
         ],
     }
+    if cfg.get("point_policy"):
+        result["limitations"] = [
+            "Point products are equivalent data bursts; scene acquisition and pixels are outside this model",
+            "Optical gating includes WGS84 position, line of sight, ground illumination and attitude error",
+            "Ideal navigation, fixed-rate geometric link and no receiver acknowledgement",
+            "Externally supplied schedules only",
+        ]
     (output/"mission03_summary.json").write_text(
         json.dumps(result,ensure_ascii=False,indent=2),encoding="utf-8")
     return result

@@ -16,7 +16,7 @@ def _csv(path):
         return list(csv.DictReader(stream))
 
 
-def power_balance(path, capacity_wh):
+def power_balance(path, capacity_wh, cycle_efficiency=1.):
     states = np.genfromtxt(path, delimiter=",", names=True)
     step = np.diff(states["time_s"])
     energy = states["battery_wh"] * J_PER_WH
@@ -26,7 +26,9 @@ def power_balance(path, capacity_wh):
         "imager_j": -states["imager_w"][1:] * step,
         "radio_j": -states["transmitter_w"][1:] * step,
     }
-    net = nodes["solar_j"] - nodes["bus_j"] - nodes["imager_j"] - nodes["radio_j"]
+    terminal_net = nodes["solar_j"] - nodes["bus_j"] - nodes["imager_j"] - nodes["radio_j"]
+    eta = math.sqrt(cycle_efficiency)
+    net = np.where(terminal_net >= 0, terminal_net * eta, terminal_net / eta)
     unconstrained = energy[:-1] + net
     capacity = capacity_wh * J_PER_WH
     spilled = np.maximum(0., unconstrained - capacity)
@@ -38,6 +40,7 @@ def power_balance(path, capacity_wh):
         **integrated, "initial_j": float(energy[0]), "final_j": float(energy[-1]),
         "minimum_wh": float(np.min(states["battery_wh"])),
         "consumed_j": sum(integrated[key] for key in ("bus_j", "imager_j", "radio_j")),
+        "battery_conversion_loss_j": float(np.sum(terminal_net - net)),
         "capacity_spill_j": float(np.sum(spilled)), "unmet_net_load_j": float(np.sum(unmet)),
         "wheel_electrical_energy_j": None,
         "wheel_electrical_energy_status": "не определена на этапе 2",
@@ -72,7 +75,7 @@ def reserve_audit(directory, physical, config):
     }
 
 
-def compare(directory: Path, mapping, step, capacity_wh, capture):
+def compare(directory: Path, mapping, step, capacity_wh, capture, cycle_efficiency=1.):
     physical = json.loads((directory / "mission03_summary.json").read_text(encoding="utf-8"))
     points = {row["id"]: row for row in physical["tasks"]}
     radio = _csv(directory / "data_ledger.csv")
@@ -178,7 +181,7 @@ def compare(directory: Path, mapping, step, capacity_wh, capture):
     }
     config = json.loads((directory / "execution_program_used.json").read_text(encoding="utf-8"))
     reserve = reserve_audit(directory, physical, config)
-    power = power_balance(directory / "power_states.csv", capacity_wh)
+    power = power_balance(directory / "power_states.csv", capacity_wh, cycle_efficiency)
     if not bool(power["balance_ok"]):
         raise AssertionError(f"Physical energy balance residual: {power['max_step_residual_j']} J")
     return {

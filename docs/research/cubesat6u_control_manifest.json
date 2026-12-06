@@ -1,0 +1,391 @@
+{
+  "version": "nirs-cubesat6u-baseline-v1",
+  "profile": "research_high_fidelity",
+  "source_milestones": {
+    "stage_01": "bdd04a6771ab64b29d2d4a1551b2639c8ec1209d",
+    "stage_02": "4d1d6ef093d6f5706575ed15e7f88998804156c8",
+    "stage_02_merge": "fdabd8e47bc4ddb1e817eeb332f9fce1b8056ed2"
+  },
+  "input_sha256": {
+    "inputs/physical/cubesat6u.json": "6df0db3eaa403880038296c9a98938b7ca3279cdcdcfec7be28cebd544b89c65",
+    "inputs/research/cubesat6u_catalog.json": "a4cdb0f51146dc0e476b35f1130394ecc2f0adedcc9759c6d59b19cde6196384",
+    "inputs/physical/cubesat6u_eop_20260922.txt": "30c4f36496600f734b0d9a6060b9d274cfbb4c8992363b78acfada621dac307a"
+  },
+  "epoch_utc": "2026-09-22T07:45:00Z",
+  "catalog_count": 60,
+  "catalog_value": 2880,
+  "local_checks": {
+    "unit_tests_passed": 189,
+    "legacy_scenarios_passed": 16,
+    "basilisk_version": "2.12.2",
+    "optimizer_budget_seconds_per_method": 65,
+    "mass_probe": {
+      "basilisk_total_mass_kg": 8.69,
+      "basilisk_total_inertia_kg_m2": [
+        [
+          0.10535,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.06777,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.14634
+        ]
+      ],
+      "balanced_wheel_mass_properties_match": true
+    }
+  },
+  "engineering_checks": {
+    "6h": {
+      "horizon_s": 21600,
+      "contacts_s": [
+        [
+          3394.0,
+          3854.0
+        ],
+        [
+          9096.0,
+          9366.0
+        ]
+      ],
+      "power_budget": {
+        "battery_initial_wh": 80,
+        "battery_capacity_wh": 100,
+        "physical_reserve_wh": 20,
+        "controller_guard_wh": 0.25,
+        "reserved_wh": 20.25,
+        "preallocated_bus_wh": 41.178000000000004,
+        "operations_budget_before_floor_wh": 50.133315212212224,
+        "operations_initial_wh": 50.133315212212224,
+        "solar_credit_w": 0.0,
+        "eligible_observation_count": 32,
+        "total_contact_duration_s": 730.0,
+        "all_opportunities_load_upper_bound_wh": 3.72964790525942,
+        "available_minus_upper_bound_wh": 46.403667306952805,
+        "energy_constraint_provably_nonbinding": true,
+        "nominal_solar_wh": 57.39137785226327,
+        "derated_solar_wh": 43.04353338919748,
+        "solar_derating": 0.75,
+        "orientation_contingency_wh": 6.0,
+        "minimum_predicted_battery_before_operations_wh": 76.38331521221222,
+        "solar_accounting": "included once in time-prefix budget"
+      },
+      "methods": {
+        "fifo": {
+          "planned_products": 14,
+          "actual_products": 14,
+          "first_capture_s": 3901.0000000000005,
+          "last_capture_s": 21055.0,
+          "delivered_mbit": 512.0,
+          "planned_vs_actual": {
+            "completed": 15
+          },
+          "max_observed_prepoint_to_continuous_ready_s": 38,
+          "max_wheel_speed_rpm": 1434.3705463109113,
+          "max_abs_wheel_torque_nm": 0.0025,
+          "samples_near_momentum_saturation": 0,
+          "samples_at_torque_limit": 23,
+          "solar_wh": 56.943450375618475,
+          "consumed_wh": 43.740565555555555,
+          "min_battery_wh": 76.90149793613178,
+          "final_battery_wh": 92.03556048276684,
+          "battery_loss_wh": 1.1673243373331488,
+          "spilled_wh": 0.0,
+          "max_energy_error_j": 0.0,
+          "max_power_error_w": 1.7763568394002505e-15,
+          "generated_bits": 1792000000.0,
+          "transmitted_bits": 512000000.0,
+          "final_stored_bits": 1280000000.0,
+          "unexplained_bits": 0.0,
+          "max_partition_error_bits": 0.0
+        },
+        "original_full": {
+          "planned_products": 14,
+          "actual_products": 14,
+          "first_capture_s": 3935.0000000000005,
+          "last_capture_s": 21076.0,
+          "delivered_mbit": 512.0,
+          "planned_vs_actual": {
+            "completed": 15
+          },
+          "max_observed_prepoint_to_continuous_ready_s": 38,
+          "max_wheel_speed_rpm": 1427.3742113629676,
+          "max_abs_wheel_torque_nm": 0.0025,
+          "samples_near_momentum_saturation": 0,
+          "samples_at_torque_limit": 21,
+          "solar_wh": 56.84015814701993,
+          "consumed_wh": 43.740565555555555,
+          "min_battery_wh": 76.90149793613178,
+          "final_battery_wh": 91.93357709640385,
+          "battery_loss_wh": 1.166015495097661,
+          "spilled_wh": 0.0,
+          "max_energy_error_j": 0.0,
+          "max_power_error_w": 1.7763568394002505e-15,
+          "generated_bits": 1792000000.0,
+          "transmitted_bits": 512000000.0,
+          "final_stored_bits": 1280000000.0,
+          "unexplained_bits": 0.0,
+          "max_partition_error_bits": 0.0
+        },
+        "improved_full": {
+          "planned_products": 14,
+          "actual_products": 14,
+          "first_capture_s": 3913.0000000000005,
+          "last_capture_s": 21076.0,
+          "delivered_mbit": 512.0,
+          "planned_vs_actual": {
+            "completed": 15
+          },
+          "max_observed_prepoint_to_continuous_ready_s": 38,
+          "max_wheel_speed_rpm": 1422.870682035603,
+          "max_abs_wheel_torque_nm": 0.0025,
+          "samples_near_momentum_saturation": 0,
+          "samples_at_torque_limit": 21,
+          "solar_wh": 56.8743001514687,
+          "consumed_wh": 43.740565555555555,
+          "min_battery_wh": 76.90149793613178,
+          "final_battery_wh": 91.96673362486361,
+          "battery_loss_wh": 1.167000971085864,
+          "spilled_wh": 0.0,
+          "max_energy_error_j": 0.0,
+          "max_power_error_w": 3.552713678800501e-15,
+          "generated_bits": 1792000000.0,
+          "transmitted_bits": 512000000.0,
+          "final_stored_bits": 1280000000.0,
+          "unexplained_bits": 0.0,
+          "max_partition_error_bits": 0.0
+        }
+      },
+      "shared_planner_input_sha256": "6165086a922887bb44041f99f0ad309fb81ab624d1facb09310c9f581affe981",
+      "geometry_sha256": "8721a7a285ee23adcf6c75c2393f13e1a720fcc60403908ab76fc51c8096ebaa",
+      "nominal_axes_max_error_deg": [
+        0.00027182200731058325,
+        6.3890569402603996e-06,
+        0.0002718126213998929
+      ],
+      "descending_nodes": [
+        {
+          "time_s": 4526.0,
+          "mean_local_solar_hour": 10.501597075397434,
+          "apparent_local_solar_hour": 10.621768510237613
+        },
+        {
+          "time_s": 10220.0,
+          "mean_local_solar_hour": 10.501690591597622,
+          "apparent_local_solar_hour": 10.622250447861356
+        },
+        {
+          "time_s": 15914.0,
+          "mean_local_solar_hour": 10.501785212629287,
+          "apparent_local_solar_hour": 10.62273337128981
+        }
+      ],
+      "forced_low_soc": {
+        "commanded_window_s": [
+          3900,
+          3901
+        ],
+        "blocker_samples": {
+          "energy_reserve": 1
+        },
+        "target_access_at_command": true,
+        "safe_mode_bus_w": 6.623,
+        "reserve": {
+          "reserve_wh": 20.0,
+          "inhibit_threshold_wh": 20.25,
+          "reenable_threshold_wh": 23.0,
+          "control_period_s": 5,
+          "first_sample_below_reserve_s": 0.0,
+          "time_below_reserve_s": 3905.0000000000005,
+          "deficit_wh": 6.917710998527456,
+          "reserve_check_passed": false,
+          "mode_transitions": [
+            {
+              "time_s": 0.0,
+              "mode": "power_safe_mode",
+              "battery_wh": 16.0
+            }
+          ]
+        },
+        "power": {
+          "solar_j": 26819.410889656923,
+          "bus_j": 25862.81500000001,
+          "imager_j": 0.0,
+          "radio_j": 0.0,
+          "initial_j": 57600.0,
+          "final_j": 57821.70860455222,
+          "minimum_wh": 13.082289001472544,
+          "consumed_j": 25862.81500000001,
+          "battery_conversion_loss_j": 734.8872851087463,
+          "capacity_spill_j": 0.0,
+          "unmet_net_load_j": 0.0,
+          "wheel_electrical_energy_j": null,
+          "wheel_electrical_energy_status": "не определена на этапе 2",
+          "max_step_residual_j": 1.4551915228366852e-11,
+          "max_power_residual_w": 3.552713678800501e-15,
+          "balance_ok": true
+        }
+      }
+    },
+    "12h": {
+      "horizon_s": 43200,
+      "contacts_s": [
+        [
+          3394.0,
+          3854.0
+        ],
+        [
+          9096.0,
+          9366.0
+        ],
+        [
+          36639.0,
+          36982.0
+        ],
+        [
+          42199.0,
+          42658.0
+        ]
+      ],
+      "power_budget": {
+        "battery_initial_wh": 80,
+        "battery_capacity_wh": 100,
+        "physical_reserve_wh": 20,
+        "controller_guard_wh": 0.25,
+        "reserved_wh": 20.25,
+        "preallocated_bus_wh": 82.35600000000001,
+        "operations_budget_before_floor_wh": 50.133315212212224,
+        "operations_initial_wh": 50.133315212212224,
+        "solar_credit_w": 0.0,
+        "eligible_observation_count": 60,
+        "total_contact_duration_s": 1532.0,
+        "all_opportunities_load_upper_bound_wh": 7.803187794474528,
+        "available_minus_upper_bound_wh": 42.3301274177377,
+        "energy_constraint_provably_nonbinding": true,
+        "nominal_solar_wh": 114.84550111706334,
+        "derated_solar_wh": 86.13412583779767,
+        "solar_derating": 0.75,
+        "orientation_contingency_wh": 6.0,
+        "minimum_predicted_battery_before_operations_wh": 76.38331521221222,
+        "solar_accounting": "included once in time-prefix budget"
+      },
+      "methods": {
+        "fifo_star": {
+          "planned_products": 20,
+          "actual_products": 20,
+          "first_capture_s": 3901.0000000000005,
+          "last_capture_s": 39188.0,
+          "delivered_mbit": 2560.0,
+          "planned_vs_actual": {
+            "completed": 23
+          },
+          "max_observed_prepoint_to_continuous_ready_s": 38,
+          "max_wheel_speed_rpm": 1434.3705463109113,
+          "max_abs_wheel_torque_nm": 0.0025,
+          "samples_near_momentum_saturation": 0,
+          "samples_at_torque_limit": 32,
+          "solar_wh": 114.25361764705313,
+          "consumed_wh": 88.22785555555556,
+          "min_battery_wh": 76.90149793613178,
+          "final_battery_wh": 96.27548449229936,
+          "battery_loss_wh": 2.427323730674424,
+          "spilled_wh": 7.322953868596556,
+          "max_energy_error_j": 0.0,
+          "max_power_error_w": 1.7763568394002505e-15,
+          "generated_bits": 2560000000.0,
+          "transmitted_bits": 2560000000.0,
+          "final_stored_bits": 0.0,
+          "unexplained_bits": 0.0,
+          "max_partition_error_bits": 0.0
+        },
+        "mbh_reduced": {
+          "planned_products": 20,
+          "actual_products": 20,
+          "first_capture_s": 3913.0000000000005,
+          "last_capture_s": 39214.0,
+          "delivered_mbit": 2560.0,
+          "planned_vs_actual": {
+            "completed": 23
+          },
+          "max_observed_prepoint_to_continuous_ready_s": 38,
+          "max_wheel_speed_rpm": 1443.1695560206974,
+          "max_abs_wheel_torque_nm": 0.0025,
+          "samples_near_momentum_saturation": 0,
+          "samples_at_torque_limit": 33,
+          "solar_wh": 114.18468949824383,
+          "consumed_wh": 88.22785555555555,
+          "min_battery_wh": 76.90149793613178,
+          "final_battery_wh": 96.27548444341228,
+          "battery_loss_wh": 2.4270456801156786,
+          "spilled_wh": 7.254303819232365,
+          "max_energy_error_j": 0.0,
+          "max_power_error_w": 1.7763568394002505e-15,
+          "generated_bits": 2560000000.0,
+          "transmitted_bits": 2560000000.0,
+          "final_stored_bits": 0.0,
+          "unexplained_bits": 0.0,
+          "max_partition_error_bits": 0.0
+        }
+      },
+      "shared_planner_input_sha256": "f55b79eb989043f89c6e23f0089f2cfe6ad662f222005b4a46f134fff5d3248e",
+      "geometry_sha256": "15229e4c7d966eb26da8c40a22f4a4edd20aca50d5999c0a20dba607689568b7",
+      "nominal_axes_max_error_deg": [
+        0.0002721462926122669,
+        6.613302226726415e-06,
+        0.0002721275428369115
+      ],
+      "descending_nodes": [
+        {
+          "time_s": 4526.0,
+          "mean_local_solar_hour": 10.501597075397434,
+          "apparent_local_solar_hour": 10.621768510237613
+        },
+        {
+          "time_s": 10220.0,
+          "mean_local_solar_hour": 10.501690591597622,
+          "apparent_local_solar_hour": 10.622250447861356
+        },
+        {
+          "time_s": 15914.0,
+          "mean_local_solar_hour": 10.501785212629287,
+          "apparent_local_solar_hour": 10.62273337128981
+        },
+        {
+          "time_s": 21609.0,
+          "mean_local_solar_hour": 10.501331840933775,
+          "apparent_local_solar_hour": 10.622668251445074
+        },
+        {
+          "time_s": 27303.0,
+          "mean_local_solar_hour": 10.50149025314182,
+          "apparent_local_solar_hour": 10.62321472900452
+        },
+        {
+          "time_s": 32997.0,
+          "mean_local_solar_hour": 10.501666143276925,
+          "apparent_local_solar_hour": 10.623778566163567
+        },
+        {
+          "time_s": 38692.0,
+          "mean_local_solar_hour": 10.501278551022372,
+          "apparent_local_solar_hour": 10.623778869929318
+        }
+      ]
+    }
+  },
+  "raw_telemetry": {
+    "ci_workflow": ".github/workflows/cubesat6u.yml",
+    "artifacts": [
+      "cubesat6u-mission05-6h",
+      "cubesat6u-mission05-12h"
+    ],
+    "root": "results/cubesat6u"
+  },
+  "scope": "Technical controls. Method ranking and individual motor electrical model belong to later assignments."
+}

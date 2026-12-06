@@ -22,7 +22,7 @@ from experiments.mission_03.data_balance import partition_step
 class UniversalMissionDirector(sysModel.SysModel):
     def __init__(self, *, cfg, regions, data, target, power, spacecraft,
                  planet_msg, earth_radius_m, step_s, nominal_att_tol,
-                 nominal_rate_tol, nominal_radio_bps, default_product_bytes):
+                 nominal_rate_tol, nominal_radio_bps, default_product_bytes, attitude_reference=None):
         super().__init__()
         self.ModelTag="NIRS_UniversalPhysicalExecutor"
         self.cfg=cfg
@@ -30,6 +30,7 @@ class UniversalMissionDirector(sysModel.SysModel):
         self.data=data
         self.target=target
         self.power=power
+        self.attitude_reference=attitude_reference
         self.spacecraft=spacecraft
         self.planet_msg=planet_msg
         self.radius=float(earth_radius_m)
@@ -81,9 +82,13 @@ class UniversalMissionDirector(sysModel.SysModel):
             self.events.append({"t_s":t,"event":"program_completed"})
             return
         if job.get("kind","point")=="point":
-            self.target.specifyLocation(
-                macros.D2R*float(job["lat_deg"]),macros.D2R*float(job["lon_deg"]),
-                float(job["altitude_m"]))
+            if self.attitude_reference is not None:
+                from experiments.cubesat6u.geometry import set_point
+                set_point(self.target, job["lat_deg"], job["lon_deg"], job["altitude_m"])
+            else:
+                self.target.specifyLocation(
+                    macros.D2R*float(job["lat_deg"]),macros.D2R*float(job["lon_deg"]),
+                    float(job["altitude_m"]))
             self.target.minimumElevation=macros.D2R*float(job["minimum_elevation_deg"])
             self.target.maximumRange=float(job["maximum_range_m"])
         else:
@@ -342,6 +347,12 @@ class UniversalMissionDirector(sysModel.SysModel):
             -self.nominal_radio_bps if radio_allowed else 0.)
         self.power.imaging_sink.powerStatus=1 if imaging_allowed else 0
         self.power.transmitter_sink.powerStatus=1 if radio_allowed else 0
+        if self.attitude_reference is not None:
+            prepoint = self.cfg["point_policy"]["prepoint_s"]
+            pointing = (self.allowed and job is not None and kind == "point"
+                        and t + self.step + prepoint >= task_window(job)[0])
+            self.attitude_reference.pointing = pointing
+            self.power.eps.mode = ("safe" if not self.allowed else "orientation" if pointing else "standby")
         if imaging_allowed!=self._last_camera:
             self.events.append({"t_s":t,"event":"camera_armed" if imaging_allowed else "camera_off",
                                 "task":job["id"] if job else None})

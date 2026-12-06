@@ -27,7 +27,7 @@ from .analyze import compare, power_balance, reserve_audit
 ROOT = Path(__file__).resolve().parents[2]
 CATALOG = Path(__file__).with_name("scenarios.json")
 PROFILE = "research_high_fidelity"
-METHODS = ("fifo_star", "mbh_reduced", "original_full", "improved_full")
+METHODS = ("fifo_star", "mbh_reduced", "original_full", "improved_full", "fifo")
 PHYSICAL = {
     "orbit": input_path("orbit"),
     "power": input_path("power"),
@@ -91,7 +91,8 @@ def make_case(catalog, name, horizon_override=None):
     return case, camera, config, sites
 
 
-def simulate(root, name, destination, horizon, *, program=None, probe=False, viz=False):
+def simulate(root, name, destination, horizon, *, program=None, probe=False, viz=False,
+             cubesat=False, record_environment=False):
     cmd = [
         sys.executable, "-X", "faulthandler", "-m", "experiments.mission_03.run",
         "--config", str(root / "executor_config.json"),
@@ -102,9 +103,16 @@ def simulate(root, name, destination, horizon, *, program=None, probe=False, viz
         "--viz-mode", "file" if viz else "off",
     ]
     if program is not None:
-        cmd += ["--program", str(program), "--adcs-trace"]
+        cmd += ["--program", str(program)]
+    if program is not None or cubesat:
+        cmd += ["--adcs-trace"]
     if probe:
         cmd += ["--opportunity-sites", str(root / "sites.json")]
+    if cubesat:
+        cmd += ["--orbit-config", str(root / "orbit_config.json"),
+                "--power-config", str(root / "power_config.json")]
+    if record_environment:
+        cmd += ["--record-environment"]
     started = perf_counter()
     with (destination.parent / f"{destination.name}.log").open("w", encoding="utf-8") as log:
         subprocess.run(cmd, check=True, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT,
@@ -171,6 +179,23 @@ def run_case(name, methods, budget, directory, *, horizon=None, viz=False):
     inputs = make_inputs(name, config["epoch_utc"], case, sites, source_geometry, camera, power, config)
     write(directory / "planner_inputs.json", asdict(inputs))
     preparation_s = perf_counter() - started
+    headlines = execute_methods(directory, name, inputs, camera, power, methods, budget, viz=viz)
+    if name == "S04" and case["observations"]:
+        probe_inhibit(directory, case, config, sites, power)
+    manifest = {
+        "scenario": name, "epoch_utc": config["epoch_utc"], "profile": PROFILE,
+        "horizon_s": case["horizon_s"], "step_s": inputs.step, "source": source,
+        "physical_source_sha256": paths, "planner_inputs_sha256": sha256(directory / "planner_inputs.json"),
+        "geometry_wall_s": geometry_s, "input_preparation_s": preparation_s,
+        "methods": headlines,
+        "files_sha256": {file.relative_to(directory).as_posix(): sha256(file)
+                         for file in sorted(directory.rglob("*")) if file.is_file()},
+    }
+    write(directory / "run_manifest.json", manifest)
+    return manifest
+
+
+def execute_methods(directory, name, inputs, camera, power, methods, budget, *, viz=False, cubesat=False):
     inputs_hash = sha256(directory / "planner_inputs.json")
     headlines = {}
     for method in methods:
@@ -205,10 +230,11 @@ def run_case(name, methods, budget, directory, *, horizon=None, viz=False):
         write(out / "program.json", program)
         write(out / "conversion.json", mapping)
         # A separate process builds and initializes the physical model for each method.
-        elapsed = simulate(directory, f"stage02_{name}_{method}", out / "physical", case["horizon_s"],
-                           program=out / "program.json", viz=viz)
+        elapsed = simulate(directory, f"stage02_{name}_{method}", out / "physical", inputs.scenario.horizon,
+                           program=out / "program.json", viz=viz, cubesat=cubesat)
         started = perf_counter()
-        metrics = compare(out / "physical", mapping, inputs.step, power["battery_capacity_wh"], camera["capture"])
+        metrics = compare(out / "physical", mapping, inputs.step, power["battery_capacity_wh"],
+                          camera["capture"], power.get("cycle_efficiency", 1.))
         metrics.update(mathematical_status="valid", solver_status=snapshot.solver.status,
                        mathematical_objective=verification.objective,
                        mathematical_observations=verification.observations,
@@ -223,19 +249,7 @@ def run_case(name, methods, budget, directory, *, horizon=None, viz=False):
             if key not in ("operations", "energy", "resources", "information")
         }
         headlines[method]["analysis_export_s"] = perf_counter() - started
-    if name == "S04" and case["observations"]:
-        probe_inhibit(directory, case, config, sites, power)
-    manifest = {
-        "scenario": name, "epoch_utc": config["epoch_utc"], "profile": PROFILE,
-        "horizon_s": case["horizon_s"], "step_s": inputs.step, "source": source,
-        "physical_source_sha256": paths, "planner_inputs_sha256": inputs_hash,
-        "geometry_wall_s": geometry_s, "input_preparation_s": preparation_s,
-        "methods": headlines,
-        "files_sha256": {file.relative_to(directory).as_posix(): sha256(file)
-                         for file in sorted(directory.rglob("*")) if file.is_file()},
-    }
-    write(directory / "run_manifest.json", manifest)
-    return manifest
+    return headlines
 
 
 def main():

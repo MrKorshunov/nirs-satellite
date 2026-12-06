@@ -19,11 +19,12 @@ import tempfile
 
 import numpy as np
 
-from Basilisk.architecture import messaging
+from Basilisk.architecture import messaging, sysModel
 from Basilisk.simulation import dragDynamicEffector, extForceTorque, msisAtmosphere
 from Basilisk.simulation import spiceInterface, zeroWindModel
 from Basilisk.topLevelModules import pyswice
 from Basilisk.utilities import macros, simIncludeGravBody
+from Basilisk.utilities import RigidBodyKinematics as rbk
 
 from experiments.esa_orbit_validation.frames import (
     itrs_to_j2000_dcm_history_utc, load_eop_table, use_eop,
@@ -91,6 +92,32 @@ def _weather_series(config: dict, start: datetime, step_s: float,
     }
 
 
+def _area_model(profile):
+    from experiments.cubesat6u.geometry import projected_area
+
+    def area(state, flow_n):
+        return projected_area(rbk.MRP2C(state.sigma_BN) @ flow_n,
+                              profile["body_dimensions_m"], profile["panels_additional_projected_area_m2"])
+
+    return area
+
+
+class _DragArea(sysModel.SysModel):
+    def __init__(self, state, wind, effector, project_area):
+        super().__init__()
+        self.ModelTag = "CubeSat_DragProjectedArea"
+        self.state, self.wind, self.effector = state, wind, effector
+        self.project_area = project_area
+        self.history = []
+
+    def UpdateState(self, tick):
+        state = self.state.read()
+        flow = np.asarray(state.v_BN_N) - self.wind.read().v_air_N
+        if np.linalg.norm(flow) > 0:
+            self.effector.coreParams.projectedArea = float(self.project_area(state, flow))
+        self.history.append(self.effector.coreParams.projectedArea)
+
+
 @dataclass
 class MissionBallistics:
     force_model: str
@@ -112,6 +139,7 @@ class MissionBallistics:
     srp_publisher: object | None = None
     srp_effector: object | None = None
     srp_logger: object | None = None
+    projected_drag: object | None = None
 
     def attach_srp(self, sim, task: str, spacecraft, eclipse_message) -> None:
         if self.force_model != HIGH_FIDELITY:
@@ -124,6 +152,7 @@ class MissionBallistics:
             mass_kg=self.params["spacecraft_mass_kg"],
             reflectivity=self.params["reflectivity_coefficient"],
             shadow_message=eclipse_message,
+            project_area=self.projected_drag.project_area if self.projected_drag else None,
         )
         self.srp_publisher.ModelTag = "Mission05-Cannonball-SRP-shared-eclipse"
         self.srp_effector.cmdForceInertialInMsg.subscribeTo(self.srp_publisher.message)
@@ -179,6 +208,10 @@ class MissionBallistics:
                         np.max(np.abs(power_shadow - visible)))
                 else:
                     result["srp_power_shadow_max_delta"] = None
+        if self.projected_drag is not None:
+            result["drag_area_range_m2"] = [min(self.projected_drag.history), max(self.projected_drag.history)]
+            areas = self.srp_publisher.area_history_m2
+            result["srp_area_range_m2"] = [min(areas), max(areas)]
         checks = []
         checks.append(bool(result["earth_message_matches_final_eop_epoch"]))
         if self.drag is not None:
@@ -294,7 +327,7 @@ def attach_mission_ballistics(sim, task: str, spacecraft, orbit: dict,
 
     weather_publisher = atmosphere = wind = drag = None
     atmosphere_recorder = drag_logger = epoch_message = None
-    weather_meta = None
+    weather_meta = projected_drag = None
     if force_model == HIGH_FIDELITY:
         weather_values, weather_meta = _weather_series(
             profile["space_weather"], start, step_s, sample_count)
@@ -327,6 +360,10 @@ def attach_mission_ballistics(sim, task: str, spacecraft, orbit: dict,
         sim.AddModelToTask(task, weather_publisher, ModelPriority=380)
         sim.AddModelToTask(task, atmosphere, ModelPriority=370)
         sim.AddModelToTask(task, wind, ModelPriority=360)
+        if "body_dimensions_m" in profile_params:
+            projected_drag = _DragArea(spacecraft.scStateOutMsg, wind.envOutMsgs[0], drag,
+                                       _area_model(profile_params))
+            sim.AddModelToTask(task, projected_drag, ModelPriority=215)
         sim.AddModelToTask(task, drag, ModelPriority=210)
         atmosphere_recorder = atmosphere.envOutMsgs[0].recorder()
         drag_logger = drag.logger(["forceExternal_B", "v_B"])
@@ -379,4 +416,5 @@ def attach_mission_ballistics(sim, task: str, spacecraft, orbit: dict,
         force_model, earth, gravity, earth_message, orientation_publisher,
         spice, sun_message, moon_message, atmosphere, atmosphere_recorder,
         drag, drag_logger, weather_publisher, epoch_message, params, metadata,
+        projected_drag=projected_drag,
     )
