@@ -1,0 +1,44 @@
+{
+  "diagnostic_only": true,
+  "window_s": [
+    90,
+    130
+  ],
+  "geometric_access_ticks": 40,
+  "capture_count": 0,
+  "energy_inhibit_ticks": 40,
+  "power": {
+    "solar_j": 0.0,
+    "bus_j": 2880.0,
+    "imager_j": 0.0,
+    "radio_j": 0.0,
+    "initial_j": 234000.0,
+    "final_j": 231120.0,
+    "minimum_wh": 64.2,
+    "consumed_j": 2880.0,
+    "capacity_spill_j": 0.0,
+    "unmet_net_load_j": 0.0,
+    "wheel_electrical_energy_j": null,
+    "wheel_electrical_energy_status": "не определена на этапе 2",
+    "max_step_residual_j": 5.820766091346741e-11,
+    "max_power_residual_w": 0.0,
+    "balance_ok": true
+  },
+  "reserve": {
+    "reserve_wh": 64.8,
+    "inhibit_threshold_wh": 64.95,
+    "reenable_threshold_wh": 65.45,
+    "control_period_s": 5,
+    "first_sample_below_reserve_s": 181.0,
+    "time_below_reserve_s": 540.0,
+    "deficit_wh": 0.5999999999999943,
+    "reserve_check_passed": false,
+    "mode_transitions": [
+      {
+        "time_s": 50.0,
+        "mode": "power_safe_mode",
+        "battery_wh": 64.94444444444444
+      }
+    ]
+  }
+}

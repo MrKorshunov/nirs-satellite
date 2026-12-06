@@ -1,0 +1,15 @@
+{
+  "method": "Manual two-point Mission 05 programs. The second exposure is held until after measurement of guidance settling. No solver outputs are used.",
+  "first_target_lat_lon": [14, 43],
+  "first_window_s": [90, 106],
+  "second_window_s": [220, 370],
+  "horizon_s": 720,
+  "consecutive_samples": 3,
+  "controls": [
+    {"name": "near", "second_target_lat_lon": [14.7, 43.35], "step_s": 1.0},
+    {"name": "west", "second_target_lat_lon": [10, 31], "step_s": 1.0},
+    {"name": "east", "second_target_lat_lon": [10, 49], "step_s": 1.0},
+    {"name": "south", "second_target_lat_lon": [1, 39], "step_s": 1.0},
+    {"name": "west_half", "second_target_lat_lon": [10, 31], "step_s": 0.5}
+  ]
+}

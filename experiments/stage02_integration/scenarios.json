@@ -1,0 +1,44 @@
+{
+  "epoch_utc": "2026-11-11T20:35:59.964Z",
+  "targets": {
+    "RIVER_DELTA": [14, 43],
+    "COASTAL_PLAIN": [14.7, 43.35],
+    "COASTAL_HILLS": [23.67, 53.85],
+    "ISLAND_COAST": [30.90, 164.66],
+    "SOUTHERN_ISLAND": [-41.13, -105.77],
+    "SAVANNA_EDGE": [15.13, 20.41],
+    "RIVER_BASIN": [36.37, 130.73],
+    "OCEAN_ARCHIPELAGO": [-39.63, -134.39],
+    "ATLANTIC_COAST": [-14.41, -31.28],
+    "SALT_LAKE": [45.02, 62.70],
+    "REEF_ZONE": [-15.42, 164.68],
+    "EQUATORIAL_COAST": [0.62, -41.26],
+    "INLAND_PLAIN": [39.87, 74.07],
+    "COASTAL_SHELF": [-38.96, 175.73]
+  },
+  "scenarios": {
+    "S01": {"horizon_s": 720, "observations": [["RIVER_DELTA", 90, 130, 10]], "radio": [[140, 540]]},
+    "S02": {"horizon_s": 720, "observations": [["RIVER_DELTA", 90, 120, 10], ["COASTAL_PLAIN", 155, 190, 10]], "radio": [[210, 540]]},
+    "S03": {"horizon_s": 720, "observations": [["RIVER_DELTA", 90, 120, 10], ["COASTAL_PLAIN", 155, 190, 10]], "radio": [[210, 540]], "storage_capacity_bytes": 1000000},
+    "S04": {"horizon_s": 720, "observations": [["RIVER_DELTA", 90, 130, 10]], "radio": [[140, 540]], "reserve_wh": 64.8},
+    "S05": {"horizon_s": 720, "observations": [], "radio": []},
+    "S06": {
+      "horizon_s": 720, "observations": [["RIVER_DELTA", 90, 91, 10]], "radio": [[140, 540]],
+      "diagnostic_wheel_limits": {"max_speed_rpm": 15, "max_torque_nm": 0.0001}
+    },
+    "S07": {
+      "horizon_s": 21600,
+      "station": [43.8, 75.0],
+      "observations": [
+        ["RIVER_DELTA", 90, 130, 10], ["COASTAL_HILLS", 475, 605, 10],
+        ["ISLAND_COAST", 2000, 2200, 10], ["SOUTHERN_ISLAND", 3800, 4000, 10],
+        ["SAVANNA_EDGE", 5900, 6100, 10], ["RIVER_BASIN", 7500, 7700, 10],
+        ["OCEAN_ARCHIPELAGO", 9400, 9600, 10], ["ATLANTIC_COAST", 10900, 11100, 10],
+        ["SALT_LAKE", 12600, 12800, 10], ["REEF_ZONE", 14400, 14600, 10],
+        ["EQUATORIAL_COAST", 16900, 17100, 10], ["INLAND_PLAIN", 18700, 18900, 10],
+        ["COASTAL_SHELF", 20700, 20900, 10]
+      ],
+      "radio": [[0, 21600]]
+    }
+  }
+}

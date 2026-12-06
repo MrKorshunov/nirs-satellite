@@ -1,0 +1,17 @@
+case,method,observations_planned,observations_executed,data_delivered_bits,min_charge_wh,power_consumed_j,max_energy_residual_j,data_residual_bits,physical_constraint_status,reserve_violated,yaml_profile,horizon_s
+S01,fifo_star,1,1,8000000.0,63.988055555555555,3643.0,5.820766091346741e-11,0.0,passed,False,research_high_fidelity,720
+S01,mbh_reduced,1,1,8000000.0,63.988055555555555,3643.0,5.820766091346741e-11,0.0,passed,False,research_high_fidelity,720
+S01,original_full,1,1,8000000.0,63.988055555555555,3643.0,5.820766091346741e-11,0.0,passed,False,research_high_fidelity,720
+S01,improved_full,1,1,8000000.0,63.988055555555555,3643.0,5.820766091346741e-11,0.0,passed,False,research_high_fidelity,720
+S02,fifo_star,2,2,16000000.0,63.77611111111111,4406.0,5.820766091346741e-11,0.0,passed,False,research_high_fidelity,720
+S02,mbh_reduced,2,2,16000000.0,63.77611111111111,4406.0,5.820766091346741e-11,0.0,passed,False,research_high_fidelity,720
+S03,fifo_star,1,1,8000000.0,63.988055555555555,3643.0,5.820766091346741e-11,0.0,passed,False,research_high_fidelity,720
+S03,mbh_reduced,1,1,8000000.0,63.988055555555555,3642.999999999999,5.820766091346741e-11,0.0,passed,False,research_high_fidelity,720
+S04,fifo_star,0,0,0.0,64.2,2880.0,5.820766091346741e-11,0.0,violated,True,research_high_fidelity,720
+S04,mbh_reduced,0,0,0.0,64.2,2880.0,5.820766091346741e-11,0.0,violated,True,research_high_fidelity,720
+S05,fifo_star,0,0,0.0,64.2,2880.0,5.820766091346741e-11,0.0,passed,False,research_high_fidelity,720
+S05,mbh_reduced,0,0,0.0,64.2,2880.0,5.820766091346741e-11,0.0,passed,False,research_high_fidelity,720
+S06,fifo_star,1,0,0.0,64.19638888888889,2893.0,5.820766091346741e-11,0.0,passed,False,research_high_fidelity,720
+S06,mbh_reduced,1,0,0.0,64.19638888888889,2893.0,5.820766091346741e-11,0.0,passed,False,research_high_fidelity,720
+S07,fifo_star,12,12,88000000.0,62.89663942752695,94806.0,5.820766091346741e-11,0.0,passed,False,research_high_fidelity,21600
+S07,mbh_reduced,11,11,88000000.0,62.89663942752695,94793.0,5.820766091346741e-11,0.0,passed,False,research_high_fidelity,21600

@@ -1,0 +1,278 @@
+{
+  "unit_tests": {
+    "passed": 180,
+    "failed": 0,
+    "skipped": 0
+  },
+  "stage01_and_deadlines_subset": {
+    "passed": 27,
+    "failed": 0,
+    "skipped": 0
+  },
+  "mission02_preserved_files": [
+    "comparison.json",
+    "configuration_used.json",
+    "edf_events.json",
+    "edf_summary.json",
+    "fifo_events.json",
+    "fifo_summary.json",
+    "manifest.json",
+    "priority_events.json",
+    "priority_summary.json"
+  ],
+  "legacy_acceptance": {
+    "suite": "Mission05 physical one-KA scientific readiness",
+    "no_optimizer": true,
+    "cases": {
+      "reference": {
+        "pass": true,
+        "log": "results\\mission05_acceptance_261205_221147\\reference.log",
+        "physical_result": "results\\ms05_261205_221147_00_reference",
+        "engineering_checks": true,
+        "physically_generated_products": 14,
+        "mission_complete": true,
+        "covered_area_m2": 1563303104.7806716,
+        "downlinked_bits": 16480000.0
+      },
+      "repeat_reference": {
+        "pass": true,
+        "log": "results\\mission05_acceptance_261205_221147\\repeat_reference.log",
+        "physical_result": "results\\ms05_261205_221147_01_repeat_reference",
+        "engineering_checks": true,
+        "physically_generated_products": 14,
+        "mission_complete": true,
+        "covered_area_m2": 1563303104.7806716,
+        "downlinked_bits": 16480000.0
+      },
+      "shift_epoch": {
+        "pass": true,
+        "log": "results\\mission05_acceptance_261205_221147\\shift_epoch.log",
+        "physical_result": "results\\ms05_261205_221147_02_shift_epoch",
+        "engineering_checks": true,
+        "physically_generated_products": 0,
+        "mission_complete": false,
+        "covered_area_m2": 0.0,
+        "downlinked_bits": 0.0
+      },
+      "idle": {
+        "pass": true,
+        "log": "results\\mission05_acceptance_261205_221147\\idle.log",
+        "physical_result": "results\\ms05_261205_221147_03_idle",
+        "engineering_checks": true,
+        "physically_generated_products": 0,
+        "mission_complete": true,
+        "covered_area_m2": 0.0,
+        "downlinked_bits": 0.0
+      },
+      "one": {
+        "pass": true,
+        "log": "results\\mission05_acceptance_261205_221147\\one.log",
+        "physical_result": "results\\ms05_261205_221147_04_one",
+        "engineering_checks": true,
+        "physically_generated_products": 1,
+        "mission_complete": true,
+        "covered_area_m2": 0.0,
+        "downlinked_bits": 8000000.0
+      },
+      "two": {
+        "pass": true,
+        "log": "results\\mission05_acceptance_261205_221147\\two.log",
+        "physical_result": "results\\ms05_261205_221147_05_two",
+        "engineering_checks": true,
+        "physically_generated_products": 2,
+        "mission_complete": true,
+        "covered_area_m2": 0.0,
+        "downlinked_bits": 16000000.0
+      },
+      "external_four": {
+        "pass": true,
+        "log": "results\\mission05_acceptance_261205_221147\\external_four.log",
+        "physical_result": "results\\ms05_261205_221147_06_external_four",
+        "engineering_checks": true,
+        "physically_generated_products": 15,
+        "mission_complete": true,
+        "covered_area_m2": 1563303104.7806716,
+        "downlinked_bits": 24480000.0
+      },
+      "offtrack": {
+        "pass": true,
+        "log": "results\\mission05_acceptance_261205_221147\\offtrack.log",
+        "physical_result": "results\\ms05_261205_221147_07_offtrack",
+        "engineering_checks": true,
+        "physically_generated_products": 2,
+        "mission_complete": false,
+        "covered_area_m2": 0.0,
+        "downlinked_bits": 16000000.0
+      },
+      "low_battery": {
+        "pass": true,
+        "log": "results\\mission05_acceptance_261205_221147\\low_battery.log",
+        "physical_result": "results\\ms05_261205_221147_08_low_battery",
+        "engineering_checks": true,
+        "physically_generated_products": 0,
+        "mission_complete": false,
+        "covered_area_m2": 0.0,
+        "downlinked_bits": 0.0
+      },
+      "no_station": {
+        "pass": true,
+        "log": "results\\mission05_acceptance_261205_221147\\no_station.log",
+        "physical_result": "results\\ms05_261205_221147_09_no_station",
+        "engineering_checks": true,
+        "physically_generated_products": 14,
+        "mission_complete": true,
+        "covered_area_m2": 1563303104.7806716,
+        "downlinked_bits": 0.0
+      },
+      "memory_backpressure": {
+        "pass": true,
+        "log": "results\\mission05_acceptance_261205_221147\\memory_backpressure.log",
+        "physical_result": "results\\ms05_261205_221147_10_memory_backpressure",
+        "engineering_checks": true,
+        "physically_generated_products": 1,
+        "mission_complete": false,
+        "covered_area_m2": 0.0,
+        "downlinked_bits": 0.0
+      },
+      "expired_window": {
+        "pass": true,
+        "log": "results\\mission05_acceptance_261205_221147\\expired_window.log",
+        "physical_result": "results\\ms05_261205_221147_11_expired_window",
+        "engineering_checks": true,
+        "physically_generated_products": 13,
+        "mission_complete": false,
+        "covered_area_m2": 1563303104.7806716,
+        "downlinked_bits": 8480000.0
+      },
+      "repeated_downlink": {
+        "pass": true,
+        "log": "results\\mission05_acceptance_261205_221147\\repeated_downlink.log",
+        "physical_result": "results\\ms05_261205_221147_12_repeated_downlink",
+        "engineering_checks": true,
+        "physically_generated_products": 14,
+        "mission_complete": true,
+        "covered_area_m2": 1563303104.7806716,
+        "downlinked_bits": 16480000.0
+      },
+      "partial_link": {
+        "pass": true,
+        "log": "results\\mission05_acceptance_261205_221147\\partial_link.log",
+        "physical_result": "results\\ms05_261205_221147_13_partial_link",
+        "engineering_checks": true,
+        "physically_generated_products": 14,
+        "mission_complete": true,
+        "covered_area_m2": 1563303104.7806716,
+        "downlinked_bits": 4555000.0
+      },
+      "slow_wheels": {
+        "pass": true,
+        "log": "results\\mission05_acceptance_261205_221147\\slow_wheels.log",
+        "physical_result": "results\\ms05_261205_221147_14_slow_wheels",
+        "engineering_checks": true,
+        "physically_generated_products": 13,
+        "mission_complete": false,
+        "covered_area_m2": 1563303104.7806716,
+        "downlinked_bits": 8480000.0
+      },
+      "refined_step": {
+        "pass": true,
+        "log": "results\\mission05_acceptance_261205_221147\\refined_step.log",
+        "physical_result": "results\\ms05_261205_221147_15_refined_step",
+        "engineering_checks": true,
+        "physically_generated_products": 26,
+        "mission_complete": true,
+        "covered_area_m2": 1498188013.7627702,
+        "downlinked_bits": 16920000.0
+      }
+    },
+    "case_count": 16,
+    "pass_count": 16,
+    "passed": true,
+    "failures": [],
+    "limitations": [
+      "Real spacecraft dynamics in Basilisk, but calibrated numbers remain SYNTHETIC",
+      "Coverage estimates assume nadir rectangular FOV cells on WGS84 LAEA, not actual pixels",
+      "UTC GMST approximate; no IERS full EOP; receiver ACK absent"
+    ]
+  },
+  "baseline_mixed_f6h_original": {
+    "duration_s": 21600.0,
+    "step_s": 1.0,
+    "generated_bits": 16480000.0,
+    "transmitted_bits": 16640000.0,
+    "final_stored_bits": 0.0,
+    "conservation_error_bits": -160000.0
+  },
+  "baseline_mixed_f6h_reconciled": {
+    "horizon_s": 21600.0,
+    "step_s": 1.0,
+    "initial_bits": 0.0,
+    "generated_bits": 16480000.0,
+    "final_bits": 0.0,
+    "radio_requested_bits": 16640000.0,
+    "delivered_bits": 16480000.0,
+    "unfulfilled_radio_request_bits": 160000.0,
+    "documented_losses_bits": 0.0,
+    "unexplained_bits": 0.0,
+    "max_partition_error_bits": 0.0,
+    "clipped_samples": [
+      {
+        "time_s": 400.0,
+        "partition": "CORRIDOR_ALPHA_SWATH",
+        "requested_bits": 160000.0,
+        "delivered_bits": 120000.0
+      },
+      {
+        "time_s": 403.0,
+        "partition": "CORRIDOR_ALPHA_SWATH",
+        "requested_bits": 160000.0,
+        "delivered_bits": 120000.0
+      },
+      {
+        "time_s": 406.0,
+        "partition": "CORRIDOR_ALPHA_SWATH",
+        "requested_bits": 160000.0,
+        "delivered_bits": 120000.0
+      },
+      {
+        "time_s": 409.0,
+        "partition": "CORRIDOR_ALPHA_SWATH",
+        "requested_bits": 160000.0,
+        "delivered_bits": 120000.0
+      }
+    ]
+  },
+  "mixed_f720_refined_step": {
+    "horizon_s": 720.0,
+    "step_s": 0.5,
+    "initial_bits": 0.0,
+    "generated_bits": 16480000.0,
+    "final_bits": 0.0,
+    "radio_requested_bits": 16480000.0,
+    "delivered_bits": 16480000.0,
+    "unfulfilled_radio_request_bits": 0.0,
+    "documented_losses_bits": 0.0,
+    "unexplained_bits": 0.0,
+    "max_partition_error_bits": 0.0,
+    "clipped_samples": []
+  },
+  "vizard": {
+    "files_created": {
+      "stage02_S07_fifo_star.bin": {
+        "bytes": 2485687,
+        "sha256": "69dcef1279509b053eec154bf9d789af911293f11d30973036acf485bf0790f5"
+      },
+      "stage02_S07_mbh_reduced.bin": {
+        "bytes": 2388358,
+        "sha256": "36d7cc1ff54101e6cde0caf8c2f2dff90cbb9731d52dbac07cfc7a8c359f250b"
+      }
+    },
+    "application_opening": "attempted_before_playback",
+    "reason": "Windows Vizard startup could not write its settings or custom-model directory",
+    "visual_viewing_completed": false
+  },
+  "local_resources": {
+    "logical_cpus_available": 8,
+    "managed_memory_bytes": 16952647680
+  }
+}

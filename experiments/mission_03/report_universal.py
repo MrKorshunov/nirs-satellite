@@ -83,9 +83,10 @@ def save_results(*,out:Path,cfg:dict,regions:dict,source_hashes:dict,
             "approx_swath_sample_area_m2":sum(x["approx_area_m2"] for x in director.lines if x["task"]==name),
         })
     bits_in=float(np.sum(gen[1:]*np.diff(t)))
-    bits_out=float(np.sum(-tx[1:]*np.diff(t)))
-    remain=float(storage[-1])
-    tolerance=max(1.,2*step*float(data.config["downlink"]["rate_bits_per_s"]))
+    from experiments.mission_03.data_balance import write_ledger
+    ledger = write_ledger(out, director.data_ledger, storage)
+    bits_out = ledger["delivered_bits"]
+    remain = ledger["final_bits"]
     max_wheel=float(np.max(np.abs(wheels)))
     limit=float(adcs.config["rw"]["max_speed_rpm"])
     limit_storage=8*float(data.config["storage"]["capacity_bytes"])
@@ -93,16 +94,22 @@ def save_results(*,out:Path,cfg:dict,regions:dict,source_hashes:dict,
     # windows. Out-of-plan downlink is a physical-policy validation failure.
     planned_tx=np.asarray([radio_window_open(cfg,float(v)) for v in t],dtype=bool)
     downlink_outside=bool(np.any((tx<-1e-7)&(~planned_tx)))
+    delivered = np.asarray([0., *(row[5] for row in director.data_ledger)])
+    if delivered.shape != t.shape:
+        raise AssertionError("Data ledger and physical clock differ")
     planned_radio=[]
     for win in cfg.get("downlink_windows",[{"start_s":0.0,"end_s":float(t[-1])+step}]):
-        inside=(t>=float(win["start_s"]))&(t<float(win["end_s"]))
-        sending=(tx<0)&inside
+        inside=np.asarray([radio_window_open(
+            {"downlink_windows": [win], "interval_contract": cfg.get("interval_contract")}, float(v))
+            for v in t], dtype=bool)
+        sending=(delivered>0)&inside
         planned_radio.append({
+            "id":win.get("id"), "station_id":win.get("station_id"),
             "planned_start_s":float(win["start_s"]),
             "planned_end_s":float(win["end_s"]),
             "actual_first_tx_s":float(t[np.flatnonzero(sending)[0]]) if np.any(sending) else None,
             "actual_last_tx_s":float(t[np.flatnonzero(sending)[-1]]) if np.any(sending) else None,
-            "actual_sent_bits":float(np.sum((-tx[1:])*np.diff(t)*(inside[1:]))),
+            "actual_sent_bits":float(np.sum(delivered[inside])),
             "actual_tx_samples":int(np.count_nonzero(sending)),
         })
     coverage=polygon_coverage(regions,cfg["tasks"],director.lines,director.ground_track,step)
@@ -141,7 +148,10 @@ def save_results(*,out:Path,cfg:dict,regions:dict,source_hashes:dict,
         "actual_downlink_has_ground_contact":bool(np.all(station[tx<-1e-7])),
         "wheel_speed_within_limit":max_wheel<=limit+3.,
         "storage_within_capacity":bool(np.min(storage)>=-1 and np.max(storage)<=limit_storage+1),
-        "data_conservation":abs(bits_in-bits_out-remain)<=tolerance,
+        "data_conservation": (
+            abs(ledger["unexplained_bits"]) <= 1.
+            and ledger["max_partition_error_bits"] <= 1.
+            and abs(ledger["generated_bits"] - bits_in) <= 1.),
         "battery_within_capacity":bool(np.min(battery)>=-1e-3 and
              np.max(battery)<=float(power.config["battery_capacity_wh"])+1e-3),
         "battery_reserve_not_violated":bool(np.min(battery)>=float(cfg["reserve_wh"])-1e-3),
@@ -242,7 +252,8 @@ def save_results(*,out:Path,cfg:dict,regions:dict,source_hashes:dict,
         "final_stored_bits":remain,
         "max_stored_bits":float(np.max(storage)),
         "memory_capacity_bits":limit_storage,
-        "conservation_error_bits":bits_in-bits_out-remain,
+        "conservation_error_bits":ledger["unexplained_bits"],
+        "data_balance":ledger,
         "battery_initial_wh":float(battery[0]),
         "battery_final_wh":float(battery[-1]),
         "battery_minimum_wh":float(np.min(battery)),

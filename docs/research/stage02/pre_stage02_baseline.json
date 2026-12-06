@@ -1,0 +1,37 @@
+{
+  "checkpoint": "НИР-006",
+  "version": "nirs-pre-stage02-baseline-v1",
+  "evidence_type": "retrospective record of the consolidated baseline",
+  "main_and_tag_peeled_sha": "b0a0d5323b4bd8c591e2fac4cf740486b2df983c",
+  "published_merged_pr_order": [
+    35,
+    32,
+    33,
+    34
+  ],
+  "preserved_stage01": {
+    "approved_control_name": "rocha-stage01-verified-baseline-v1",
+    "commit": "bdd04a6771ab64b29d2d4a1551b2639c8ec1209d",
+    "tag_ref_resolved": false,
+    "tree_at_both_commits": "f83804872fd01f281e31517a88d0416b2f6613b1"
+  },
+  "mission03_tree": "1019bf706fa67ca8cb72ad95fb1c55ce695f6f72",
+  "physical_inputs_tree": "3d9f4362379a51dab14a0b005c1c0f3beae15412",
+  "baseline_ci": {
+    "workflow_runs": [
+      47505046803,
+      47505046790
+    ],
+    "successful_jobs": 7
+  },
+  "independent_local_rerun_at_baseline": {
+    "unit_pass": 171,
+    "legacy_pass": 16,
+    "profile_F_mixed_21600_s": true
+  },
+  "historical_f_mixed_results_sha256": {
+    "ballistics_summary.json": "10e39f790268165e7352f2943bae3d5630a97873524f9a61b931d74f083a2658",
+    "mission03_summary.json": "4301496bd38c34688fd02d1b10be6d7337a4aaa001cbf6583b43b39514c85a5c",
+    "power_summary.json": "73d03d293d789c789abab52b1ae614e8448ec7a0a764bddad12adb5e737ab11a"
+  }
+}
