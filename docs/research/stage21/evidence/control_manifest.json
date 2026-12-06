@@ -1,0 +1,3713 @@
+{
+  "inputs": {
+    "design_sha256": "d3e4072961cf36fca47341bcb7f6b3df23f22ab01414fe0d79232913ed976c73",
+    "profile_sha256": "6df0db3eaa403880038296c9a98938b7ca3279cdcdcfec7be28cebd544b89c65",
+    "reference": {
+      "orbit_environment.npz": "2d0af698bc7d5dbeb5f0da28336f63b41a2b72e6d37a38d2503f271ebe97b5a9",
+      "mission03_states.csv": "216711b1c353149e472c8f0067d037fa37188a580caf977f5c747b08906b36ee",
+      "power_states.csv": "a9ae47904e23e30d22fdd5302aa5e96a2f00baec4f997f3b40f25f06bbc7f0e0"
+    },
+    "source": {
+      "commit": "e9f96917ab75ddcceee841aae8cfeb2bea048dfa",
+      "tree": "f452faeb5039501a14686241f1df59b41da59dda",
+      "status": "",
+      "platform": "Windows-10-10.0.19045-SP0",
+      "python": "3.13.17 (tags/v3.13.17:64e080d, Oct 21 2026, 14:08:53) [MSC v.1944 64 bit (AMD64)]",
+      "logical_processes_available": 8,
+      "packages": {
+        "bsk": "2.12.2",
+        "numpy": "2.4.6",
+        "scipy": "1.17.1",
+        "shapely": "2.1.2",
+        "pyproj": "3.7.2",
+        "astropy": "8.0.3",
+        "matplotlib": "3.10.9"
+      },
+      "solver": {
+        "backend": "HiGHS via scipy.optimize.milp",
+        "version": "1.12.0",
+        "threads": 1,
+        "seed": 0,
+        "relative_gap": 0.0
+      }
+    },
+    "scenarios": {
+      "E01-12": {
+        "adcs_config.json": "8f080f030ad81c5aef8fb0dee81ae80a65c1d2c8b40175e46554357db43f87de",
+        "camera_config.json": "b5b0a9edbce79f04291a0342707642bed7d7c2b263859fe388bc4d28541ed251",
+        "catalog.json": "a4cdb0f51146dc0e476b35f1130394ecc2f0adedcc9759c6d59b19cde6196384",
+        "executor_config.json": "6b70a2cb3ef19d3bc5bb8743082c469344fd804929c4a74dc9706773718fd3f4",
+        "geometry.csv.gz": "46f686b7cee6438c7db072424e4cfecc662943521ee5a3e0b5c04460528a8dda",
+        "orbit_config.json": "9bb42380f63fc4add8bf35021624e5735d039a92f594f0740eee977568e043af",
+        "planner_inputs.json": "53ed699c5fa836f7dfc359b24862519fa193a778bba4c92b4a1d0380ad6f55fb",
+        "power_config.json": "1cc78dee79070aa46ac79ba4fdd87ee91a538b4036fc442b8371b93e8574573e"
+      },
+      "E01-06": {
+        "adcs_config.json": "8f080f030ad81c5aef8fb0dee81ae80a65c1d2c8b40175e46554357db43f87de",
+        "camera_config.json": "b5b0a9edbce79f04291a0342707642bed7d7c2b263859fe388bc4d28541ed251",
+        "catalog.json": "a4cdb0f51146dc0e476b35f1130394ecc2f0adedcc9759c6d59b19cde6196384",
+        "executor_config.json": "6b70a2cb3ef19d3bc5bb8743082c469344fd804929c4a74dc9706773718fd3f4",
+        "geometry.csv.gz": "a472f4316aa4dd33f2ff0c87e6cc2fbbae54fdb9f69229e94ff4c0502aed61c3",
+        "orbit_config.json": "9bb42380f63fc4add8bf35021624e5735d039a92f594f0740eee977568e043af",
+        "planner_inputs.json": "23fb0aa96b7efa1578ebb42880f4fddafafe4ca74974b6be8e320dbf4d1e6512",
+        "power_config.json": "1cc78dee79070aa46ac79ba4fdd87ee91a538b4036fc442b8371b93e8574573e"
+      },
+      "E02-A60": {
+        "adcs_config.json": "8f080f030ad81c5aef8fb0dee81ae80a65c1d2c8b40175e46554357db43f87de",
+        "camera_config.json": "b5b0a9edbce79f04291a0342707642bed7d7c2b263859fe388bc4d28541ed251",
+        "catalog.json": "4299519a2dff17ceb52fd099e79751696579486968a37cc05fe093a90414f946",
+        "executor_config.json": "6b70a2cb3ef19d3bc5bb8743082c469344fd804929c4a74dc9706773718fd3f4",
+        "geometry.csv.gz": "cc5771615408f4d134377dc3eddf43aa1058ea450675dc5bb67cc64db31670ed",
+        "orbit_config.json": "9bb42380f63fc4add8bf35021624e5735d039a92f594f0740eee977568e043af",
+        "planner_inputs.json": "ab4d6cd0c200959845c6a621235645233e8c4e3f0b6a0bd48d88d5073ffd27c2",
+        "power_config.json": "1cc78dee79070aa46ac79ba4fdd87ee91a538b4036fc442b8371b93e8574573e"
+      },
+      "E02-A90": {
+        "adcs_config.json": "8f080f030ad81c5aef8fb0dee81ae80a65c1d2c8b40175e46554357db43f87de",
+        "camera_config.json": "b5b0a9edbce79f04291a0342707642bed7d7c2b263859fe388bc4d28541ed251",
+        "catalog.json": "79ea0f2c3d63292d370d2e0f12063f47ffc814ddc3e82f0e14117c715caec381",
+        "executor_config.json": "6b70a2cb3ef19d3bc5bb8743082c469344fd804929c4a74dc9706773718fd3f4",
+        "geometry.csv.gz": "3b1fdf88f38a6befe2b8d1b9c46da19def368f80e8c331c820eb1c85f332060b",
+        "orbit_config.json": "9bb42380f63fc4add8bf35021624e5735d039a92f594f0740eee977568e043af",
+        "planner_inputs.json": "a762b389477682a93716de3f78dd50e57a0b0dad9f8cd338f6911874fdc1e5bb",
+        "power_config.json": "1cc78dee79070aa46ac79ba4fdd87ee91a538b4036fc442b8371b93e8574573e"
+      },
+      "E02-B60": {
+        "adcs_config.json": "8f080f030ad81c5aef8fb0dee81ae80a65c1d2c8b40175e46554357db43f87de",
+        "camera_config.json": "b5b0a9edbce79f04291a0342707642bed7d7c2b263859fe388bc4d28541ed251",
+        "catalog.json": "63e4798dbbe52b5173c6f659ec161388f435ab7c608b480ad49617cc9f76b87a",
+        "executor_config.json": "6b70a2cb3ef19d3bc5bb8743082c469344fd804929c4a74dc9706773718fd3f4",
+        "geometry.csv.gz": "893646d1fea6605d737fa5463c7ca452e1f11683a36871f13fc049d677c17aa8",
+        "orbit_config.json": "9bb42380f63fc4add8bf35021624e5735d039a92f594f0740eee977568e043af",
+        "planner_inputs.json": "c6d6436c9d0fe8fdb3d3166c202a0188f10310f98c315f1eb605b4cbcba88041",
+        "power_config.json": "1cc78dee79070aa46ac79ba4fdd87ee91a538b4036fc442b8371b93e8574573e"
+      },
+      "E02-B90": {
+        "adcs_config.json": "8f080f030ad81c5aef8fb0dee81ae80a65c1d2c8b40175e46554357db43f87de",
+        "camera_config.json": "b5b0a9edbce79f04291a0342707642bed7d7c2b263859fe388bc4d28541ed251",
+        "catalog.json": "140c7e5e8f584b053688e99ebdbe5237e3788ff217f2001b69315d4844d11fb9",
+        "executor_config.json": "6b70a2cb3ef19d3bc5bb8743082c469344fd804929c4a74dc9706773718fd3f4",
+        "geometry.csv.gz": "d53b44e222e73303e4a954dcd666cafa3a67a9c1111153b941f99e403ee8c14c",
+        "orbit_config.json": "9bb42380f63fc4add8bf35021624e5735d039a92f594f0740eee977568e043af",
+        "planner_inputs.json": "12b2e5197793a6b85d8be3f67a4562ca8cead65ffa010b9a0ba524e6235fecd8",
+        "power_config.json": "1cc78dee79070aa46ac79ba4fdd87ee91a538b4036fc442b8371b93e8574573e"
+      },
+      "E03-U": {
+        "adcs_config.json": "8f080f030ad81c5aef8fb0dee81ae80a65c1d2c8b40175e46554357db43f87de",
+        "camera_config.json": "b5b0a9edbce79f04291a0342707642bed7d7c2b263859fe388bc4d28541ed251",
+        "catalog.json": "ac91f931346b0a62579c40fe8bbc6062b6b045cb55c63bb950705af9debb1950",
+        "executor_config.json": "6b70a2cb3ef19d3bc5bb8743082c469344fd804929c4a74dc9706773718fd3f4",
+        "geometry.csv.gz": "46f686b7cee6438c7db072424e4cfecc662943521ee5a3e0b5c04460528a8dda",
+        "orbit_config.json": "9bb42380f63fc4add8bf35021624e5735d039a92f594f0740eee977568e043af",
+        "planner_inputs.json": "1e60e98ee0380a940574c11c72a01b1bc67ccca0b6808fce973389053d374520",
+        "power_config.json": "1cc78dee79070aa46ac79ba4fdd87ee91a538b4036fc442b8371b93e8574573e"
+      },
+      "E03-C": {
+        "adcs_config.json": "8f080f030ad81c5aef8fb0dee81ae80a65c1d2c8b40175e46554357db43f87de",
+        "camera_config.json": "b5b0a9edbce79f04291a0342707642bed7d7c2b263859fe388bc4d28541ed251",
+        "catalog.json": "307b43c2bfa956b4ffe03c9d31597f4551328e159e96930510842e045eeb27b7",
+        "executor_config.json": "6b70a2cb3ef19d3bc5bb8743082c469344fd804929c4a74dc9706773718fd3f4",
+        "geometry.csv.gz": "46f686b7cee6438c7db072424e4cfecc662943521ee5a3e0b5c04460528a8dda",
+        "orbit_config.json": "9bb42380f63fc4add8bf35021624e5735d039a92f594f0740eee977568e043af",
+        "planner_inputs.json": "1c70cb81c7e05f9d97d5cf969fc638a0261412b2bd36506ce018117d3f3e8e68",
+        "power_config.json": "1cc78dee79070aa46ac79ba4fdd87ee91a538b4036fc442b8371b93e8574573e"
+      },
+      "E04-64": {
+        "adcs_config.json": "8f080f030ad81c5aef8fb0dee81ae80a65c1d2c8b40175e46554357db43f87de",
+        "camera_config.json": "e0294fd062eef81c09562102e1216e3ad6ae383a6a4a3a3a2a7046b1b61def52",
+        "catalog.json": "a4cdb0f51146dc0e476b35f1130394ecc2f0adedcc9759c6d59b19cde6196384",
+        "executor_config.json": "6b70a2cb3ef19d3bc5bb8743082c469344fd804929c4a74dc9706773718fd3f4",
+        "geometry.csv.gz": "46f686b7cee6438c7db072424e4cfecc662943521ee5a3e0b5c04460528a8dda",
+        "orbit_config.json": "9bb42380f63fc4add8bf35021624e5735d039a92f594f0740eee977568e043af",
+        "planner_inputs.json": "13e7b2d3d0a575676cffe935a5d73fec5df1085f604d7834abb550bf373c2040",
+        "power_config.json": "1cc78dee79070aa46ac79ba4fdd87ee91a538b4036fc442b8371b93e8574573e"
+      },
+      "E04-128": {
+        "adcs_config.json": "8f080f030ad81c5aef8fb0dee81ae80a65c1d2c8b40175e46554357db43f87de",
+        "camera_config.json": "c75034d06bc575804173a7acc43e584171c785a48a0912a6e299c84abbcdd276",
+        "catalog.json": "a4cdb0f51146dc0e476b35f1130394ecc2f0adedcc9759c6d59b19cde6196384",
+        "executor_config.json": "6b70a2cb3ef19d3bc5bb8743082c469344fd804929c4a74dc9706773718fd3f4",
+        "geometry.csv.gz": "46f686b7cee6438c7db072424e4cfecc662943521ee5a3e0b5c04460528a8dda",
+        "orbit_config.json": "9bb42380f63fc4add8bf35021624e5735d039a92f594f0740eee977568e043af",
+        "planner_inputs.json": "e6d1db5e6f7aef5b4ebc6d93ad9b5d67db4b439371c987e5e6c2953b944304e1",
+        "power_config.json": "1cc78dee79070aa46ac79ba4fdd87ee91a538b4036fc442b8371b93e8574573e"
+      },
+      "E05-05": {
+        "adcs_config.json": "8f080f030ad81c5aef8fb0dee81ae80a65c1d2c8b40175e46554357db43f87de",
+        "camera_config.json": "c46c8b7af3520191127261f4580bfca58acda0afec3c01f3fa23fb3fd8968f7e",
+        "catalog.json": "a4cdb0f51146dc0e476b35f1130394ecc2f0adedcc9759c6d59b19cde6196384",
+        "executor_config.json": "6b70a2cb3ef19d3bc5bb8743082c469344fd804929c4a74dc9706773718fd3f4",
+        "geometry.csv.gz": "46f686b7cee6438c7db072424e4cfecc662943521ee5a3e0b5c04460528a8dda",
+        "orbit_config.json": "9bb42380f63fc4add8bf35021624e5735d039a92f594f0740eee977568e043af",
+        "planner_inputs.json": "a7f5f2b96c51f44b39fda3636e1f94e03150507d9b8c1481cfa604c46ba83c74",
+        "power_config.json": "1cc78dee79070aa46ac79ba4fdd87ee91a538b4036fc442b8371b93e8574573e"
+      },
+      "E05-10": {
+        "adcs_config.json": "8f080f030ad81c5aef8fb0dee81ae80a65c1d2c8b40175e46554357db43f87de",
+        "camera_config.json": "169e020a6af04e6b4d9509e4014b085f2d372e09dd82ab5a365eed0fd074236a",
+        "catalog.json": "a4cdb0f51146dc0e476b35f1130394ecc2f0adedcc9759c6d59b19cde6196384",
+        "executor_config.json": "6b70a2cb3ef19d3bc5bb8743082c469344fd804929c4a74dc9706773718fd3f4",
+        "geometry.csv.gz": "46f686b7cee6438c7db072424e4cfecc662943521ee5a3e0b5c04460528a8dda",
+        "orbit_config.json": "9bb42380f63fc4add8bf35021624e5735d039a92f594f0740eee977568e043af",
+        "planner_inputs.json": "060c95c13e2da0b42b30e7529b0f84336db15dff9da2994698c5dd75a95bdef7",
+        "power_config.json": "1cc78dee79070aa46ac79ba4fdd87ee91a538b4036fc442b8371b93e8574573e"
+      },
+      "E06-06": {
+        "adcs_config.json": "8f080f030ad81c5aef8fb0dee81ae80a65c1d2c8b40175e46554357db43f87de",
+        "camera_config.json": "b5b0a9edbce79f04291a0342707642bed7d7c2b263859fe388bc4d28541ed251",
+        "catalog.json": "a4cdb0f51146dc0e476b35f1130394ecc2f0adedcc9759c6d59b19cde6196384",
+        "energy_witness.json": "0d15bbf4926f3faf8ad1d647a23a7438960200d198bbd49cf51d91fef55c32cf",
+        "executor_config.json": "6b70a2cb3ef19d3bc5bb8743082c469344fd804929c4a74dc9706773718fd3f4",
+        "geometry.csv.gz": "46f686b7cee6438c7db072424e4cfecc662943521ee5a3e0b5c04460528a8dda",
+        "orbit_config.json": "9bb42380f63fc4add8bf35021624e5735d039a92f594f0740eee977568e043af",
+        "planner_inputs.json": "dd8d74a6b795f2eb33c1573f9f944096c8df745b59fe4b1a596a9be37b34e768",
+        "power_config.json": "6efdc2b3ee311b05d89c7b815aa91e76281a9a48a03ddca4b4a150eae029d3c7"
+      },
+      "E06-12": {
+        "adcs_config.json": "8f080f030ad81c5aef8fb0dee81ae80a65c1d2c8b40175e46554357db43f87de",
+        "camera_config.json": "b5b0a9edbce79f04291a0342707642bed7d7c2b263859fe388bc4d28541ed251",
+        "catalog.json": "a4cdb0f51146dc0e476b35f1130394ecc2f0adedcc9759c6d59b19cde6196384",
+        "energy_witness.json": "59645d2e48439b0eb64e9ed8b955298f8b605b21b00787a092e3e996a3c8b1fe",
+        "executor_config.json": "6b70a2cb3ef19d3bc5bb8743082c469344fd804929c4a74dc9706773718fd3f4",
+        "geometry.csv.gz": "46f686b7cee6438c7db072424e4cfecc662943521ee5a3e0b5c04460528a8dda",
+        "orbit_config.json": "9bb42380f63fc4add8bf35021624e5735d039a92f594f0740eee977568e043af",
+        "planner_inputs.json": "831981eb98c15c6f86204396d267ca2b4df310cd6d1df3fc7709fe7ed79ab806",
+        "power_config.json": "166e24def0a3d9cdb8039e30a042c9d0ffd5288909ea77b13ba16fd501c889bc"
+      }
+    }
+  },
+  "scenarios": {
+    "E01-12": {
+      "archive": "E01-12.zip",
+      "archive_sha256": "4e8f58e094dba6140aaefb0c4a1880da788d29e3b0ae5e760f3b197052519eeb",
+      "members": {
+        "E01-12/180/fifo/conversion.json": {
+          "source_sha256": "cac4a34c2b4f9414009fce1ca42280be1a7322a22b71f9f67391ef679ef408bc",
+          "local_paths_redacted": false
+        },
+        "E01-12/180/fifo/physical_metrics.json": {
+          "source_sha256": "d4a0a366a3d5f1e219b091af907d47ea009354f149e5a10e7807da265f8123f0",
+          "local_paths_redacted": false
+        },
+        "E01-12/180/fifo/plan_status.json": {
+          "source_sha256": "e17a84166f36f392ec1090aa887e3c5e0683dc5ceaf6b27f125b116beaa78269",
+          "local_paths_redacted": false
+        },
+        "E01-12/180/fifo/program.json": {
+          "source_sha256": "10ca4172591b4914edbead5c5e7fab91d0e5dd14b788b8384ee07201c3b5032b",
+          "local_paths_redacted": false
+        },
+        "E01-12/180/fifo/schedule.json": {
+          "source_sha256": "0b563c634788e9528a1f02a982f33a8171f8bc0cdf01dcb2f4e75d2b82a3402e",
+          "local_paths_redacted": false
+        },
+        "E01-12/180/fifo/supervision.json": {
+          "source_sha256": "e5c28e4fa9e40f908247a854f2133a2007796b5a05b096d2b12b1fbb31e65aaa",
+          "local_paths_redacted": false
+        },
+        "E01-12/180/fifo/validation.json": {
+          "source_sha256": "4b610bed35db3db0d0beb770b26d6f4087ca8d43b0e43aaf50a21ec3e26817a8",
+          "local_paths_redacted": false
+        },
+        "E01-12/180/fifo_star/conversion.json": {
+          "source_sha256": "cac4a34c2b4f9414009fce1ca42280be1a7322a22b71f9f67391ef679ef408bc",
+          "local_paths_redacted": false
+        },
+        "E01-12/180/fifo_star/physical_metrics.json": {
+          "source_sha256": "d4a0a366a3d5f1e219b091af907d47ea009354f149e5a10e7807da265f8123f0",
+          "local_paths_redacted": false
+        },
+        "E01-12/180/fifo_star/plan_status.json": {
+          "source_sha256": "e17a84166f36f392ec1090aa887e3c5e0683dc5ceaf6b27f125b116beaa78269",
+          "local_paths_redacted": false
+        },
+        "E01-12/180/fifo_star/program.json": {
+          "source_sha256": "10ca4172591b4914edbead5c5e7fab91d0e5dd14b788b8384ee07201c3b5032b",
+          "local_paths_redacted": false
+        },
+        "E01-12/180/fifo_star/schedule.json": {
+          "source_sha256": "93a81d008808660a7028f1001fe099605e362cce62ae3d93444b1bf2c58efb99",
+          "local_paths_redacted": false
+        },
+        "E01-12/180/fifo_star/supervision.json": {
+          "source_sha256": "c3f790466ded786c2a072ff73cf0ed0cc74788959a8f74c9f514857c7520a5bc",
+          "local_paths_redacted": false
+        },
+        "E01-12/180/fifo_star/validation.json": {
+          "source_sha256": "4b610bed35db3db0d0beb770b26d6f4087ca8d43b0e43aaf50a21ec3e26817a8",
+          "local_paths_redacted": false
+        },
+        "E01-12/180/improved_full/conversion.json": {
+          "source_sha256": "d5e0ac437f43d96267dcfc6784ce74b0811a1fccf24a713aa775889d01fd7f16",
+          "local_paths_redacted": false
+        },
+        "E01-12/180/improved_full/physical/mission03_events.json": {
+          "source_sha256": "ef58d446c211e790acda49f1d1a06f18c9d68103017b41d08f45fb93381e9717",
+          "local_paths_redacted": false
+        },
+        "E01-12/180/improved_full/physical/mission03_summary.json": {
+          "source_sha256": "c1ad0c28c78d2b7213a66bfb084f62a83926cedb6e4918025eecec876fcebd2a",
+          "local_paths_redacted": false
+        },
+        "E01-12/180/improved_full/physical.log": {
+          "source_sha256": "b4a3c201f0bf355c02b30a082d8d75da62ec5b990daa8a5dc4f719be495583f9",
+          "local_paths_redacted": false
+        },
+        "E01-12/180/improved_full/physical_metrics.json": {
+          "source_sha256": "2f7dd28568243106fd96cefad5d58b34c4024fc26c41dcb322e244bb4e8be32f",
+          "local_paths_redacted": false
+        },
+        "E01-12/180/improved_full/plan_status.json": {
+          "source_sha256": "e17a84166f36f392ec1090aa887e3c5e0683dc5ceaf6b27f125b116beaa78269",
+          "local_paths_redacted": false
+        },
+        "E01-12/180/improved_full/program.json": {
+          "source_sha256": "c361bf1ff6ee855372f98bd5bcb967f6fad6420a0099dbcad72eed02bd98f361",
+          "local_paths_redacted": false
+        },
+        "E01-12/180/improved_full/schedule.json": {
+          "source_sha256": "706eb2cda3e5117a0fc1dd1ff00425eeacae3c33633910302885e46c2f408d4b",
+          "local_paths_redacted": false
+        },
+        "E01-12/180/improved_full/supervision.json": {
+          "source_sha256": "ef1547ff84238df05910f5643450e42e1e15858e33a9a357aca6691aac19f51e",
+          "local_paths_redacted": false
+        },
+        "E01-12/180/improved_full/validation.json": {
+          "source_sha256": "6503f989853d6224bc6168326c6a253c7e0e37d2444f16db66b9d18c6d18c187",
+          "local_paths_redacted": false
+        },
+        "E01-12/180/mbh_reduced/conversion.json": {
+          "source_sha256": "52e7bd1d101ec2cc1b1c9a4d4cc04eeb60f8f0c10ddea8622a49551819ac26de",
+          "local_paths_redacted": false
+        },
+        "E01-12/180/mbh_reduced/physical/mission03_events.json": {
+          "source_sha256": "f38dbbe79fa8718854584b17e0344374036c2cfd676117d62f793b3490097c23",
+          "local_paths_redacted": false
+        },
+        "E01-12/180/mbh_reduced/physical/mission03_summary.json": {
+          "source_sha256": "3d95786b8425f0531d7dd4ee5a3fd5a82b461be741253c8713e4c113709101d0",
+          "local_paths_redacted": false
+        },
+        "E01-12/180/mbh_reduced/physical.log": {
+          "source_sha256": "ae928dd3da0dd60b88eaad4c53f7f895bdce71255f9e84e2e50927576de4551d",
+          "local_paths_redacted": false
+        },
+        "E01-12/180/mbh_reduced/physical_metrics.json": {
+          "source_sha256": "30b9a95a335b4565c35f41ba05d1a8706e55d450eea3b1c7ea5a095a5281ae7e",
+          "local_paths_redacted": false
+        },
+        "E01-12/180/mbh_reduced/plan_status.json": {
+          "source_sha256": "e17a84166f36f392ec1090aa887e3c5e0683dc5ceaf6b27f125b116beaa78269",
+          "local_paths_redacted": false
+        },
+        "E01-12/180/mbh_reduced/program.json": {
+          "source_sha256": "b3b4e610d7412e52f11c69ef3091a0db786d704bafd3321f1e551c809c16e105",
+          "local_paths_redacted": false
+        },
+        "E01-12/180/mbh_reduced/schedule.json": {
+          "source_sha256": "7147b2be95391ec154386d6880ba5e750d5dc1cd1221d8e3ad893c4c07860c99",
+          "local_paths_redacted": false
+        },
+        "E01-12/180/mbh_reduced/supervision.json": {
+          "source_sha256": "a9098fd979a31719380f19ca3c18fc38430ed4e21d07df68bcf6fea92f7228ba",
+          "local_paths_redacted": false
+        },
+        "E01-12/180/mbh_reduced/validation.json": {
+          "source_sha256": "0633af1ba038c327b9eb9d295bbb07325d638e848bb6d28cce52178a96ea523d",
+          "local_paths_redacted": false
+        },
+        "E01-12/180/original_full/conversion.json": {
+          "source_sha256": "60ed769aa43cb9df155e69a2837753fa2979de3a20e6eb718f5c79c760956976",
+          "local_paths_redacted": false
+        },
+        "E01-12/180/original_full/physical/mission03_events.json": {
+          "source_sha256": "3fe40d980cb1bff6b8f5fcd119ed712246ba06d1257ab56ce5d38db97defd638",
+          "local_paths_redacted": false
+        },
+        "E01-12/180/original_full/physical/mission03_summary.json": {
+          "source_sha256": "97f153e0fdf597e3b66a2477ae04073ecc5352fa2c9cf2c15e702cc25b9e4434",
+          "local_paths_redacted": false
+        },
+        "E01-12/180/original_full/physical.log": {
+          "source_sha256": "1a9e464420d41ed997c0d10890aa62b4f7494f39a65d6e96cd2b0fedbf63df8f",
+          "local_paths_redacted": false
+        },
+        "E01-12/180/original_full/physical_metrics.json": {
+          "source_sha256": "b5fa2f9f266057a6e6a29a60161e6228ad1dbdd2d72fc706a43d8a787fbbee5d",
+          "local_paths_redacted": false
+        },
+        "E01-12/180/original_full/plan_status.json": {
+          "source_sha256": "e17a84166f36f392ec1090aa887e3c5e0683dc5ceaf6b27f125b116beaa78269",
+          "local_paths_redacted": false
+        },
+        "E01-12/180/original_full/program.json": {
+          "source_sha256": "63f9e3a8a93cbcc89ca8fb4b4a41b1429d459f1c6a67a6e72e2f1925208dbe11",
+          "local_paths_redacted": false
+        },
+        "E01-12/180/original_full/schedule.json": {
+          "source_sha256": "e98de816f0e4797cd7de84a22b67afdf9639c757165e6b20c6033f1ab3e6c5b9",
+          "local_paths_redacted": false
+        },
+        "E01-12/180/original_full/supervision.json": {
+          "source_sha256": "32e3ef5eed10cfab44aa93751b553123537045ca40288201da71e6779791e59c",
+          "local_paths_redacted": false
+        },
+        "E01-12/180/original_full/validation.json": {
+          "source_sha256": "3dccbf73824f08237397b9bfdef386606abbb3682b977471c744798db3c90bfb",
+          "local_paths_redacted": false
+        },
+        "E01-12/20/fifo/conversion.json": {
+          "source_sha256": "cac4a34c2b4f9414009fce1ca42280be1a7322a22b71f9f67391ef679ef408bc",
+          "local_paths_redacted": false
+        },
+        "E01-12/20/fifo/physical_metrics.json": {
+          "source_sha256": "d4a0a366a3d5f1e219b091af907d47ea009354f149e5a10e7807da265f8123f0",
+          "local_paths_redacted": false
+        },
+        "E01-12/20/fifo/plan_status.json": {
+          "source_sha256": "e17a84166f36f392ec1090aa887e3c5e0683dc5ceaf6b27f125b116beaa78269",
+          "local_paths_redacted": false
+        },
+        "E01-12/20/fifo/program.json": {
+          "source_sha256": "10ca4172591b4914edbead5c5e7fab91d0e5dd14b788b8384ee07201c3b5032b",
+          "local_paths_redacted": false
+        },
+        "E01-12/20/fifo/schedule.json": {
+          "source_sha256": "dd9e847c63576a3989681ea79665a8da4f4d2233c68d536321ef81cdbd89133b",
+          "local_paths_redacted": false
+        },
+        "E01-12/20/fifo/supervision.json": {
+          "source_sha256": "d09abff9e76b525887823f7c31c304cd7f9ed8cec05e5db90cb6e455836a87e2",
+          "local_paths_redacted": false
+        },
+        "E01-12/20/fifo/validation.json": {
+          "source_sha256": "4b610bed35db3db0d0beb770b26d6f4087ca8d43b0e43aaf50a21ec3e26817a8",
+          "local_paths_redacted": false
+        },
+        "E01-12/20/fifo_star/conversion.json": {
+          "source_sha256": "cac4a34c2b4f9414009fce1ca42280be1a7322a22b71f9f67391ef679ef408bc",
+          "local_paths_redacted": false
+        },
+        "E01-12/20/fifo_star/physical_metrics.json": {
+          "source_sha256": "d4a0a366a3d5f1e219b091af907d47ea009354f149e5a10e7807da265f8123f0",
+          "local_paths_redacted": false
+        },
+        "E01-12/20/fifo_star/plan_status.json": {
+          "source_sha256": "e17a84166f36f392ec1090aa887e3c5e0683dc5ceaf6b27f125b116beaa78269",
+          "local_paths_redacted": false
+        },
+        "E01-12/20/fifo_star/program.json": {
+          "source_sha256": "10ca4172591b4914edbead5c5e7fab91d0e5dd14b788b8384ee07201c3b5032b",
+          "local_paths_redacted": false
+        },
+        "E01-12/20/fifo_star/schedule.json": {
+          "source_sha256": "c5e60c66bb389bda02f8e431fb2ea3a6f17d5b29a2af0cd69cba979891cc6992",
+          "local_paths_redacted": false
+        },
+        "E01-12/20/fifo_star/supervision.json": {
+          "source_sha256": "98dd2b6eaf747924f91d17daba0eb28969401a21712259bf855c76c9008650f1",
+          "local_paths_redacted": false
+        },
+        "E01-12/20/fifo_star/validation.json": {
+          "source_sha256": "4b610bed35db3db0d0beb770b26d6f4087ca8d43b0e43aaf50a21ec3e26817a8",
+          "local_paths_redacted": false
+        },
+        "E01-12/20/improved_full/conversion.json": {
+          "source_sha256": "d807724202b46230019627cb67f625b1e468065f910a3d6d8f51499d750778ca",
+          "local_paths_redacted": false
+        },
+        "E01-12/20/improved_full/physical/mission03_events.json": {
+          "source_sha256": "086e2e8cf1e7acb1d9966741497cbfaaa1bcd54e32a953a206b0dc09b68751d9",
+          "local_paths_redacted": false
+        },
+        "E01-12/20/improved_full/physical/mission03_summary.json": {
+          "source_sha256": "289ab24a37e7f6442894a752c10973a341e2f94afeb176a26f48072a6f1f29cb",
+          "local_paths_redacted": false
+        },
+        "E01-12/20/improved_full/physical.log": {
+          "source_sha256": "94a7600e78ed52ca2cb8d27c0708d1a8727430989cadb4d0afc154c12a360e8c",
+          "local_paths_redacted": false
+        },
+        "E01-12/20/improved_full/physical_metrics.json": {
+          "source_sha256": "4dd046648f3b9a56ba81795acca6a7a4ebc69fd5533c3e9fce49f39fa4ca5376",
+          "local_paths_redacted": false
+        },
+        "E01-12/20/improved_full/plan_status.json": {
+          "source_sha256": "e17a84166f36f392ec1090aa887e3c5e0683dc5ceaf6b27f125b116beaa78269",
+          "local_paths_redacted": false
+        },
+        "E01-12/20/improved_full/program.json": {
+          "source_sha256": "998e10ed5c0c2ee69bdf0e38f3d4cb8e78ab8444f2a54a05e9581eadbe221c9f",
+          "local_paths_redacted": false
+        },
+        "E01-12/20/improved_full/schedule.json": {
+          "source_sha256": "72a0edbb3dfa31524079b1c39093f7f25e0e17e94a52dd9a2bad47e55b9bf082",
+          "local_paths_redacted": false
+        },
+        "E01-12/20/improved_full/supervision.json": {
+          "source_sha256": "fb26dbe330151cacb8f585787b1f176cfb85d171ad11f9c0c326f259d58236e8",
+          "local_paths_redacted": false
+        },
+        "E01-12/20/improved_full/validation.json": {
+          "source_sha256": "35c2d0880a78289615a880dd11a9ca9cabaece3e04e819cfbc15e423e9571b68",
+          "local_paths_redacted": false
+        },
+        "E01-12/20/mbh_reduced/conversion.json": {
+          "source_sha256": "d286ff1526c9f06fc626225362304feccf33e8214da6e03e7057c42a0a779a74",
+          "local_paths_redacted": false
+        },
+        "E01-12/20/mbh_reduced/physical/mission03_events.json": {
+          "source_sha256": "d574ab5f70b36ff84c5e4c2db37b816d9b1fb30fe74c20d29ff9d72ba418f0d2",
+          "local_paths_redacted": false
+        },
+        "E01-12/20/mbh_reduced/physical/mission03_summary.json": {
+          "source_sha256": "88bcc45c868beb2832513e3f6eb6ecb91008da97fbfc3b563b3bba60bb7a7483",
+          "local_paths_redacted": false
+        },
+        "E01-12/20/mbh_reduced/physical.log": {
+          "source_sha256": "a096ba19c614d701b418cb9c5e19ff470f9b99514fb7147bf65c35bffe96caee",
+          "local_paths_redacted": false
+        },
+        "E01-12/20/mbh_reduced/physical_metrics.json": {
+          "source_sha256": "ffaf6b8b764555cf938788d7f6eb82f9e41ee7265acedc04978c7ef277ceb9db",
+          "local_paths_redacted": false
+        },
+        "E01-12/20/mbh_reduced/plan_status.json": {
+          "source_sha256": "e17a84166f36f392ec1090aa887e3c5e0683dc5ceaf6b27f125b116beaa78269",
+          "local_paths_redacted": false
+        },
+        "E01-12/20/mbh_reduced/program.json": {
+          "source_sha256": "b28ed418e97726aab1ddad78c6327f3298138970a34afcade4104db20117ab05",
+          "local_paths_redacted": false
+        },
+        "E01-12/20/mbh_reduced/schedule.json": {
+          "source_sha256": "a2aba285c541138bdb9ef702c15041fafc01b966f568d5725d176ed66423f640",
+          "local_paths_redacted": false
+        },
+        "E01-12/20/mbh_reduced/supervision.json": {
+          "source_sha256": "6c4341c341f65703aa6089f0002b310108a93123b4cb83c1e44367e21fdb1cc7",
+          "local_paths_redacted": false
+        },
+        "E01-12/20/mbh_reduced/validation.json": {
+          "source_sha256": "8e8310a7e751a7effde9117f7eccf32af7832187e9fcc85797bcfbe617f2a4f9",
+          "local_paths_redacted": false
+        },
+        "E01-12/20/original_full/conversion.json": {
+          "source_sha256": "9eedb7f752b809841e1a321cff551d960d905d011286f3cd3715301cdfebd915",
+          "local_paths_redacted": false
+        },
+        "E01-12/20/original_full/physical/mission03_events.json": {
+          "source_sha256": "3926cfdefff127925efae67fb95f0c6a6cdb6bb8c39c1df7d6dc64a4a70b515b",
+          "local_paths_redacted": false
+        },
+        "E01-12/20/original_full/physical/mission03_summary.json": {
+          "source_sha256": "24bbcaa57cfd5aa399668fd42c1fa599a256a4c703f69c80e8795d1e36ddde51",
+          "local_paths_redacted": false
+        },
+        "E01-12/20/original_full/physical.log": {
+          "source_sha256": "2a2e27f2e3ce8dae16d4f6e3cd6f3a4f5e97b08a64765942b86e0c5ad25437f1",
+          "local_paths_redacted": false
+        },
+        "E01-12/20/original_full/physical_metrics.json": {
+          "source_sha256": "309ebe47765879f5ef11099d928e17dc0c6f703375bcf8a36c29beec87307c74",
+          "local_paths_redacted": false
+        },
+        "E01-12/20/original_full/plan_status.json": {
+          "source_sha256": "e17a84166f36f392ec1090aa887e3c5e0683dc5ceaf6b27f125b116beaa78269",
+          "local_paths_redacted": false
+        },
+        "E01-12/20/original_full/program.json": {
+          "source_sha256": "b3d11ae711e3abf7ffbca109bc09f78a3f8d0ba1ff649c5e6d2a448ef66da3a2",
+          "local_paths_redacted": false
+        },
+        "E01-12/20/original_full/schedule.json": {
+          "source_sha256": "adff8c076d93eac7f0b72fd75502d616f6bbcd0cec56c305f2d57236fb0c0861",
+          "local_paths_redacted": false
+        },
+        "E01-12/20/original_full/supervision.json": {
+          "source_sha256": "80fa1171f75b804e3e458a289d0bd1fde8773ae6273f1f9d4b4f045dd4d07c7b",
+          "local_paths_redacted": false
+        },
+        "E01-12/20/original_full/validation.json": {
+          "source_sha256": "fa286988a1134625b1ce4e55be0429bfa689154c764d3097222823097cbac801",
+          "local_paths_redacted": false
+        },
+        "E01-12/60/fifo/conversion.json": {
+          "source_sha256": "cac4a34c2b4f9414009fce1ca42280be1a7322a22b71f9f67391ef679ef408bc",
+          "local_paths_redacted": false
+        },
+        "E01-12/60/fifo/physical/mission03_events.json": {
+          "source_sha256": "f50eed26ce504eba808cb2eb8800349f6ee60f2d3f47b3a11f80feade80f94dc",
+          "local_paths_redacted": false
+        },
+        "E01-12/60/fifo/physical/mission03_summary.json": {
+          "source_sha256": "1297bc4afc98d377b9847bbddd3d06a61b4a3e6830ae0e8c8952cfad9ae8d1ec",
+          "local_paths_redacted": false
+        },
+        "E01-12/60/fifo/physical.log": {
+          "source_sha256": "c53a8aa4887b5242c7cfbb5c82e0423390df065f91b0511da8ac035a6c95a24a",
+          "local_paths_redacted": false
+        },
+        "E01-12/60/fifo/physical_metrics.json": {
+          "source_sha256": "c59101e1d320c177cbc3e16857a71be14be39a9f1aab0bdfb4a3500485772a15",
+          "local_paths_redacted": false
+        },
+        "E01-12/60/fifo/plan_status.json": {
+          "source_sha256": "e17a84166f36f392ec1090aa887e3c5e0683dc5ceaf6b27f125b116beaa78269",
+          "local_paths_redacted": false
+        },
+        "E01-12/60/fifo/program.json": {
+          "source_sha256": "10ca4172591b4914edbead5c5e7fab91d0e5dd14b788b8384ee07201c3b5032b",
+          "local_paths_redacted": false
+        },
+        "E01-12/60/fifo/schedule.json": {
+          "source_sha256": "00883317d4bd762d81fc2888273216b8f89cdd178391cee42ca91d9f4a2aca37",
+          "local_paths_redacted": false
+        },
+        "E01-12/60/fifo/supervision.json": {
+          "source_sha256": "089394c5c6170f2fc639fc718f7a1cd5f2a1b99b924e4f4ec8afda5754224d8b",
+          "local_paths_redacted": false
+        },
+        "E01-12/60/fifo/validation.json": {
+          "source_sha256": "4b610bed35db3db0d0beb770b26d6f4087ca8d43b0e43aaf50a21ec3e26817a8",
+          "local_paths_redacted": false
+        },
+        "E01-12/60/fifo_star/conversion.json": {
+          "source_sha256": "cac4a34c2b4f9414009fce1ca42280be1a7322a22b71f9f67391ef679ef408bc",
+          "local_paths_redacted": false
+        },
+        "E01-12/60/fifo_star/physical_metrics.json": {
+          "source_sha256": "d4a0a366a3d5f1e219b091af907d47ea009354f149e5a10e7807da265f8123f0",
+          "local_paths_redacted": false
+        },
+        "E01-12/60/fifo_star/plan_status.json": {
+          "source_sha256": "e17a84166f36f392ec1090aa887e3c5e0683dc5ceaf6b27f125b116beaa78269",
+          "local_paths_redacted": false
+        },
+        "E01-12/60/fifo_star/program.json": {
+          "source_sha256": "10ca4172591b4914edbead5c5e7fab91d0e5dd14b788b8384ee07201c3b5032b",
+          "local_paths_redacted": false
+        },
+        "E01-12/60/fifo_star/schedule.json": {
+          "source_sha256": "624a1a7c13b3675fd961b52430ea0998d559457fd2caeef2fec215cf0e598f57",
+          "local_paths_redacted": false
+        },
+        "E01-12/60/fifo_star/supervision.json": {
+          "source_sha256": "177058db55d8c5e820ef4b58a294516e99b1f8e8c552428b8ab2ca06852a0928",
+          "local_paths_redacted": false
+        },
+        "E01-12/60/fifo_star/validation.json": {
+          "source_sha256": "4b610bed35db3db0d0beb770b26d6f4087ca8d43b0e43aaf50a21ec3e26817a8",
+          "local_paths_redacted": false
+        },
+        "E01-12/60/improved_full/conversion.json": {
+          "source_sha256": "5ad697628b711ffc02e83007cfd8633c6d23b3e668913bf0cf0ef6175321ebff",
+          "local_paths_redacted": false
+        },
+        "E01-12/60/improved_full/physical/mission03_events.json": {
+          "source_sha256": "ddcd5fc67933cc6ffb928925f313f976d0d654a52442ca78997ba0bdc428ac39",
+          "local_paths_redacted": false
+        },
+        "E01-12/60/improved_full/physical/mission03_summary.json": {
+          "source_sha256": "9bb8414c6fc8502c01f09bd71c9ac3ca4441cde2c018438b962f4836bf15ea39",
+          "local_paths_redacted": false
+        },
+        "E01-12/60/improved_full/physical.log": {
+          "source_sha256": "f110422df45c606b7322c839690f409e1364bc9f226ada65c94df5bf067ef686",
+          "local_paths_redacted": false
+        },
+        "E01-12/60/improved_full/physical_metrics.json": {
+          "source_sha256": "fbb6a302e1d9c3e2bf0a297f927225a6b52a2f0ead424537894fc816a2db3369",
+          "local_paths_redacted": false
+        },
+        "E01-12/60/improved_full/plan_status.json": {
+          "source_sha256": "e17a84166f36f392ec1090aa887e3c5e0683dc5ceaf6b27f125b116beaa78269",
+          "local_paths_redacted": false
+        },
+        "E01-12/60/improved_full/program.json": {
+          "source_sha256": "b836b55f284fb0f398e52f748d158647e63f13548960d7a46257738e372fbe1a",
+          "local_paths_redacted": false
+        },
+        "E01-12/60/improved_full/schedule.json": {
+          "source_sha256": "ba44f4aaf6a1f6b06c768024df6ef3e3290c0088cec8bed63af50ee174af5fc0",
+          "local_paths_redacted": false
+        },
+        "E01-12/60/improved_full/supervision.json": {
+          "source_sha256": "6a49c13579e5727295cdafb32ecde70d4c5f7b79d4bf9e94ca423991bf39b032",
+          "local_paths_redacted": false
+        },
+        "E01-12/60/improved_full/validation.json": {
+          "source_sha256": "8730598cc5f60a99fc2a9f949b23be021cf246ae1711b05a8d5828735515972e",
+          "local_paths_redacted": false
+        },
+        "E01-12/60/mbh_reduced/conversion.json": {
+          "source_sha256": "3d926b0b5bb1a94de7a5cf906c67716fb5c73262de627bc04ebd0276963147e4",
+          "local_paths_redacted": false
+        },
+        "E01-12/60/mbh_reduced/physical.log": {
+          "source_sha256": "9d97d111c2eb7521369f6c83eed69cadab200fe931f8eeb798bb6aec67698375",
+          "local_paths_redacted": true
+        },
+        "E01-12/60/mbh_reduced/physical_attempt_1.json": {
+          "source_sha256": "c50e2db1fe858c516f9fb2408fd9afbfe9e786a4a938dc0ea18259d20fe41008",
+          "local_paths_redacted": true
+        },
+        "E01-12/60/mbh_reduced/physical_metrics.json": {
+          "source_sha256": "1c146f9b60f6c6583ef3fac49c778ba1daadc290fafd099b8741a17046a5f015",
+          "local_paths_redacted": false
+        },
+        "E01-12/60/mbh_reduced/physical_retry/mission03_events.json": {
+          "source_sha256": "2c4dea24f499f2265aa0f252b7b637c407ddac8abb32931cca395574844421ee",
+          "local_paths_redacted": false
+        },
+        "E01-12/60/mbh_reduced/physical_retry/mission03_summary.json": {
+          "source_sha256": "775b4d1f5c02ad6400a847e7a792edf6cf44f5e7b6e23406e71cc584e19b0937",
+          "local_paths_redacted": true
+        },
+        "E01-12/60/mbh_reduced/physical_retry.log": {
+          "source_sha256": "86fd64af2943d1ef8db25baf9157573a9aac486f224a7b35e4652b860e0870fa",
+          "local_paths_redacted": true
+        },
+        "E01-12/60/mbh_reduced/plan_status.json": {
+          "source_sha256": "e17a84166f36f392ec1090aa887e3c5e0683dc5ceaf6b27f125b116beaa78269",
+          "local_paths_redacted": false
+        },
+        "E01-12/60/mbh_reduced/program.json": {
+          "source_sha256": "b6438d74f63463af40ede4d3977483f5e0092eaac72c50a310df4adbc5a6c070",
+          "local_paths_redacted": false
+        },
+        "E01-12/60/mbh_reduced/schedule.json": {
+          "source_sha256": "ffd5e45d460d7270194b3c53ffbb2a98a2df7251421c5ae513686d8e43b3c871",
+          "local_paths_redacted": false
+        },
+        "E01-12/60/mbh_reduced/supervision.json": {
+          "source_sha256": "c60da3953dd4d3182c838c98b2d792477d6d65db691876ef7347eed09d234d7a",
+          "local_paths_redacted": false
+        },
+        "E01-12/60/mbh_reduced/validation.json": {
+          "source_sha256": "8e8310a7e751a7effde9117f7eccf32af7832187e9fcc85797bcfbe617f2a4f9",
+          "local_paths_redacted": false
+        },
+        "E01-12/60/original_full/conversion.json": {
+          "source_sha256": "634f51af9b63750ead563c0cb2b67ab7fa8ba2e5a9b4ceb42a2b3793fb81e7e1",
+          "local_paths_redacted": false
+        },
+        "E01-12/60/original_full/physical/mission03_events.json": {
+          "source_sha256": "59fa2ec6305588f247d2081a597a23becd953d9f66e70b8ce8c1a94b2c3c6a0f",
+          "local_paths_redacted": false
+        },
+        "E01-12/60/original_full/physical/mission03_summary.json": {
+          "source_sha256": "1826fb6596272e52df1eff0e82a720f3c6197382786b57f64a612bcd6e1f640b",
+          "local_paths_redacted": false
+        },
+        "E01-12/60/original_full/physical.log": {
+          "source_sha256": "e8eba2224ee111353a80ec3dd8236febc22221cdc95f2ec58f9be346c4e26ab9",
+          "local_paths_redacted": false
+        },
+        "E01-12/60/original_full/physical_metrics.json": {
+          "source_sha256": "3db35a98105b8e194969c9fa969fa82625368f37d907340c007cfc4ab2b834f5",
+          "local_paths_redacted": false
+        },
+        "E01-12/60/original_full/plan_status.json": {
+          "source_sha256": "e17a84166f36f392ec1090aa887e3c5e0683dc5ceaf6b27f125b116beaa78269",
+          "local_paths_redacted": false
+        },
+        "E01-12/60/original_full/program.json": {
+          "source_sha256": "377d11908c82edf401e19abf5e0163aa62b97c373d65d6242258a3817d934393",
+          "local_paths_redacted": false
+        },
+        "E01-12/60/original_full/schedule.json": {
+          "source_sha256": "b1b83223e5fa300853000c6cb0c66ae32b09f835c818767e01eb1357926ea1c3",
+          "local_paths_redacted": false
+        },
+        "E01-12/60/original_full/supervision.json": {
+          "source_sha256": "efaae19a6a1ba4066b4071ba9d97fefe5b0e3dd180eae65df0acf7a890d84d30",
+          "local_paths_redacted": false
+        },
+        "E01-12/60/original_full/validation.json": {
+          "source_sha256": "3cee8a5e3c4ffc3ff2c248e7a2421622f651bf5f3d4b395c8e68fda28660c974",
+          "local_paths_redacted": false
+        },
+        "E01-12/adcs_config.json": {
+          "source_sha256": "8f080f030ad81c5aef8fb0dee81ae80a65c1d2c8b40175e46554357db43f87de",
+          "local_paths_redacted": false
+        },
+        "E01-12/camera_config.json": {
+          "source_sha256": "b5b0a9edbce79f04291a0342707642bed7d7c2b263859fe388bc4d28541ed251",
+          "local_paths_redacted": false
+        },
+        "E01-12/catalog.json": {
+          "source_sha256": "a4cdb0f51146dc0e476b35f1130394ecc2f0adedcc9759c6d59b19cde6196384",
+          "local_paths_redacted": false
+        },
+        "E01-12/executor_config.json": {
+          "source_sha256": "6b70a2cb3ef19d3bc5bb8743082c469344fd804929c4a74dc9706773718fd3f4",
+          "local_paths_redacted": false
+        },
+        "E01-12/geometry.csv.gz": {
+          "source_sha256": "46f686b7cee6438c7db072424e4cfecc662943521ee5a3e0b5c04460528a8dda",
+          "local_paths_redacted": false
+        },
+        "E01-12/orbit_config.json": {
+          "source_sha256": "9bb42380f63fc4add8bf35021624e5735d039a92f594f0740eee977568e043af",
+          "local_paths_redacted": false
+        },
+        "E01-12/planner_inputs.json": {
+          "source_sha256": "53ed699c5fa836f7dfc359b24862519fa193a778bba4c92b4a1d0380ad6f55fb",
+          "local_paths_redacted": false
+        },
+        "E01-12/power_config.json": {
+          "source_sha256": "1cc78dee79070aa46ac79ba4fdd87ee91a538b4036fc442b8371b93e8574573e",
+          "local_paths_redacted": false
+        }
+      }
+    },
+    "E01-06": {
+      "archive": "E01-06.zip",
+      "archive_sha256": "2acf1707992f00bb57b7f037d6879b860152a93883e31c51d83809ea2e653bd8",
+      "members": {
+        "E01-06/60/fifo/conversion.json": {
+          "source_sha256": "02d0e5e377a2c0cf7c6f4a4a6c945a9fb2ec2b96bc0ebca7c2820d74f0fc51e0",
+          "local_paths_redacted": false
+        },
+        "E01-06/60/fifo/physical/mission03_events.json": {
+          "source_sha256": "2a0c1b9b7a624bdc3144b252f2329f165b0c15d858a5209d4857aa98f450ff93",
+          "local_paths_redacted": false
+        },
+        "E01-06/60/fifo/physical/mission03_summary.json": {
+          "source_sha256": "67535343b571873b0117ddc7aa09d47dae0e287d868be49f9d8d1e46127d3809",
+          "local_paths_redacted": false
+        },
+        "E01-06/60/fifo/physical.log": {
+          "source_sha256": "5c2c8ea9a850f2c4e303e6d40503385ab98a339142822754d51c3995d9b555c6",
+          "local_paths_redacted": false
+        },
+        "E01-06/60/fifo/physical_metrics.json": {
+          "source_sha256": "97df1bab2f9fa419977162b4a8a59f7afa9c47ad8fe57fccf4b6d56076efdae0",
+          "local_paths_redacted": false
+        },
+        "E01-06/60/fifo/plan_status.json": {
+          "source_sha256": "e17a84166f36f392ec1090aa887e3c5e0683dc5ceaf6b27f125b116beaa78269",
+          "local_paths_redacted": false
+        },
+        "E01-06/60/fifo/program.json": {
+          "source_sha256": "e090ca01f4c55d96eb2247def53e41436124b594bc8e18321adc77cb2bf4c69c",
+          "local_paths_redacted": false
+        },
+        "E01-06/60/fifo/schedule.json": {
+          "source_sha256": "13f228b44d50bfe06bed0a513bb02d79dbdcdaa7ec12edd74a562f50c193c17f",
+          "local_paths_redacted": false
+        },
+        "E01-06/60/fifo/supervision.json": {
+          "source_sha256": "d33ae49f2a77ffad49430265b9252a7dcf287f1f72213dc1c3c079e35fd15770",
+          "local_paths_redacted": false
+        },
+        "E01-06/60/fifo/validation.json": {
+          "source_sha256": "286efa515eef42e9921a5729813f4d83285ae9111bd7d95af95bbd3d2ba7f2b1",
+          "local_paths_redacted": false
+        },
+        "E01-06/60/fifo_star/conversion.json": {
+          "source_sha256": "02d0e5e377a2c0cf7c6f4a4a6c945a9fb2ec2b96bc0ebca7c2820d74f0fc51e0",
+          "local_paths_redacted": false
+        },
+        "E01-06/60/fifo_star/physical_metrics.json": {
+          "source_sha256": "9407542e97f03d0eb35ae303cc9e3e081d16f7b84c2ee5519739be7c687f6a7c",
+          "local_paths_redacted": false
+        },
+        "E01-06/60/fifo_star/plan_status.json": {
+          "source_sha256": "e17a84166f36f392ec1090aa887e3c5e0683dc5ceaf6b27f125b116beaa78269",
+          "local_paths_redacted": false
+        },
+        "E01-06/60/fifo_star/program.json": {
+          "source_sha256": "e090ca01f4c55d96eb2247def53e41436124b594bc8e18321adc77cb2bf4c69c",
+          "local_paths_redacted": false
+        },
+        "E01-06/60/fifo_star/schedule.json": {
+          "source_sha256": "a53514cab9aa490716a7bbc6f0e9c171e951d3ed209c9f9f4ba07cf1689ccfd2",
+          "local_paths_redacted": false
+        },
+        "E01-06/60/fifo_star/supervision.json": {
+          "source_sha256": "d05bfee24c94aabb8891085ffe21060f8fa7d9e8a6bce7c37a25119a331f4af3",
+          "local_paths_redacted": false
+        },
+        "E01-06/60/fifo_star/validation.json": {
+          "source_sha256": "286efa515eef42e9921a5729813f4d83285ae9111bd7d95af95bbd3d2ba7f2b1",
+          "local_paths_redacted": false
+        },
+        "E01-06/60/improved_full/conversion.json": {
+          "source_sha256": "2a71e52680acacd236a5db1641d14d67cbd63e2cbb5c41f1787c9317587ec156",
+          "local_paths_redacted": false
+        },
+        "E01-06/60/improved_full/physical/mission03_events.json": {
+          "source_sha256": "8d4af8957dda770575d0de04666091460f709e1d496e935e68efc3f873dbf81c",
+          "local_paths_redacted": false
+        },
+        "E01-06/60/improved_full/physical/mission03_summary.json": {
+          "source_sha256": "8b9f0e9222f3043ef1b5c5242f0fffc5c9ad78c68bd995dcc72e6a1ec591a4e0",
+          "local_paths_redacted": false
+        },
+        "E01-06/60/improved_full/physical.log": {
+          "source_sha256": "8ee1072e930e1ef75edf7258c6f53ff1e0200e50f617a298b7b2d0ddd5fd81cf",
+          "local_paths_redacted": false
+        },
+        "E01-06/60/improved_full/physical_metrics.json": {
+          "source_sha256": "8282fff4f5ee4946b9b76c34f3fdf7256d29646685edd77e572cd0d4ca4135df",
+          "local_paths_redacted": false
+        },
+        "E01-06/60/improved_full/plan_status.json": {
+          "source_sha256": "e17a84166f36f392ec1090aa887e3c5e0683dc5ceaf6b27f125b116beaa78269",
+          "local_paths_redacted": false
+        },
+        "E01-06/60/improved_full/program.json": {
+          "source_sha256": "9033be8c32fd651279531ca18e31f80563fd3b1027cd595323624d4609c71c84",
+          "local_paths_redacted": false
+        },
+        "E01-06/60/improved_full/schedule.json": {
+          "source_sha256": "0d62fe9cfa9cc59fad09ad85db759e89417999a5025166d0e11c957477d300a8",
+          "local_paths_redacted": false
+        },
+        "E01-06/60/improved_full/supervision.json": {
+          "source_sha256": "05bb924ba79c604378a16a6216d130cc003add21fe888db546f6ff3cb5338f55",
+          "local_paths_redacted": false
+        },
+        "E01-06/60/improved_full/validation.json": {
+          "source_sha256": "ef60feab6f230ea042f77acb287ff8417ece5d033fe35058608655c97149e57f",
+          "local_paths_redacted": false
+        },
+        "E01-06/60/mbh_reduced/conversion.json": {
+          "source_sha256": "5230cf7086081fe2e7abf83fab7e5adf3b282e6ab101d05404396bace8e0be90",
+          "local_paths_redacted": false
+        },
+        "E01-06/60/mbh_reduced/physical/mission03_events.json": {
+          "source_sha256": "73b1be2faf87d328519f7c4bf1ec8b3b3a58e4b9f176908f1891549de35f9774",
+          "local_paths_redacted": false
+        },
+        "E01-06/60/mbh_reduced/physical/mission03_summary.json": {
+          "source_sha256": "a2288947f4f6fc45025e2eb3bb314a66e96ba40dfac6cc0a903be4dd2f4e10f2",
+          "local_paths_redacted": false
+        },
+        "E01-06/60/mbh_reduced/physical.log": {
+          "source_sha256": "641a63aac856ceac068652001b4a185702bbb97d1e3b6e1d63f0d72dc3564437",
+          "local_paths_redacted": false
+        },
+        "E01-06/60/mbh_reduced/physical_metrics.json": {
+          "source_sha256": "11ddccd89f0e0c2b40bd18ea4b9670863e989c2f9fc01fa2e6d65140dd9adc8b",
+          "local_paths_redacted": false
+        },
+        "E01-06/60/mbh_reduced/plan_status.json": {
+          "source_sha256": "e17a84166f36f392ec1090aa887e3c5e0683dc5ceaf6b27f125b116beaa78269",
+          "local_paths_redacted": false
+        },
+        "E01-06/60/mbh_reduced/program.json": {
+          "source_sha256": "38a12f8d57f1a7d775dd0a1c12d82b04473b80579a01daf82e315d9e03fb8b89",
+          "local_paths_redacted": false
+        },
+        "E01-06/60/mbh_reduced/schedule.json": {
+          "source_sha256": "06439e10836bcb8a02971bc3bcea82a751edde9ab75228c086eaf343a96339c0",
+          "local_paths_redacted": false
+        },
+        "E01-06/60/mbh_reduced/supervision.json": {
+          "source_sha256": "8eeeacc518fe266db5fe790da1c7cbed182ca025c19778fdf539a7ba89e11859",
+          "local_paths_redacted": false
+        },
+        "E01-06/60/mbh_reduced/validation.json": {
+          "source_sha256": "612a894559c874b0149e627ec8ea37678f283223cbb3dafabd744ab8e981164a",
+          "local_paths_redacted": false
+        },
+        "E01-06/60/original_full/conversion.json": {
+          "source_sha256": "a65c479b58bffbe15de68849ec40f452b27b16e35775b6b9d7fa362ae62c26c0",
+          "local_paths_redacted": false
+        },
+        "E01-06/60/original_full/physical/mission03_events.json": {
+          "source_sha256": "6b5be52cfd37961e3df882bab99022bdb49fb9f211dfbdc48bd422b2c870e295",
+          "local_paths_redacted": false
+        },
+        "E01-06/60/original_full/physical/mission03_summary.json": {
+          "source_sha256": "81ea4595ad1d174a5c2cf121f966e5b310cc0148c12ddd9ec3c0bca7c1e43e1d",
+          "local_paths_redacted": false
+        },
+        "E01-06/60/original_full/physical.log": {
+          "source_sha256": "ac844d1ba76e2a28d82843cb9ac6d543164a5f8705a42a3639d4cb8ae77a9b63",
+          "local_paths_redacted": false
+        },
+        "E01-06/60/original_full/physical_metrics.json": {
+          "source_sha256": "d8038ebb7a3aeafb96b3573933407e446369fcdb8ed1eb965d52a699bf6a2d9e",
+          "local_paths_redacted": false
+        },
+        "E01-06/60/original_full/plan_status.json": {
+          "source_sha256": "e17a84166f36f392ec1090aa887e3c5e0683dc5ceaf6b27f125b116beaa78269",
+          "local_paths_redacted": false
+        },
+        "E01-06/60/original_full/program.json": {
+          "source_sha256": "eb6909a4f956c1f7ced30bb5a8b70eb87cb1a1f5ba99ec8e05049fb9aadb1928",
+          "local_paths_redacted": false
+        },
+        "E01-06/60/original_full/schedule.json": {
+          "source_sha256": "da4538987ee575c147da6a7234d52f74d7c525354b480fe90f47a1ec1ff9dac8",
+          "local_paths_redacted": false
+        },
+        "E01-06/60/original_full/supervision.json": {
+          "source_sha256": "e54b258c13d8e847debbfd6a5e4047409d2ceea32c9a7e1ac09a29ada6923425",
+          "local_paths_redacted": false
+        },
+        "E01-06/60/original_full/validation.json": {
+          "source_sha256": "167190f1ac0794b3a3d4c9f44d01444b74ec3129c788135d0fa4b41dd190387b",
+          "local_paths_redacted": false
+        },
+        "E01-06/adcs_config.json": {
+          "source_sha256": "8f080f030ad81c5aef8fb0dee81ae80a65c1d2c8b40175e46554357db43f87de",
+          "local_paths_redacted": false
+        },
+        "E01-06/camera_config.json": {
+          "source_sha256": "b5b0a9edbce79f04291a0342707642bed7d7c2b263859fe388bc4d28541ed251",
+          "local_paths_redacted": false
+        },
+        "E01-06/catalog.json": {
+          "source_sha256": "a4cdb0f51146dc0e476b35f1130394ecc2f0adedcc9759c6d59b19cde6196384",
+          "local_paths_redacted": false
+        },
+        "E01-06/executor_config.json": {
+          "source_sha256": "6b70a2cb3ef19d3bc5bb8743082c469344fd804929c4a74dc9706773718fd3f4",
+          "local_paths_redacted": false
+        },
+        "E01-06/geometry.csv.gz": {
+          "source_sha256": "a472f4316aa4dd33f2ff0c87e6cc2fbbae54fdb9f69229e94ff4c0502aed61c3",
+          "local_paths_redacted": false
+        },
+        "E01-06/orbit_config.json": {
+          "source_sha256": "9bb42380f63fc4add8bf35021624e5735d039a92f594f0740eee977568e043af",
+          "local_paths_redacted": false
+        },
+        "E01-06/planner_inputs.json": {
+          "source_sha256": "23fb0aa96b7efa1578ebb42880f4fddafafe4ca74974b6be8e320dbf4d1e6512",
+          "local_paths_redacted": false
+        },
+        "E01-06/power_config.json": {
+          "source_sha256": "1cc78dee79070aa46ac79ba4fdd87ee91a538b4036fc442b8371b93e8574573e",
+          "local_paths_redacted": false
+        }
+      }
+    },
+    "E02-A60": {
+      "archive": "E02-A60.zip",
+      "archive_sha256": "3388ae204fc48e2814294ea3b7891fc24917c6b17bab449ee545bd6c89fafcc5",
+      "members": {
+        "E02-A60/60/fifo/conversion.json": {
+          "source_sha256": "ca9c0c907ec28cfa48c40eb74cb4ad1138cedbe8ebb8289773d6e24957ec2d84",
+          "local_paths_redacted": false
+        },
+        "E02-A60/60/fifo/physical/mission03_events.json": {
+          "source_sha256": "f9a726e99889f5300917f215b983620ed215e0e55e2f86e847cdbb493a794932",
+          "local_paths_redacted": false
+        },
+        "E02-A60/60/fifo/physical/mission03_summary.json": {
+          "source_sha256": "95088153bab819a4695ba8925cb85132201271fddb49606b22af19ba0791adad",
+          "local_paths_redacted": false
+        },
+        "E02-A60/60/fifo/physical.log": {
+          "source_sha256": "f4c377ed8f30428d31b18782ff53da313e186b3d3aee993a4a16b9f2bba3c77a",
+          "local_paths_redacted": false
+        },
+        "E02-A60/60/fifo/physical_metrics.json": {
+          "source_sha256": "edd4a05a5a1f71d756c7d3632aadda12755181518c6828321d550d1510cf7e2e",
+          "local_paths_redacted": false
+        },
+        "E02-A60/60/fifo/plan_status.json": {
+          "source_sha256": "e17a84166f36f392ec1090aa887e3c5e0683dc5ceaf6b27f125b116beaa78269",
+          "local_paths_redacted": false
+        },
+        "E02-A60/60/fifo/program.json": {
+          "source_sha256": "42455edfae81a5eb04c11206c1876c48c2d8be2d8a31702cc5a96207635c7d3d",
+          "local_paths_redacted": false
+        },
+        "E02-A60/60/fifo/schedule.json": {
+          "source_sha256": "15d00b73c7390376db83910395885df8fda55578ba9d6ea60f14863a2bba27b2",
+          "local_paths_redacted": false
+        },
+        "E02-A60/60/fifo/supervision.json": {
+          "source_sha256": "250316f14277a5faddca0dc1f2c50f596eaea1a267f52cd4a195922df2afe1d3",
+          "local_paths_redacted": false
+        },
+        "E02-A60/60/fifo/validation.json": {
+          "source_sha256": "fd304370a27e2ddd2deea965bd43268d55c4cd12a47c0b4b8c62bcf27f05757b",
+          "local_paths_redacted": false
+        },
+        "E02-A60/60/fifo_star/conversion.json": {
+          "source_sha256": "ca9c0c907ec28cfa48c40eb74cb4ad1138cedbe8ebb8289773d6e24957ec2d84",
+          "local_paths_redacted": false
+        },
+        "E02-A60/60/fifo_star/physical_metrics.json": {
+          "source_sha256": "35ac1b1a824ed5ebd79f5e0c6f5d686b932effe86693028e773c0d535abd78be",
+          "local_paths_redacted": false
+        },
+        "E02-A60/60/fifo_star/plan_status.json": {
+          "source_sha256": "e17a84166f36f392ec1090aa887e3c5e0683dc5ceaf6b27f125b116beaa78269",
+          "local_paths_redacted": false
+        },
+        "E02-A60/60/fifo_star/program.json": {
+          "source_sha256": "42455edfae81a5eb04c11206c1876c48c2d8be2d8a31702cc5a96207635c7d3d",
+          "local_paths_redacted": false
+        },
+        "E02-A60/60/fifo_star/schedule.json": {
+          "source_sha256": "54803f88ed8abb67448f56c10c1d9c847d611a128de41d66092469165d1ef979",
+          "local_paths_redacted": false
+        },
+        "E02-A60/60/fifo_star/supervision.json": {
+          "source_sha256": "c7eee4d0f891b08549a11eb87e5259d15fabb819434d836fd3926d28f6f24430",
+          "local_paths_redacted": false
+        },
+        "E02-A60/60/fifo_star/validation.json": {
+          "source_sha256": "fd304370a27e2ddd2deea965bd43268d55c4cd12a47c0b4b8c62bcf27f05757b",
+          "local_paths_redacted": false
+        },
+        "E02-A60/60/improved_full/conversion.json": {
+          "source_sha256": "6ec6e4d52e672bf7fb379be70d1040515fb51d6f5d1cb20c45effb9664410338",
+          "local_paths_redacted": false
+        },
+        "E02-A60/60/improved_full/physical/mission03_events.json": {
+          "source_sha256": "049f3e7d3e64d2c703065c78c145d00a016b29aa73d78c5b32e44e039ce2847d",
+          "local_paths_redacted": false
+        },
+        "E02-A60/60/improved_full/physical/mission03_summary.json": {
+          "source_sha256": "e28ab9f7c00c912a8fbccd4a090d0fe5cc07cd40fbdff83ad1fc47292372aa07",
+          "local_paths_redacted": false
+        },
+        "E02-A60/60/improved_full/physical.log": {
+          "source_sha256": "245fafefd02c2d5110c948ffe1cc5c1265fb5efef45aa5353ffc4833203bbebb",
+          "local_paths_redacted": false
+        },
+        "E02-A60/60/improved_full/physical_metrics.json": {
+          "source_sha256": "f6b4da7c0f660b92ddbe98fa90ee8a5943e6e8b6cc7a737f051606c8f6cac7e5",
+          "local_paths_redacted": false
+        },
+        "E02-A60/60/improved_full/plan_status.json": {
+          "source_sha256": "e17a84166f36f392ec1090aa887e3c5e0683dc5ceaf6b27f125b116beaa78269",
+          "local_paths_redacted": false
+        },
+        "E02-A60/60/improved_full/program.json": {
+          "source_sha256": "928ecfbdd1ff664badcf5c3a2e0fb36bb8a017f2225984a32bf188d6d74f551a",
+          "local_paths_redacted": false
+        },
+        "E02-A60/60/improved_full/schedule.json": {
+          "source_sha256": "3d4e7f0fbeb6934fc5d40e4798fb541f384f0205aedef038bd45a2dacceaa05b",
+          "local_paths_redacted": false
+        },
+        "E02-A60/60/improved_full/supervision.json": {
+          "source_sha256": "bcb5d9f9066cddd8df26ec996bc1ab8330864fcd9f9d02a9880a3dbff6facc98",
+          "local_paths_redacted": false
+        },
+        "E02-A60/60/improved_full/validation.json": {
+          "source_sha256": "fd7d0a74a1519c4f17bf4cdb837efda23e41950f3653dfe089f98a30e4c1cce0",
+          "local_paths_redacted": false
+        },
+        "E02-A60/60/mbh_reduced/conversion.json": {
+          "source_sha256": "f26505cf15bcd2bb06ae54055ea7f9d3036941f5ef9647703cac09e1093702fc",
+          "local_paths_redacted": false
+        },
+        "E02-A60/60/mbh_reduced/physical/mission03_events.json": {
+          "source_sha256": "7f185eda92bdbd907045c890b7a9f6186995da5461a0d9fbf4a0a6039d585730",
+          "local_paths_redacted": false
+        },
+        "E02-A60/60/mbh_reduced/physical/mission03_summary.json": {
+          "source_sha256": "863796c35ecbde63193ecde2ad4dbb8e6e8094872578cda317b8435044ae4ff3",
+          "local_paths_redacted": false
+        },
+        "E02-A60/60/mbh_reduced/physical.log": {
+          "source_sha256": "e263a5e1270434569572657fd8261cdd7537e6f77f57053e0d82dbe29452da50",
+          "local_paths_redacted": false
+        },
+        "E02-A60/60/mbh_reduced/physical_metrics.json": {
+          "source_sha256": "527c82108d56c5803b9139a17711cc28ee9acf91b4089ebd6a387b1333364eac",
+          "local_paths_redacted": false
+        },
+        "E02-A60/60/mbh_reduced/plan_status.json": {
+          "source_sha256": "e17a84166f36f392ec1090aa887e3c5e0683dc5ceaf6b27f125b116beaa78269",
+          "local_paths_redacted": false
+        },
+        "E02-A60/60/mbh_reduced/program.json": {
+          "source_sha256": "685bee7393d48f6c04ec033b1b241f1b91f9ac65d6455ee1a0d50f79334c4c6d",
+          "local_paths_redacted": false
+        },
+        "E02-A60/60/mbh_reduced/schedule.json": {
+          "source_sha256": "d71697ac7d03b494f8ce9136ab055d3cdb74f54fd5f9b176b1d7c427cfe29f01",
+          "local_paths_redacted": false
+        },
+        "E02-A60/60/mbh_reduced/supervision.json": {
+          "source_sha256": "e22289ed9e3df0dc809ae8d4c80aa4a39f5c5b971de19a786ba8972cac4348df",
+          "local_paths_redacted": false
+        },
+        "E02-A60/60/mbh_reduced/validation.json": {
+          "source_sha256": "ac8adce18a6a8cd6c3bd94b82b2d5d5bc8fd7dec602d452fd5008398b1fb45f4",
+          "local_paths_redacted": false
+        },
+        "E02-A60/60/original_full/conversion.json": {
+          "source_sha256": "e6bd099c46f0ed2fedd678cf5ff583585e6c16c7805e4263191190159976486d",
+          "local_paths_redacted": false
+        },
+        "E02-A60/60/original_full/physical/mission03_events.json": {
+          "source_sha256": "f62dd0c38dd5dc9ab1b9b7802057a08256d6a880c9fb71d3e1ab45149c12caf5",
+          "local_paths_redacted": false
+        },
+        "E02-A60/60/original_full/physical/mission03_summary.json": {
+          "source_sha256": "d78a642873320ca6854464f8a9296f614c409c29e4628f1cac6aeb8a05554208",
+          "local_paths_redacted": false
+        },
+        "E02-A60/60/original_full/physical.log": {
+          "source_sha256": "d6ee4785f45b861c4e3db9266e1d30f94e68ef675d5d1a5ede95f0830f9834a7",
+          "local_paths_redacted": false
+        },
+        "E02-A60/60/original_full/physical_metrics.json": {
+          "source_sha256": "dfdb9b64335b29d9318454b20d128e5ebc833d60ce86b2c9c1551f61e0320a71",
+          "local_paths_redacted": false
+        },
+        "E02-A60/60/original_full/plan_status.json": {
+          "source_sha256": "e17a84166f36f392ec1090aa887e3c5e0683dc5ceaf6b27f125b116beaa78269",
+          "local_paths_redacted": false
+        },
+        "E02-A60/60/original_full/program.json": {
+          "source_sha256": "0752b3c8cd0fe9ec22a3769c6c98d29402be62f5438695f818ec1a83fcbd8dc2",
+          "local_paths_redacted": false
+        },
+        "E02-A60/60/original_full/schedule.json": {
+          "source_sha256": "ccda74f2fecd898099ecbcfcf31fcfefc1abcd59c5dfb4e2a120789c94e0df38",
+          "local_paths_redacted": false
+        },
+        "E02-A60/60/original_full/supervision.json": {
+          "source_sha256": "72b7b090d898904c7f4bfa6701ece3763ec40ff4cc35decafb52b9b02c22b375",
+          "local_paths_redacted": false
+        },
+        "E02-A60/60/original_full/validation.json": {
+          "source_sha256": "e44f531b150285e127deb5772c1ba289145b9090494b3ab9d1e6b5d1f0a79e13",
+          "local_paths_redacted": false
+        },
+        "E02-A60/adcs_config.json": {
+          "source_sha256": "8f080f030ad81c5aef8fb0dee81ae80a65c1d2c8b40175e46554357db43f87de",
+          "local_paths_redacted": false
+        },
+        "E02-A60/camera_config.json": {
+          "source_sha256": "b5b0a9edbce79f04291a0342707642bed7d7c2b263859fe388bc4d28541ed251",
+          "local_paths_redacted": false
+        },
+        "E02-A60/catalog.json": {
+          "source_sha256": "4299519a2dff17ceb52fd099e79751696579486968a37cc05fe093a90414f946",
+          "local_paths_redacted": false
+        },
+        "E02-A60/executor_config.json": {
+          "source_sha256": "6b70a2cb3ef19d3bc5bb8743082c469344fd804929c4a74dc9706773718fd3f4",
+          "local_paths_redacted": false
+        },
+        "E02-A60/geometry.csv.gz": {
+          "source_sha256": "cc5771615408f4d134377dc3eddf43aa1058ea450675dc5bb67cc64db31670ed",
+          "local_paths_redacted": false
+        },
+        "E02-A60/orbit_config.json": {
+          "source_sha256": "9bb42380f63fc4add8bf35021624e5735d039a92f594f0740eee977568e043af",
+          "local_paths_redacted": false
+        },
+        "E02-A60/planner_inputs.json": {
+          "source_sha256": "ab4d6cd0c200959845c6a621235645233e8c4e3f0b6a0bd48d88d5073ffd27c2",
+          "local_paths_redacted": false
+        },
+        "E02-A60/power_config.json": {
+          "source_sha256": "1cc78dee79070aa46ac79ba4fdd87ee91a538b4036fc442b8371b93e8574573e",
+          "local_paths_redacted": false
+        }
+      }
+    },
+    "E02-A90": {
+      "archive": "E02-A90.zip",
+      "archive_sha256": "574ce069dae3c26e490c9ae3b519353dc69f914a614ee645dc49a2b79c4254fd",
+      "members": {
+        "E02-A90/60/fifo/conversion.json": {
+          "source_sha256": "3d7d8031231389cf6f6db8f121ba80224130c8b304095cbd0faeeed6d60ab2cd",
+          "local_paths_redacted": false
+        },
+        "E02-A90/60/fifo/physical/mission03_events.json": {
+          "source_sha256": "5e569dd66fc617d1cab342e1f897484946f2c857b38deaef8fe6c2ece2d7b762",
+          "local_paths_redacted": false
+        },
+        "E02-A90/60/fifo/physical/mission03_summary.json": {
+          "source_sha256": "cec82978fef661b907fc41283b32d97ab63bdaf0086bd6d543c1e2835bada354",
+          "local_paths_redacted": false
+        },
+        "E02-A90/60/fifo/physical.log": {
+          "source_sha256": "efea02d0038acf74089367081dc3207d7d34cf9f4f4360bca58d8122d1a09135",
+          "local_paths_redacted": false
+        },
+        "E02-A90/60/fifo/physical_metrics.json": {
+          "source_sha256": "2b96853956c1c65a4085220b5f71a8bdabdb6922c60da515887a29c07e8a3a57",
+          "local_paths_redacted": false
+        },
+        "E02-A90/60/fifo/plan_status.json": {
+          "source_sha256": "e17a84166f36f392ec1090aa887e3c5e0683dc5ceaf6b27f125b116beaa78269",
+          "local_paths_redacted": false
+        },
+        "E02-A90/60/fifo/program.json": {
+          "source_sha256": "9f11dd910a3b3ffff4f418e5831002e797571c508936c9fd6530d67d6d2e6d6e",
+          "local_paths_redacted": false
+        },
+        "E02-A90/60/fifo/schedule.json": {
+          "source_sha256": "b98a851aeb956bf368d1131fb6a1d87d9b57f90d492a324890b4be674499f86b",
+          "local_paths_redacted": false
+        },
+        "E02-A90/60/fifo/supervision.json": {
+          "source_sha256": "c5fd3bb7df3f54b9c467fe56ba7fea9c26f11717bd2b1d904b0ff052a03836cc",
+          "local_paths_redacted": false
+        },
+        "E02-A90/60/fifo/validation.json": {
+          "source_sha256": "afbfefdb9f036cd7ff06d3439f8dd6645961674ec66c9f90420643c50fe9091d",
+          "local_paths_redacted": false
+        },
+        "E02-A90/60/fifo_star/conversion.json": {
+          "source_sha256": "3d7d8031231389cf6f6db8f121ba80224130c8b304095cbd0faeeed6d60ab2cd",
+          "local_paths_redacted": false
+        },
+        "E02-A90/60/fifo_star/physical_metrics.json": {
+          "source_sha256": "26228d362a766063f1d4272222bc05d07b484192a59647052fde983952eeb911",
+          "local_paths_redacted": false
+        },
+        "E02-A90/60/fifo_star/plan_status.json": {
+          "source_sha256": "e17a84166f36f392ec1090aa887e3c5e0683dc5ceaf6b27f125b116beaa78269",
+          "local_paths_redacted": false
+        },
+        "E02-A90/60/fifo_star/program.json": {
+          "source_sha256": "9f11dd910a3b3ffff4f418e5831002e797571c508936c9fd6530d67d6d2e6d6e",
+          "local_paths_redacted": false
+        },
+        "E02-A90/60/fifo_star/schedule.json": {
+          "source_sha256": "db8103fcaabb21e5d5730901c3355c057f71d0ff639077b2ebe23054c91f6390",
+          "local_paths_redacted": false
+        },
+        "E02-A90/60/fifo_star/supervision.json": {
+          "source_sha256": "3a02a07b9b05b47c22f2413412450f8e28a5b5c32ddc4b7f885b28d24d4657a6",
+          "local_paths_redacted": false
+        },
+        "E02-A90/60/fifo_star/validation.json": {
+          "source_sha256": "afbfefdb9f036cd7ff06d3439f8dd6645961674ec66c9f90420643c50fe9091d",
+          "local_paths_redacted": false
+        },
+        "E02-A90/60/improved_full/conversion.json": {
+          "source_sha256": "7eb2711db3b6ec503f746099c53db2d2dea9922de6bb74ddad90ab6b43813f95",
+          "local_paths_redacted": false
+        },
+        "E02-A90/60/improved_full/physical/mission03_events.json": {
+          "source_sha256": "8da8c901592a32ef08f33be390da16aeaa08c4dcd264c36e18bac116cfa06f4f",
+          "local_paths_redacted": false
+        },
+        "E02-A90/60/improved_full/physical/mission03_summary.json": {
+          "source_sha256": "2820a8cedcdec8d16c177dbfcae6a3b16b4e2c35e71d8c281beaa0f5edca64b4",
+          "local_paths_redacted": false
+        },
+        "E02-A90/60/improved_full/physical.log": {
+          "source_sha256": "994e6c86ee65b7a9fe285160b1c64797b13305c76da04c854229f33bf1fbb53c",
+          "local_paths_redacted": false
+        },
+        "E02-A90/60/improved_full/physical_metrics.json": {
+          "source_sha256": "07215cab0c1fde8d0e24e8141206d6539797a299385c64efeec861503eaad51f",
+          "local_paths_redacted": false
+        },
+        "E02-A90/60/improved_full/plan_status.json": {
+          "source_sha256": "e17a84166f36f392ec1090aa887e3c5e0683dc5ceaf6b27f125b116beaa78269",
+          "local_paths_redacted": false
+        },
+        "E02-A90/60/improved_full/program.json": {
+          "source_sha256": "0756c16f2c68ae32ac00eac9ecbeeb18b7a2285341c13c3117484eeed9b58c55",
+          "local_paths_redacted": false
+        },
+        "E02-A90/60/improved_full/schedule.json": {
+          "source_sha256": "849e6ec716830af02bf4679b77b741cfa7e2f5701acf6ef3b339c6510830bcb1",
+          "local_paths_redacted": false
+        },
+        "E02-A90/60/improved_full/supervision.json": {
+          "source_sha256": "cafce0e8c33a8a4a4458897f1de042f3ea20842dda681687b6536ee6758bf3ab",
+          "local_paths_redacted": false
+        },
+        "E02-A90/60/improved_full/validation.json": {
+          "source_sha256": "7b6ac0213fbce5cd0b35bd6b16b77b024060c7b49c7fdb8015a0c43a245d8eab",
+          "local_paths_redacted": false
+        },
+        "E02-A90/60/mbh_reduced/conversion.json": {
+          "source_sha256": "1b239a94304e22cc23f618289b579ce6287bf6ebc259b496f4c6f4394355171a",
+          "local_paths_redacted": false
+        },
+        "E02-A90/60/mbh_reduced/physical/mission03_events.json": {
+          "source_sha256": "e8da95d9c27ec0f17197a51d38c2b2eec6d72fc4e56e8ede1e10757837edafda",
+          "local_paths_redacted": false
+        },
+        "E02-A90/60/mbh_reduced/physical/mission03_summary.json": {
+          "source_sha256": "7e6d1047d27aa5b97201dd7945bc66c2fac995bc18fee5cda15e21d48cf3b55f",
+          "local_paths_redacted": false
+        },
+        "E02-A90/60/mbh_reduced/physical.log": {
+          "source_sha256": "e08665c8042e68e664a048dbb8b4f1490e268c752074df195a5c20daf3533330",
+          "local_paths_redacted": false
+        },
+        "E02-A90/60/mbh_reduced/physical_metrics.json": {
+          "source_sha256": "d0a5ece93658f87578740f3fd893fccb350409c03351e604350f37ea8aa65be7",
+          "local_paths_redacted": false
+        },
+        "E02-A90/60/mbh_reduced/plan_status.json": {
+          "source_sha256": "e17a84166f36f392ec1090aa887e3c5e0683dc5ceaf6b27f125b116beaa78269",
+          "local_paths_redacted": false
+        },
+        "E02-A90/60/mbh_reduced/program.json": {
+          "source_sha256": "6ed4f258559ccb513bb56ebf999d3058f04a99d0bd48b3872103248eb6125673",
+          "local_paths_redacted": false
+        },
+        "E02-A90/60/mbh_reduced/schedule.json": {
+          "source_sha256": "ffdb0895453c2de8efd1c88e82d43fd9341f5334356e205caf700e7d9b1a1648",
+          "local_paths_redacted": false
+        },
+        "E02-A90/60/mbh_reduced/supervision.json": {
+          "source_sha256": "4a8ab68d953d36a0f47d3ed98403117c4b3950c1f593731314c11833b1157683",
+          "local_paths_redacted": false
+        },
+        "E02-A90/60/mbh_reduced/validation.json": {
+          "source_sha256": "eefbff757c2ee5a8545d31e78c05d561194362953ddcf190b7d11819779d18df",
+          "local_paths_redacted": false
+        },
+        "E02-A90/60/original_full/conversion.json": {
+          "source_sha256": "4cec664d7da701697b57452b0a516f3840993d521f341359dc9d694dd0d0b458",
+          "local_paths_redacted": false
+        },
+        "E02-A90/60/original_full/physical/mission03_events.json": {
+          "source_sha256": "896906376bf21960a66a3041b3d57b048feba5173d7a07e5e9c0b729fbbbb303",
+          "local_paths_redacted": false
+        },
+        "E02-A90/60/original_full/physical/mission03_summary.json": {
+          "source_sha256": "ce4513433df5002b256b39a69a03c685d60116886cd7a9df697df61b657ac079",
+          "local_paths_redacted": false
+        },
+        "E02-A90/60/original_full/physical.log": {
+          "source_sha256": "ac925f69b808cc689c6a34681e010f039fef6b9ea48a4e94d9fc9b919826d104",
+          "local_paths_redacted": false
+        },
+        "E02-A90/60/original_full/physical_metrics.json": {
+          "source_sha256": "5042dd456e9dd3e4a7335f19a88a7f85114826f68b806ef8539129171d7317d8",
+          "local_paths_redacted": false
+        },
+        "E02-A90/60/original_full/plan_status.json": {
+          "source_sha256": "e17a84166f36f392ec1090aa887e3c5e0683dc5ceaf6b27f125b116beaa78269",
+          "local_paths_redacted": false
+        },
+        "E02-A90/60/original_full/program.json": {
+          "source_sha256": "c134a44f064b455fa5218aae5b7943d35b869afe080a9ba58d7808f497c43dca",
+          "local_paths_redacted": false
+        },
+        "E02-A90/60/original_full/schedule.json": {
+          "source_sha256": "007a80635c5d21b756b447a98d32f24da92ef39f56dbdcc27a973866fb886833",
+          "local_paths_redacted": false
+        },
+        "E02-A90/60/original_full/supervision.json": {
+          "source_sha256": "85e223e0e67fbfd38dbe87e1336ee317c6b0199204215ec94ca7f76da550d140",
+          "local_paths_redacted": false
+        },
+        "E02-A90/60/original_full/validation.json": {
+          "source_sha256": "c55cd83815f88fcbdbad86e29eba7e69dc42840967ac27f3c8312bee33487451",
+          "local_paths_redacted": false
+        },
+        "E02-A90/adcs_config.json": {
+          "source_sha256": "8f080f030ad81c5aef8fb0dee81ae80a65c1d2c8b40175e46554357db43f87de",
+          "local_paths_redacted": false
+        },
+        "E02-A90/camera_config.json": {
+          "source_sha256": "b5b0a9edbce79f04291a0342707642bed7d7c2b263859fe388bc4d28541ed251",
+          "local_paths_redacted": false
+        },
+        "E02-A90/catalog.json": {
+          "source_sha256": "79ea0f2c3d63292d370d2e0f12063f47ffc814ddc3e82f0e14117c715caec381",
+          "local_paths_redacted": false
+        },
+        "E02-A90/executor_config.json": {
+          "source_sha256": "6b70a2cb3ef19d3bc5bb8743082c469344fd804929c4a74dc9706773718fd3f4",
+          "local_paths_redacted": false
+        },
+        "E02-A90/geometry.csv.gz": {
+          "source_sha256": "3b1fdf88f38a6befe2b8d1b9c46da19def368f80e8c331c820eb1c85f332060b",
+          "local_paths_redacted": false
+        },
+        "E02-A90/orbit_config.json": {
+          "source_sha256": "9bb42380f63fc4add8bf35021624e5735d039a92f594f0740eee977568e043af",
+          "local_paths_redacted": false
+        },
+        "E02-A90/planner_inputs.json": {
+          "source_sha256": "a762b389477682a93716de3f78dd50e57a0b0dad9f8cd338f6911874fdc1e5bb",
+          "local_paths_redacted": false
+        },
+        "E02-A90/power_config.json": {
+          "source_sha256": "1cc78dee79070aa46ac79ba4fdd87ee91a538b4036fc442b8371b93e8574573e",
+          "local_paths_redacted": false
+        }
+      }
+    },
+    "E02-B60": {
+      "archive": "E02-B60.zip",
+      "archive_sha256": "e78ce1938192930c96acb9346eaf7facc9e55039734d498b41bc601d9c20cfb5",
+      "members": {
+        "E02-B60/60/fifo/conversion.json": {
+          "source_sha256": "332c65c95073b7a85ff55b5f13abc2ae8fd98538f020f89c0ca4d7fc4077d71a",
+          "local_paths_redacted": false
+        },
+        "E02-B60/60/fifo/physical/mission03_events.json": {
+          "source_sha256": "c19c9079bcabcf41bb6649b44b096a762ed9e47600d1327bcd5e0ee29ca4b8f7",
+          "local_paths_redacted": false
+        },
+        "E02-B60/60/fifo/physical/mission03_summary.json": {
+          "source_sha256": "ed0f779326eb8ffbe6eaf8a2b01f7ea2db82fb55971fb827e098e18ffdf6ea59",
+          "local_paths_redacted": false
+        },
+        "E02-B60/60/fifo/physical.log": {
+          "source_sha256": "48d5c1dd58039b3920a8dbc2097247f9fa476cdbc3a574c508fee3ef0ae565d0",
+          "local_paths_redacted": false
+        },
+        "E02-B60/60/fifo/physical_metrics.json": {
+          "source_sha256": "bec3c529fd079d170ee6e9ac48cfcd18f7db6cebdae8f0738642ed26762f4773",
+          "local_paths_redacted": false
+        },
+        "E02-B60/60/fifo/plan_status.json": {
+          "source_sha256": "e17a84166f36f392ec1090aa887e3c5e0683dc5ceaf6b27f125b116beaa78269",
+          "local_paths_redacted": false
+        },
+        "E02-B60/60/fifo/program.json": {
+          "source_sha256": "323979b03ae78b2139ce4f7387d74daf48dff290c85907be0974db93dadee272",
+          "local_paths_redacted": false
+        },
+        "E02-B60/60/fifo/schedule.json": {
+          "source_sha256": "b46820202a61caa910c990205d1d80df41e93f724be749fd2af7ae15ee09ebcd",
+          "local_paths_redacted": false
+        },
+        "E02-B60/60/fifo/supervision.json": {
+          "source_sha256": "39fa450805bc4ffd3fff82ca70b34edf949ab31ea6fce871bbea9982322e7588",
+          "local_paths_redacted": false
+        },
+        "E02-B60/60/fifo/validation.json": {
+          "source_sha256": "070af105c00f0ac55434d151051d1a4c135d60c34e17d2ab5d171e732b069bf3",
+          "local_paths_redacted": false
+        },
+        "E02-B60/60/fifo_star/conversion.json": {
+          "source_sha256": "332c65c95073b7a85ff55b5f13abc2ae8fd98538f020f89c0ca4d7fc4077d71a",
+          "local_paths_redacted": false
+        },
+        "E02-B60/60/fifo_star/physical_metrics.json": {
+          "source_sha256": "2ab1cd0f9bb5978c729ddc997caa5c7f839400c06539aae592eb5cd6f7195db4",
+          "local_paths_redacted": false
+        },
+        "E02-B60/60/fifo_star/plan_status.json": {
+          "source_sha256": "e17a84166f36f392ec1090aa887e3c5e0683dc5ceaf6b27f125b116beaa78269",
+          "local_paths_redacted": false
+        },
+        "E02-B60/60/fifo_star/program.json": {
+          "source_sha256": "323979b03ae78b2139ce4f7387d74daf48dff290c85907be0974db93dadee272",
+          "local_paths_redacted": false
+        },
+        "E02-B60/60/fifo_star/schedule.json": {
+          "source_sha256": "f98cff05a6ae455b1eaa34e1c2bdfa4f3acaf98a8d91fad980b2fadf92f51440",
+          "local_paths_redacted": false
+        },
+        "E02-B60/60/fifo_star/supervision.json": {
+          "source_sha256": "27a897d328ba101bf7d52e91ad77dced5d54efa871a3bf8d0d38492a2eed53b5",
+          "local_paths_redacted": false
+        },
+        "E02-B60/60/fifo_star/validation.json": {
+          "source_sha256": "070af105c00f0ac55434d151051d1a4c135d60c34e17d2ab5d171e732b069bf3",
+          "local_paths_redacted": false
+        },
+        "E02-B60/60/improved_full/conversion.json": {
+          "source_sha256": "033fa8ad9ad131c579e2be416563b0389e6878a800250ed8c82cb6f71307c99e",
+          "local_paths_redacted": false
+        },
+        "E02-B60/60/improved_full/physical/mission03_events.json": {
+          "source_sha256": "39ac65c04e24fb2420cacc05904a19ecb1166c729b183da55418a1e284a9c76b",
+          "local_paths_redacted": false
+        },
+        "E02-B60/60/improved_full/physical/mission03_summary.json": {
+          "source_sha256": "bbf03e7df2776588c5307f63fe28710ae2f1b6ea578f460f5e61c2683d9db75b",
+          "local_paths_redacted": false
+        },
+        "E02-B60/60/improved_full/physical.log": {
+          "source_sha256": "ff2a0ea109e1d2f5b566319815d58f5c83ac0a7e907f5f23b6b0779fd6c85b59",
+          "local_paths_redacted": false
+        },
+        "E02-B60/60/improved_full/physical_metrics.json": {
+          "source_sha256": "3ccf4151051ccf61ad58644e93ed39e6dd595f1de7321abfa3b159aba01d1800",
+          "local_paths_redacted": false
+        },
+        "E02-B60/60/improved_full/plan_status.json": {
+          "source_sha256": "e17a84166f36f392ec1090aa887e3c5e0683dc5ceaf6b27f125b116beaa78269",
+          "local_paths_redacted": false
+        },
+        "E02-B60/60/improved_full/program.json": {
+          "source_sha256": "de6ee92a6fd1d0213e5e7096f7d6529e77b1e80ecf3f40498a79cc9b136d13d6",
+          "local_paths_redacted": false
+        },
+        "E02-B60/60/improved_full/schedule.json": {
+          "source_sha256": "99803f078fb3cff565eb0671e3fb7a1d2f656a840ae5a225f74bda72bc87fff4",
+          "local_paths_redacted": false
+        },
+        "E02-B60/60/improved_full/supervision.json": {
+          "source_sha256": "ce632c44020a5f55a9b8be045d2a6394948cfc0709f1908f771c4b90e003c318",
+          "local_paths_redacted": false
+        },
+        "E02-B60/60/improved_full/validation.json": {
+          "source_sha256": "d79a0a7293f98f4c92f2ba54acf41d0ca1281c3e56872d48ad54a7b3e972bc81",
+          "local_paths_redacted": false
+        },
+        "E02-B60/60/mbh_reduced/conversion.json": {
+          "source_sha256": "ad8d83e33bedb4db9c244f9ce699518008db9ad1a83971340fbde661a81a5684",
+          "local_paths_redacted": false
+        },
+        "E02-B60/60/mbh_reduced/physical/mission03_events.json": {
+          "source_sha256": "e0081da43cca279eafc273221fdcc17a7448ead9c2de35cba7af7d8e99094258",
+          "local_paths_redacted": false
+        },
+        "E02-B60/60/mbh_reduced/physical/mission03_summary.json": {
+          "source_sha256": "0995b9416448424ea052ac16c0ff818f7cb20d17e12071c578d91d78f7480831",
+          "local_paths_redacted": false
+        },
+        "E02-B60/60/mbh_reduced/physical.log": {
+          "source_sha256": "ff7b63af64182a658d38984548aa2800296dbda4cdc6d0366d60bf910f3689a4",
+          "local_paths_redacted": false
+        },
+        "E02-B60/60/mbh_reduced/physical_metrics.json": {
+          "source_sha256": "8568c2c4193a35ad1b2bcb6508ad4c722c3cf78cce1474224170d068be74d40b",
+          "local_paths_redacted": false
+        },
+        "E02-B60/60/mbh_reduced/plan_status.json": {
+          "source_sha256": "e17a84166f36f392ec1090aa887e3c5e0683dc5ceaf6b27f125b116beaa78269",
+          "local_paths_redacted": false
+        },
+        "E02-B60/60/mbh_reduced/program.json": {
+          "source_sha256": "24ab65edc7093125279ce2e9584e5a6b4f84fd4270955128f98124918f350cfe",
+          "local_paths_redacted": false
+        },
+        "E02-B60/60/mbh_reduced/schedule.json": {
+          "source_sha256": "d267c2f737f1acdaca1109ceadf12f06a72b9afab8707838a66b94eac2e0263e",
+          "local_paths_redacted": false
+        },
+        "E02-B60/60/mbh_reduced/supervision.json": {
+          "source_sha256": "040ec4107e020d499c63f256c29d9dff443806edc4af0e5ce5b7e975bde4e5a8",
+          "local_paths_redacted": false
+        },
+        "E02-B60/60/mbh_reduced/validation.json": {
+          "source_sha256": "142a5668ff46d35f3004e481b9cd5258bb7f3e1d88bdf4feb46c93dd09e22767",
+          "local_paths_redacted": false
+        },
+        "E02-B60/60/original_full/conversion.json": {
+          "source_sha256": "65ab9cc1f1880d13680e5f6620272b8340191d6b694f352452395a2abc65b8fb",
+          "local_paths_redacted": false
+        },
+        "E02-B60/60/original_full/physical/mission03_events.json": {
+          "source_sha256": "c3bba634770825a2338b536e223956db1e98b5514779fe656952ffe537b423ad",
+          "local_paths_redacted": false
+        },
+        "E02-B60/60/original_full/physical/mission03_summary.json": {
+          "source_sha256": "9cae4b6ea715e2ab1d3ee99f5255c94c571b2ed66fa209f11ddbde906ce39ca5",
+          "local_paths_redacted": false
+        },
+        "E02-B60/60/original_full/physical.log": {
+          "source_sha256": "dbc3fb41400b153e784ce34db0fbd2b2ee66ac673499ea5d40279ff2421645c0",
+          "local_paths_redacted": false
+        },
+        "E02-B60/60/original_full/physical_metrics.json": {
+          "source_sha256": "c90b4b6bfa3bb3129a4a66174defbf365f03954e6ff32dc1515f353f27736d78",
+          "local_paths_redacted": false
+        },
+        "E02-B60/60/original_full/plan_status.json": {
+          "source_sha256": "e17a84166f36f392ec1090aa887e3c5e0683dc5ceaf6b27f125b116beaa78269",
+          "local_paths_redacted": false
+        },
+        "E02-B60/60/original_full/program.json": {
+          "source_sha256": "7c2bf1a50f4446c775b95ab69f9d55ec2294fed8cc280fb8c9ea1d44abbc4d5d",
+          "local_paths_redacted": false
+        },
+        "E02-B60/60/original_full/schedule.json": {
+          "source_sha256": "88ca1db849d722c2d38fd2780b1deb69a148a5570eb8dd8412cc1ccae58b3bc7",
+          "local_paths_redacted": false
+        },
+        "E02-B60/60/original_full/supervision.json": {
+          "source_sha256": "01a7dfc6bd5381c923ef91df8522fca57fec2e65cc6d67baeb66b12543247793",
+          "local_paths_redacted": false
+        },
+        "E02-B60/60/original_full/validation.json": {
+          "source_sha256": "dc60aa1e54edf841c6e7a944872935cd4d29feade383029c44fcefc790777a9b",
+          "local_paths_redacted": false
+        },
+        "E02-B60/adcs_config.json": {
+          "source_sha256": "8f080f030ad81c5aef8fb0dee81ae80a65c1d2c8b40175e46554357db43f87de",
+          "local_paths_redacted": false
+        },
+        "E02-B60/camera_config.json": {
+          "source_sha256": "b5b0a9edbce79f04291a0342707642bed7d7c2b263859fe388bc4d28541ed251",
+          "local_paths_redacted": false
+        },
+        "E02-B60/catalog.json": {
+          "source_sha256": "63e4798dbbe52b5173c6f659ec161388f435ab7c608b480ad49617cc9f76b87a",
+          "local_paths_redacted": false
+        },
+        "E02-B60/executor_config.json": {
+          "source_sha256": "6b70a2cb3ef19d3bc5bb8743082c469344fd804929c4a74dc9706773718fd3f4",
+          "local_paths_redacted": false
+        },
+        "E02-B60/geometry.csv.gz": {
+          "source_sha256": "893646d1fea6605d737fa5463c7ca452e1f11683a36871f13fc049d677c17aa8",
+          "local_paths_redacted": false
+        },
+        "E02-B60/orbit_config.json": {
+          "source_sha256": "9bb42380f63fc4add8bf35021624e5735d039a92f594f0740eee977568e043af",
+          "local_paths_redacted": false
+        },
+        "E02-B60/planner_inputs.json": {
+          "source_sha256": "c6d6436c9d0fe8fdb3d3166c202a0188f10310f98c315f1eb605b4cbcba88041",
+          "local_paths_redacted": false
+        },
+        "E02-B60/power_config.json": {
+          "source_sha256": "1cc78dee79070aa46ac79ba4fdd87ee91a538b4036fc442b8371b93e8574573e",
+          "local_paths_redacted": false
+        }
+      }
+    },
+    "E02-B90": {
+      "archive": "E02-B90.zip",
+      "archive_sha256": "6b03d668db035ac962ae252a9a3be0ee3c15d06da2004e95bdabacb1366dbfa0",
+      "members": {
+        "E02-B90/60/fifo/conversion.json": {
+          "source_sha256": "15dfb68da509ed2a1e6a4fa7c086e89e7919fe5da94286098ed4133acb422661",
+          "local_paths_redacted": false
+        },
+        "E02-B90/60/fifo/physical/mission03_events.json": {
+          "source_sha256": "4fb28d7bcfdf6c9e0f7bb3547bc923c2838bd31d8102124a639142f7bb3ec800",
+          "local_paths_redacted": false
+        },
+        "E02-B90/60/fifo/physical/mission03_summary.json": {
+          "source_sha256": "b08bfa307bbba58172906fbcebe6736c75f7b25bf28cdd5911adffe00df5c383",
+          "local_paths_redacted": false
+        },
+        "E02-B90/60/fifo/physical.log": {
+          "source_sha256": "b966bf1bb72e0c9a9fadf0574bf7ba5bb01dd9d0967ed5a3a613c0d835fe8c73",
+          "local_paths_redacted": false
+        },
+        "E02-B90/60/fifo/physical_metrics.json": {
+          "source_sha256": "2c751e722c6d8142be59414db9f58a9f8969e9382a01d9af1632810c0d6484fb",
+          "local_paths_redacted": false
+        },
+        "E02-B90/60/fifo/plan_status.json": {
+          "source_sha256": "e17a84166f36f392ec1090aa887e3c5e0683dc5ceaf6b27f125b116beaa78269",
+          "local_paths_redacted": false
+        },
+        "E02-B90/60/fifo/program.json": {
+          "source_sha256": "97886d072ee59f0a6db3167a86731bf745fd5eb60411dba6a6b3f7dc9bafd47a",
+          "local_paths_redacted": false
+        },
+        "E02-B90/60/fifo/schedule.json": {
+          "source_sha256": "ede22339935986f8076a64b2feacfe3dde2ea985dd0712ac443cb28a43288116",
+          "local_paths_redacted": false
+        },
+        "E02-B90/60/fifo/supervision.json": {
+          "source_sha256": "86f2a106dcd61a9a8594edf861af657f9c06e4f2af057eb9042edf08ae999d4a",
+          "local_paths_redacted": false
+        },
+        "E02-B90/60/fifo/validation.json": {
+          "source_sha256": "2f7765eeb4cd9e19945fb8dec7955a2d7ba1a9e3a0e1d196058cb27a8dd1f0be",
+          "local_paths_redacted": false
+        },
+        "E02-B90/60/fifo_star/conversion.json": {
+          "source_sha256": "15dfb68da509ed2a1e6a4fa7c086e89e7919fe5da94286098ed4133acb422661",
+          "local_paths_redacted": false
+        },
+        "E02-B90/60/fifo_star/physical_metrics.json": {
+          "source_sha256": "5a3717a7ea112bd7b9c8996494180b55c2de8c8e1933f10b4fe8db696a92f799",
+          "local_paths_redacted": false
+        },
+        "E02-B90/60/fifo_star/plan_status.json": {
+          "source_sha256": "e17a84166f36f392ec1090aa887e3c5e0683dc5ceaf6b27f125b116beaa78269",
+          "local_paths_redacted": false
+        },
+        "E02-B90/60/fifo_star/program.json": {
+          "source_sha256": "97886d072ee59f0a6db3167a86731bf745fd5eb60411dba6a6b3f7dc9bafd47a",
+          "local_paths_redacted": false
+        },
+        "E02-B90/60/fifo_star/schedule.json": {
+          "source_sha256": "783624e895e58c629420f4e1d8a4509d06516446eb84a433db68018a148d450d",
+          "local_paths_redacted": false
+        },
+        "E02-B90/60/fifo_star/supervision.json": {
+          "source_sha256": "7b9c0489cd2d58817156e8e38e1980d497857dc5509875e037e22f7f4c24e189",
+          "local_paths_redacted": false
+        },
+        "E02-B90/60/fifo_star/validation.json": {
+          "source_sha256": "2f7765eeb4cd9e19945fb8dec7955a2d7ba1a9e3a0e1d196058cb27a8dd1f0be",
+          "local_paths_redacted": false
+        },
+        "E02-B90/60/improved_full/conversion.json": {
+          "source_sha256": "88ab1ee1ba4a32c7c19796a3bf6603e55748130a7f27b972da72cb71e1f1448b",
+          "local_paths_redacted": false
+        },
+        "E02-B90/60/improved_full/physical/mission03_events.json": {
+          "source_sha256": "c239602a356d0954ab37f4f48947c5efab3599798658fac49c422e9ab813562b",
+          "local_paths_redacted": false
+        },
+        "E02-B90/60/improved_full/physical/mission03_summary.json": {
+          "source_sha256": "48662946128b8a0beb68fb6bc5855a8d68ecdbf59e162d4be49e62d8ebf248dc",
+          "local_paths_redacted": false
+        },
+        "E02-B90/60/improved_full/physical.log": {
+          "source_sha256": "d7c74aca314a2bc7e4baed90e29fa7f5f810be0bd763a3de4134a953902e50b7",
+          "local_paths_redacted": false
+        },
+        "E02-B90/60/improved_full/physical_metrics.json": {
+          "source_sha256": "6a6bd42cb6b43186ad0b01dfe67e7f12db3224a9f190da68b0902f485f27f176",
+          "local_paths_redacted": false
+        },
+        "E02-B90/60/improved_full/plan_status.json": {
+          "source_sha256": "e17a84166f36f392ec1090aa887e3c5e0683dc5ceaf6b27f125b116beaa78269",
+          "local_paths_redacted": false
+        },
+        "E02-B90/60/improved_full/program.json": {
+          "source_sha256": "5bffede04043fa9182dc094de3a59f049eeb25c3aee4905109fd3506fb23caaf",
+          "local_paths_redacted": false
+        },
+        "E02-B90/60/improved_full/schedule.json": {
+          "source_sha256": "90ce46b15ffc446d11d1dc8b93cf7b94ced64149f99b561b852a6527f0b8deb8",
+          "local_paths_redacted": false
+        },
+        "E02-B90/60/improved_full/supervision.json": {
+          "source_sha256": "b5cd39b0c974f3e3e674d67e8f428252ce65df3d904c87baaa13c59c58761cef",
+          "local_paths_redacted": false
+        },
+        "E02-B90/60/improved_full/validation.json": {
+          "source_sha256": "60c8d150598930213a690395cca06164b8fb73a8da74218b0c05d014bf0b69c1",
+          "local_paths_redacted": false
+        },
+        "E02-B90/60/mbh_reduced/conversion.json": {
+          "source_sha256": "f88e51e35c06dad73e49fd72f84982627046732e963827916210e3a0b7b0025a",
+          "local_paths_redacted": false
+        },
+        "E02-B90/60/mbh_reduced/physical/mission03_events.json": {
+          "source_sha256": "96a4e81dfb1cdeadc0d47526d79af22078da3c82493260eaee58d55f6414d0db",
+          "local_paths_redacted": false
+        },
+        "E02-B90/60/mbh_reduced/physical/mission03_summary.json": {
+          "source_sha256": "afa6b42084c512ce50ce136631c637662dc636e919feb8d715e88818690443a6",
+          "local_paths_redacted": false
+        },
+        "E02-B90/60/mbh_reduced/physical.log": {
+          "source_sha256": "8e2548661d007e7fc5b64a4a7fe0a58fbf7b9ed1fd828e38b594d7e70a33637d",
+          "local_paths_redacted": false
+        },
+        "E02-B90/60/mbh_reduced/physical_metrics.json": {
+          "source_sha256": "08b47a0ceca3b19376f62ba710f9b004563a21801b887fc8c855754716ca75c9",
+          "local_paths_redacted": false
+        },
+        "E02-B90/60/mbh_reduced/plan_status.json": {
+          "source_sha256": "e17a84166f36f392ec1090aa887e3c5e0683dc5ceaf6b27f125b116beaa78269",
+          "local_paths_redacted": false
+        },
+        "E02-B90/60/mbh_reduced/program.json": {
+          "source_sha256": "4de38d20fd54ee7383e384a7b6cc13d404b559ec4cb740e3b3a61974ede8019e",
+          "local_paths_redacted": false
+        },
+        "E02-B90/60/mbh_reduced/schedule.json": {
+          "source_sha256": "66b560d5b83153d2ee68f909315cd3c12eb61c19767704dd5adbeff056f6e16a",
+          "local_paths_redacted": false
+        },
+        "E02-B90/60/mbh_reduced/supervision.json": {
+          "source_sha256": "a9b7c4c0829e3db10fddfe1a169fcaa754d37e50528314190ca48effd2c59691",
+          "local_paths_redacted": false
+        },
+        "E02-B90/60/mbh_reduced/validation.json": {
+          "source_sha256": "b56e1aa5d7e2a355d7e239cb03d72dcbe8486fb7006e8f6759b2baca98885645",
+          "local_paths_redacted": false
+        },
+        "E02-B90/60/original_full/conversion.json": {
+          "source_sha256": "a6ff9ac753202a8310c230d41330db5dbf900640604380759d32380d2b12e54d",
+          "local_paths_redacted": false
+        },
+        "E02-B90/60/original_full/physical/mission03_events.json": {
+          "source_sha256": "8f22debddf6b51bba29f43efc13a769e1b1ac546f907a6b979ea29c3b83b67c3",
+          "local_paths_redacted": false
+        },
+        "E02-B90/60/original_full/physical/mission03_summary.json": {
+          "source_sha256": "e5bbf53a5ecd5a969277e8c2f194e6da1659f2dc55e7ea46220442332a095cad",
+          "local_paths_redacted": false
+        },
+        "E02-B90/60/original_full/physical.log": {
+          "source_sha256": "7f2121a97b797cb166e0241ab42f2ebf48b6c835bdf50a76f9b7efa77d059658",
+          "local_paths_redacted": false
+        },
+        "E02-B90/60/original_full/physical_metrics.json": {
+          "source_sha256": "45c97b1b7eddf0fc731cddc61ed003f7992cf0ee370a22ef166810257deb0955",
+          "local_paths_redacted": false
+        },
+        "E02-B90/60/original_full/plan_status.json": {
+          "source_sha256": "e17a84166f36f392ec1090aa887e3c5e0683dc5ceaf6b27f125b116beaa78269",
+          "local_paths_redacted": false
+        },
+        "E02-B90/60/original_full/program.json": {
+          "source_sha256": "2b0f1741a3ec62fb28a7add008896c49edb246a724612eacb683e804bd8bcc61",
+          "local_paths_redacted": false
+        },
+        "E02-B90/60/original_full/schedule.json": {
+          "source_sha256": "92010e56cffdaeb5ea22e46893a4776a3fbc6c4db3cdf7dfc8708f1cf8bb9b22",
+          "local_paths_redacted": false
+        },
+        "E02-B90/60/original_full/supervision.json": {
+          "source_sha256": "b2eb52caa0a5373574ed79939fe6c3362c1e1fe78f041a69a2162e9a4c19ac43",
+          "local_paths_redacted": false
+        },
+        "E02-B90/60/original_full/validation.json": {
+          "source_sha256": "646d09ed4014b201ea94426002fc4ea9263865fa9878935e2d9956b367464027",
+          "local_paths_redacted": false
+        },
+        "E02-B90/adcs_config.json": {
+          "source_sha256": "8f080f030ad81c5aef8fb0dee81ae80a65c1d2c8b40175e46554357db43f87de",
+          "local_paths_redacted": false
+        },
+        "E02-B90/camera_config.json": {
+          "source_sha256": "b5b0a9edbce79f04291a0342707642bed7d7c2b263859fe388bc4d28541ed251",
+          "local_paths_redacted": false
+        },
+        "E02-B90/catalog.json": {
+          "source_sha256": "140c7e5e8f584b053688e99ebdbe5237e3788ff217f2001b69315d4844d11fb9",
+          "local_paths_redacted": false
+        },
+        "E02-B90/executor_config.json": {
+          "source_sha256": "6b70a2cb3ef19d3bc5bb8743082c469344fd804929c4a74dc9706773718fd3f4",
+          "local_paths_redacted": false
+        },
+        "E02-B90/geometry.csv.gz": {
+          "source_sha256": "d53b44e222e73303e4a954dcd666cafa3a67a9c1111153b941f99e403ee8c14c",
+          "local_paths_redacted": false
+        },
+        "E02-B90/orbit_config.json": {
+          "source_sha256": "9bb42380f63fc4add8bf35021624e5735d039a92f594f0740eee977568e043af",
+          "local_paths_redacted": false
+        },
+        "E02-B90/planner_inputs.json": {
+          "source_sha256": "12b2e5197793a6b85d8be3f67a4562ca8cead65ffa010b9a0ba524e6235fecd8",
+          "local_paths_redacted": false
+        },
+        "E02-B90/power_config.json": {
+          "source_sha256": "1cc78dee79070aa46ac79ba4fdd87ee91a538b4036fc442b8371b93e8574573e",
+          "local_paths_redacted": false
+        }
+      }
+    },
+    "E03-U": {
+      "archive": "E03-U.zip",
+      "archive_sha256": "084883b5181874866053904566718636485280a6ebd2790582595e29ecff96dc",
+      "members": {
+        "E03-U/60/fifo/conversion.json": {
+          "source_sha256": "539144e268f42477106420b6482b3dd618acc65f4388a0101faa0491b4a53c6b",
+          "local_paths_redacted": false
+        },
+        "E03-U/60/fifo/physical/mission03_events.json": {
+          "source_sha256": "f50eed26ce504eba808cb2eb8800349f6ee60f2d3f47b3a11f80feade80f94dc",
+          "local_paths_redacted": false
+        },
+        "E03-U/60/fifo/physical/mission03_summary.json": {
+          "source_sha256": "bb90ef1beb8042146d637961b6c49e873bb9b5db054ba5a4b9c8b8364e1d39b0",
+          "local_paths_redacted": false
+        },
+        "E03-U/60/fifo/physical.log": {
+          "source_sha256": "c53a8aa4887b5242c7cfbb5c82e0423390df065f91b0511da8ac035a6c95a24a",
+          "local_paths_redacted": false
+        },
+        "E03-U/60/fifo/physical_metrics.json": {
+          "source_sha256": "9e69c871809c9dee0e533b8ca3f8e48228dfbe1ba92546c7e33cfd305e174d9d",
+          "local_paths_redacted": false
+        },
+        "E03-U/60/fifo/plan_status.json": {
+          "source_sha256": "e17a84166f36f392ec1090aa887e3c5e0683dc5ceaf6b27f125b116beaa78269",
+          "local_paths_redacted": false
+        },
+        "E03-U/60/fifo/program.json": {
+          "source_sha256": "bf9912ceb7123e8610946b78e8d83e16f025e78418fee715850aab15629b56f0",
+          "local_paths_redacted": false
+        },
+        "E03-U/60/fifo/schedule.json": {
+          "source_sha256": "699d92949f5bc2bc69c6bbe1700838533ff54c6d8ddae7f78b025e031d337b79",
+          "local_paths_redacted": false
+        },
+        "E03-U/60/fifo/supervision.json": {
+          "source_sha256": "f8f0caf1dd418e42434d0c608ede2422ddc9d39d200e85dca8e81723271b653c",
+          "local_paths_redacted": false
+        },
+        "E03-U/60/fifo/validation.json": {
+          "source_sha256": "e46be411b1669d7587a8d077adf7d0686ffa98ed9845cd4aeb50ac194b73910c",
+          "local_paths_redacted": false
+        },
+        "E03-U/60/fifo_star/conversion.json": {
+          "source_sha256": "539144e268f42477106420b6482b3dd618acc65f4388a0101faa0491b4a53c6b",
+          "local_paths_redacted": false
+        },
+        "E03-U/60/fifo_star/physical_metrics.json": {
+          "source_sha256": "0581cc817ce80588df2665750ca6b41326a7767f06ebc8a557e401301611d5d9",
+          "local_paths_redacted": false
+        },
+        "E03-U/60/fifo_star/plan_status.json": {
+          "source_sha256": "e17a84166f36f392ec1090aa887e3c5e0683dc5ceaf6b27f125b116beaa78269",
+          "local_paths_redacted": false
+        },
+        "E03-U/60/fifo_star/program.json": {
+          "source_sha256": "bf9912ceb7123e8610946b78e8d83e16f025e78418fee715850aab15629b56f0",
+          "local_paths_redacted": false
+        },
+        "E03-U/60/fifo_star/schedule.json": {
+          "source_sha256": "40fe147643f8c471f6d55efcd40794b21794fd866fdfaf37c6572eec0b737a25",
+          "local_paths_redacted": false
+        },
+        "E03-U/60/fifo_star/supervision.json": {
+          "source_sha256": "86011fe91bee62d18ff6a7ebdc19057bd2315c12cd372fab923d9891697f92b1",
+          "local_paths_redacted": false
+        },
+        "E03-U/60/fifo_star/validation.json": {
+          "source_sha256": "e46be411b1669d7587a8d077adf7d0686ffa98ed9845cd4aeb50ac194b73910c",
+          "local_paths_redacted": false
+        },
+        "E03-U/60/improved_full/conversion.json": {
+          "source_sha256": "55ee6d958aa3fd2f80bf2a1f2ecac1a62111fed38defcc21722028cb5051ab66",
+          "local_paths_redacted": false
+        },
+        "E03-U/60/improved_full/physical/mission03_events.json": {
+          "source_sha256": "ce9e1d042d65dcfe05bceec70499b466de697c6b87bd2da35754a9fbd68a1ee9",
+          "local_paths_redacted": false
+        },
+        "E03-U/60/improved_full/physical/mission03_summary.json": {
+          "source_sha256": "7d5d2d6ada90e81c3ac8947ae08baa55eb7c75272958901a00ae2da4526fe963",
+          "local_paths_redacted": false
+        },
+        "E03-U/60/improved_full/physical.log": {
+          "source_sha256": "b77bf5ef94fadcc36cce1b54b06878b6a275d40f4b9b080cd2afeedab7f91178",
+          "local_paths_redacted": false
+        },
+        "E03-U/60/improved_full/physical_metrics.json": {
+          "source_sha256": "db83570b1b22c009c7fc37f5e16d2e117134b278ea67a5047d1699380313c8e7",
+          "local_paths_redacted": false
+        },
+        "E03-U/60/improved_full/plan_status.json": {
+          "source_sha256": "e17a84166f36f392ec1090aa887e3c5e0683dc5ceaf6b27f125b116beaa78269",
+          "local_paths_redacted": false
+        },
+        "E03-U/60/improved_full/program.json": {
+          "source_sha256": "46a5346665d7644f1002906a75c7018324ab4dbd74d6334bbf022802f72a760f",
+          "local_paths_redacted": false
+        },
+        "E03-U/60/improved_full/schedule.json": {
+          "source_sha256": "9f43b111f18fd90715a11b4a9e9ec506f16c331d74afa92ac70b24d5e02d651b",
+          "local_paths_redacted": false
+        },
+        "E03-U/60/improved_full/supervision.json": {
+          "source_sha256": "212d9778c8c23d4d12f6efa92700e7ca0cfa441d5e79cef96f5899eb7e2c26f9",
+          "local_paths_redacted": false
+        },
+        "E03-U/60/improved_full/validation.json": {
+          "source_sha256": "a1731d416a466ebb79a07c396ca0de1da832532637d28f8410d89faa6693839a",
+          "local_paths_redacted": false
+        },
+        "E03-U/60/mbh_reduced/conversion.json": {
+          "source_sha256": "5df184848fb856113f958d78964b45f58c607684bca35412e58c0dd94d917fcf",
+          "local_paths_redacted": false
+        },
+        "E03-U/60/mbh_reduced/physical/mission03_events.json": {
+          "source_sha256": "5a644df5a41cedfc44dd497438d4529645e95e393b5450aa4f084a7496db6aa8",
+          "local_paths_redacted": false
+        },
+        "E03-U/60/mbh_reduced/physical/mission03_summary.json": {
+          "source_sha256": "3fa36b0bea6e8b4a44a45481d67d4ef7a3a3ad96033da995c4f387d602a201f0",
+          "local_paths_redacted": false
+        },
+        "E03-U/60/mbh_reduced/physical.log": {
+          "source_sha256": "6416278c8ce45f104cc0d1f0b940fdf79acac359296b2cae02b0fad5a5cc40fb",
+          "local_paths_redacted": false
+        },
+        "E03-U/60/mbh_reduced/physical_metrics.json": {
+          "source_sha256": "d06adb4a669c127cf15175fd4d05dfe7edce61f047ee2d54043b46b21e222af2",
+          "local_paths_redacted": false
+        },
+        "E03-U/60/mbh_reduced/plan_status.json": {
+          "source_sha256": "e17a84166f36f392ec1090aa887e3c5e0683dc5ceaf6b27f125b116beaa78269",
+          "local_paths_redacted": false
+        },
+        "E03-U/60/mbh_reduced/program.json": {
+          "source_sha256": "a4061c32fd367990a9587ce8d28623749914dd191a095b318855575cee1ae625",
+          "local_paths_redacted": false
+        },
+        "E03-U/60/mbh_reduced/schedule.json": {
+          "source_sha256": "d761236b9650a5dbc926dd605511dfb951d8bf12e0d785291ff294728181c6ab",
+          "local_paths_redacted": false
+        },
+        "E03-U/60/mbh_reduced/supervision.json": {
+          "source_sha256": "b7174b4740b341446fb375c613c73e0851723be93db3b9f9b665b3c799363c33",
+          "local_paths_redacted": false
+        },
+        "E03-U/60/mbh_reduced/validation.json": {
+          "source_sha256": "8a8401e8ceccd01b0b0ea0a5450fa7edfd44864e8199bebe90c13ea1314cc131",
+          "local_paths_redacted": false
+        },
+        "E03-U/60/original_full/conversion.json": {
+          "source_sha256": "a51b462a2e9b115f8222e68cc45804b88be668c6b6cf6204397e0d25b7dde10f",
+          "local_paths_redacted": false
+        },
+        "E03-U/60/original_full/physical/mission03_events.json": {
+          "source_sha256": "513a54c1ea54d1113556783ac0d19df5cf2c158c25982d57e120740e0854fc6e",
+          "local_paths_redacted": false
+        },
+        "E03-U/60/original_full/physical/mission03_summary.json": {
+          "source_sha256": "640f9238f0dcef1d86063c9f0560b20637d4fdba1f6b9609c2cc9e4eda9f38a8",
+          "local_paths_redacted": false
+        },
+        "E03-U/60/original_full/physical.log": {
+          "source_sha256": "44e081bd1ab81a224b2ddea4d21c65170de2a5effa4d7a862c0a448571dbf4b2",
+          "local_paths_redacted": false
+        },
+        "E03-U/60/original_full/physical_metrics.json": {
+          "source_sha256": "dc40b95fb91cb0f48ae1b8138518f4dd14702d36f30cae9f482ebbc9bcbc8274",
+          "local_paths_redacted": false
+        },
+        "E03-U/60/original_full/plan_status.json": {
+          "source_sha256": "e17a84166f36f392ec1090aa887e3c5e0683dc5ceaf6b27f125b116beaa78269",
+          "local_paths_redacted": false
+        },
+        "E03-U/60/original_full/program.json": {
+          "source_sha256": "e4fa0669f4a7b6d6f5748768e760a37af40bcb04457ebccc1c3788f67fe2c622",
+          "local_paths_redacted": false
+        },
+        "E03-U/60/original_full/schedule.json": {
+          "source_sha256": "7b0c348e9fe8d83967964c65b83181580c9b9845ced19df5d34333264d65fd5a",
+          "local_paths_redacted": false
+        },
+        "E03-U/60/original_full/supervision.json": {
+          "source_sha256": "e420cd88cdc02cd855ccc49b8e0ba9c50b2f9072c170f2c1a60e8a8aacc5b551",
+          "local_paths_redacted": false
+        },
+        "E03-U/60/original_full/validation.json": {
+          "source_sha256": "84a5ff82fee1fbcb680802cf29dcd56676335a3d8efca98fc10bf4ac010eff33",
+          "local_paths_redacted": false
+        },
+        "E03-U/adcs_config.json": {
+          "source_sha256": "8f080f030ad81c5aef8fb0dee81ae80a65c1d2c8b40175e46554357db43f87de",
+          "local_paths_redacted": false
+        },
+        "E03-U/camera_config.json": {
+          "source_sha256": "b5b0a9edbce79f04291a0342707642bed7d7c2b263859fe388bc4d28541ed251",
+          "local_paths_redacted": false
+        },
+        "E03-U/catalog.json": {
+          "source_sha256": "ac91f931346b0a62579c40fe8bbc6062b6b045cb55c63bb950705af9debb1950",
+          "local_paths_redacted": false
+        },
+        "E03-U/executor_config.json": {
+          "source_sha256": "6b70a2cb3ef19d3bc5bb8743082c469344fd804929c4a74dc9706773718fd3f4",
+          "local_paths_redacted": false
+        },
+        "E03-U/geometry.csv.gz": {
+          "source_sha256": "46f686b7cee6438c7db072424e4cfecc662943521ee5a3e0b5c04460528a8dda",
+          "local_paths_redacted": false
+        },
+        "E03-U/orbit_config.json": {
+          "source_sha256": "9bb42380f63fc4add8bf35021624e5735d039a92f594f0740eee977568e043af",
+          "local_paths_redacted": false
+        },
+        "E03-U/planner_inputs.json": {
+          "source_sha256": "1e60e98ee0380a940574c11c72a01b1bc67ccca0b6808fce973389053d374520",
+          "local_paths_redacted": false
+        },
+        "E03-U/power_config.json": {
+          "source_sha256": "1cc78dee79070aa46ac79ba4fdd87ee91a538b4036fc442b8371b93e8574573e",
+          "local_paths_redacted": false
+        }
+      }
+    },
+    "E03-C": {
+      "archive": "E03-C.zip",
+      "archive_sha256": "9b97aaa42ec73423269beefafe1c966451e397c029e447454fbae890c295208b",
+      "members": {
+        "E03-C/60/fifo/conversion.json": {
+          "source_sha256": "d21b959fa359eef76500993b121f3f4d0fddf950d929cb79498fd335b78b51e3",
+          "local_paths_redacted": false
+        },
+        "E03-C/60/fifo/physical/mission03_events.json": {
+          "source_sha256": "f50eed26ce504eba808cb2eb8800349f6ee60f2d3f47b3a11f80feade80f94dc",
+          "local_paths_redacted": false
+        },
+        "E03-C/60/fifo/physical/mission03_summary.json": {
+          "source_sha256": "9184070267051d2a9f2f3107463a83fc0658325cf9cf80e9a768603ac16690e2",
+          "local_paths_redacted": false
+        },
+        "E03-C/60/fifo/physical.log": {
+          "source_sha256": "c53a8aa4887b5242c7cfbb5c82e0423390df065f91b0511da8ac035a6c95a24a",
+          "local_paths_redacted": false
+        },
+        "E03-C/60/fifo/physical_metrics.json": {
+          "source_sha256": "82cbb6b6b84ae3801b0c34e171d3f3055772d9a16b22a8f247d91d3b58ee6a24",
+          "local_paths_redacted": false
+        },
+        "E03-C/60/fifo/plan_status.json": {
+          "source_sha256": "e17a84166f36f392ec1090aa887e3c5e0683dc5ceaf6b27f125b116beaa78269",
+          "local_paths_redacted": false
+        },
+        "E03-C/60/fifo/program.json": {
+          "source_sha256": "7e3063f55d5ee10cb9020dc208e2af90bd2ed743457cd710c60644687b230539",
+          "local_paths_redacted": false
+        },
+        "E03-C/60/fifo/schedule.json": {
+          "source_sha256": "287937514d9dc24b467afc4f04c5cbf18457f0e3ff29614ab988555b104d6830",
+          "local_paths_redacted": false
+        },
+        "E03-C/60/fifo/supervision.json": {
+          "source_sha256": "8e1c91450eeb00e2fa3d9669bf01b098fed1318a95533a7963e8f629d1f937cc",
+          "local_paths_redacted": false
+        },
+        "E03-C/60/fifo/validation.json": {
+          "source_sha256": "83c95f02d4800f089783020a5252534fce23ed20c17edc63c6ac0edcc3f3efa1",
+          "local_paths_redacted": false
+        },
+        "E03-C/60/fifo_star/conversion.json": {
+          "source_sha256": "d21b959fa359eef76500993b121f3f4d0fddf950d929cb79498fd335b78b51e3",
+          "local_paths_redacted": false
+        },
+        "E03-C/60/fifo_star/physical_metrics.json": {
+          "source_sha256": "19c476efca39832439dd2f4f12b5f66ce372212c1f3484217af3efd0c3786a28",
+          "local_paths_redacted": false
+        },
+        "E03-C/60/fifo_star/plan_status.json": {
+          "source_sha256": "e17a84166f36f392ec1090aa887e3c5e0683dc5ceaf6b27f125b116beaa78269",
+          "local_paths_redacted": false
+        },
+        "E03-C/60/fifo_star/program.json": {
+          "source_sha256": "7e3063f55d5ee10cb9020dc208e2af90bd2ed743457cd710c60644687b230539",
+          "local_paths_redacted": false
+        },
+        "E03-C/60/fifo_star/schedule.json": {
+          "source_sha256": "4b1c581304cd81b08a681104be0f34e9c6293cd0216071bf8a0e91bbc0e054c4",
+          "local_paths_redacted": false
+        },
+        "E03-C/60/fifo_star/supervision.json": {
+          "source_sha256": "87ec70e30cf32a0194d1f2d8463972e4c404b484dee2d63644a618c19fee2470",
+          "local_paths_redacted": false
+        },
+        "E03-C/60/fifo_star/validation.json": {
+          "source_sha256": "83c95f02d4800f089783020a5252534fce23ed20c17edc63c6ac0edcc3f3efa1",
+          "local_paths_redacted": false
+        },
+        "E03-C/60/improved_full/conversion.json": {
+          "source_sha256": "fae6de2cbd8789c50ce7a6e2886a52fdb926171ae7e26415e5f6917ce1f2e4cc",
+          "local_paths_redacted": false
+        },
+        "E03-C/60/improved_full/physical/mission03_events.json": {
+          "source_sha256": "60838980a4a8387c2615f8d2f562ca0d2b53dc7840789afd2e46001f625bbc53",
+          "local_paths_redacted": false
+        },
+        "E03-C/60/improved_full/physical/mission03_summary.json": {
+          "source_sha256": "da3fc276ecdbe3968888b4961bdb0dcccfe0f6e45df1c2a05096dc7ca336277d",
+          "local_paths_redacted": false
+        },
+        "E03-C/60/improved_full/physical.log": {
+          "source_sha256": "d5a746f5b2b75d93667cde9228e73da9948d0b1741bd40e1d802e31822c04cd4",
+          "local_paths_redacted": false
+        },
+        "E03-C/60/improved_full/physical_metrics.json": {
+          "source_sha256": "1bf3824e4a8f9d9005c502786c22cd1d4f4ac8fb1faf9d2cc11b804672c7f529",
+          "local_paths_redacted": false
+        },
+        "E03-C/60/improved_full/plan_status.json": {
+          "source_sha256": "e17a84166f36f392ec1090aa887e3c5e0683dc5ceaf6b27f125b116beaa78269",
+          "local_paths_redacted": false
+        },
+        "E03-C/60/improved_full/program.json": {
+          "source_sha256": "e5e411aea9ef9b25d82d3fce24c33ba0914c4399729a5b24e92e88a8ced507e9",
+          "local_paths_redacted": false
+        },
+        "E03-C/60/improved_full/schedule.json": {
+          "source_sha256": "95d006728cd7b9b1182e96006c24d04c4c8b2f686d12ecedbdc02ed445c504eb",
+          "local_paths_redacted": false
+        },
+        "E03-C/60/improved_full/supervision.json": {
+          "source_sha256": "154e0b2dce747393c84d0f57855460ee447ed488f1f35b6f21bc6a3e0d1a4eb4",
+          "local_paths_redacted": false
+        },
+        "E03-C/60/improved_full/validation.json": {
+          "source_sha256": "2b723550206d73f83c2f4558294247c2f1adb52a7133168ccaa4dec358556ed1",
+          "local_paths_redacted": false
+        },
+        "E03-C/60/mbh_reduced/conversion.json": {
+          "source_sha256": "e3cdce459ac4e0ef15c4a947860c90ed9f9f9ced7538afbaa4e0373b1f74369a",
+          "local_paths_redacted": false
+        },
+        "E03-C/60/mbh_reduced/physical/mission03_events.json": {
+          "source_sha256": "698553ca32c9f792a4430e9142b921517d5c5223d67e10903677fdea43d4b0d7",
+          "local_paths_redacted": false
+        },
+        "E03-C/60/mbh_reduced/physical/mission03_summary.json": {
+          "source_sha256": "1eea919cb2fdf1c9267b4d7785a43e3eb10495a823dfb78a3797d68bef77d376",
+          "local_paths_redacted": false
+        },
+        "E03-C/60/mbh_reduced/physical.log": {
+          "source_sha256": "39ec66bc8ad916516872e035a961bc870062179d6e1e806d936d07f01dc5a60a",
+          "local_paths_redacted": false
+        },
+        "E03-C/60/mbh_reduced/physical_metrics.json": {
+          "source_sha256": "95288fac44c3350225df73c9c235ffdbdbf8f9c8fea1b1d295436c0982d8b127",
+          "local_paths_redacted": false
+        },
+        "E03-C/60/mbh_reduced/plan_status.json": {
+          "source_sha256": "e17a84166f36f392ec1090aa887e3c5e0683dc5ceaf6b27f125b116beaa78269",
+          "local_paths_redacted": false
+        },
+        "E03-C/60/mbh_reduced/program.json": {
+          "source_sha256": "6a631909036f6f17cfee2740df8e05386012dab248720f48accf21fc6811580c",
+          "local_paths_redacted": false
+        },
+        "E03-C/60/mbh_reduced/schedule.json": {
+          "source_sha256": "9e2c0eddb69f36d0f565af84a53d43a8481f3e555b3b87ebc11ef4d27bb50b95",
+          "local_paths_redacted": false
+        },
+        "E03-C/60/mbh_reduced/supervision.json": {
+          "source_sha256": "bbe59653e295239bb3d3f13d17bef9c4e8ba3e159298bbb8d37701fff3e6dfc5",
+          "local_paths_redacted": false
+        },
+        "E03-C/60/mbh_reduced/validation.json": {
+          "source_sha256": "f7a292f3e8bf1c08c33a094f6e71756593fe97847c7ec515ec70194d2bde84aa",
+          "local_paths_redacted": false
+        },
+        "E03-C/60/original_full/conversion.json": {
+          "source_sha256": "c0aae881d15f4cd56466ccbb05996f512fe0d9afe2fe823f526ab0cd2ede6fc0",
+          "local_paths_redacted": false
+        },
+        "E03-C/60/original_full/physical/mission03_events.json": {
+          "source_sha256": "c35b8945fd129af9df97f4987006eefa77fb5ee8e3059121789dcfa5714fa8b0",
+          "local_paths_redacted": false
+        },
+        "E03-C/60/original_full/physical/mission03_summary.json": {
+          "source_sha256": "dfe7d8a383f360a470641bfac69c6dc8272128ff72d53fa700b2c99f6d0c7a23",
+          "local_paths_redacted": false
+        },
+        "E03-C/60/original_full/physical.log": {
+          "source_sha256": "4043b56c7cf8cd98a05bf6e0246d84372263af399bc8d8871a5d3c07e9019bec",
+          "local_paths_redacted": false
+        },
+        "E03-C/60/original_full/physical_metrics.json": {
+          "source_sha256": "23c1f783af4d44c111c777b52ea53d56c5bc52c36798264135308228e98a47ed",
+          "local_paths_redacted": false
+        },
+        "E03-C/60/original_full/plan_status.json": {
+          "source_sha256": "e17a84166f36f392ec1090aa887e3c5e0683dc5ceaf6b27f125b116beaa78269",
+          "local_paths_redacted": false
+        },
+        "E03-C/60/original_full/program.json": {
+          "source_sha256": "7104d3cb969de1a6a0723604b2a3d4ce5ce914758df037d9feb69eae62787637",
+          "local_paths_redacted": false
+        },
+        "E03-C/60/original_full/schedule.json": {
+          "source_sha256": "e69ee1e530919bd2f8179fb772b07d9d881b4334a3bd4884ab3a268b0b3946c0",
+          "local_paths_redacted": false
+        },
+        "E03-C/60/original_full/supervision.json": {
+          "source_sha256": "e8a0490d0cf5f350f83bae0a687a9a7be26d717704d0a5f93ed970d9d84cd0d9",
+          "local_paths_redacted": false
+        },
+        "E03-C/60/original_full/validation.json": {
+          "source_sha256": "672a3d98a3761070a405b1957e50dc84d104d25d3c92b7e63bffe8b290da0f0c",
+          "local_paths_redacted": false
+        },
+        "E03-C/adcs_config.json": {
+          "source_sha256": "8f080f030ad81c5aef8fb0dee81ae80a65c1d2c8b40175e46554357db43f87de",
+          "local_paths_redacted": false
+        },
+        "E03-C/camera_config.json": {
+          "source_sha256": "b5b0a9edbce79f04291a0342707642bed7d7c2b263859fe388bc4d28541ed251",
+          "local_paths_redacted": false
+        },
+        "E03-C/catalog.json": {
+          "source_sha256": "307b43c2bfa956b4ffe03c9d31597f4551328e159e96930510842e045eeb27b7",
+          "local_paths_redacted": false
+        },
+        "E03-C/executor_config.json": {
+          "source_sha256": "6b70a2cb3ef19d3bc5bb8743082c469344fd804929c4a74dc9706773718fd3f4",
+          "local_paths_redacted": false
+        },
+        "E03-C/geometry.csv.gz": {
+          "source_sha256": "46f686b7cee6438c7db072424e4cfecc662943521ee5a3e0b5c04460528a8dda",
+          "local_paths_redacted": false
+        },
+        "E03-C/orbit_config.json": {
+          "source_sha256": "9bb42380f63fc4add8bf35021624e5735d039a92f594f0740eee977568e043af",
+          "local_paths_redacted": false
+        },
+        "E03-C/planner_inputs.json": {
+          "source_sha256": "1c70cb81c7e05f9d97d5cf969fc638a0261412b2bd36506ce018117d3f3e8e68",
+          "local_paths_redacted": false
+        },
+        "E03-C/power_config.json": {
+          "source_sha256": "1cc78dee79070aa46ac79ba4fdd87ee91a538b4036fc442b8371b93e8574573e",
+          "local_paths_redacted": false
+        }
+      }
+    },
+    "E04-64": {
+      "archive": "E04-64.zip",
+      "archive_sha256": "1c6fce685e5c930e4ed6999c17181c1b88088b5abba3bd53164b09fe28fff2df",
+      "members": {
+        "E04-64/60/fifo/conversion.json": {
+          "source_sha256": "68d4f99e63722fabf0c47bc0433ac315f565add00e8fb91ace8012f4f1ddfe07",
+          "local_paths_redacted": false
+        },
+        "E04-64/60/fifo/physical/mission03_events.json": {
+          "source_sha256": "a0a4ca441202d171e55a60662fde75e297ef1652531982fb501cd8e5d5e53303",
+          "local_paths_redacted": false
+        },
+        "E04-64/60/fifo/physical/mission03_summary.json": {
+          "source_sha256": "00db549dad0c2de8f18fc8c1a5f12a197c0e25448b18b2f4fea57c07decf7c9e",
+          "local_paths_redacted": false
+        },
+        "E04-64/60/fifo/physical.log": {
+          "source_sha256": "fbbc56eabd6e3ac50d088afffb46b7f34954e23cd3b76f6e99278a2cca2715b1",
+          "local_paths_redacted": false
+        },
+        "E04-64/60/fifo/physical_metrics.json": {
+          "source_sha256": "6dd970f7c22afa4fd424a7891eace86b864bd14e73d15992688778125d5b5727",
+          "local_paths_redacted": false
+        },
+        "E04-64/60/fifo/plan_status.json": {
+          "source_sha256": "e17a84166f36f392ec1090aa887e3c5e0683dc5ceaf6b27f125b116beaa78269",
+          "local_paths_redacted": false
+        },
+        "E04-64/60/fifo/program.json": {
+          "source_sha256": "c36c8d492c103d5a3b2589f1b24f32b30c20bd3ed974ae1d37886f61c3d6f252",
+          "local_paths_redacted": false
+        },
+        "E04-64/60/fifo/schedule.json": {
+          "source_sha256": "aea87c14c2dc0121430570ffc0f77362f76c5b269ac1c68c581632e71092d7c5",
+          "local_paths_redacted": false
+        },
+        "E04-64/60/fifo/supervision.json": {
+          "source_sha256": "f29acd8cdd2bd4b927b336816b846704087d828e468934b54d8d82da57bb24ce",
+          "local_paths_redacted": false
+        },
+        "E04-64/60/fifo/validation.json": {
+          "source_sha256": "3983e3bf6d78c634ee5c2195e5bc6702c5d59a3d7e63b9056ad97d5f18546b3d",
+          "local_paths_redacted": false
+        },
+        "E04-64/60/fifo_star/conversion.json": {
+          "source_sha256": "68d4f99e63722fabf0c47bc0433ac315f565add00e8fb91ace8012f4f1ddfe07",
+          "local_paths_redacted": false
+        },
+        "E04-64/60/fifo_star/physical_metrics.json": {
+          "source_sha256": "16419a58dde15e1b435103a6aea3ca07ec01cced4e4e8d1c0707f9b02b8867ae",
+          "local_paths_redacted": false
+        },
+        "E04-64/60/fifo_star/plan_status.json": {
+          "source_sha256": "e17a84166f36f392ec1090aa887e3c5e0683dc5ceaf6b27f125b116beaa78269",
+          "local_paths_redacted": false
+        },
+        "E04-64/60/fifo_star/program.json": {
+          "source_sha256": "c36c8d492c103d5a3b2589f1b24f32b30c20bd3ed974ae1d37886f61c3d6f252",
+          "local_paths_redacted": false
+        },
+        "E04-64/60/fifo_star/schedule.json": {
+          "source_sha256": "87559eb1aa2b513d6a0387bafbd60bf746c102d85b493c82eef04fcc757155dc",
+          "local_paths_redacted": false
+        },
+        "E04-64/60/fifo_star/supervision.json": {
+          "source_sha256": "46fed899e000ed25c9c2b48ff4b48c46850663cbb543377415042cd77f1c93d0",
+          "local_paths_redacted": false
+        },
+        "E04-64/60/fifo_star/validation.json": {
+          "source_sha256": "3983e3bf6d78c634ee5c2195e5bc6702c5d59a3d7e63b9056ad97d5f18546b3d",
+          "local_paths_redacted": false
+        },
+        "E04-64/60/improved_full/conversion.json": {
+          "source_sha256": "54e1a08dcfdad65725c8cc9aef1661008b33d3e5a3d64f5bf611e2943df95318",
+          "local_paths_redacted": false
+        },
+        "E04-64/60/improved_full/physical/mission03_events.json": {
+          "source_sha256": "f5fde4db8004d9939458698f11eecf3231a656f200094da30bcc75bf0ab423e4",
+          "local_paths_redacted": false
+        },
+        "E04-64/60/improved_full/physical/mission03_summary.json": {
+          "source_sha256": "c3e36113f83bf243f2c023adc0a8a7c5e092f6aa5e8b5836133c9f0b48c22de1",
+          "local_paths_redacted": false
+        },
+        "E04-64/60/improved_full/physical.log": {
+          "source_sha256": "7027c34adb07b5586f704ea7a914ce514c93aebc319c9581f19b10f616f10e48",
+          "local_paths_redacted": false
+        },
+        "E04-64/60/improved_full/physical_metrics.json": {
+          "source_sha256": "dbb136ac60e51144f7324b295355e38ae6c27dc8af25156f70fae58f5d49d34a",
+          "local_paths_redacted": false
+        },
+        "E04-64/60/improved_full/plan_status.json": {
+          "source_sha256": "e17a84166f36f392ec1090aa887e3c5e0683dc5ceaf6b27f125b116beaa78269",
+          "local_paths_redacted": false
+        },
+        "E04-64/60/improved_full/program.json": {
+          "source_sha256": "af865c000fcb6b1a9f4c6c4eb1ab7be396fff44344b5f0ab923b92d407cfa0b7",
+          "local_paths_redacted": false
+        },
+        "E04-64/60/improved_full/schedule.json": {
+          "source_sha256": "59cf7f77e2e8a6c711a8817f4e850fa610da61ddf0e305ed2e1ced6af6d048a4",
+          "local_paths_redacted": false
+        },
+        "E04-64/60/improved_full/supervision.json": {
+          "source_sha256": "f39eedce45ca7eb905a2e514491fe7182e34cacc37dab3a24e351e24ff6a67a7",
+          "local_paths_redacted": false
+        },
+        "E04-64/60/improved_full/validation.json": {
+          "source_sha256": "51f965d86818c3123738310a41872ed5ba8949691627e9463f400ef5085520a9",
+          "local_paths_redacted": false
+        },
+        "E04-64/60/mbh_reduced/conversion.json": {
+          "source_sha256": "0af490bc9f32c1c57c49c2faf734572f25e5577e456688092c181f45381b23f1",
+          "local_paths_redacted": false
+        },
+        "E04-64/60/mbh_reduced/physical/mission03_events.json": {
+          "source_sha256": "99641297874c20d5c22756995689b0ba5bc5644dbc592b53130efe7be874308b",
+          "local_paths_redacted": false
+        },
+        "E04-64/60/mbh_reduced/physical/mission03_summary.json": {
+          "source_sha256": "015097201eda7c453620e0bb06b69b36efbb95d010cf2204a1559d5dafc1ff90",
+          "local_paths_redacted": false
+        },
+        "E04-64/60/mbh_reduced/physical.log": {
+          "source_sha256": "f1ebabaabfa3abc2fe89d3551369658c85bdc9b8eb9d6ff1c2a7a9ad79a1c82f",
+          "local_paths_redacted": false
+        },
+        "E04-64/60/mbh_reduced/physical_metrics.json": {
+          "source_sha256": "82f57c5ffc9042eb0a4409d3b1692a5b93a7c093b416c0295de6b6c90c4573e0",
+          "local_paths_redacted": false
+        },
+        "E04-64/60/mbh_reduced/plan_status.json": {
+          "source_sha256": "e17a84166f36f392ec1090aa887e3c5e0683dc5ceaf6b27f125b116beaa78269",
+          "local_paths_redacted": false
+        },
+        "E04-64/60/mbh_reduced/program.json": {
+          "source_sha256": "f3c7a223f4715786a68256923384ef800799f415e0a6dd11fda2f3e223d7ea0d",
+          "local_paths_redacted": false
+        },
+        "E04-64/60/mbh_reduced/schedule.json": {
+          "source_sha256": "655d8cfa528305c1f13067ceb7537f6138681fe2460b31a8e8c926c61cd7b7ff",
+          "local_paths_redacted": false
+        },
+        "E04-64/60/mbh_reduced/supervision.json": {
+          "source_sha256": "24978e3b54a157d018c04297d8de463d675622f20f2310ca401c6a69989b4e8d",
+          "local_paths_redacted": false
+        },
+        "E04-64/60/mbh_reduced/validation.json": {
+          "source_sha256": "dfd0dfc5528a31ec2b1f601a9ecadfd98294cf0eda6ddda08e01efa02f2fb0fa",
+          "local_paths_redacted": false
+        },
+        "E04-64/60/original_full/conversion.json": {
+          "source_sha256": "407efbb320b15c760408efbfdfd9cbe29da3610d5453e31620a5422f82a7d6ff",
+          "local_paths_redacted": false
+        },
+        "E04-64/60/original_full/physical/mission03_events.json": {
+          "source_sha256": "5ad270e82665931dde74cd60462bcb9fce3146a93aef1dc54fe3ddcf1dfb3924",
+          "local_paths_redacted": false
+        },
+        "E04-64/60/original_full/physical/mission03_summary.json": {
+          "source_sha256": "a875c1ae47569f53d22deccddbd7b1acd5158fdead1c67096c5288398a18b5df",
+          "local_paths_redacted": false
+        },
+        "E04-64/60/original_full/physical.log": {
+          "source_sha256": "56e7e23d39f5b87c28cb9130870fc8c32f16fbd716a5acc8d88861506e17ec4c",
+          "local_paths_redacted": false
+        },
+        "E04-64/60/original_full/physical_metrics.json": {
+          "source_sha256": "f01c901e0adc1b1aa3fbdefb37cce48b807fb22ae4ac2f7a1db844396850b5d9",
+          "local_paths_redacted": false
+        },
+        "E04-64/60/original_full/plan_status.json": {
+          "source_sha256": "e17a84166f36f392ec1090aa887e3c5e0683dc5ceaf6b27f125b116beaa78269",
+          "local_paths_redacted": false
+        },
+        "E04-64/60/original_full/program.json": {
+          "source_sha256": "d2a6b81858d510712ada0702ef4cfefe31d517b52177d86e4959e6da0bb18308",
+          "local_paths_redacted": false
+        },
+        "E04-64/60/original_full/schedule.json": {
+          "source_sha256": "8af140b7a935417c47a7e689d273d96b68a90b8f8cf37f81cc24b7c3dc84277b",
+          "local_paths_redacted": false
+        },
+        "E04-64/60/original_full/supervision.json": {
+          "source_sha256": "9b09d7aefd281b083b1c250fc1f91c2791a9995dec245f13a49ad9e700d5cf9e",
+          "local_paths_redacted": false
+        },
+        "E04-64/60/original_full/validation.json": {
+          "source_sha256": "f06c8036e16a1b2e86549003c10a742faaac84df4d7bb36badec80d323b24fbd",
+          "local_paths_redacted": false
+        },
+        "E04-64/adcs_config.json": {
+          "source_sha256": "8f080f030ad81c5aef8fb0dee81ae80a65c1d2c8b40175e46554357db43f87de",
+          "local_paths_redacted": false
+        },
+        "E04-64/camera_config.json": {
+          "source_sha256": "e0294fd062eef81c09562102e1216e3ad6ae383a6a4a3a3a2a7046b1b61def52",
+          "local_paths_redacted": false
+        },
+        "E04-64/catalog.json": {
+          "source_sha256": "a4cdb0f51146dc0e476b35f1130394ecc2f0adedcc9759c6d59b19cde6196384",
+          "local_paths_redacted": false
+        },
+        "E04-64/executor_config.json": {
+          "source_sha256": "6b70a2cb3ef19d3bc5bb8743082c469344fd804929c4a74dc9706773718fd3f4",
+          "local_paths_redacted": false
+        },
+        "E04-64/geometry.csv.gz": {
+          "source_sha256": "46f686b7cee6438c7db072424e4cfecc662943521ee5a3e0b5c04460528a8dda",
+          "local_paths_redacted": false
+        },
+        "E04-64/orbit_config.json": {
+          "source_sha256": "9bb42380f63fc4add8bf35021624e5735d039a92f594f0740eee977568e043af",
+          "local_paths_redacted": false
+        },
+        "E04-64/planner_inputs.json": {
+          "source_sha256": "13e7b2d3d0a575676cffe935a5d73fec5df1085f604d7834abb550bf373c2040",
+          "local_paths_redacted": false
+        },
+        "E04-64/power_config.json": {
+          "source_sha256": "1cc78dee79070aa46ac79ba4fdd87ee91a538b4036fc442b8371b93e8574573e",
+          "local_paths_redacted": false
+        }
+      }
+    },
+    "E04-128": {
+      "archive": "E04-128.zip",
+      "archive_sha256": "56e3e38ae97598cafca3198054391d3e8176a7f17d849c0b6078649f43ac3320",
+      "members": {
+        "E04-128/60/fifo/conversion.json": {
+          "source_sha256": "d4b4def8b2996bfa22e60636b8bc5509423f9213d3bcd9d0431b9e15ee372ec1",
+          "local_paths_redacted": false
+        },
+        "E04-128/60/fifo/physical/mission03_events.json": {
+          "source_sha256": "9d82365401e704d2e38b1ca5224d5e3a80e77079af4393406bc45ff07335e3b2",
+          "local_paths_redacted": false
+        },
+        "E04-128/60/fifo/physical/mission03_summary.json": {
+          "source_sha256": "8c91cbc1a6d9c104abd249bd624c6dd1a5bd4bb1a31bb439b0bd61fe871fc466",
+          "local_paths_redacted": false
+        },
+        "E04-128/60/fifo/physical.log": {
+          "source_sha256": "4d8c79a680d7d2124a7cd19c4f5cf703621ee2161939eacdbe2db20ff2c65e05",
+          "local_paths_redacted": false
+        },
+        "E04-128/60/fifo/physical_metrics.json": {
+          "source_sha256": "bfa75eda33f34fb6dc612dc30f5399be0987654548b99790bcc403267509fd87",
+          "local_paths_redacted": false
+        },
+        "E04-128/60/fifo/plan_status.json": {
+          "source_sha256": "e17a84166f36f392ec1090aa887e3c5e0683dc5ceaf6b27f125b116beaa78269",
+          "local_paths_redacted": false
+        },
+        "E04-128/60/fifo/program.json": {
+          "source_sha256": "39cfddc365afa64cb6fa8747db89c31e1b34e22b72c3994e4d035817ed38a5a8",
+          "local_paths_redacted": false
+        },
+        "E04-128/60/fifo/schedule.json": {
+          "source_sha256": "b5225caf9bd798156cb2f8688f2dfd6b7872c289f30e54f771b5f434cc711e5e",
+          "local_paths_redacted": false
+        },
+        "E04-128/60/fifo/supervision.json": {
+          "source_sha256": "62e3d5560f996499114e3fc64c0af3ae7ecef539392fdfb3db259f308c289515",
+          "local_paths_redacted": false
+        },
+        "E04-128/60/fifo/validation.json": {
+          "source_sha256": "52d7690a60fdc6798aebe7434666e9e59c4feeba69f19c69bacde02d98f0c75c",
+          "local_paths_redacted": false
+        },
+        "E04-128/60/fifo_star/conversion.json": {
+          "source_sha256": "d4b4def8b2996bfa22e60636b8bc5509423f9213d3bcd9d0431b9e15ee372ec1",
+          "local_paths_redacted": false
+        },
+        "E04-128/60/fifo_star/physical_metrics.json": {
+          "source_sha256": "693fd74c17e7077e1f4127bbac57131e294c3c2d591975774439b834b438a9a8",
+          "local_paths_redacted": false
+        },
+        "E04-128/60/fifo_star/plan_status.json": {
+          "source_sha256": "e17a84166f36f392ec1090aa887e3c5e0683dc5ceaf6b27f125b116beaa78269",
+          "local_paths_redacted": false
+        },
+        "E04-128/60/fifo_star/program.json": {
+          "source_sha256": "39cfddc365afa64cb6fa8747db89c31e1b34e22b72c3994e4d035817ed38a5a8",
+          "local_paths_redacted": false
+        },
+        "E04-128/60/fifo_star/schedule.json": {
+          "source_sha256": "dc4ab957dad8134c3b509045dcef1ca4f64cba4ab152f876e131f144ef9cae45",
+          "local_paths_redacted": false
+        },
+        "E04-128/60/fifo_star/supervision.json": {
+          "source_sha256": "e1255fb78a6d6aa31ef1820e6d5b21a994698904272c1e4bee5395ea6cc5c29c",
+          "local_paths_redacted": false
+        },
+        "E04-128/60/fifo_star/validation.json": {
+          "source_sha256": "52d7690a60fdc6798aebe7434666e9e59c4feeba69f19c69bacde02d98f0c75c",
+          "local_paths_redacted": false
+        },
+        "E04-128/60/improved_full/conversion.json": {
+          "source_sha256": "e334e8c10bc6979f9d4a49ff652a6c48c0c34f2b97c2c98b9ba9d6845a993f25",
+          "local_paths_redacted": false
+        },
+        "E04-128/60/improved_full/physical/mission03_events.json": {
+          "source_sha256": "d18fb259c0ddf93f1f49c63fa020c1907400ba72fd6d9b0d3a331296520e1753",
+          "local_paths_redacted": false
+        },
+        "E04-128/60/improved_full/physical/mission03_summary.json": {
+          "source_sha256": "7719966d204d2ea75edfae6db8c2810125118a169f392d8131cca8ada4788af9",
+          "local_paths_redacted": false
+        },
+        "E04-128/60/improved_full/physical.log": {
+          "source_sha256": "422f3dde6bd6118211e466ce8819840f875f0236539c1e5128678dae48d3ad34",
+          "local_paths_redacted": false
+        },
+        "E04-128/60/improved_full/physical_metrics.json": {
+          "source_sha256": "e1d961943e967739f68829185076a1c55b1a4502fc2c5c349933930f27cd600e",
+          "local_paths_redacted": false
+        },
+        "E04-128/60/improved_full/plan_status.json": {
+          "source_sha256": "e17a84166f36f392ec1090aa887e3c5e0683dc5ceaf6b27f125b116beaa78269",
+          "local_paths_redacted": false
+        },
+        "E04-128/60/improved_full/program.json": {
+          "source_sha256": "cebc7c679849b164f594e1339ff8b1c9f07032354ea2759d06b4c8872b39e7f9",
+          "local_paths_redacted": false
+        },
+        "E04-128/60/improved_full/schedule.json": {
+          "source_sha256": "be8f18e6f5eea72d69b73a8fc412a36b230eb52a97ac94296c2f27beef9d80a4",
+          "local_paths_redacted": false
+        },
+        "E04-128/60/improved_full/supervision.json": {
+          "source_sha256": "347ea3487322bd1e6467ec9b5654fc6021992b13ec7e5e7832e09c63ce1af89a",
+          "local_paths_redacted": false
+        },
+        "E04-128/60/improved_full/validation.json": {
+          "source_sha256": "87ae450aae4042011a3adc97f9f67af739ce4efffaea8b00b2155534c5a8a22d",
+          "local_paths_redacted": false
+        },
+        "E04-128/60/mbh_reduced/conversion.json": {
+          "source_sha256": "9d3625fb7a561db00cc46778864554c7e5ba85e7db21e03678a6e8ee147d6786",
+          "local_paths_redacted": false
+        },
+        "E04-128/60/mbh_reduced/physical/mission03_events.json": {
+          "source_sha256": "3d26b317de4585d8c538401128863e677b93626a90f98748a6c83188c08ae2cc",
+          "local_paths_redacted": false
+        },
+        "E04-128/60/mbh_reduced/physical/mission03_summary.json": {
+          "source_sha256": "4fd16a79dc731eaaa06438d04a7bac99286f9ec1597d33806fb0a9c1a9c0a1d1",
+          "local_paths_redacted": false
+        },
+        "E04-128/60/mbh_reduced/physical.log": {
+          "source_sha256": "eb88e862ef616b352d28770d6784f3e29aed5ca262f265522be2818c68919026",
+          "local_paths_redacted": false
+        },
+        "E04-128/60/mbh_reduced/physical_metrics.json": {
+          "source_sha256": "66c76680671e51a9468efbba4798e4a718bfa39160bdd67ce8b58ec81395cd47",
+          "local_paths_redacted": false
+        },
+        "E04-128/60/mbh_reduced/plan_status.json": {
+          "source_sha256": "e17a84166f36f392ec1090aa887e3c5e0683dc5ceaf6b27f125b116beaa78269",
+          "local_paths_redacted": false
+        },
+        "E04-128/60/mbh_reduced/program.json": {
+          "source_sha256": "d2967188be98ea8d87a3420239225ee8767c4a5753353006d6f94ac8c8528295",
+          "local_paths_redacted": false
+        },
+        "E04-128/60/mbh_reduced/schedule.json": {
+          "source_sha256": "c8759d0b182bd66bad2dbeaa53dd12f82c8e9dea9747209549a3373c0ff6cab5",
+          "local_paths_redacted": false
+        },
+        "E04-128/60/mbh_reduced/supervision.json": {
+          "source_sha256": "446f7300000c7d1b46c6bd9784aa67f1b3fa2461205ccb834a7a00c4f2a5ddbb",
+          "local_paths_redacted": false
+        },
+        "E04-128/60/mbh_reduced/validation.json": {
+          "source_sha256": "70d22e91376bb742d9de5127212d5ae34169a6626db5c42ef1f8e25757a990fe",
+          "local_paths_redacted": false
+        },
+        "E04-128/60/original_full/conversion.json": {
+          "source_sha256": "11cf6bd0a49ee8e61281bce219136c30e27c26662ef87da679627e54d248f6c6",
+          "local_paths_redacted": false
+        },
+        "E04-128/60/original_full/physical/mission03_events.json": {
+          "source_sha256": "b20f6c74347f1cbaaca480337c578b537342ed3fbce755a3282a456aefafcb53",
+          "local_paths_redacted": false
+        },
+        "E04-128/60/original_full/physical/mission03_summary.json": {
+          "source_sha256": "5933a802e5cdd49da02309bc0f727fcf7cddfeb680275dfe6f54e44d75f8667d",
+          "local_paths_redacted": false
+        },
+        "E04-128/60/original_full/physical.log": {
+          "source_sha256": "6277b42deec4cfaf002705ac0810b68d0ac93320e617989d0db0b4d457f4e709",
+          "local_paths_redacted": false
+        },
+        "E04-128/60/original_full/physical_metrics.json": {
+          "source_sha256": "81411a3a45b55d88fc67d100c2108d27c2fb4e5299ceec9f101b461e8f6b768f",
+          "local_paths_redacted": false
+        },
+        "E04-128/60/original_full/plan_status.json": {
+          "source_sha256": "e17a84166f36f392ec1090aa887e3c5e0683dc5ceaf6b27f125b116beaa78269",
+          "local_paths_redacted": false
+        },
+        "E04-128/60/original_full/program.json": {
+          "source_sha256": "a59ed8fedfdf85cbf6e1fd891efcae9951d205f9f593b273f2e1a54efb859e53",
+          "local_paths_redacted": false
+        },
+        "E04-128/60/original_full/schedule.json": {
+          "source_sha256": "f7ffe8ae3c099db6e90ed9fa8956ae37cb277613331be5514a62283ae032d244",
+          "local_paths_redacted": false
+        },
+        "E04-128/60/original_full/supervision.json": {
+          "source_sha256": "921e9b0bd5483863bafec307a2d8dffffd9265541646da0a5875ed2c3764d099",
+          "local_paths_redacted": false
+        },
+        "E04-128/60/original_full/validation.json": {
+          "source_sha256": "a78a214673294bd47332ec057931a6e02ec90152e5f087d3f00d1ee22fbededf",
+          "local_paths_redacted": false
+        },
+        "E04-128/adcs_config.json": {
+          "source_sha256": "8f080f030ad81c5aef8fb0dee81ae80a65c1d2c8b40175e46554357db43f87de",
+          "local_paths_redacted": false
+        },
+        "E04-128/camera_config.json": {
+          "source_sha256": "c75034d06bc575804173a7acc43e584171c785a48a0912a6e299c84abbcdd276",
+          "local_paths_redacted": false
+        },
+        "E04-128/catalog.json": {
+          "source_sha256": "a4cdb0f51146dc0e476b35f1130394ecc2f0adedcc9759c6d59b19cde6196384",
+          "local_paths_redacted": false
+        },
+        "E04-128/executor_config.json": {
+          "source_sha256": "6b70a2cb3ef19d3bc5bb8743082c469344fd804929c4a74dc9706773718fd3f4",
+          "local_paths_redacted": false
+        },
+        "E04-128/geometry.csv.gz": {
+          "source_sha256": "46f686b7cee6438c7db072424e4cfecc662943521ee5a3e0b5c04460528a8dda",
+          "local_paths_redacted": false
+        },
+        "E04-128/orbit_config.json": {
+          "source_sha256": "9bb42380f63fc4add8bf35021624e5735d039a92f594f0740eee977568e043af",
+          "local_paths_redacted": false
+        },
+        "E04-128/planner_inputs.json": {
+          "source_sha256": "e6d1db5e6f7aef5b4ebc6d93ad9b5d67db4b439371c987e5e6c2953b944304e1",
+          "local_paths_redacted": false
+        },
+        "E04-128/power_config.json": {
+          "source_sha256": "1cc78dee79070aa46ac79ba4fdd87ee91a538b4036fc442b8371b93e8574573e",
+          "local_paths_redacted": false
+        }
+      }
+    },
+    "E05-05": {
+      "archive": "E05-05.zip",
+      "archive_sha256": "60113cf087ef3efff0a40b549d9937f5fb05ba2cd0448adde88962c5e1d0cd2b",
+      "members": {
+        "E05-05/60/fifo/conversion.json": {
+          "source_sha256": "102cab431e99c88255c548dffff363599151a6358415021da87c668c2dbcfce2",
+          "local_paths_redacted": false
+        },
+        "E05-05/60/fifo/physical/mission03_events.json": {
+          "source_sha256": "b50a9730ae82c479528951b074579c1558a4a9fcb3ef43cc1ad68ee3e228f789",
+          "local_paths_redacted": false
+        },
+        "E05-05/60/fifo/physical/mission03_summary.json": {
+          "source_sha256": "2a3e42a3c37e84279bead9e68d5f88601ca32096b46d7c352c7752cefb57b7bc",
+          "local_paths_redacted": false
+        },
+        "E05-05/60/fifo/physical.log": {
+          "source_sha256": "868f01c027d395dd277660a3a92120cc0973a59aa4dc290b03f92d80ae21b904",
+          "local_paths_redacted": false
+        },
+        "E05-05/60/fifo/physical_metrics.json": {
+          "source_sha256": "3dd29a8541e4f76b24b0c89044dd3fbcccd730cb4781937c9e128069e50e793f",
+          "local_paths_redacted": false
+        },
+        "E05-05/60/fifo/plan_status.json": {
+          "source_sha256": "e17a84166f36f392ec1090aa887e3c5e0683dc5ceaf6b27f125b116beaa78269",
+          "local_paths_redacted": false
+        },
+        "E05-05/60/fifo/program.json": {
+          "source_sha256": "db8bde0d9e0208e1d03497e309d8d8b0580a662a93f31ee3a932060b102d9cb4",
+          "local_paths_redacted": false
+        },
+        "E05-05/60/fifo/schedule.json": {
+          "source_sha256": "12dd3f98d76d971fe9e0f9ae55609cc7c907b13fac8db9f6549e1e41703594ab",
+          "local_paths_redacted": false
+        },
+        "E05-05/60/fifo/supervision.json": {
+          "source_sha256": "7db2f419e6e72f515ed23d0ebf8480e77d247f97cad497a3119784eec1380fdf",
+          "local_paths_redacted": false
+        },
+        "E05-05/60/fifo/validation.json": {
+          "source_sha256": "462fd6d3d1333484d0d17fd91e245fe788f09263fced87e03344755abf4a12ac",
+          "local_paths_redacted": false
+        },
+        "E05-05/60/fifo_star/conversion.json": {
+          "source_sha256": "102cab431e99c88255c548dffff363599151a6358415021da87c668c2dbcfce2",
+          "local_paths_redacted": false
+        },
+        "E05-05/60/fifo_star/physical_metrics.json": {
+          "source_sha256": "5ad3e82e1eb1e006257fdec9e209a6df06fa15c7ddfffc6737c529303ef12d87",
+          "local_paths_redacted": false
+        },
+        "E05-05/60/fifo_star/plan_status.json": {
+          "source_sha256": "e17a84166f36f392ec1090aa887e3c5e0683dc5ceaf6b27f125b116beaa78269",
+          "local_paths_redacted": false
+        },
+        "E05-05/60/fifo_star/program.json": {
+          "source_sha256": "db8bde0d9e0208e1d03497e309d8d8b0580a662a93f31ee3a932060b102d9cb4",
+          "local_paths_redacted": false
+        },
+        "E05-05/60/fifo_star/schedule.json": {
+          "source_sha256": "f9e852a57fa34cd6bcf655f8b84d1065572e1b639f1c4a64346be44827e0b1b4",
+          "local_paths_redacted": false
+        },
+        "E05-05/60/fifo_star/supervision.json": {
+          "source_sha256": "95fa2d211a84dbcaf66d11151cfadd5c8583bff4d8204673764fd922815ba2c2",
+          "local_paths_redacted": false
+        },
+        "E05-05/60/fifo_star/validation.json": {
+          "source_sha256": "462fd6d3d1333484d0d17fd91e245fe788f09263fced87e03344755abf4a12ac",
+          "local_paths_redacted": false
+        },
+        "E05-05/60/improved_full/conversion.json": {
+          "source_sha256": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+          "local_paths_redacted": false
+        },
+        "E05-05/60/improved_full/physical/mission03_events.json": {
+          "source_sha256": "5615a4b82d096211e8391dbfb1b6c349f6306604149de42a3edf90183b5833c9",
+          "local_paths_redacted": false
+        },
+        "E05-05/60/improved_full/physical/mission03_summary.json": {
+          "source_sha256": "4a78d73a6fc9418e7773302f41ef7cbbf8702c7a7f93908da545e137cb22a396",
+          "local_paths_redacted": false
+        },
+        "E05-05/60/improved_full/physical.log": {
+          "source_sha256": "0df18217f83a093840293cb410446f545db56dd0f6cd137e6e2b6c53ed4efb03",
+          "local_paths_redacted": false
+        },
+        "E05-05/60/improved_full/physical_metrics.json": {
+          "source_sha256": "19bb032beaea2ba37bd3c455ec02d55e63615f47d4a55f39c1ba339526b7f559",
+          "local_paths_redacted": false
+        },
+        "E05-05/60/improved_full/plan_status.json": {
+          "source_sha256": "e17a84166f36f392ec1090aa887e3c5e0683dc5ceaf6b27f125b116beaa78269",
+          "local_paths_redacted": false
+        },
+        "E05-05/60/improved_full/program.json": {
+          "source_sha256": "f2092c8d7d0bb1034f3c2d39f0d6dc66c159d6ad03d01705857bcfd86e80f8a2",
+          "local_paths_redacted": false
+        },
+        "E05-05/60/improved_full/schedule.json": {
+          "source_sha256": "98dc5a515f9cb8b769c81bc16f3e7eff5b0f18b32ccf5151e015db8b0d9d0ae2",
+          "local_paths_redacted": false
+        },
+        "E05-05/60/improved_full/supervision.json": {
+          "source_sha256": "026e86477b60f15a07f7a3587f1f5404e12c5b5f278323ce8c622aae7617ba12",
+          "local_paths_redacted": false
+        },
+        "E05-05/60/improved_full/validation.json": {
+          "source_sha256": "767ae2c3ffab06dc6ec642f0ea06dec95feb376ad07a44b6819d1da95ab266cf",
+          "local_paths_redacted": false
+        },
+        "E05-05/60/mbh_reduced/conversion.json": {
+          "source_sha256": "41ef7d1ad8c3055557a897bc8017ce624faed93c24450e7cded66be9be3c587c",
+          "local_paths_redacted": false
+        },
+        "E05-05/60/mbh_reduced/physical/mission03_events.json": {
+          "source_sha256": "596239135286435f32bb091bf9c7fe5fbd03142e1f17f5a0c673a2a995fe1238",
+          "local_paths_redacted": false
+        },
+        "E05-05/60/mbh_reduced/physical/mission03_summary.json": {
+          "source_sha256": "8afa5385e2b2a742b5bbe9587dc87494c8a56af36fcad200bee7e6874a0c5bdf",
+          "local_paths_redacted": false
+        },
+        "E05-05/60/mbh_reduced/physical.log": {
+          "source_sha256": "519c57f024d4804d20745531eab6a4200ddb3d4dfc45fa3c222138a151ec0210",
+          "local_paths_redacted": false
+        },
+        "E05-05/60/mbh_reduced/physical_metrics.json": {
+          "source_sha256": "6ac381b9d00fe4e5a667da1f1483464d7139541f5a0f41d9da302ed0d67e11d6",
+          "local_paths_redacted": false
+        },
+        "E05-05/60/mbh_reduced/plan_status.json": {
+          "source_sha256": "e17a84166f36f392ec1090aa887e3c5e0683dc5ceaf6b27f125b116beaa78269",
+          "local_paths_redacted": false
+        },
+        "E05-05/60/mbh_reduced/program.json": {
+          "source_sha256": "111a3f937f41f62a059a4c46f1e5e44ee8eededde4100327302033b7c4d1db82",
+          "local_paths_redacted": false
+        },
+        "E05-05/60/mbh_reduced/schedule.json": {
+          "source_sha256": "3242f913a764e5ea47123471f3f654492644c561aa85782c63a543587ff9d47f",
+          "local_paths_redacted": false
+        },
+        "E05-05/60/mbh_reduced/supervision.json": {
+          "source_sha256": "acce3d73115dde5755283482a8dd85d27a83e8f0df6516b50bd5abda344be3f4",
+          "local_paths_redacted": false
+        },
+        "E05-05/60/mbh_reduced/validation.json": {
+          "source_sha256": "fc5e3459468334b71ffb8462a2bdd9337236e79224ae1e0d1a0222b3670f126d",
+          "local_paths_redacted": false
+        },
+        "E05-05/60/original_full/conversion.json": {
+          "source_sha256": "9005527a8eadc69a1d5106f7e731880ec7ac5be42abcdaf007993cd2c6f86376",
+          "local_paths_redacted": false
+        },
+        "E05-05/60/original_full/physical/mission03_events.json": {
+          "source_sha256": "42a789ec9503d772b2ec463c15bc9e20a3d36646df8568a930f21b79b17a5343",
+          "local_paths_redacted": false
+        },
+        "E05-05/60/original_full/physical/mission03_summary.json": {
+          "source_sha256": "c1b744f1ecf166f06d1687a89ceba3524820b308feb27cd5094e6dffb84ea879",
+          "local_paths_redacted": false
+        },
+        "E05-05/60/original_full/physical.log": {
+          "source_sha256": "137b863bf4a73f2778a267f9c57e1eb9c45e24d7c21ec7926c2b03929d92d77c",
+          "local_paths_redacted": false
+        },
+        "E05-05/60/original_full/physical_metrics.json": {
+          "source_sha256": "98f68301184f423a528c35a40d47aba79ad74a9b8be1a29fb2ec8590f1d96c4a",
+          "local_paths_redacted": false
+        },
+        "E05-05/60/original_full/plan_status.json": {
+          "source_sha256": "e17a84166f36f392ec1090aa887e3c5e0683dc5ceaf6b27f125b116beaa78269",
+          "local_paths_redacted": false
+        },
+        "E05-05/60/original_full/program.json": {
+          "source_sha256": "3f7148f53746c6af03dd5806efb5fc181d4350a8dbfa32854b6bf93b32a01304",
+          "local_paths_redacted": false
+        },
+        "E05-05/60/original_full/schedule.json": {
+          "source_sha256": "f58abf88764fff5e1a9a5b76dc5b1f3af6091b4ead565fa6a1b236cd24821c0d",
+          "local_paths_redacted": false
+        },
+        "E05-05/60/original_full/supervision.json": {
+          "source_sha256": "989bef6a671ab935ef86fe3d92e3436ec8390f9b2bf1804102a8ebaa7c80ec8f",
+          "local_paths_redacted": false
+        },
+        "E05-05/60/original_full/validation.json": {
+          "source_sha256": "f5b958760e38e86030c8f75eee97fbaa83e6b1b6a8fd297c6698fbc3e2a136d6",
+          "local_paths_redacted": false
+        },
+        "E05-05/adcs_config.json": {
+          "source_sha256": "8f080f030ad81c5aef8fb0dee81ae80a65c1d2c8b40175e46554357db43f87de",
+          "local_paths_redacted": false
+        },
+        "E05-05/camera_config.json": {
+          "source_sha256": "c46c8b7af3520191127261f4580bfca58acda0afec3c01f3fa23fb3fd8968f7e",
+          "local_paths_redacted": false
+        },
+        "E05-05/catalog.json": {
+          "source_sha256": "a4cdb0f51146dc0e476b35f1130394ecc2f0adedcc9759c6d59b19cde6196384",
+          "local_paths_redacted": false
+        },
+        "E05-05/executor_config.json": {
+          "source_sha256": "6b70a2cb3ef19d3bc5bb8743082c469344fd804929c4a74dc9706773718fd3f4",
+          "local_paths_redacted": false
+        },
+        "E05-05/geometry.csv.gz": {
+          "source_sha256": "46f686b7cee6438c7db072424e4cfecc662943521ee5a3e0b5c04460528a8dda",
+          "local_paths_redacted": false
+        },
+        "E05-05/orbit_config.json": {
+          "source_sha256": "9bb42380f63fc4add8bf35021624e5735d039a92f594f0740eee977568e043af",
+          "local_paths_redacted": false
+        },
+        "E05-05/planner_inputs.json": {
+          "source_sha256": "a7f5f2b96c51f44b39fda3636e1f94e03150507d9b8c1481cfa604c46ba83c74",
+          "local_paths_redacted": false
+        },
+        "E05-05/power_config.json": {
+          "source_sha256": "1cc78dee79070aa46ac79ba4fdd87ee91a538b4036fc442b8371b93e8574573e",
+          "local_paths_redacted": false
+        }
+      }
+    },
+    "E05-10": {
+      "archive": "E05-10.zip",
+      "archive_sha256": "c77d52b399aeb91f966e0642f8cfe33f88d45309a6e47e3cd61eac8d4e4cf25d",
+      "members": {
+        "E05-10/60/fifo/conversion.json": {
+          "source_sha256": "4daf573effdeec792b2812c92ffe003f1533998d10823433f9ec01dce3a1f9c2",
+          "local_paths_redacted": false
+        },
+        "E05-10/60/fifo/physical/mission03_events.json": {
+          "source_sha256": "d063856b3e081a7087572db50d6feb8ff0cae9dbef9d80db5c5bd9cf10b1ca86",
+          "local_paths_redacted": false
+        },
+        "E05-10/60/fifo/physical/mission03_summary.json": {
+          "source_sha256": "344c0fdfd6c3b7c0894f1ac4b2143767cbd1777d6c36e5cea1d09130731679ef",
+          "local_paths_redacted": false
+        },
+        "E05-10/60/fifo/physical.log": {
+          "source_sha256": "d539d876c8c84e069142fb1c9c62b36b73c2b066fb5bf696db5a6be3a793251e",
+          "local_paths_redacted": false
+        },
+        "E05-10/60/fifo/physical_metrics.json": {
+          "source_sha256": "30df94322bc2b2ee4a11c20cd5209ad63b2f0f4c69c09d5bdd60994e36bb2461",
+          "local_paths_redacted": false
+        },
+        "E05-10/60/fifo/plan_status.json": {
+          "source_sha256": "e17a84166f36f392ec1090aa887e3c5e0683dc5ceaf6b27f125b116beaa78269",
+          "local_paths_redacted": false
+        },
+        "E05-10/60/fifo/program.json": {
+          "source_sha256": "8739f266f3132d4d8fb2e81e2a52949554f65b35491a2e88a42a3127ec7ea0fc",
+          "local_paths_redacted": false
+        },
+        "E05-10/60/fifo/schedule.json": {
+          "source_sha256": "85ef229bc2e81b24a714f65360a2678f677b02ee87938161e4239b3a6ee59588",
+          "local_paths_redacted": false
+        },
+        "E05-10/60/fifo/supervision.json": {
+          "source_sha256": "75682855f8cdc8984eab1c2515c961ea591d714e5dac2af4dc978f9f646e9b55",
+          "local_paths_redacted": false
+        },
+        "E05-10/60/fifo/validation.json": {
+          "source_sha256": "6a81490f591f99dab8dbd98c364398155aae00a8044376d8db38786756fd6f2e",
+          "local_paths_redacted": false
+        },
+        "E05-10/60/fifo_star/conversion.json": {
+          "source_sha256": "4daf573effdeec792b2812c92ffe003f1533998d10823433f9ec01dce3a1f9c2",
+          "local_paths_redacted": false
+        },
+        "E05-10/60/fifo_star/physical_metrics.json": {
+          "source_sha256": "2f1a9be091b6d5e4902fd3bdd601cc127d64662d4daa6b654702ecf10b6e82ae",
+          "local_paths_redacted": false
+        },
+        "E05-10/60/fifo_star/plan_status.json": {
+          "source_sha256": "e17a84166f36f392ec1090aa887e3c5e0683dc5ceaf6b27f125b116beaa78269",
+          "local_paths_redacted": false
+        },
+        "E05-10/60/fifo_star/program.json": {
+          "source_sha256": "8739f266f3132d4d8fb2e81e2a52949554f65b35491a2e88a42a3127ec7ea0fc",
+          "local_paths_redacted": false
+        },
+        "E05-10/60/fifo_star/schedule.json": {
+          "source_sha256": "bee188daa29dafbffbdeed1fdd736892be1f779e55cd8b57d06cb5d23c777d0a",
+          "local_paths_redacted": false
+        },
+        "E05-10/60/fifo_star/supervision.json": {
+          "source_sha256": "02ee74897fff43c275f4a28cef4b0daeda25330f72765d2ae2821b499ba4e7ae",
+          "local_paths_redacted": false
+        },
+        "E05-10/60/fifo_star/validation.json": {
+          "source_sha256": "6a81490f591f99dab8dbd98c364398155aae00a8044376d8db38786756fd6f2e",
+          "local_paths_redacted": false
+        },
+        "E05-10/60/improved_full/conversion.json": {
+          "source_sha256": "40726a8e63cd5c2e3df905f052f6a8b3d6b5660fd3ccd7ade918210eddd57686",
+          "local_paths_redacted": false
+        },
+        "E05-10/60/improved_full/physical/mission03_events.json": {
+          "source_sha256": "fe1dbaacedf1eef37194f0c13acbdb4108e7d1e2f8abbda219639a7e1efcb431",
+          "local_paths_redacted": false
+        },
+        "E05-10/60/improved_full/physical/mission03_summary.json": {
+          "source_sha256": "a00dbbf45dab83b04f18519a56d1198ccb2c345601a3fa5f3e822665c86b349f",
+          "local_paths_redacted": false
+        },
+        "E05-10/60/improved_full/physical.log": {
+          "source_sha256": "618acc6aa4512239bafcbc97588993bb915922558dc03f38380a44f53bfae440",
+          "local_paths_redacted": false
+        },
+        "E05-10/60/improved_full/physical_metrics.json": {
+          "source_sha256": "c1bc7833b33d4ee6672ea2948f82c8461724f7c1374b02bdec0f8ab8c0228c13",
+          "local_paths_redacted": false
+        },
+        "E05-10/60/improved_full/plan_status.json": {
+          "source_sha256": "e17a84166f36f392ec1090aa887e3c5e0683dc5ceaf6b27f125b116beaa78269",
+          "local_paths_redacted": false
+        },
+        "E05-10/60/improved_full/program.json": {
+          "source_sha256": "91c6551ab065cc7cf27b59f18ead8e3b06f70165c9e92632df3534ecfa2fc789",
+          "local_paths_redacted": false
+        },
+        "E05-10/60/improved_full/schedule.json": {
+          "source_sha256": "8bf08bc349a2ca046a77ff0aa83e2d67bb815ca8849cd84eeb99a4d8a2bad1a9",
+          "local_paths_redacted": false
+        },
+        "E05-10/60/improved_full/supervision.json": {
+          "source_sha256": "caaaeff28404c318b10a401b794e8b576a6e5893f977f2073b670001a5f6a642",
+          "local_paths_redacted": false
+        },
+        "E05-10/60/improved_full/validation.json": {
+          "source_sha256": "2c92c9bf55b8d8f85452f20ae9062cd73861bdb176c2f6582a627fcdfde08ed0",
+          "local_paths_redacted": false
+        },
+        "E05-10/60/mbh_reduced/conversion.json": {
+          "source_sha256": "c4e461f7a18c3e1f9ec2980ebfcf7c1f387ec4aef9275f7687bb8669698f9bfc",
+          "local_paths_redacted": false
+        },
+        "E05-10/60/mbh_reduced/physical/mission03_events.json": {
+          "source_sha256": "90fe370d749b7b8402f00dc9a766bbe6a69ae7edc9fc3c9416401aff96d8366a",
+          "local_paths_redacted": false
+        },
+        "E05-10/60/mbh_reduced/physical/mission03_summary.json": {
+          "source_sha256": "3cf4417d8f9be06042f502bb87e6115fcb5eb999583564be7740f3079429a60b",
+          "local_paths_redacted": false
+        },
+        "E05-10/60/mbh_reduced/physical.log": {
+          "source_sha256": "7b060599b708a9832f88a7d3562a5fd57adc6ff53aa974570b2e67961dc52a65",
+          "local_paths_redacted": false
+        },
+        "E05-10/60/mbh_reduced/physical_metrics.json": {
+          "source_sha256": "c5fc7435c46d6eb0c20aca36c9f51b28ae1eace0668782181e00c6aaf7e4f5e6",
+          "local_paths_redacted": false
+        },
+        "E05-10/60/mbh_reduced/plan_status.json": {
+          "source_sha256": "e17a84166f36f392ec1090aa887e3c5e0683dc5ceaf6b27f125b116beaa78269",
+          "local_paths_redacted": false
+        },
+        "E05-10/60/mbh_reduced/program.json": {
+          "source_sha256": "76b0dc3c2b73a16d9c8fb78b8609e39756184cd7727550118f13d9c84e6ff941",
+          "local_paths_redacted": false
+        },
+        "E05-10/60/mbh_reduced/schedule.json": {
+          "source_sha256": "73732d69e384b71f852f9ab43139c3b602acb2cfd3b375234e75f3173140b613",
+          "local_paths_redacted": false
+        },
+        "E05-10/60/mbh_reduced/supervision.json": {
+          "source_sha256": "6290b4c36042e9e7ea2c5aa89ae72899d533d5019a19536f90c95f7b17e3b558",
+          "local_paths_redacted": false
+        },
+        "E05-10/60/mbh_reduced/validation.json": {
+          "source_sha256": "a812206f3899d2d92eccfe8fc587bb14a79c0404f3a2ca1bf4bd31f96f61f469",
+          "local_paths_redacted": false
+        },
+        "E05-10/60/original_full/conversion.json": {
+          "source_sha256": "5bec817f53cca1350d504c9a6454bdcf66884650792c17dede93b37bc89d9a95",
+          "local_paths_redacted": false
+        },
+        "E05-10/60/original_full/physical/mission03_events.json": {
+          "source_sha256": "8bef735626a680e1b41fe412f31521f2a7fe7287c4ef3565d1939a5ed1c65c83",
+          "local_paths_redacted": false
+        },
+        "E05-10/60/original_full/physical/mission03_summary.json": {
+          "source_sha256": "c2e24f7cee0ca36b292b6163d95e1ba2e7da689e6abdf4f66088edc2d430f173",
+          "local_paths_redacted": false
+        },
+        "E05-10/60/original_full/physical.log": {
+          "source_sha256": "36622043ea12af9b77667f8af2434ca85d3b442e4a22b440c7892d87350b6c92",
+          "local_paths_redacted": false
+        },
+        "E05-10/60/original_full/physical_metrics.json": {
+          "source_sha256": "4a0afa461c3022517937b2487976bfa3db4ffad3489c2911f517bca103cbe515",
+          "local_paths_redacted": false
+        },
+        "E05-10/60/original_full/plan_status.json": {
+          "source_sha256": "e17a84166f36f392ec1090aa887e3c5e0683dc5ceaf6b27f125b116beaa78269",
+          "local_paths_redacted": false
+        },
+        "E05-10/60/original_full/program.json": {
+          "source_sha256": "ef8b2be18cb3fbc93a59dd3cb2d52da0e484c47d60e701ec79ce84ebc978c890",
+          "local_paths_redacted": false
+        },
+        "E05-10/60/original_full/schedule.json": {
+          "source_sha256": "58f9e6c394ca93614dc4e6ad6ded0122a8eadbff8a2efbb078a53878ff6816e7",
+          "local_paths_redacted": false
+        },
+        "E05-10/60/original_full/supervision.json": {
+          "source_sha256": "8353af1e1a542883555f61bc0c870d334d83fb7c4ca77c12530c9b9f8f48d493",
+          "local_paths_redacted": false
+        },
+        "E05-10/60/original_full/validation.json": {
+          "source_sha256": "33565585bb523c96a7303dc37458e057d2e35a2530a4827370323926b3605f8c",
+          "local_paths_redacted": false
+        },
+        "E05-10/adcs_config.json": {
+          "source_sha256": "8f080f030ad81c5aef8fb0dee81ae80a65c1d2c8b40175e46554357db43f87de",
+          "local_paths_redacted": false
+        },
+        "E05-10/camera_config.json": {
+          "source_sha256": "169e020a6af04e6b4d9509e4014b085f2d372e09dd82ab5a365eed0fd074236a",
+          "local_paths_redacted": false
+        },
+        "E05-10/catalog.json": {
+          "source_sha256": "a4cdb0f51146dc0e476b35f1130394ecc2f0adedcc9759c6d59b19cde6196384",
+          "local_paths_redacted": false
+        },
+        "E05-10/executor_config.json": {
+          "source_sha256": "6b70a2cb3ef19d3bc5bb8743082c469344fd804929c4a74dc9706773718fd3f4",
+          "local_paths_redacted": false
+        },
+        "E05-10/geometry.csv.gz": {
+          "source_sha256": "46f686b7cee6438c7db072424e4cfecc662943521ee5a3e0b5c04460528a8dda",
+          "local_paths_redacted": false
+        },
+        "E05-10/orbit_config.json": {
+          "source_sha256": "9bb42380f63fc4add8bf35021624e5735d039a92f594f0740eee977568e043af",
+          "local_paths_redacted": false
+        },
+        "E05-10/planner_inputs.json": {
+          "source_sha256": "060c95c13e2da0b42b30e7529b0f84336db15dff9da2994698c5dd75a95bdef7",
+          "local_paths_redacted": false
+        },
+        "E05-10/power_config.json": {
+          "source_sha256": "1cc78dee79070aa46ac79ba4fdd87ee91a538b4036fc442b8371b93e8574573e",
+          "local_paths_redacted": false
+        }
+      }
+    },
+    "E06-06": {
+      "archive": "E06-06.zip",
+      "archive_sha256": "7624a808f78758078813df10fb193416634f7d6a3524196519894225d08bc4be",
+      "members": {
+        "E06-06/60/fifo/conversion.json": {
+          "source_sha256": "bc4dd07609051b6fb018081c2b8d89a8209fd0ba09caee8619f34bf655ee9a29",
+          "local_paths_redacted": false
+        },
+        "E06-06/60/fifo/physical/mission03_events.json": {
+          "source_sha256": "1c53233031297d21d08b24f3a07a078eca3bd1fc46d47268c5eb55d5fda68b08",
+          "local_paths_redacted": false
+        },
+        "E06-06/60/fifo/physical/mission03_summary.json": {
+          "source_sha256": "eeb434d30868f7dfe862c5cc5860f77390ef9f246db4fc178987592947fa068d",
+          "local_paths_redacted": false
+        },
+        "E06-06/60/fifo/physical.log": {
+          "source_sha256": "6cbe2c7f4bf31c1a5f83a736f44996d726c880992f76e5fdcffc3880a18ac26d",
+          "local_paths_redacted": false
+        },
+        "E06-06/60/fifo/physical_metrics.json": {
+          "source_sha256": "e0dc7b0e9930076628945de0860f3ef33b2b2ca75d3c9a017fdee39b97a8b756",
+          "local_paths_redacted": false
+        },
+        "E06-06/60/fifo/plan_status.json": {
+          "source_sha256": "e17a84166f36f392ec1090aa887e3c5e0683dc5ceaf6b27f125b116beaa78269",
+          "local_paths_redacted": false
+        },
+        "E06-06/60/fifo/program.json": {
+          "source_sha256": "339a39570d3d93577b7a794c20d98eef7bd82e6f1772283107763597dd5e8f52",
+          "local_paths_redacted": false
+        },
+        "E06-06/60/fifo/schedule.json": {
+          "source_sha256": "f05d0d37bb73567b9935c00228f8345acc10036e63e0881fbfca5284ff287454",
+          "local_paths_redacted": false
+        },
+        "E06-06/60/fifo/supervision.json": {
+          "source_sha256": "2f61085e35f7fc2aa78c96cb37ffefbc172eb028acc0bd551cabbf834f2c8939",
+          "local_paths_redacted": false
+        },
+        "E06-06/60/fifo/validation.json": {
+          "source_sha256": "423e08b15ee7adc4b658e75c28bfd3aee3c35193e19fa2a7ffc48ed67b68d13c",
+          "local_paths_redacted": false
+        },
+        "E06-06/60/fifo_star/conversion.json": {
+          "source_sha256": "bc4dd07609051b6fb018081c2b8d89a8209fd0ba09caee8619f34bf655ee9a29",
+          "local_paths_redacted": false
+        },
+        "E06-06/60/fifo_star/physical_metrics.json": {
+          "source_sha256": "fe6d4391411ab6e8515138a4233cdd111a5dcfee2fcf2e9c3c4094edcb31a162",
+          "local_paths_redacted": false
+        },
+        "E06-06/60/fifo_star/plan_status.json": {
+          "source_sha256": "e17a84166f36f392ec1090aa887e3c5e0683dc5ceaf6b27f125b116beaa78269",
+          "local_paths_redacted": false
+        },
+        "E06-06/60/fifo_star/program.json": {
+          "source_sha256": "339a39570d3d93577b7a794c20d98eef7bd82e6f1772283107763597dd5e8f52",
+          "local_paths_redacted": false
+        },
+        "E06-06/60/fifo_star/schedule.json": {
+          "source_sha256": "1da68f743b382fcba133cbcf7295c9a5f407ad81abbdb981e53fb6c2458916b2",
+          "local_paths_redacted": false
+        },
+        "E06-06/60/fifo_star/supervision.json": {
+          "source_sha256": "b994d493cdfc36854a5f098accc8681edb1506dff3445fdaa4780ea68979ba1c",
+          "local_paths_redacted": false
+        },
+        "E06-06/60/fifo_star/validation.json": {
+          "source_sha256": "423e08b15ee7adc4b658e75c28bfd3aee3c35193e19fa2a7ffc48ed67b68d13c",
+          "local_paths_redacted": false
+        },
+        "E06-06/60/improved_full/conversion.json": {
+          "source_sha256": "3b5a14363a34ffff666a58ddb0245bbc50dd43c47498db87a84fdf5a9435603b",
+          "local_paths_redacted": false
+        },
+        "E06-06/60/improved_full/physical/mission03_events.json": {
+          "source_sha256": "eaeaba667cdb1e89bc33ce234406c38718a63dbaf2af0446de0a836efc32a09a",
+          "local_paths_redacted": false
+        },
+        "E06-06/60/improved_full/physical/mission03_summary.json": {
+          "source_sha256": "0595d0c61c8d0b96da500eee6ee53b6a85c5d704a5ac5a708827cdf6890f462d",
+          "local_paths_redacted": false
+        },
+        "E06-06/60/improved_full/physical.log": {
+          "source_sha256": "1ef02a1bde231f511f18f176e50db8a5fa25df5bcd138bde2ff42b1cb8c83294",
+          "local_paths_redacted": false
+        },
+        "E06-06/60/improved_full/physical_metrics.json": {
+          "source_sha256": "2f03e499d8efc341b6250fd24671761c10f994f699b19fb28c5a8b7aae29ab30",
+          "local_paths_redacted": false
+        },
+        "E06-06/60/improved_full/plan_status.json": {
+          "source_sha256": "e17a84166f36f392ec1090aa887e3c5e0683dc5ceaf6b27f125b116beaa78269",
+          "local_paths_redacted": false
+        },
+        "E06-06/60/improved_full/program.json": {
+          "source_sha256": "85a9c12f6d979ca896324c2ef1859549feff22854fd922c3ae82c431817a6981",
+          "local_paths_redacted": false
+        },
+        "E06-06/60/improved_full/schedule.json": {
+          "source_sha256": "4110d0af623272ff04fbc69bb6568334be63625fd6ab6ae6823f5d227eaa9abe",
+          "local_paths_redacted": false
+        },
+        "E06-06/60/improved_full/supervision.json": {
+          "source_sha256": "3edbf2b3969a6427777e193555eb16b5c1253f0b25ddd310b9f582b023932726",
+          "local_paths_redacted": false
+        },
+        "E06-06/60/improved_full/validation.json": {
+          "source_sha256": "cfcd41302d127595cee65a2754ca63723f84cbf6362c98eb6dd7136518272948",
+          "local_paths_redacted": false
+        },
+        "E06-06/60/mbh_reduced/conversion.json": {
+          "source_sha256": "28f0c4eb40fbd1c25035bde6c17de6b8a1566e81c9074b7bbe857adc1fdf9463",
+          "local_paths_redacted": false
+        },
+        "E06-06/60/mbh_reduced/physical/mission03_events.json": {
+          "source_sha256": "7b280f07fb663c14c9d68a3a101cf196437a2072b97fe4a7b5a28b34d7bb7eb4",
+          "local_paths_redacted": false
+        },
+        "E06-06/60/mbh_reduced/physical/mission03_summary.json": {
+          "source_sha256": "7fcf6df728fc5fa05ce4dbaebc959f65b2b6abf80c402ff00285bf1d2c526322",
+          "local_paths_redacted": false
+        },
+        "E06-06/60/mbh_reduced/physical.log": {
+          "source_sha256": "8dbe7c1fdf8c692e6248e5303b362321d6c01be2ede93451da387c8f59a4fecb",
+          "local_paths_redacted": false
+        },
+        "E06-06/60/mbh_reduced/physical_metrics.json": {
+          "source_sha256": "6c218da05fd441a01b434fa94b6f98980d1c91fccdb766c5930c07f5bbff0e84",
+          "local_paths_redacted": false
+        },
+        "E06-06/60/mbh_reduced/plan_status.json": {
+          "source_sha256": "e17a84166f36f392ec1090aa887e3c5e0683dc5ceaf6b27f125b116beaa78269",
+          "local_paths_redacted": false
+        },
+        "E06-06/60/mbh_reduced/program.json": {
+          "source_sha256": "0e8690cb6bbd914d055cc3d59c33b4c92ee157d3fb47ae64547113efce54e1e5",
+          "local_paths_redacted": false
+        },
+        "E06-06/60/mbh_reduced/schedule.json": {
+          "source_sha256": "e49fd50aaca4ed638361935e95f72b39a2675b36a7d0dcb204755b83b8aebca8",
+          "local_paths_redacted": false
+        },
+        "E06-06/60/mbh_reduced/supervision.json": {
+          "source_sha256": "a04612876fbc7c2354686cb4a1bfb8c4d2c809a6758313dad3b07b06218bca4c",
+          "local_paths_redacted": false
+        },
+        "E06-06/60/mbh_reduced/validation.json": {
+          "source_sha256": "44cbff00d32c786d915a3c4c704792c2e45ae509f9fcd02b5b7c43032fbc9a92",
+          "local_paths_redacted": false
+        },
+        "E06-06/60/original_full/conversion.json": {
+          "source_sha256": "b8b663f58b9834bdb9f330d97efa30ea0d9041da83d01a90149af489446a573c",
+          "local_paths_redacted": false
+        },
+        "E06-06/60/original_full/physical/mission03_events.json": {
+          "source_sha256": "6f0ccf324807f555c20d531b4d0f1a93139933ea172dffac509bf83435dd1e27",
+          "local_paths_redacted": false
+        },
+        "E06-06/60/original_full/physical/mission03_summary.json": {
+          "source_sha256": "2b089ae6036ad1deab54548cfc770921af5b663f1ea3c24568e72aaecd5eb836",
+          "local_paths_redacted": false
+        },
+        "E06-06/60/original_full/physical.log": {
+          "source_sha256": "843d631c4680a4dd561d75f9b8b79a3c2144900da49740a7e95267fabbe5698e",
+          "local_paths_redacted": false
+        },
+        "E06-06/60/original_full/physical_metrics.json": {
+          "source_sha256": "5926573f86b0ef28f16a30f658e9e568e4a3fcee58927183c202843575644e6c",
+          "local_paths_redacted": false
+        },
+        "E06-06/60/original_full/plan_status.json": {
+          "source_sha256": "e17a84166f36f392ec1090aa887e3c5e0683dc5ceaf6b27f125b116beaa78269",
+          "local_paths_redacted": false
+        },
+        "E06-06/60/original_full/program.json": {
+          "source_sha256": "99e424178093f5542941546e8d193814534cb840fb966df34787ea1463b6c8b4",
+          "local_paths_redacted": false
+        },
+        "E06-06/60/original_full/schedule.json": {
+          "source_sha256": "1f05a795adbd02805f0bc224cb322d9ab2c8fe504f427624b95fe254a88fd973",
+          "local_paths_redacted": false
+        },
+        "E06-06/60/original_full/supervision.json": {
+          "source_sha256": "b26074c1f4bebfc508f5277c8c346eedaa31b98fb523e7b1c18550de62e86c0c",
+          "local_paths_redacted": false
+        },
+        "E06-06/60/original_full/validation.json": {
+          "source_sha256": "cc4253b9a0279a1a153c88a8b6274994f5b6d02da32e3ea76c80e35f4c574d08",
+          "local_paths_redacted": false
+        },
+        "E06-06/adcs_config.json": {
+          "source_sha256": "8f080f030ad81c5aef8fb0dee81ae80a65c1d2c8b40175e46554357db43f87de",
+          "local_paths_redacted": false
+        },
+        "E06-06/camera_config.json": {
+          "source_sha256": "b5b0a9edbce79f04291a0342707642bed7d7c2b263859fe388bc4d28541ed251",
+          "local_paths_redacted": false
+        },
+        "E06-06/catalog.json": {
+          "source_sha256": "a4cdb0f51146dc0e476b35f1130394ecc2f0adedcc9759c6d59b19cde6196384",
+          "local_paths_redacted": false
+        },
+        "E06-06/energy_witness.json": {
+          "source_sha256": "0d15bbf4926f3faf8ad1d647a23a7438960200d198bbd49cf51d91fef55c32cf",
+          "local_paths_redacted": false
+        },
+        "E06-06/executor_config.json": {
+          "source_sha256": "6b70a2cb3ef19d3bc5bb8743082c469344fd804929c4a74dc9706773718fd3f4",
+          "local_paths_redacted": false
+        },
+        "E06-06/geometry.csv.gz": {
+          "source_sha256": "46f686b7cee6438c7db072424e4cfecc662943521ee5a3e0b5c04460528a8dda",
+          "local_paths_redacted": false
+        },
+        "E06-06/orbit_config.json": {
+          "source_sha256": "9bb42380f63fc4add8bf35021624e5735d039a92f594f0740eee977568e043af",
+          "local_paths_redacted": false
+        },
+        "E06-06/planner_inputs.json": {
+          "source_sha256": "dd8d74a6b795f2eb33c1573f9f944096c8df745b59fe4b1a596a9be37b34e768",
+          "local_paths_redacted": false
+        },
+        "E06-06/power_config.json": {
+          "source_sha256": "6efdc2b3ee311b05d89c7b815aa91e76281a9a48a03ddca4b4a150eae029d3c7",
+          "local_paths_redacted": false
+        }
+      }
+    },
+    "E06-12": {
+      "archive": "E06-12.zip",
+      "archive_sha256": "42d50800d471c86115e438c509804003bf84759ee2e741cdba7795198b9131e9",
+      "members": {
+        "E06-12/60/fifo/conversion.json": {
+          "source_sha256": "4456f5f6eb54ce62abf70152f5eb5e9813f2da29f6ea97fdf57c273389bbc137",
+          "local_paths_redacted": false
+        },
+        "E06-12/60/fifo/physical/mission03_events.json": {
+          "source_sha256": "4a5688fc30b64a4b3c0cca79c13217b0f59ddecdc0f5806c2ce88c067beb725d",
+          "local_paths_redacted": false
+        },
+        "E06-12/60/fifo/physical/mission03_summary.json": {
+          "source_sha256": "eb611950c1fbe51156cee9ebd118738f8ba93101337fa909f74d2ce9bde4ebe3",
+          "local_paths_redacted": false
+        },
+        "E06-12/60/fifo/physical.log": {
+          "source_sha256": "aaaf6fddd3482ca0c5d19c285209b932fd508eb63130d661345b911312c80177",
+          "local_paths_redacted": false
+        },
+        "E06-12/60/fifo/physical_metrics.json": {
+          "source_sha256": "9ff292dda37999bb92779ccffad371b9218e56efb350b2f7e819a6d4123e9577",
+          "local_paths_redacted": false
+        },
+        "E06-12/60/fifo/plan_status.json": {
+          "source_sha256": "e17a84166f36f392ec1090aa887e3c5e0683dc5ceaf6b27f125b116beaa78269",
+          "local_paths_redacted": false
+        },
+        "E06-12/60/fifo/program.json": {
+          "source_sha256": "304f16af9669562fe133b6c47a9b7b98242c09fee74d7f2cad0deb1c944fa883",
+          "local_paths_redacted": false
+        },
+        "E06-12/60/fifo/schedule.json": {
+          "source_sha256": "06b5b99226813cb068fa91015978e1abdfd4221dba4faecaa5431b40d1cea602",
+          "local_paths_redacted": false
+        },
+        "E06-12/60/fifo/supervision.json": {
+          "source_sha256": "9e1cb6e5349f57089ed8ade7aff4234dbbb5168d77ac1d8a64420cc351f2c9af",
+          "local_paths_redacted": false
+        },
+        "E06-12/60/fifo/validation.json": {
+          "source_sha256": "7076abb9391d47c2c6d856d43e7c73a9b5b1015282ef38c0bce9cf6a7e13a8d5",
+          "local_paths_redacted": false
+        },
+        "E06-12/60/fifo_star/conversion.json": {
+          "source_sha256": "4456f5f6eb54ce62abf70152f5eb5e9813f2da29f6ea97fdf57c273389bbc137",
+          "local_paths_redacted": false
+        },
+        "E06-12/60/fifo_star/physical_metrics.json": {
+          "source_sha256": "963366b3235eac4010176ba67f39a66ed8f3046fb058cac3602fed22146aba4c",
+          "local_paths_redacted": false
+        },
+        "E06-12/60/fifo_star/plan_status.json": {
+          "source_sha256": "e17a84166f36f392ec1090aa887e3c5e0683dc5ceaf6b27f125b116beaa78269",
+          "local_paths_redacted": false
+        },
+        "E06-12/60/fifo_star/program.json": {
+          "source_sha256": "304f16af9669562fe133b6c47a9b7b98242c09fee74d7f2cad0deb1c944fa883",
+          "local_paths_redacted": false
+        },
+        "E06-12/60/fifo_star/schedule.json": {
+          "source_sha256": "e264245a7387d011b1bda51ba518c63641f91646ce3f24edad50b205d6dfac60",
+          "local_paths_redacted": false
+        },
+        "E06-12/60/fifo_star/supervision.json": {
+          "source_sha256": "c152a5fffbba85833ef72a000dcffff8b8883b4892d5bc87fc68a8cc0e1cb490",
+          "local_paths_redacted": false
+        },
+        "E06-12/60/fifo_star/validation.json": {
+          "source_sha256": "7076abb9391d47c2c6d856d43e7c73a9b5b1015282ef38c0bce9cf6a7e13a8d5",
+          "local_paths_redacted": false
+        },
+        "E06-12/60/improved_full/conversion.json": {
+          "source_sha256": "9821dd43a5250a325ada849b9fd12a0e684d377f9869bdd2fbb0fd8e5cf2ba1a",
+          "local_paths_redacted": false
+        },
+        "E06-12/60/improved_full/physical/mission03_events.json": {
+          "source_sha256": "ac493b21ff3148b52d6d9a6db50b9549802bcc71b866b86b187de0ea24312a19",
+          "local_paths_redacted": false
+        },
+        "E06-12/60/improved_full/physical/mission03_summary.json": {
+          "source_sha256": "a04458328bbd61794cd68fdbcfd272c5671102d533ac1b284999ce6b8550499e",
+          "local_paths_redacted": false
+        },
+        "E06-12/60/improved_full/physical.log": {
+          "source_sha256": "8cb884c1d4e6677362e66177b5f4b7628a821fed40ed01b38e02563731980d75",
+          "local_paths_redacted": false
+        },
+        "E06-12/60/improved_full/physical_metrics.json": {
+          "source_sha256": "401e3fd5f75f0dea26387774fdb2c21aece75c0473ba4f0cdcbd7c1c363f787e",
+          "local_paths_redacted": false
+        },
+        "E06-12/60/improved_full/plan_status.json": {
+          "source_sha256": "e17a84166f36f392ec1090aa887e3c5e0683dc5ceaf6b27f125b116beaa78269",
+          "local_paths_redacted": false
+        },
+        "E06-12/60/improved_full/program.json": {
+          "source_sha256": "73d6d063d84143feba423eb438066b753bca1f10465856c0d5bfabf5697bda64",
+          "local_paths_redacted": false
+        },
+        "E06-12/60/improved_full/schedule.json": {
+          "source_sha256": "9239ccb4702215e8a4517a0bce7805ae842d58ddd7f11dfb5b178a7ff1139818",
+          "local_paths_redacted": false
+        },
+        "E06-12/60/improved_full/supervision.json": {
+          "source_sha256": "a18fc1643308ed6656eed179a74fbd5027e30c046fe30f70bb3e97dd80d6ab04",
+          "local_paths_redacted": false
+        },
+        "E06-12/60/improved_full/validation.json": {
+          "source_sha256": "0b8200b61162c5121c7260900dad840820c59b9c5a0f3f70f682e8ba4829f1f9",
+          "local_paths_redacted": false
+        },
+        "E06-12/60/mbh_reduced/conversion.json": {
+          "source_sha256": "40e4e85a03967626ad7cfab448736b046ace18047ecbe828faf71b1273e02710",
+          "local_paths_redacted": false
+        },
+        "E06-12/60/mbh_reduced/physical/mission03_events.json": {
+          "source_sha256": "12b591eb6652b131598098b2d119ccfd737871962e7a70425926df49e579d2e6",
+          "local_paths_redacted": false
+        },
+        "E06-12/60/mbh_reduced/physical/mission03_summary.json": {
+          "source_sha256": "493efdc0462154687ddafda4cff1f8f319a38b171675b46ab7b25361a9b1fefe",
+          "local_paths_redacted": false
+        },
+        "E06-12/60/mbh_reduced/physical.log": {
+          "source_sha256": "55a95710206571a9fc5f38e8539eeb4ecd31301a0913a35587c842dcf9412c67",
+          "local_paths_redacted": false
+        },
+        "E06-12/60/mbh_reduced/physical_metrics.json": {
+          "source_sha256": "75890aa9f92532cda3fce0e3dc8b22c8de3582640dd29cacbbdda67b45180ce8",
+          "local_paths_redacted": false
+        },
+        "E06-12/60/mbh_reduced/plan_status.json": {
+          "source_sha256": "e17a84166f36f392ec1090aa887e3c5e0683dc5ceaf6b27f125b116beaa78269",
+          "local_paths_redacted": false
+        },
+        "E06-12/60/mbh_reduced/program.json": {
+          "source_sha256": "4dd7b03db3ce81a975a9c7073697602a54ef01b2b90da3286bba26018ede82eb",
+          "local_paths_redacted": false
+        },
+        "E06-12/60/mbh_reduced/schedule.json": {
+          "source_sha256": "2a0ba350735d96b6b97343883c31ef6c8bd6a58fc91bab691ca0583b1121694d",
+          "local_paths_redacted": false
+        },
+        "E06-12/60/mbh_reduced/supervision.json": {
+          "source_sha256": "df1ee272cb91b90af3e4c087593141381a26483cb0988d37465c5d6161b80307",
+          "local_paths_redacted": false
+        },
+        "E06-12/60/mbh_reduced/validation.json": {
+          "source_sha256": "63e11ddf67ebc0dd3b46a3fe3d0069b1769ac38492cf4b15847728028e88e983",
+          "local_paths_redacted": false
+        },
+        "E06-12/60/original_full/conversion.json": {
+          "source_sha256": "51125c28dc3a7eb3e257b8f8e14af64e8adc9eac1e4dc4159b0300a71b80dee0",
+          "local_paths_redacted": false
+        },
+        "E06-12/60/original_full/physical/mission03_events.json": {
+          "source_sha256": "e9b664590d046990805fc35d1339b9a55b8fd8c2fef65555c636b4dff798fda1",
+          "local_paths_redacted": false
+        },
+        "E06-12/60/original_full/physical/mission03_summary.json": {
+          "source_sha256": "f31acbd7eedeb05c39609ec4e951254b64d14e7de78d6f54c97fb654f8c2c748",
+          "local_paths_redacted": false
+        },
+        "E06-12/60/original_full/physical.log": {
+          "source_sha256": "009ae0a4e175649363c4fb02d3851bb111294ee0f8091c84d35bed3ab7e8ef79",
+          "local_paths_redacted": false
+        },
+        "E06-12/60/original_full/physical_metrics.json": {
+          "source_sha256": "7d4274ee881cc9b00fc1a5582dd79ed2f03c0a437cdf95d23b05dfa224e0a6e6",
+          "local_paths_redacted": false
+        },
+        "E06-12/60/original_full/plan_status.json": {
+          "source_sha256": "e17a84166f36f392ec1090aa887e3c5e0683dc5ceaf6b27f125b116beaa78269",
+          "local_paths_redacted": false
+        },
+        "E06-12/60/original_full/program.json": {
+          "source_sha256": "835104b2a4d4a44abe997807bfc52db7eea01fec2ebd0eda2b33ee6214dca14b",
+          "local_paths_redacted": false
+        },
+        "E06-12/60/original_full/schedule.json": {
+          "source_sha256": "bd6270103354dac376317a7d2929d105ee73ee7337a17888bf03f7de5646a8fe",
+          "local_paths_redacted": false
+        },
+        "E06-12/60/original_full/supervision.json": {
+          "source_sha256": "b355f2d136ed8123fc57cd09f3e79ed5fee2c38d4c16c3be2fefa341720c418c",
+          "local_paths_redacted": false
+        },
+        "E06-12/60/original_full/validation.json": {
+          "source_sha256": "b45ead81ac6cbc1dabb4e3e16bd8625be7405d1c26c82ae245f6d4cfa9ac6fc7",
+          "local_paths_redacted": false
+        },
+        "E06-12/adcs_config.json": {
+          "source_sha256": "8f080f030ad81c5aef8fb0dee81ae80a65c1d2c8b40175e46554357db43f87de",
+          "local_paths_redacted": false
+        },
+        "E06-12/camera_config.json": {
+          "source_sha256": "b5b0a9edbce79f04291a0342707642bed7d7c2b263859fe388bc4d28541ed251",
+          "local_paths_redacted": false
+        },
+        "E06-12/catalog.json": {
+          "source_sha256": "a4cdb0f51146dc0e476b35f1130394ecc2f0adedcc9759c6d59b19cde6196384",
+          "local_paths_redacted": false
+        },
+        "E06-12/energy_witness.json": {
+          "source_sha256": "59645d2e48439b0eb64e9ed8b955298f8b605b21b00787a092e3e996a3c8b1fe",
+          "local_paths_redacted": false
+        },
+        "E06-12/executor_config.json": {
+          "source_sha256": "6b70a2cb3ef19d3bc5bb8743082c469344fd804929c4a74dc9706773718fd3f4",
+          "local_paths_redacted": false
+        },
+        "E06-12/geometry.csv.gz": {
+          "source_sha256": "46f686b7cee6438c7db072424e4cfecc662943521ee5a3e0b5c04460528a8dda",
+          "local_paths_redacted": false
+        },
+        "E06-12/orbit_config.json": {
+          "source_sha256": "9bb42380f63fc4add8bf35021624e5735d039a92f594f0740eee977568e043af",
+          "local_paths_redacted": false
+        },
+        "E06-12/planner_inputs.json": {
+          "source_sha256": "831981eb98c15c6f86204396d267ca2b4df310cd6d1df3fc7709fe7ed79ab806",
+          "local_paths_redacted": false
+        },
+        "E06-12/power_config.json": {
+          "source_sha256": "166e24def0a3d9cdb8039e30a042c9d0ffd5288909ea77b13ba16fd501c889bc",
+          "local_paths_redacted": false
+        }
+      }
+    }
+  }
+}

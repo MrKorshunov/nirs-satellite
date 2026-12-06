@@ -1,0 +1,60 @@
+{
+  "source": {
+    "commit": "92ca9ee6dcd5151a462a5da6740fcdb4db07c2cd",
+    "tree": "af56a17dcb277fb6228783af27f34b7028b4e32f",
+    "status": "",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]",
+    "logical_processes_available": 9,
+    "packages": {
+      "bsk": "2.12.2",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "shapely": "2.1.2",
+      "pyproj": "3.7.2",
+      "astropy": "8.0.3",
+      "matplotlib": "3.10.9"
+    },
+    "solver": {
+      "backend": "HiGHS via scipy.optimize.milp",
+      "version": "1.12.0",
+      "threads": 1,
+      "seed": 0,
+      "relative_gap": 0.0
+    }
+  },
+  "hardware": {
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "machine": "x86_64",
+    "affinity": [
+      8
+    ],
+    "cpu_quota": null,
+    "memory_limit_bytes": null
+  },
+  "threads": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1"
+  },
+  "budget_s": 60,
+  "repeats": 3,
+  "scenarios": [
+    "E01-12",
+    "E02-B90",
+    "E05-05"
+  ],
+  "methods": [
+    "fifo",
+    "fifo_star",
+    "original_full",
+    "improved_full",
+    "mbh_reduced"
+  ],
+  "inputs": {
+    "E01-12": "53ed699c5fa836f7dfc359b24862519fa193a778bba4c92b4a1d0380ad6f55fb",
+    "E02-B90": "12b2e5197793a6b85d8be3f67a4562ca8cead65ffa010b9a0ba524e6235fecd8",
+    "E05-05": "a7f5f2b96c51f44b39fda3636e1f94e03150507d9b8c1481cfa604c46ba83c74"
+  }
+}
