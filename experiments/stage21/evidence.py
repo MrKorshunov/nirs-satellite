@@ -9,7 +9,7 @@ from experiments.stage02_integration.run import read, sha256
 from .run import RECORDS, check_frozen, write
 
 
-LOCAL_PREFIX = re.compile(rb"[A-Za-z]:[\\/](?:Users[\\/]|home[\\/])[^\r\n\"]+")
+LOCAL_PREFIX = re.compile(rb"[A-Za-z]:[\\/]+(?:Users|home)[\\/]+[^\r\n\"]+")
 
 
 def compact_member(archive, path, root):
@@ -35,7 +35,7 @@ def package(root, out, raw=False):
         for status in sorted(base.glob("*/*/plan_status.json")):
             trial = status.parent
             compact.update(trial.glob("*.json"))
-            compact.update(trial.glob("physical.log"))
+            compact.update(trial.glob("physical*.log"))
             metrics = trial / "physical_metrics.json"
             if not metrics.is_file():
                 continue

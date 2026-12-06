@@ -9,7 +9,9 @@ import numpy as np
 from experiments.cubesat6u.profile import PROFILE, configurations
 from experiments.rocha_stage01.benchmark import Resources, Setup, Task
 from experiments.stage02_integration.adapter import Inputs, PhysicalScenario
-from experiments.stage21.run import energy_treatment, experimental_catalog, load_inputs, physical_key, write
+from experiments.stage21.run import (
+    energy_treatment, experimental_catalog, load_inputs, physical_key, preserve_failed_attempt, write,
+)
 from experiments.stage02_integration.run import read
 
 
@@ -65,6 +67,18 @@ class Stage21Tests(unittest.TestCase):
             self.assertNotEqual(reference, physical_key(root, second, 43200))
             write(root / "power_config.json", {"initial_wh": 61})
             self.assertNotEqual(reference, physical_key(root, first, 43200))
+
+    def test_retry_preserves_previous_physical_failure(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            trial = Path(scratch) / "physical_metrics.json"
+            original = {"physical_status": "execution_error", "error": "could not open viz recording"}
+            write(trial, original)
+            preserve_failed_attempt(trial)
+            second = {"physical_status": "analysis_error", "error": "missing ledger"}
+            write(trial, second)
+            preserve_failed_attempt(trial)
+            self.assertEqual(read(trial.with_name("physical_attempt_1.json")), original)
+            self.assertEqual(read(trial.with_name("physical_attempt_2.json")), second)
 
 
 if __name__ == "__main__":

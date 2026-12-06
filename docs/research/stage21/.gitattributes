@@ -1,0 +1,6 @@
+*.json text eol=lf
+*.csv text eol=lf
+*.zip binary
+*.bundle binary
+*.docx binary
+*.png binary

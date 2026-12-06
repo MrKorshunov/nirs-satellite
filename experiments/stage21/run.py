@@ -290,14 +290,22 @@ def wheel_limits(directory, config):
             "torque_limit_samples": int(np.count_nonzero(torque >= config["max_torque_nm"] - 1e-8))}
 
 
-def replay(root, horizon, group, source):
+def replay(root, horizon, group, source, retry=False):
     base, first, budget_s = group[0]
     directory = first / "physical"
+    prior = first / "physical_metrics.json"
+    if retry and prior.exists() and read(prior)["physical_status"] != "executed":
+        directory = first / "physical_retry"
+        suffix = 2
+        while directory.exists():
+            directory = first / f"physical_retry_{suffix}"
+            suffix += 1
     try:
         viz = base.name == "E01-12" and first.name == "mbh_reduced" and budget_s == 60
-        prior = first / "physical_metrics.json"
         if prior.exists() and read(prior)["physical_status"] == "executed":
-            elapsed = read(prior)["physical_process_s"]
+            previous = read(prior)
+            elapsed = previous["physical_process_s"]
+            directory = root / previous["telemetry_path"]
         else:
             elapsed = simulate(base, f"{base.name}_{budget_s}_{first.name}", directory, horizon,
                                program=first / "program.json", cubesat=True, viz=viz)
@@ -307,11 +315,16 @@ def replay(root, horizon, group, source):
         hashes = {name: sha256(directory / name) for name in RECORDS}
     except (subprocess.CalledProcessError, AssertionError, OSError, ValueError, KeyError) as error:
         for scenario, out, seconds in group:
-            write(out / "physical_metrics.json", {"physical_status": "execution_error", "error": repr(error)})
+            output = out / "physical_metrics.json"
+            if output.exists() and read(output)["physical_status"] == "executed":
+                continue
+            preserve_failed_attempt(output)
+            write(output, {"physical_status": "execution_error", "error": repr(error)})
             print(scenario.name, seconds, out.name, "execution_error", flush=True)
         return
     for scenario, out, seconds in group:
-        if (out / "physical_metrics.json").exists():
+        output = out / "physical_metrics.json"
+        if output.exists() and (not retry or read(output)["physical_status"] == "executed"):
             continue
         try:
             metrics = compare(directory, read(out / "conversion.json"), 1, power["battery_capacity_wh"],
@@ -321,15 +334,27 @@ def replay(root, horizon, group, source):
                            telemetry_path=directory.relative_to(root).as_posix(), independent_run=out == first)
         except (AssertionError, OSError, ValueError, KeyError) as error:
             metrics = {"physical_status": "analysis_error", "error": repr(error)}
-        write(out / "physical_metrics.json", metrics)
+        preserve_failed_attempt(output)
+        write(output, metrics)
         print(scenario.name, seconds, out.name, metrics["physical_status"], flush=True)
 
 
-def run_physics(root, workers, scenarios=None, main_only=False):
+def preserve_failed_attempt(output):
+    if output.exists():
+        index = 1
+        archived = output.with_name(f"physical_attempt_{index}.json")
+        while archived.is_file():
+            index += 1
+            archived = output.with_name(f"physical_attempt_{index}.json")
+        shutil.copyfile(output, archived)
+
+
+def run_physics(root, workers, scenarios=None, main_only=False, retry=False):
     manifest = check_frozen(root)
     groups = {}
     source = source_state()
     main_budget = read(DESIGN)["main_budget_s"]
+    os.environ.setdefault("NIRS_VIZ_DIR", str(Path(tempfile.gettempdir()) / "nirs-stage21-viz"))
     for scenario in manifest["scenarios"]:
         if scenarios and scenario not in scenarios:
             continue
@@ -340,18 +365,22 @@ def run_physics(root, workers, scenarios=None, main_only=False):
             budget_s = int(out.parent.name)
             if (main_only and budget_s != main_budget) or read(path)["physical_status"] != "pending":
                 continue
+            if retry and not (out / "physical_metrics.json").exists():
+                continue
             key = physical_key(base, out, horizon)
             groups.setdefault(key, []).append((base, out, budget_s))
     with ThreadPoolExecutor(max_workers=workers) as executor:
         jobs = []
         for key, group in groups.items():
-            if all((out / "physical_metrics.json").exists() for _, out, _ in group):
+            existing = [out / "physical_metrics.json" for _, out, _ in group]
+            if all(path.exists() and (not retry or read(path)["physical_status"] == "executed") for path in existing):
                 continue
             group.sort(key=lambda item: (
-                not (item[1] / "physical/mission03_summary.json").is_file(),
+                not ((item[1] / "physical_metrics.json").is_file()
+                     and read(item[1] / "physical_metrics.json")["physical_status"] == "executed"),
                 not (item[0].name == "E01-12" and item[1].name == "mbh_reduced" and item[2] == main_budget),
                 item[2] != main_budget, item[0].name, item[1].name))
-            jobs.append(executor.submit(replay, root, key[0], group, source))
+            jobs.append(executor.submit(replay, root, key[0], group, source, retry))
         for job in jobs:
             job.result()
 
@@ -363,6 +392,7 @@ def main():
     parser.add_argument("--geometry", type=Path)
     parser.add_argument("--workers", type=int, default=min(4, os.cpu_count() or 1))
     parser.add_argument("--scenario", action="append")
+    parser.add_argument("--retry-errors", action="store_true")
     groups = parser.add_mutually_exclusive_group()
     groups.add_argument("--main-only", action="store_true")
     groups.add_argument("--probes-only", action="store_true")
@@ -373,7 +403,7 @@ def main():
     elif args.phase == "plan":
         run_planning(root, args.scenario, args.main_only, args.probes_only)
     else:
-        run_physics(root, args.workers, args.scenario, args.main_only)
+        run_physics(root, args.workers, args.scenario, args.main_only, args.retry_errors)
 
 
 if __name__ == "__main__":

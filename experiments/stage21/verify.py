@@ -13,6 +13,15 @@ def verify(root, report):
     frozen, design = check_frozen(root), read(DESIGN)
     rows = read(report / "comparison.json")
     main = design["main_budget_s"]
+    catalogs = {case["id"]: read(root / case["id"] / "catalog.json")["sites"] for case in design["scenarios"]}
+    if any(len(sites) != len({(site["lat_deg"], site["lon_deg"]) for site in sites})
+           for sites in catalogs.values()):
+        raise ValueError("An experimental catalog contains duplicate coordinates")
+    if any(catalogs[f"E02-{seed}60"] != catalogs[f"E02-{seed}90"][:60] for seed in ("A", "B")):
+        raise ValueError("An expanded catalog changed one of the baseline requests")
+    equal_value = {sum(site["value"] for site in catalogs[case]) for case in ("E01-12", "E03-U", "E03-C")}
+    if len(equal_value) != 1:
+        raise ValueError("Value treatment changed the total potential reward")
     expected = {(case["id"], main, method) for case, method in product(design["scenarios"], design["methods"])}
     expected.update(("E01-12", limit, method)
                     for limit, method in product(design["budget_probe_s"], design["methods"]))

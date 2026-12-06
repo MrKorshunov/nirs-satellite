@@ -78,6 +78,7 @@ def summarize(root, base, spec, seconds, method):
         "contacts_n": sum(t["kind"] == "download" for t in tasks),
         "potential_value": sum(values.values()), "mathematical_status": status.get("mathematical_status", "not_run"),
         "physical_status": execution.get("physical_status", status.get("physical_status", "not_started")),
+        "failed_physical_attempts": sum(1 for _ in folder.glob("physical_attempt_*.json")),
         "solver_status": ("contact_" if method.startswith("fifo") else "") + native["status"] if native else None,
         "deadline_status": supervision.get("status"), "deadline_reason": supervision.get("reason"),
         "decision_s": supervision.get("decision_s"), "cleanup_s": supervision.get("cleanup_s"),
@@ -125,7 +126,7 @@ def summarize(root, base, spec, seconds, method):
         "reserve_block_control_samples": resources.get("reserve_block_control_samples"),
         "below_reserve_s": execution.get("reserve_audit", {}).get("time_below_reserve_s"),
         **wheels, "independent_run": execution.get("independent_run"),
-        "data_path": path.relative_to(root).as_posix() if path.exists() else None,
+        "data_path": path.relative_to(root).as_posix() if execution.get("physical_status") == "executed" else None,
     }
 
 
@@ -233,7 +234,8 @@ def resources_plot(rows, out):
 
 
 def physical_figures(root, rows, out):
-    nominal = [r for r in rows if r["scenario"] == "E01-12" and r["budget_s"] == 60 and r["data_path"]]
+    nominal = [r for r in rows if r["scenario"] == "E01-12" and r["budget_s"] == 60
+               and r["physical_status"] == "executed"]
     if not nominal:
         return
     fig, axes = plt.subplots(2, 1, figsize=(10, 6), sharex=True, layout="constrained")
