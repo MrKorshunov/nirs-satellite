@@ -1,0 +1,11 @@
+{
+  "id": "nirs-stage02-fixed-observation-reserve-v1",
+  "observation_reserve_s": 66,
+  "nominal_physics_step_s": 1,
+  "control_fixture_sha256": "203f909a5316113baf680a72fc598ea1fffc1f332262952e6e53e2394abcde82",
+  "calibration": {
+    "worst_measured_s": 61,
+    "margin_one_control_period_s": 5,
+    "rounding_grid_s": 2
+  }
+}

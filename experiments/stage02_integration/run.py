@@ -1,6 +1,7 @@
 """Reproduce the geometry, planning, validation, execution and accounting chain."""
 
 import argparse
+import csv
 from copy import deepcopy
 from dataclasses import asdict
 import hashlib
@@ -19,8 +20,8 @@ from experiments.rocha_stage01.milp import SOLVER_SEED, SOLVER_THREADS
 from experiments.rocha_stage01.planner import plan
 from scipy.optimize._highspy import _core as highs
 
-from .adapter import check_horizon, check_plan, make_inputs, physical_program
-from .analyze import compare
+from .adapter import TRANSITION_POLICY, check_horizon, check_plan, make_inputs, physical_program
+from .analyze import compare, power_balance, reserve_audit
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -111,6 +112,35 @@ def simulate(root, name, destination, horizon, *, program=None, probe=False, viz
     return perf_counter() - started
 
 
+def probe_inhibit(directory, case, config, sites, power):
+    """Deliberately request a physical exposure in S04 after entering safe mode."""
+    out = directory / "reserve_probe"
+    out.mkdir()
+    _, start, end, _ = case["observations"][0]
+    target = {**sites[0], "kind": "point", "release_s": start, "deadline_s": end,
+              "planned_start_s": start, "planned_end_s": end}
+    program = {"schema_version": 1, "epoch_utc": config["epoch_utc"], "interval_contract": "right_edge",
+               "provenance": "SYNTHETIC negative control bypassing the planner to verify the EPS gate",
+               "execution_policy": "provided_order_only", "tasks": [target], "downlink_windows": []}
+    write(out / "program.json", program)
+    physical = out / "physical"
+    simulate(directory, "stage02_S04_inhibit_probe", physical, case["horizon_s"], program=out / "program.json")
+    summary = read(physical / "mission03_summary.json")
+    # This independent admission estimate verifies geometry over the exact
+    # assigned window even though the low-power controller prevents imaging.
+    with (directory / "geometry/geometry.csv").open(newline="", encoding="utf-8") as stream:
+        access_ticks = sum(start < float(row["time_s"]) <= end + 1e-8 and row[target["id"]] == "1"
+                           for row in csv.DictReader(stream))
+    result = {
+        "diagnostic_only": True, "window_s": [start, end], "geometric_access_ticks": access_ticks,
+        "capture_count": summary["tasks"][0]["capture_count"],
+        "energy_inhibit_ticks": summary["tasks"][0]["blocker_samples"].get("energy_reserve", 0),
+        "power": power_balance(physical / "power_states.csv", power["battery_capacity_wh"]),
+        "reserve": reserve_audit(physical, summary, config),
+    }
+    write(out / "diagnostic.json", result)
+
+
 def run_case(name, methods, budget, directory, *, horizon=None, viz=False):
     directory = directory.resolve()
     case, camera, config, sites = make_case(read(CATALOG), name, horizon)
@@ -135,6 +165,7 @@ def run_case(name, methods, budget, directory, *, horizon=None, viz=False):
     started = perf_counter()
     paths = {key: sha256(value) for key, value in PHYSICAL.items()}
     paths["scenario_catalog"] = sha256(CATALOG)
+    paths["transition_policy"] = sha256(TRANSITION_POLICY)
     power = read(PHYSICAL["power"])
     source_geometry = directory / "geometry/geometry.csv"
     inputs = make_inputs(name, config["epoch_utc"], case, sites, source_geometry, camera, power, config)
@@ -192,6 +223,8 @@ def run_case(name, methods, budget, directory, *, horizon=None, viz=False):
             if key not in ("operations", "energy", "resources", "information")
         }
         headlines[method]["analysis_export_s"] = perf_counter() - started
+    if name == "S04" and case["observations"]:
+        probe_inhibit(directory, case, config, sites, power)
     manifest = {
         "scenario": name, "epoch_utc": config["epoch_utc"], "profile": PROFILE,
         "horizon_s": case["horizon_s"], "step_s": inputs.step, "source": source,

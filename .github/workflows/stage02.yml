@@ -25,6 +25,8 @@ jobs:
         run: python -m experiments.stage02_integration.prepare_data
       - name: Run integration and deadline unit tests
         run: python -m unittest tests.test_stage02_integration tests.test_rocha_stage01_timing -v
+      - name: Check the fixed allowance against independent Mission 05 controls
+        run: python -m experiments.stage02_integration.slew_control --verify-policy --output results/stage02/slew_controls
       - name: Execute each control scenario in Basilisk F
         run: |
           python -m experiments.stage02_integration.run --case S01 --budget 60 --methods fifo_star mbh_reduced original_full improved_full --output results/stage02/S01

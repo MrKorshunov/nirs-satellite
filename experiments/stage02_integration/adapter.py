@@ -2,6 +2,7 @@
 
 import csv
 from dataclasses import dataclass
+import json
 import math
 from pathlib import Path
 
@@ -16,6 +17,7 @@ BIT_PER_MBIT = 1_000_000
 J_PER_WH = 3600
 BITS_PER_BYTE = 8
 CLOCK_EPS = 1e-7
+TRANSITION_POLICY = Path(__file__).with_name("transition_policy.json")
 
 
 @dataclass(frozen=True)
@@ -37,6 +39,20 @@ class Inputs:
     station: str
     bindings: dict
     power_budget: dict
+    transition_policy: dict
+
+
+def planning_setup(step):
+    profile = json.loads(TRANSITION_POLICY.read_text(encoding="utf-8"))
+    reserve = profile["observation_reserve_s"]
+    if (not math.isfinite(reserve) or reserve <= 0 or step <= 0
+            or step > profile["nominal_physics_step_s"]
+            or abs(reserve / (2 * step) - round(reserve / (2 * step))) > CLOCK_EPS):
+        raise ValueError("Fixed transition reserve is incompatible with the physical cadence")
+    # Mission 05 tracks the camera line of sight. Its geometric radio has no
+    # attitude command. Rocha's improved formulation uses half the greater
+    # offset on mixed arcs, so OBS->TX->OBS keeps at least one full reserve.
+    return Setup(0., 0., 0., 0., 0., 0., reserve, 0.), profile
 
 
 def check_horizon(horizon, step):
@@ -110,14 +126,17 @@ def make_inputs(name, epoch, case, sites, geometry: Path, camera, power, config)
             or not initial_wh <= capacity_wh or reserve > capacity_wh):
         raise ValueError("Inconsistent power configuration")
     base_budget_wh = base_w * horizon / J_PER_WH
-    available_wh = max(0.0, initial_wh - reserve - base_budget_wh)
+    remaining_wh = initial_wh - reserve - base_budget_wh
+    available_wh = max(0.0, remaining_wh)
     resources = Resources(
         (0., 0.), (0., 0.), capacity * BITS_PER_BYTE / BIT_PER_MBIT, 0.,
         observation, download, max(0., capacity_wh - reserve - base_budget_wh),
         available_wh, 0., camera_w / J_PER_WH, radio_w / J_PER_WH, 0.,
     )
     budget = {"battery_initial_wh": initial_wh, "battery_capacity_wh": capacity_wh,
+              "physical_reserve_wh": config["reserve_wh"], "controller_guard_wh": config["reserve_guard_wh"],
               "reserved_wh": reserve, "preallocated_bus_wh": base_budget_wh,
+              "operations_budget_before_floor_wh": remaining_wh,
               "operations_initial_wh": available_wh, "solar_credit_w": 0.}
     site_ids = [site["id"] for site in sites]
     if len(set(site_ids)) != len(site_ids) or any(site.get("kind", "point") != "point" for site in sites):
@@ -167,8 +186,18 @@ def make_inputs(name, epoch, case, sites, geometry: Path, camera, power, config)
                              "site": site, "station_id": None if site else station}
     scenario = PhysicalScenario(name, 0, len(sites), 1, step,
                                 positive_windows("sun_fraction"), tuple(tasks), horizon)
-    return Inputs(scenario, resources, Setup(0., 0., 0., 0., 0., 0., 0., 0.),
-                  epoch, step, station, bindings, budget)
+    # Upper bound before enforcing route, buffer or slew constraints. Every
+    # observation target can supply at most one product, and no contact can
+    # use more time than its full geometric window.
+    observations = {task.target for task in tasks if task.kind == "observation"}
+    contact_s = math.fsum(task.end - task.start for task in tasks if task.kind == "download")
+    max_cost = len(observations) * step * resources.observation_energy + contact_s * resources.download_energy
+    budget.update({"eligible_observation_count": len(observations), "total_contact_duration_s": contact_s,
+                   "all_opportunities_load_upper_bound_wh": max_cost,
+                   "available_minus_upper_bound_wh": available_wh - max_cost,
+                   "energy_constraint_provably_nonbinding": available_wh >= max_cost})
+    setup, policy = planning_setup(step)
+    return Inputs(scenario, resources, setup, epoch, step, station, bindings, budget, policy)
 
 
 def check_plan(inputs, method, snapshot):

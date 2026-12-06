@@ -6,11 +6,12 @@ import unittest
 
 from experiments.mission_03.data_balance import partition_step
 from experiments.mission_03.timeline import radio_window_open, within_task_window
-from experiments.rocha_stage01.benchmark import DATA, load_resources, load_scenario
+from experiments.rocha_stage01.benchmark import DATA, Task, load_resources, load_scenario
+from experiments.rocha_stage01.graph import setup_terms
 from experiments.rocha_stage01.planner import plan
-from experiments.rocha_stage01.validate import Activity
+from experiments.rocha_stage01.validate import Activity, validate
 from experiments.stage02_integration.adapter import check_horizon, check_plan, make_inputs, physical_program
-from experiments.stage02_integration.analyze import power_balance
+from experiments.stage02_integration.analyze import power_balance, reserve_audit
 from experiments.stage02_integration.run import CATALOG, PHYSICAL, make_case, read
 
 
@@ -80,6 +81,39 @@ class PhysicalContractTests(unittest.TestCase):
         self.assertFalse(radio_window_open(config, 475_000_000_000 * 1e-9))
         self.assertFalse(radio_window_open(config, 476_000_000_001 * 1e-9))
 
+    def test_fixed_transition_uses_rocha_observation_and_mixed_arcs(self):
+        inputs = self.inputs()
+        obs, radio = inputs.scenario.tasks
+        other = Task(3, "observation", 2, 200, 300, 0, 10)
+        setup = inputs.setup
+        self.assertEqual(setup_terms(obs, other, setup, mixed=True, agile=True), (66., 0.))
+        self.assertEqual(setup_terms(obs, radio, setup, mixed=True, agile=True), (33., 0.))
+        self.assertEqual(setup_terms(radio, other, setup, mixed=True, agile=True), (33., 0.))
+        self.assertEqual(setup_terms(radio, radio, setup, mixed=True, agile=True), (0., 0.))
+        self.assertEqual(setup_terms(obs, radio, setup, mixed=False, agile=True), (0., 0.))
+        earlier_contact = replace(radio, start=91)
+        scenario = replace(inputs.scenario, tasks=(obs, earlier_contact, other))
+        valid = (Activity(1, 90, 1), Activity(2, 124, 50), Activity(3, 207, 1))
+        replay = lambda schedule: validate(scenario, inputs.resources, setup, schedule, formulation="improved")
+        self.assertFalse(replay(valid).violations)
+        self.assertIn("insufficient setup 1->2",
+                      replay((valid[0], Activity(2, 123, 50), valid[2])).violations)
+        self.assertIn("insufficient setup 2->3",
+                      replay((*valid[:2], Activity(3, 206, 1))).violations)
+
+    def test_energy_bound_precharges_bus_and_reserve_once(self):
+        normal = self.inputs()
+        budget = normal.power_budget
+        self.assertAlmostEqual(budget["operations_initial_wh"], 65 - 5 - .15 - 4 * 720 / 3600)
+        self.assertAlmostEqual(budget["all_opportunities_load_upper_bound_wh"], (13 + 400 * 15) / 3600)
+        self.assertEqual(normal.resources.solar_rate, 0)
+        self.assertTrue(budget["energy_constraint_provably_nonbinding"])
+        self.config["reserve_wh"] = 64.8
+        stress = self.inputs()
+        self.assertAlmostEqual(stress.power_budget["operations_budget_before_floor_wh"], -.75)
+        self.assertEqual(stress.resources.energy_initial, 0)
+        self.assertFalse(stress.power_budget["energy_constraint_provably_nonbinding"])
+
     def test_rejects_bad_geometry_identifiers_and_nonphysical_inputs(self):
         with self.assertRaisesRegex(ValueError, "clock"):
             self.inputs(sample_count=720)
@@ -110,6 +144,22 @@ class PhysicalContractTests(unittest.TestCase):
 
 
 class BalanceTests(unittest.TestCase):
+    def test_reserve_violation_keeps_earlier_protection_event(self):
+        with TemporaryDirectory() as temp:
+            path = Path(temp)
+            (path / "power_states.csv").write_text("time_s,battery_wh\n0,65\n5,64.9\n10,64.8\n"
+                                                   "15,64.7\n20,64.7\n", encoding="utf-8")
+            (path / "mission03_events.json").write_text(
+                '[{"event":"power_safe_mode","t_s":5,"battery_wh":64.9}]', encoding="utf-8")
+            summary = {"checks": {"battery_reserve_not_violated": False}}
+            config = {"reserve_wh": 64.8, "reserve_guard_wh": .15, "battery_reenable_hysteresis_wh": .5,
+                      "control_step_s": 5}
+            result = reserve_audit(path, summary, config)
+        self.assertFalse(result["reserve_check_passed"])
+        self.assertEqual(result["first_sample_below_reserve_s"], 15)
+        self.assertEqual(result["mode_transitions"][0]["time_s"], 5)
+        self.assertAlmostEqual(result["deficit_wh"], .1)
+
     def test_delivery_is_clipped_per_partition(self):
         before = {"a": 80_000, "b": 1_000_000}
         after = {"a": 0, "b": 1_000_000}

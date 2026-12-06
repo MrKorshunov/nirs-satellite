@@ -47,6 +47,31 @@ def power_balance(path, capacity_wh):
     }
 
 
+def reserve_audit(directory, physical, config):
+    states = np.genfromtxt(directory / "power_states.csv", delimiter=",", names=True)
+    times, battery = states["time_s"], states["battery_wh"]
+    threshold = float(config["reserve_wh"])
+    below = battery < threshold - 1e-9
+    crossing = float(times[np.flatnonzero(below)[0]]) if np.any(below) else None
+    events = json.loads((directory / "mission03_events.json").read_text(encoding="utf-8"))
+    modes = [
+        {"time_s": row["t_s"], "mode": row["event"], "battery_wh": row["battery_wh"]}
+        for row in events if row["event"] in ("power_safe_mode", "power_enabled")
+    ]
+    return {
+        "reserve_wh": threshold,
+        "inhibit_threshold_wh": threshold + config["reserve_guard_wh"],
+        "reenable_threshold_wh": threshold + config["reserve_guard_wh"]
+                                 + config["battery_reenable_hysteresis_wh"],
+        "control_period_s": config["control_step_s"],
+        "first_sample_below_reserve_s": crossing,
+        "time_below_reserve_s": float(np.sum(np.diff(times) * below[1:])),
+        "deficit_wh": max(0., threshold - float(np.min(battery))),
+        "reserve_check_passed": physical["checks"]["battery_reserve_not_violated"],
+        "mode_transitions": modes,
+    }
+
+
 def compare(directory: Path, mapping, step, capacity_wh, capture):
     physical = json.loads((directory / "mission03_summary.json").read_text(encoding="utf-8"))
     points = {row["id"]: row for row in physical["tasks"]}
@@ -151,6 +176,8 @@ def compare(directory: Path, mapping, step, capacity_wh, capture):
                                  for task in physical["tasks"]),
         "reserve_block_control_samples": physical["power_disabled_segments"],
     }
+    config = json.loads((directory / "execution_program_used.json").read_text(encoding="utf-8"))
+    reserve = reserve_audit(directory, physical, config)
     power = power_balance(directory / "power_states.csv", capacity_wh)
     if not bool(power["balance_ok"]):
         raise AssertionError(f"Physical energy balance residual: {power['max_step_residual_j']} J")
@@ -163,6 +190,8 @@ def compare(directory: Path, mapping, step, capacity_wh, capture):
         "information": physical["data_balance"], "energy": power,
         "resources": resources, "memory_max_bits": physical["max_stored_bits"],
         "physical_checks_passed": physical["checks_passed"],
+        "physical_constraint_status": "passed" if physical["checks_passed"] else "violated",
+        "reserve_audit": reserve,
         "force_model": physical["physical_model"]["force_model"],
         "vizard_created": physical["vizard_created"],
     }
