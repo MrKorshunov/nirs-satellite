@@ -1,0 +1,110 @@
+{
+  "original_stage21_commit": "21836a954fa2ef78e3168eff6c7b3d2f14d4ddc1",
+  "accepted_physics_commit": "63570217c4dcf202b4ae1b586d77662bf6349278",
+  "original_data_changed": false,
+  "report": {
+    "pages": 44,
+    "editable_equations": 9,
+    "editable_tables": 36,
+    "numbered_toc_entries": 27,
+    "pdf_renderer": "LibreOffice Writer"
+  },
+  "files": {
+    "НИРС_Коршунов_МД_СМ2-91.docx": {
+      "bytes": 2560198,
+      "sha256": "2444bc121f603ad58207a1a2c2acdc1b61d462d42c95825360ea09cb7447896c"
+    },
+    "НИРС_Коршунов_МД_СМ2-91.pdf": {
+      "bytes": 3256703,
+      "sha256": "58c312bcec77e171a1dfeaff8950fce10a470297bef4c6bccae9149ad04a4b2f"
+    },
+    "figures/budget_nir010.png": {
+      "bytes": 161812,
+      "sha256": "30a517bbcd8d48fec8f14ab5dad7556f9920957e99d0349d913ece3b9995913d"
+    },
+    "figures/cubesat_nir010.png": {
+      "bytes": 153654,
+      "sha256": "2a5356c496b96d500a5654bcc9160f7ec006d63716fc2ac675ada20f2139cb71"
+    },
+    "figures/density_nir010.png": {
+      "bytes": 99912,
+      "sha256": "cc512242e9534079e529efe91bf17804ba8c3249d097c1dc04bb93df7f205051"
+    },
+    "figures/energy_limit_nir010.png": {
+      "bytes": 129783,
+      "sha256": "4520c2196a71ac5484d3ec5ff64723c0350bd9479a3e5e0657b4d77c206e40a3"
+    },
+    "figures/energy_nir010.png": {
+      "bytes": 132039,
+      "sha256": "a7ce7ba26ffaab1f39611a43790de84199c5c4514b0fae3a630537a0de98577d"
+    },
+    "figures/fifo_nir010.png": {
+      "bytes": 193876,
+      "sha256": "a98ed7e3cded01c1823ac38b346e7c37b8917f7eca48e18f2779025eb7a38b8e"
+    },
+    "figures/groundtrack_nir010.png": {
+      "bytes": 449553,
+      "sha256": "20cec393e5257188a0cdb8503f7161620bb044d5f989fcf356d96d9f56516df3"
+    },
+    "figures/integration_nir010.png": {
+      "bytes": 159898,
+      "sha256": "3e584e0885d2bb407b62fc15b4365dc93f2ebcd2421b9473d05fd35cba1ffc63"
+    },
+    "figures/mbh_nir010.png": {
+      "bytes": 193219,
+      "sha256": "8f880f3d38b37ebe301055169e9978289e05a918808134890be55e0ca472d045"
+    },
+    "figures/memory_nir010.png": {
+      "bytes": 129422,
+      "sha256": "b67f33819c91362e5042433335fce63b774434e4f80e40ac752f21eedd2736c5"
+    },
+    "figures/nominal_nir010.png": {
+      "bytes": 229011,
+      "sha256": "cc70584019ed2b68c3b0b979c2e667833c2ff838895566160a2c48b7bb4c8a2c"
+    },
+    "figures/orientation_nir010.png": {
+      "bytes": 176129,
+      "sha256": "203e6bbee2853311b90dde244361b00bbf3db3d215cab4cde99b05af53adba19"
+    },
+    "figures/physical_nir010.png": {
+      "bytes": 218434,
+      "sha256": "0f898b20f19952b8ec92eb2cdf1b3e64703339daac721e2b0afe0a36f5060c2b"
+    },
+    "figures/radio_nir010.png": {
+      "bytes": 127122,
+      "sha256": "788791d5bbd9b2cffe7d2dc19457922b42d3750517d11b18d46926ab9d975bad"
+    },
+    "figures/time_resources_nir010.png": {
+      "bytes": 166761,
+      "sha256": "4c5f124634a64c86108fcd274f09d5df19311dff5b4bf98e8c499474964b7c27"
+    },
+    "figures/timeline_nir010.png": {
+      "bytes": 142951,
+      "sha256": "5679d24fa874ce4d5520ad0c883653a180591b6a38e99518d9c39d3f42c7d0d7"
+    },
+    "figures/values_nir010.png": {
+      "bytes": 83744,
+      "sha256": "20ce9c9862c43179c6cd50e993dfcd3ccb8e133a84471c603a9e7a20622d369e"
+    },
+    "verification_nir010.json": {
+      "bytes": 466,
+      "sha256": "970a22ee34470c50b33c8fbd37db55ab920732b2d449a8b0f6f038efce4698dc"
+    },
+    "telemetry_inventory.json": {
+      "bytes": 178909,
+      "sha256": "70da89ca8dcf0580c8e6c23fda7e1577ba2172be5800b5a501f920396654650d"
+    },
+    "timing_control/manifest.json": {
+      "bytes": 31391,
+      "sha256": "80b07debf9e9a543f87aea3589cf868ff7cb02b64a9c1d76993d7f1f55996c13"
+    },
+    "NIR010.md": {
+      "bytes": 11320,
+      "sha256": "61b502327fb059e066a13cb2fbb1efdecf27850d1251417a9cf3f0084e1be37b"
+    },
+    "figure_replay_manifest.json": {
+      "bytes": 4862,
+      "sha256": "1b74db4d6f0e1af195f0bba5505f4ce9816f712929377e4a7a3f7768a8e49e39"
+    }
+  }
+}

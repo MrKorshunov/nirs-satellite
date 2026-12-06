@@ -1,6 +1,12 @@
 {
   "level": "compact",
   "attempts": 80,
+  "attempts_expected": 80,
+  "attempts_recorded": 80,
+  "executions_linked": 80,
+  "separate_physical_executions": 62,
+  "not_executed": {},
+  "physical_checks_passed": 80,
   "physical_executions": 62,
   "secondary_assessments": 18,
   "partial_or_missed_operations": {

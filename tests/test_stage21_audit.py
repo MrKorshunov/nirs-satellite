@@ -3,7 +3,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from experiments.stage02_integration.run import read
+from experiments.stage02_integration.run import read, write
 from experiments.stage21.verify import (
     check_bounds, check_physical_metrics, equivalent, unpack_evidence, verify_matrix,
 )
@@ -46,6 +46,18 @@ class CompactAuditTests(unittest.TestCase):
             check_physical_metrics(metrics, summary, read(trial / "physical/mission03_events.json"),
                                    read(trial / "conversion.json"), 1, read(case / "power_config.json"),
                                    192_000_000 * 8, trial)
+
+    def test_wrong_replayed_schedule_mapping_fails(self):
+        changed = self.root / "E01-12/60/fifo_star/physical_metrics.json"
+        metrics = read(changed)
+        metrics["independent_run"] = True
+        write(changed, metrics)
+        with self.assertRaisesRegex(ValueError, "independent_run|replay ownership"):
+            verify_matrix(self.root, REPORT, self.frozen, raw=False, redacted=self.redacted)
+
+    def test_full_verification_requires_second_by_second_files(self):
+        with self.assertRaisesRegex(ValueError, "Raw telemetry hash mismatch"):
+            verify_matrix(self.root, REPORT, self.frozen, raw=True, redacted=self.redacted)
 
     def test_tampered_result_and_false_boolean_fail(self):
         for changed in (321.0, False):

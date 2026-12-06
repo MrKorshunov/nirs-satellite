@@ -292,7 +292,7 @@ def physical_figures(root, rows, out):
                            usecols=("t_s", "lat_deg", "lon_deg"))
     fig, ax = plt.subplots(figsize=(9, 4), layout="constrained")
     points = ax.scatter(ground["lon_deg"][::20], ground["lat_deg"][::20],
-                        c=ground["t_s"][::20] / 3600, s=4, cmap="Blues", vmin=-4, vmax=12)
+                        c=ground["t_s"][::20] / 3600, s=4, cmap="Blues", vmin=0, vmax=12)
     ax.plot(37.46527778, 56.43194444, "D", color="#8f4567", markersize=5, label="Модель станции")
     ax.set(xlabel="Долгота, град", ylabel="Широта, град", xlim=(-180, 180), ylim=(-90, 90))
     ax.legend(frameon=False)

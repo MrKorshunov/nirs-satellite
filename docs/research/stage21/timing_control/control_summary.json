@@ -1,0 +1,452 @@
+[
+  {
+    "scenario": "E01-12",
+    "method": "fifo",
+    "runs": 3,
+    "valid": 3,
+    "decision_s": {
+      "n": 3,
+      "median": 2.421038524999858,
+      "min": 2.353752966000229,
+      "max": 2.731254069999977,
+      "range": 0.377501103999748,
+      "sample_sd": 0.2013571099359883
+    },
+    "score": {
+      "n": 3,
+      "median": 920.0,
+      "min": 920.0,
+      "max": 920.0,
+      "range": 0.0,
+      "sample_sd": 0.0
+    },
+    "reward": {
+      "n": 3,
+      "median": 900.0,
+      "min": 900.0,
+      "max": 900.0,
+      "range": 0.0,
+      "sample_sd": 0.0
+    }
+  },
+  {
+    "scenario": "E01-12",
+    "method": "fifo_star",
+    "runs": 3,
+    "valid": 3,
+    "decision_s": {
+      "n": 3,
+      "median": 2.6069401249999373,
+      "min": 2.5306437620001816,
+      "max": 2.7266946069998994,
+      "range": 0.1960508449997178,
+      "sample_sd": 0.09882493341862426
+    },
+    "score": {
+      "n": 3,
+      "median": 920.0,
+      "min": 920.0,
+      "max": 920.0,
+      "range": 0.0,
+      "sample_sd": 0.0
+    },
+    "reward": {
+      "n": 3,
+      "median": 900.0,
+      "min": 900.0,
+      "max": 900.0,
+      "range": 0.0,
+      "sample_sd": 0.0
+    }
+  },
+  {
+    "scenario": "E01-12",
+    "method": "original_full",
+    "runs": 3,
+    "valid": 3,
+    "decision_s": {
+      "n": 3,
+      "median": 59.752802026999916,
+      "min": 59.736327228999926,
+      "max": 59.82233450500007,
+      "range": 0.0860072760001458,
+      "sample_sd": 0.0456498192602261
+    },
+    "score": {
+      "n": 3,
+      "median": 1579.9999999999998,
+      "min": 1579.9999999999998,
+      "max": 1579.9999999999998,
+      "range": 0.0,
+      "sample_sd": 0.0
+    },
+    "reward": {
+      "n": 3,
+      "median": 1560.0,
+      "min": 1560.0,
+      "max": 1560.0,
+      "range": 0.0,
+      "sample_sd": 0.0
+    }
+  },
+  {
+    "scenario": "E01-12",
+    "method": "improved_full",
+    "runs": 3,
+    "valid": 3,
+    "decision_s": {
+      "n": 3,
+      "median": 59.74817208700006,
+      "min": 59.742068521999954,
+      "max": 59.75279759499995,
+      "range": 0.01072907299999315,
+      "sample_sd": 0.005381478071538718
+    },
+    "score": {
+      "n": 3,
+      "median": 1579.9999999999998,
+      "min": 1579.9999999999998,
+      "max": 1579.9999999999998,
+      "range": 0.0,
+      "sample_sd": 0.0
+    },
+    "reward": {
+      "n": 3,
+      "median": 1560.0,
+      "min": 1560.0,
+      "max": 1560.0,
+      "range": 0.0,
+      "sample_sd": 0.0
+    }
+  },
+  {
+    "scenario": "E01-12",
+    "method": "mbh_reduced",
+    "runs": 3,
+    "valid": 3,
+    "decision_s": {
+      "n": 3,
+      "median": 59.72835155500002,
+      "min": 59.719357471999956,
+      "max": 59.73299727099993,
+      "range": 0.013639798999975028,
+      "sample_sd": 0.006934458918132054
+    },
+    "score": {
+      "n": 3,
+      "median": 1619.9999999999989,
+      "min": 1619.9999999999989,
+      "max": 1619.9999999999989,
+      "range": 0.0,
+      "sample_sd": 0.0
+    },
+    "reward": {
+      "n": 3,
+      "median": 1600.0,
+      "min": 1600.0,
+      "max": 1600.0,
+      "range": 0.0,
+      "sample_sd": 0.0
+    }
+  },
+  {
+    "scenario": "E02-B90",
+    "method": "fifo",
+    "runs": 3,
+    "valid": 3,
+    "decision_s": {
+      "n": 3,
+      "median": 2.6694563299997753,
+      "min": 2.3332095599998866,
+      "max": 2.71575688300004,
+      "range": 0.3825473230001535,
+      "sample_sd": 0.20878541052081528
+    },
+    "score": {
+      "n": 3,
+      "median": 960.0,
+      "min": 960.0,
+      "max": 960.0,
+      "range": 0.0,
+      "sample_sd": 0.0
+    },
+    "reward": {
+      "n": 3,
+      "median": 940.0,
+      "min": 940.0,
+      "max": 940.0,
+      "range": 0.0,
+      "sample_sd": 0.0
+    }
+  },
+  {
+    "scenario": "E02-B90",
+    "method": "fifo_star",
+    "runs": 3,
+    "valid": 3,
+    "decision_s": {
+      "n": 3,
+      "median": 2.4481188999998267,
+      "min": 2.400656327999968,
+      "max": 2.597979828000007,
+      "range": 0.19732350000003862,
+      "sample_sd": 0.10299478719348062
+    },
+    "score": {
+      "n": 3,
+      "median": 960.0,
+      "min": 960.0,
+      "max": 960.0,
+      "range": 0.0,
+      "sample_sd": 0.0
+    },
+    "reward": {
+      "n": 3,
+      "median": 940.0,
+      "min": 940.0,
+      "max": 940.0,
+      "range": 0.0,
+      "sample_sd": 0.0
+    }
+  },
+  {
+    "scenario": "E02-B90",
+    "method": "original_full",
+    "runs": 3,
+    "valid": 3,
+    "decision_s": {
+      "n": 3,
+      "median": 59.79332466300002,
+      "min": 59.78076926299991,
+      "max": 59.827916205000065,
+      "range": 0.04714694200015401,
+      "sample_sd": 0.02441668482503118
+    },
+    "score": {
+      "n": 3,
+      "median": 1839.999999999496,
+      "min": 1839.999999999496,
+      "max": 1839.999999999496,
+      "range": 0.0,
+      "sample_sd": 0.0
+    },
+    "reward": {
+      "n": 3,
+      "median": 1820.0,
+      "min": 1820.0,
+      "max": 1820.0,
+      "range": 0.0,
+      "sample_sd": 0.0
+    }
+  },
+  {
+    "scenario": "E02-B90",
+    "method": "improved_full",
+    "runs": 3,
+    "valid": 3,
+    "decision_s": {
+      "n": 3,
+      "median": 59.80212232100007,
+      "min": 59.786645817000135,
+      "max": 59.83963300000005,
+      "range": 0.052987182999913784,
+      "sample_sd": 0.027246451687531162
+    },
+    "score": {
+      "n": 3,
+      "median": 1186.0,
+      "min": 1186.0,
+      "max": 1186.0,
+      "range": 0.0,
+      "sample_sd": 0.0
+    },
+    "reward": {
+      "n": 3,
+      "median": 1170.0,
+      "min": 1170.0,
+      "max": 1170.0,
+      "range": 0.0,
+      "sample_sd": 0.0
+    }
+  },
+  {
+    "scenario": "E02-B90",
+    "method": "mbh_reduced",
+    "runs": 3,
+    "valid": 3,
+    "decision_s": {
+      "n": 3,
+      "median": 59.73495409399993,
+      "min": 59.73387581599991,
+      "max": 59.73779652799999,
+      "range": 0.003920712000081039,
+      "sample_sd": 0.002025425760903951
+    },
+    "score": {
+      "n": 3,
+      "median": 1839.9999999999964,
+      "min": 1839.9999999999964,
+      "max": 1869.9999999997194,
+      "range": 29.99999999972306,
+      "sample_sd": 17.32050807552888
+    },
+    "reward": {
+      "n": 3,
+      "median": 1820.0,
+      "min": 1820.0,
+      "max": 1850.0,
+      "range": 30.0,
+      "sample_sd": 17.320508075688775
+    }
+  },
+  {
+    "scenario": "E05-05",
+    "method": "fifo",
+    "runs": 3,
+    "valid": 3,
+    "decision_s": {
+      "n": 3,
+      "median": 2.4783103580000443,
+      "min": 2.3715255590000197,
+      "max": 2.572027660999993,
+      "range": 0.2005021019999731,
+      "sample_sd": 0.10032199749262989
+    },
+    "score": {
+      "n": 3,
+      "median": -1908.0,
+      "min": -1908.0,
+      "max": -1908.0,
+      "range": 0.0,
+      "sample_sd": 0.0
+    },
+    "reward": {
+      "n": 3,
+      "median": 590.0,
+      "min": 590.0,
+      "max": 590.0,
+      "range": 0.0,
+      "sample_sd": 0.0
+    }
+  },
+  {
+    "scenario": "E05-05",
+    "method": "fifo_star",
+    "runs": 3,
+    "valid": 3,
+    "decision_s": {
+      "n": 3,
+      "median": 2.0136149489999298,
+      "min": 1.687726135000048,
+      "max": 2.678952877000029,
+      "range": 0.9912267419999807,
+      "sample_sd": 0.5052076357930487
+    },
+    "score": {
+      "n": 3,
+      "median": -1908.0,
+      "min": -1908.0,
+      "max": -1908.0,
+      "range": 0.0,
+      "sample_sd": 0.0
+    },
+    "reward": {
+      "n": 3,
+      "median": 590.0,
+      "min": 590.0,
+      "max": 590.0,
+      "range": 0.0,
+      "sample_sd": 0.0
+    }
+  },
+  {
+    "scenario": "E05-05",
+    "method": "original_full",
+    "runs": 3,
+    "valid": 3,
+    "decision_s": {
+      "n": 3,
+      "median": 59.74385484100003,
+      "min": 59.73525235099987,
+      "max": 59.756173720000334,
+      "range": 0.02092136900046171,
+      "sample_sd": 0.010515554311593418
+    },
+    "score": {
+      "n": 3,
+      "median": 112.0,
+      "min": 112.0,
+      "max": 112.0,
+      "range": 0.0,
+      "sample_sd": 0.0
+    },
+    "reward": {
+      "n": 3,
+      "median": 110.0,
+      "min": 110.0,
+      "max": 110.0,
+      "range": 0.0,
+      "sample_sd": 0.0
+    }
+  },
+  {
+    "scenario": "E05-05",
+    "method": "improved_full",
+    "runs": 3,
+    "valid": 3,
+    "decision_s": {
+      "n": 3,
+      "median": 59.747948840999925,
+      "min": 59.74575361799998,
+      "max": 59.91790338200008,
+      "range": 0.17214976400009618,
+      "sample_sd": 0.0987631056753825
+    },
+    "score": {
+      "n": 3,
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "range": 0.0,
+      "sample_sd": 0.0
+    },
+    "reward": {
+      "n": 3,
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "range": 0.0,
+      "sample_sd": 0.0
+    }
+  },
+  {
+    "scenario": "E05-05",
+    "method": "mbh_reduced",
+    "runs": 3,
+    "valid": 3,
+    "decision_s": {
+      "n": 3,
+      "median": 59.717448314000194,
+      "min": 59.7138071229997,
+      "max": 59.74984914200013,
+      "range": 0.036042019000433356,
+      "sample_sd": 0.01984145097437495
+    },
+    "score": {
+      "n": 3,
+      "median": 404.0,
+      "min": 404.0,
+      "max": 404.0,
+      "range": 0.0,
+      "sample_sd": 0.0
+    },
+    "reward": {
+      "n": 3,
+      "median": 400.0,
+      "min": 400.0,
+      "max": 400.0,
+      "range": 0.0,
+      "sample_sd": 0.0
+    }
+  }
+]

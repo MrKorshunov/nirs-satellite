@@ -92,13 +92,13 @@ def check_bounds(row, supervision, schedule, label):
         require(bound >= solver["objective"] - 1e-5, f"Invalid solver bound: {label}")
 
 
-def check_mathematical_trial(trial, inputs, input_hash, row):
+def check_mathematical_trial(trial, inputs, input_hash, row, status):
     schedule = read(trial / "schedule.json")
     supervision = read(trial / "supervision.json")
     require(supervision["input_sha256"] == input_hash, f"Wrong planning input: {trial}")
     check_bounds(row, supervision, schedule, trial)
-    require(schedule["activities"] is not None and read(trial / "plan_status.json")["mathematical_status"]
-            == row["mathematical_status"] == "valid", f"Missing valid plan: {trial}")
+    require(schedule["activities"] is not None and status == row["mathematical_status"] == "valid",
+            f"Missing valid plan: {trial}")
     snapshot = SimpleNamespace(
         graph_mode=schedule["graph_mode"], activities=tuple(Activity(**item) for item in schedule["activities"]),
         validation=SimpleNamespace(**schedule["validation"]),
@@ -275,7 +275,9 @@ def verify_matrix(root, report, frozen, *, raw, redacted=None):
         base = root / case
         trial = base / str(seconds) / method
         inputs = load_inputs(base / "planner_inputs.json")
-        _, mapping = check_mathematical_trial(trial, inputs, frozen["scenarios"][case]["planner_inputs.json"], row)
+        status = read(trial / "plan_status.json")["mathematical_status"]
+        _, mapping = check_mathematical_trial(trial, inputs, frozen["scenarios"][case]["planner_inputs.json"],
+                                              row, status)
         metrics = read(trial / "physical_metrics.json")
         path = metrics["telemetry_path"]
         directory = safe_member(root, path)
@@ -310,6 +312,8 @@ def verify_matrix(root, report, frozen, *, raw, redacted=None):
     compare_csv(report / "paired_comparison.csv", list(pairs(rows)))
     equivalent(read(report / "density_effects.json"), effects(rows), "Published density results")
     return {"level": "full_telemetry" if raw else "compact", "attempts": len(rows),
+            "attempts_expected": len(expected), "attempts_recorded": len(rows), "executions_linked": len(rows),
+            "separate_physical_executions": len(telemetry), "not_executed": {}, "physical_checks_passed": len(rows),
             "physical_executions": len(telemetry), "secondary_assessments": len(rows) - len(telemetry),
             "partial_or_missed_operations": dict(Counter(reason for row in rows for reason, count in
                                                          row["deviations"].items() for _ in range(count))),
@@ -338,8 +342,9 @@ def main():
     parser.add_argument("--out", type=Path)
     args = parser.parse_args()
     result = verify(args.root.resolve(), args.report) if args.root else verify_compact(args.compact, args.report)
-    if args.out:
-        write(args.out, result)
+    destination = args.out or (args.report / "verification.json" if args.root else None)
+    if destination:
+        write(destination, result)
     print(result)
 
 
