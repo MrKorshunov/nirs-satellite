@@ -11,7 +11,7 @@ import numpy as np
 from scipy.optimize import Bounds, LinearConstraint, milp
 from scipy.sparse import coo_array
 
-from .benchmark import Resources, Scenario, Setup
+from .benchmark import EngineeringSetup, Resources, Scenario, Setup
 from .graph import Graph, minimum_duration, pitch_terms, setup_terms
 from .timing import WorkerClock
 from .validate import Activity
@@ -28,18 +28,20 @@ class LinearModel:
         self.upper = []
         self.cost = []
         self.integral = []
+        self.binary_count = 0
         self.rows = []
         self.columns = []
         self.coefficients = []
         self.row_lower = []
         self.row_upper = []
 
-    def variable(self, low: float, high: float, *, binary=False, cost=0) -> int:
+    def variable(self, low: float, high: float, *, binary=False, integer=False, cost=0) -> int:
         number = len(self.lower)
         self.lower.append(low)
         self.upper.append(high)
         self.cost.append(cost)
-        self.integral.append(int(binary))
+        self.integral.append(int(binary or integer))
+        self.binary_count += int(binary)
         return number
 
     def row(self, terms, *, lower=-inf, upper=inf) -> None:
@@ -92,6 +94,10 @@ class ScheduleMILP:
         ):
             raise ValueError("the candidate model is reserved for downloads")
         self.graph = graph
+        self.integer_time = isinstance(setup, EngineeringSetup)
+        if self.integer_time and (scenario.observation_duration != 1
+                or any(x != round(x) for t in graph.nodes.values() for x in (t.start, t.end))):
+            raise ValueError("Engineering MILP requires integer-second windows and unit exposure")
         self.model = model = LinearModel()
         self.arc = {}
         self.start = {}
@@ -116,9 +122,11 @@ class ScheduleMILP:
                 maximum = task.end - task.start
                 if not download_candidates:
                     maximum = min(maximum, resources.storage_capacity / resources.download_rate)
-            self.start[n] = model.variable(0, task.end - task.start - minimum)
+            earliest = max(0, setup.initial_pointing_s - task.start) if self.integer_time and obs else 0
+            self.start[n] = model.variable(earliest, task.end - task.start - minimum,
+                                           integer=self.integer_time)
             self.duration[n] = model.variable(
-                minimum, maximum, cost=-1 if dwn and download_candidates else 0,
+                minimum, maximum, integer=self.integer_time, cost=-1 if dwn and download_candidates else 0,
             )
             mem_low = resources.storage_initial if n == 0 else minimum * resources.observation_rate if obs else 0
             mem_high = resources.storage_initial if n == 0 else resources.storage_capacity
@@ -171,7 +179,7 @@ class ScheduleMILP:
 
         for (p, q), column in self.arc.items():
             left, right = graph.nodes[p], graph.nodes[q]
-            timetable(p, q, column, enforce_setup=formulation == "improved", mixed=True)
+            timetable(p, q, column, enforce_setup=formulation == "improved" or self.integer_time, mixed=True)
             if download_candidates:
                 # Cho's first layer optimizes candidate duration without on-board data/energy.
                 # Durations must still count only for visited windows.
@@ -207,6 +215,9 @@ class ScheduleMILP:
                     if item.kind != "dummy"]
             used = {**outgoing, graph.sink: incoming[graph.sink]}
             for (p, left), (q, right) in combinations(real, 2):
+                if self.integer_time and (left.kind not in ("observation", "download")
+                                          or right.kind not in ("observation", "download")):
+                    continue
                 kinds = {left.kind, right.kind} & {"observation", "download"}
                 if len(kinds) != 1:
                     continue
@@ -244,7 +255,7 @@ class ScheduleMILP:
         self.constraints = LinearConstraint(self.matrix, model.row_lower, model.row_upper)
 
     def solve(
-        self, seconds: float, *, relative_gap=0.0, fixed_arcs=None,
+        self, seconds: float | None, *, relative_gap=0.0, fixed_arcs=None,
         node_limit=None, clock: WorkerClock | None = None,
     ) -> Solution:
         deadline = clock.deadline.portion(seconds) if clock is not None else None
@@ -263,8 +274,9 @@ class ScheduleMILP:
             deadline.check()
             remaining = deadline.remaining()
             seconds = remaining - min(SOLVER_RETURN_RESERVE_S, 0.1 * remaining)
-        options = {"time_limit": seconds, "mip_rel_gap": relative_gap,
-                   "threads": SOLVER_THREADS, "random_seed": SOLVER_SEED}
+        options = {"mip_rel_gap": relative_gap, "threads": SOLVER_THREADS, "random_seed": SOLVER_SEED}
+        if seconds is not None:
+            options["time_limit"] = seconds
         if node_limit is not None:
             options["node_limit"] = node_limit
         begin = perf_counter()
@@ -292,9 +304,16 @@ class ScheduleMILP:
             if len(active) != len(ordered) - 1:
                 raise RuntimeError("integer solution contains arcs outside the source–sink path")
             path = tuple(ordered)
+            def time_value(column):
+                value = float(result.x[column])
+                if self.integer_time:
+                    if abs(value-round(value)) > 1e-5:
+                        raise RuntimeError("MILP returned an off-grid engineering time")
+                    return round(value)
+                return value
             activities = tuple(
-                Activity(n, self.graph.nodes[n].start + float(result.x[self.start[n]]),
-                         float(result.x[self.duration[n]]))
+                Activity(n, self.graph.nodes[n].start + time_value(self.start[n]),
+                         time_value(self.duration[n]))
                 for n in path if self.graph.nodes[n].kind in {"observation", "download"}
             )
             objective = -float(result.fun)
@@ -305,7 +324,7 @@ class ScheduleMILP:
             statuses.get(result.status, "unknown"), str(result.message), path, activities, objective,
             -float(dual) if dual is not None and np.isfinite(dual) else None,
             float(gap) if gap is not None and np.isfinite(gap) else None,
-            elapsed, len(model.lower), sum(model.integral), len(model.row_lower),
+            elapsed, len(model.lower), model.binary_count, len(model.row_lower),
         )
         if deadline is not None:
             deadline.check()
