@@ -263,6 +263,13 @@ def run(root, horizon):
               "candidate_power_budget": pure.power_budget, "source": source_state()}
     write(root / "access_comparison.json", access)
     print(json.dumps(access, indent=2), flush=True)
+    frozen = read(ROOT / "docs/research/stage21-physical-baseline-review/access_reference_v1.json")
+    for key in ("catalog_sha256", "legacy_profile_sha256", "candidate_profile_sha256"):
+        if access[key] != frozen[key]:
+            raise AssertionError(f"Access version {key} mismatch: use a new reviewed reference for new inputs")
+    for key, expected in frozen["horizons"][str(horizon)].items():
+        if access[key] != expected:
+            raise AssertionError(f"Candidate access reference changed: {key}: {access[key]} vs {expected}")
     program = control_program(pure, candidate)
     write(candidate_dir / "program.json", program)
     if len(program["tasks"]) < 2:

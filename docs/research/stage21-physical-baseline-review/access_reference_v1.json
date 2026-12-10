@@ -1,0 +1,163 @@
+{
+  "version": "engineering-candidate-access-v1",
+  "evidence": {
+    "pr_head": "4a48fbd99ce5a23d0b04dac40181ca872408693c",
+    "workflow_run": 48605436670,
+    "job_6h": 149362928000,
+    "job_12h": 149362927179,
+    "scope": "Reference/access computations completed; first physical acceptance failed exact floating point timestamp equality. Do not treat this as acceptance of the physical execution."
+  },
+  "catalog_sha256": "782927b9c48d74832cf3e2a6e58a4b28285aeabf7d3ffb227a574bbe0ac33fb0",
+  "legacy_profile_sha256": "6df0db3eaa403880038296c9a98938b7ca3279cdcdcfec7be28cebd544b89c65",
+  "candidate_profile_sha256": "bfc3972d40dee953a3744ff8acfd3777969be31518a6715c01ee375e7df80919",
+  "horizons": {
+    "21600": {
+      "legacy_pure": {
+        "available_targets": 84,
+        "optical_windows": 84,
+        "contact_windows": [
+          [
+            3394,
+            3854
+          ],
+          [
+            9096,
+            9366
+          ]
+        ],
+        "contact_duration_s": 730,
+        "theoretical_payload_MB": 365,
+        "incompatible_pairs_66s": 31
+      },
+      "legacy_contact_exclusion": {
+        "available_targets": 51,
+        "optical_windows": 51,
+        "contact_windows": [
+          [
+            3394,
+            3854
+          ],
+          [
+            9096,
+            9366
+          ]
+        ],
+        "contact_duration_s": 730,
+        "theoretical_payload_MB": 365,
+        "incompatible_pairs_66s": 70
+      },
+      "candidate_pure": {
+        "available_targets": 84,
+        "optical_windows": 84,
+        "contact_windows": [
+          [
+            3516,
+            3733
+          ]
+        ],
+        "contact_duration_s": 217,
+        "theoretical_payload_MB": 434,
+        "incompatible_pairs_66s": 31
+      },
+      "candidate_contact_exclusion": {
+        "available_targets": 78,
+        "optical_windows": 78,
+        "contact_windows": [
+          [
+            3516,
+            3733
+          ]
+        ],
+        "contact_duration_s": 217,
+        "theoretical_payload_MB": 434,
+        "incompatible_pairs_66s": 97
+      }
+    },
+    "43200": {
+      "legacy_pure": {
+        "available_targets": 166,
+        "optical_windows": 166,
+        "contact_windows": [
+          [
+            3394,
+            3854
+          ],
+          [
+            9096,
+            9366
+          ],
+          [
+            36639,
+            36982
+          ],
+          [
+            42199,
+            42658
+          ]
+        ],
+        "contact_duration_s": 1532,
+        "theoretical_payload_MB": 766,
+        "incompatible_pairs_66s": 89
+      },
+      "legacy_contact_exclusion": {
+        "available_targets": 133,
+        "optical_windows": 133,
+        "contact_windows": [
+          [
+            3394,
+            3854
+          ],
+          [
+            9096,
+            9366
+          ],
+          [
+            36639,
+            36982
+          ],
+          [
+            42199,
+            42658
+          ]
+        ],
+        "contact_duration_s": 1532,
+        "theoretical_payload_MB": 766,
+        "incompatible_pairs_66s": 128
+      },
+      "candidate_pure": {
+        "available_targets": 166,
+        "optical_windows": 166,
+        "contact_windows": [
+          [
+            3516,
+            3733
+          ],
+          [
+            42325,
+            42532
+          ]
+        ],
+        "contact_duration_s": 424,
+        "theoretical_payload_MB": 848,
+        "incompatible_pairs_66s": 89
+      },
+      "candidate_contact_exclusion": {
+        "available_targets": 160,
+        "optical_windows": 160,
+        "contact_windows": [
+          [
+            3516,
+            3733
+          ],
+          [
+            42325,
+            42532
+          ]
+        ],
+        "contact_duration_s": 424,
+        "theoretical_payload_MB": 848,
+        "incompatible_pairs_66s": 155
+      }
+    }
+  }
+}
