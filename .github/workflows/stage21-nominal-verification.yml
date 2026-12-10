@@ -1,0 +1,62 @@
+name: Stage 2.1 nominal verification
+on:
+  pull_request:
+    paths:
+      - "experiments/rocha_stage01/**"
+      - "experiments/stage21/**"
+      - "experiments/stage02_integration/**"
+      - "experiments/cubesat6u/**"
+      - "tests/test_stage21*"
+      - ".github/workflows/stage21-nominal-verification.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m pip install -r experiments/rocha_stage01/requirements.txt
+      - run: python -m unittest tests.test_stage21_engineering_planner tests.test_stage21_partition_delivery -v
+  physical:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - horizon: 21600
+            method: fifo
+          - horizon: 43200
+            method: fifo_star
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m pip install "bsk[all,examples]==2.12.2" -r science_requirements.txt -r experiments/rocha_stage01/requirements.txt
+      - run: python -m experiments.stage02_integration.prepare_data
+      - run: python -m experiments.stage21.nominal --horizon ${{ matrix.horizon }} --methods ${{ matrix.method }} --output results/nominal --replay
+      - name: Require actual mathematical and physical acceptance
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          row = json.loads(Path("results/nominal/${{ matrix.method }}/metrics.json").read_text())
+          assert row["mathematical_status"] == "valid", row
+          assert row["physical_status"] == "executed", row
+          assert row["plan_execution_status"] == "complete", row
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nominal-${{ matrix.horizon }}-${{ matrix.method }}
+          path: results/nominal/
