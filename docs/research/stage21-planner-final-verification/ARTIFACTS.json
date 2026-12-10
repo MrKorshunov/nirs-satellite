@@ -1,55 +1,117 @@
 {
-  "tested_sha": "0778c724447f0aa1d6a8b41d18baba89b8bb51d4",
-  "workflow_run": 48638519965,
+  "tested_sha": "7cd9d5d04f6ff143ede86f4deb36c10195244557",
+  "workflow_run": 48645649305,
+  "workflow_attempt": 2,
   "artifacts": [
     {
-      "id": 16454191105,
-      "name": "nominal-diagnostic-43200",
-      "size_in_bytes": 82994307,
-      "digest": "sha256:0e006164a89a4f35e88141ed990ea08d350977c7302cd1893f19635b393bfbb5",
-      "expires_at": "2027-03-10T20:19:09Z",
-      "archive_download_url": "https://api.github.com/repos/MrKorshunov/nirs-satellite/actions/artifacts/16454191105/zip"
-    },
-    {
-      "id": 16453830190,
+      "id": 16458117109,
       "name": "nominal-full-43200-fifo_star",
-      "size_in_bytes": 30333535,
-      "digest": "sha256:f046f7bfbd31818a2542388918f1389b709a5904d2563e50e4c4fa97ae4c0954",
-      "expires_at": "2027-03-10T20:19:09Z",
-      "archive_download_url": "https://api.github.com/repos/MrKorshunov/nirs-satellite/actions/artifacts/16453830190/zip"
+      "size_in_bytes": 30332702,
+      "digest": "sha256:0194b55ef13c2b457be296fd401f119d7f0de13c89a32d20d381d81a7c26d6de",
+      "expires_at": "2027-03-10T21:16:52Z",
+      "archive_download_url": "https://api.github.com/repos/MrKorshunov/nirs-satellite/actions/artifacts/16458117109/zip",
+      "html_url": "https://github.com/MrKorshunov/nirs-satellite/actions/runs/48645649305/artifacts/16458117109"
     },
     {
-      "id": 16453341850,
-      "name": "nominal-diagnostic-21600",
-      "size_in_bytes": 42443506,
-      "digest": "sha256:bbfdfc771946aad13b0d9bbe2a248d6e8e6bca9cb0c01bb03d4ea7c667943250",
-      "expires_at": "2027-03-10T20:19:09Z",
-      "archive_download_url": "https://api.github.com/repos/MrKorshunov/nirs-satellite/actions/artifacts/16453341850/zip"
-    },
-    {
-      "id": 16452388528,
-      "name": "nominal-full-21600-fifo",
-      "size_in_bytes": 15435988,
-      "digest": "sha256:46b48a60b43165d8aea00629ad0cb4ad8d49f70971d6a86fb774ee4e40f087e9",
-      "expires_at": "2027-03-10T20:19:09Z",
-      "archive_download_url": "https://api.github.com/repos/MrKorshunov/nirs-satellite/actions/artifacts/16452388528/zip"
-    },
-    {
-      "id": 16451518680,
+      "id": 16457045949,
       "name": "historical-E02-B90",
-      "size_in_bytes": 13975,
-      "digest": "sha256:366adcb6e633feb92030aab4a926e47ebd3f71f5a34a64a79e9b6482255b36b0",
-      "expires_at": "2027-03-10T20:19:09Z",
-      "archive_download_url": "https://api.github.com/repos/MrKorshunov/nirs-satellite/actions/artifacts/16451518680/zip"
+      "size_in_bytes": 17133,
+      "digest": "sha256:d83c20699de96ecb88592c8af44dd174ede159968878d9e6fcfd4aaa8dbf8aa8",
+      "expires_at": "2027-03-10T20:56:25Z",
+      "archive_download_url": "https://api.github.com/repos/MrKorshunov/nirs-satellite/actions/artifacts/16457045949/zip",
+      "html_url": "https://github.com/MrKorshunov/nirs-satellite/actions/runs/48645649305/artifacts/16457045949"
     },
     {
-      "id": 16451473648,
+      "id": 16455924447,
+      "name": "nominal-diagnostic-21600",
+      "size_in_bytes": 42456027,
+      "digest": "sha256:5cd5b7d741be3593d7122749622624b1b53194edcc6e1b9b6e6fab2b3d8d88af",
+      "expires_at": "2027-03-10T20:56:25Z",
+      "archive_download_url": "https://api.github.com/repos/MrKorshunov/nirs-satellite/actions/artifacts/16455924447/zip",
+      "html_url": "https://github.com/MrKorshunov/nirs-satellite/actions/runs/48645649305/artifacts/16455924447"
+    },
+    {
+      "id": 16455477821,
       "name": "historical-E05-05",
-      "size_in_bytes": 10945,
-      "digest": "sha256:d56abe860467c172aebdbbbc3333cda705797d73af8a1ca5e8bb4e209576e881",
-      "expires_at": "2027-03-10T20:19:09Z",
-      "archive_download_url": "https://api.github.com/repos/MrKorshunov/nirs-satellite/actions/artifacts/16451473648/zip"
+      "size_in_bytes": 12116,
+      "digest": "sha256:a229f444596db835db971a6c2d8464a90f87c68088067ecebca194840be13989",
+      "expires_at": "2027-03-10T20:56:25Z",
+      "archive_download_url": "https://api.github.com/repos/MrKorshunov/nirs-satellite/actions/artifacts/16455477821/zip",
+      "html_url": "https://github.com/MrKorshunov/nirs-satellite/actions/runs/48645649305/artifacts/16455477821"
+    },
+    {
+      "id": 16455347103,
+      "name": "nominal-full-21600-fifo",
+      "size_in_bytes": 15436788,
+      "digest": "sha256:5aaa43511b7fe0f8704bbc838db92981e67d42b81e0e899f90e4069b3648345c",
+      "expires_at": "2027-03-10T20:56:25Z",
+      "archive_download_url": "https://api.github.com/repos/MrKorshunov/nirs-satellite/actions/artifacts/16455347103/zip",
+      "html_url": "https://github.com/MrKorshunov/nirs-satellite/actions/runs/48645649305/artifacts/16455347103"
+    },
+    {
+      "id": 16454574353,
+      "name": "nominal-diagnostic-43200",
+      "size_in_bytes": 83012657,
+      "digest": "sha256:8afba25723f4d7134758d98e188a2ee858023d9608df87abceb87249ba932103",
+      "expires_at": "2027-03-10T20:56:25Z",
+      "archive_download_url": "https://api.github.com/repos/MrKorshunov/nirs-satellite/actions/artifacts/16454574353/zip",
+      "html_url": "https://github.com/MrKorshunov/nirs-satellite/actions/runs/48645649305/artifacts/16454574353"
     }
   ],
-  "note": "Remote raw ZIPs not copied into git. Preserve before expiry; logs are excerpts."
+  "digest_status": "Published SHA-256 metadata from GitHub Actions. Local ZIP verification and durable retention pending.",
+  "previous_control": {
+    "tested_sha": "0778c724447f0aa1d6a8b41d18baba89b8bb51d4",
+    "workflow_run": 48638519965,
+    "artifacts": [
+      {
+        "id": 16454191105,
+        "name": "nominal-diagnostic-43200",
+        "size_in_bytes": 82994307,
+        "digest": "sha256:0e006164a89a4f35e88141ed990ea08d350977c7302cd1893f19635b393bfbb5",
+        "expires_at": "2027-03-10T20:19:09Z",
+        "archive_download_url": "https://api.github.com/repos/MrKorshunov/nirs-satellite/actions/artifacts/16454191105/zip"
+      },
+      {
+        "id": 16453830190,
+        "name": "nominal-full-43200-fifo_star",
+        "size_in_bytes": 30333535,
+        "digest": "sha256:f046f7bfbd31818a2542388918f1389b709a5904d2563e50e4c4fa97ae4c0954",
+        "expires_at": "2027-03-10T20:19:09Z",
+        "archive_download_url": "https://api.github.com/repos/MrKorshunov/nirs-satellite/actions/artifacts/16453830190/zip"
+      },
+      {
+        "id": 16453341850,
+        "name": "nominal-diagnostic-21600",
+        "size_in_bytes": 42443506,
+        "digest": "sha256:bbfdfc771946aad13b0d9bbe2a248d6e8e6bca9cb0c01bb03d4ea7c667943250",
+        "expires_at": "2027-03-10T20:19:09Z",
+        "archive_download_url": "https://api.github.com/repos/MrKorshunov/nirs-satellite/actions/artifacts/16453341850/zip"
+      },
+      {
+        "id": 16452388528,
+        "name": "nominal-full-21600-fifo",
+        "size_in_bytes": 15435988,
+        "digest": "sha256:46b48a60b43165d8aea00629ad0cb4ad8d49f70971d6a86fb774ee4e40f087e9",
+        "expires_at": "2027-03-10T20:19:09Z",
+        "archive_download_url": "https://api.github.com/repos/MrKorshunov/nirs-satellite/actions/artifacts/16452388528/zip"
+      },
+      {
+        "id": 16451518680,
+        "name": "historical-E02-B90",
+        "size_in_bytes": 13975,
+        "digest": "sha256:366adcb6e633feb92030aab4a926e47ebd3f71f5a34a64a79e9b6482255b36b0",
+        "expires_at": "2027-03-10T20:19:09Z",
+        "archive_download_url": "https://api.github.com/repos/MrKorshunov/nirs-satellite/actions/artifacts/16451518680/zip"
+      },
+      {
+        "id": 16451473648,
+        "name": "historical-E05-05",
+        "size_in_bytes": 10945,
+        "digest": "sha256:d56abe860467c172aebdbbbc3333cda705797d73af8a1ca5e8bb4e209576e881",
+        "expires_at": "2027-03-10T20:19:09Z",
+        "archive_download_url": "https://api.github.com/repos/MrKorshunov/nirs-satellite/actions/artifacts/16451473648/zip"
+      }
+    ],
+    "note": "Remote raw ZIPs not copied into git. Preserve before expiry; logs are excerpts."
+  }
 }
