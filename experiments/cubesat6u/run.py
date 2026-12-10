@@ -23,8 +23,16 @@ SOLAR_DERATING = 0.75
 ORIENTATION_CONTINGENCY_WH = 6.
 
 
-def budget(inputs, power, idle):
-    """Upfront buffer from the minimum nominal balance over all time prefixes."""
+def budget(inputs, power, idle, *, accounting="existing"):
+    """Time-prefix energy quota; explicit nominal policy for the new planner.
+
+    Existing retains the frozen historical and candidate diagnostic calculation.
+    Nominal is opt-in until the new planner's transition policy is verified.
+    """
+    if accounting not in ("existing", "nominal"):
+        raise ValueError("Unknown operational energy accounting")
+    if accounting == "nominal" and (inputs.step != 1 or power.get("preparation_accounting") is None):
+        raise ValueError("Nominal accounting requires the candidate point-exposure profile")
     steps = np.diff(idle["time_s"])
     loads = mode_loads(power)
     eta = math.sqrt(power["cycle_efficiency"])
@@ -47,8 +55,10 @@ def budget(inputs, power, idle):
         tail = preparation["return_reserve_s"]
         # Bound additional bus load and lost reference generation; validate the
         # assumed time span using the independent physical telemetry.
+        solar_loss = (0. if accounting == "nominal" else
+                      preparation["solar_loss_bound_w"] * (lead + inputs.step + tail))
         per_observation_preparation_wh = ((loads["orientation"] - loads["standby"]) * lead
-            + preparation["solar_loss_bound_w"] * (lead + inputs.step + tail)) / (3600*eta)
+                                           + solar_loss) / (3600*eta)
         obs_cost += per_observation_preparation_wh / inputs.step
     available = max(0., minimum - reserve - contingency)
     tx_cost = loads["radio_increment"] / (3600*eta)
@@ -65,6 +75,10 @@ def budget(inputs, power, idle):
               "available_minus_upper_bound_wh": available-upper,
               "energy_constraint_provably_nonbinding": available >= upper,
               "solar_credit_w": 0., "solar_accounting": "included once in time-prefix budget"}
+    if accounting == "nominal":
+        ledger.update({"operation_energy_accounting": "nominal_fixed_mode_increment",
+                       "physical_energy_upper_bound_claimed": False,
+                       "physical_replay_required": True})
     resources = replace(inputs.resources, energy_capacity=available, energy_initial=available,
                         observation_energy=obs_cost, download_energy=tx_cost)
     return replace(inputs, resources=resources, power_budget=ledger)
