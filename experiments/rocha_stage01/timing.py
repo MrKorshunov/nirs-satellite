@@ -93,9 +93,10 @@ class Supervised:
     overall_s: float
     exitcode: int | None
     forced: bool
+    native_incumbent: object = None
 
 
-def supervise(function, args: tuple, seconds: float | None) -> Supervised:
+def supervise(function, args: tuple, seconds: float | None, *, stop_after_native_incumbent=False) -> Supervised:
     """Own one spawn worker. The worker may use native threads, never child processes."""
     begin = perf_counter()
     deadline = Deadline.after(seconds)
@@ -106,7 +107,7 @@ def supervise(function, args: tuple, seconds: float | None) -> Supervised:
         )
         index = 0
         native_end = None
-        result = checkpoint = reason = None
+        result = checkpoint = native_incumbent = reason = None
         trace = []
         native_calls = []
         phases = {}
@@ -142,6 +143,11 @@ def supervise(function, args: tuple, seconds: float | None) -> Supervised:
                             native_calls[-1]["finished_s"] = stamp - begin
                         elif kind == "checkpoint":
                             checkpoint = value
+                        elif kind == "native_incumbent":
+                            native_incumbent = value
+                            if stop_after_native_incumbent:
+                                reason = "diagnostic stop after verified native incumbent"
+                                break
                         elif kind == "step":
                             trace.append(value)
                         elif kind == "phase":
@@ -191,4 +197,4 @@ def supervise(function, args: tuple, seconds: float | None) -> Supervised:
         if status == "completed" and not forced and exitcode != 0:
             result, status, reason = None, "worker_error", f"worker exitcode {exitcode} after result"
     return Supervised(result, checkpoint, tuple(trace), tuple(native_calls), phases, status, reason, begin, decided - begin,
-                      reaped - decided, perf_counter() - begin, exitcode, forced)
+                      reaped - decided, perf_counter() - begin, exitcode, forced, native_incumbent)
