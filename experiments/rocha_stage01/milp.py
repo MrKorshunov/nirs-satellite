@@ -3,7 +3,7 @@
 from collections import defaultdict
 from dataclasses import dataclass
 from itertools import combinations
-from math import inf
+from math import inf, isfinite
 from time import perf_counter
 from warnings import catch_warnings, filterwarnings
 
@@ -275,7 +275,7 @@ class ScheduleMILP:
             remaining = deadline.remaining()
             seconds = remaining - min(SOLVER_RETURN_RESERVE_S, 0.1 * remaining)
         options = {"mip_rel_gap": relative_gap, "threads": SOLVER_THREADS, "random_seed": SOLVER_SEED}
-        if seconds is not None:
+        if seconds is not None and isfinite(seconds):
             options["time_limit"] = seconds
         if node_limit is not None:
             options["node_limit"] = node_limit
