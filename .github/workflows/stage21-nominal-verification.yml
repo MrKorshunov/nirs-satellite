@@ -111,6 +111,7 @@ jobs:
           data = json.loads((root/"nominal_manifest.json").read_text())
           methods = data["methods"]
           for name,row in methods.items():
+              assert row["worker_status"] == "completed", (name,row)
               assert row["mathematical_status"] == "valid", (name,row)
               assert row["selected_status"] != "verified_seed", (name,row)
               if name != "improved_reduced":

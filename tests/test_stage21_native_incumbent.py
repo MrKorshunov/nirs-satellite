@@ -1,11 +1,13 @@
 """Native HiGHS solution preservation across forced worker termination."""
 import time
 import unittest
+from dataclasses import replace
 
-from experiments.rocha_stage01.benchmark import EngineeringSetup, Resources, Scenario, Task
+from experiments.rocha_stage01.benchmark import EngineeringSetup, Resources, Scenario, Setup, Task
 from experiments.rocha_stage01.graph import build_graph, encode_sequence
 from experiments.rocha_stage01.milp import ScheduleMILP
 from experiments.rocha_stage01.timing import supervise
+from experiments.rocha_stage01.planner import plan
 from experiments.rocha_stage01.validate import Activity, validate, validate_path
 
 
@@ -55,6 +57,19 @@ class NativeIncumbentTests(unittest.TestCase):
         check = validate(scenario, resources, setup, result.native_incumbent.activities,
                          formulation="improved", claimed_objective=101.)
         self.assertFalse(check.violations, check.violations)
+
+    def test_slow_radio_seed_is_not_worse_than_empty(self):
+        scenario, resources, _, _, _ = model_inputs()
+        scenario = replace(scenario, tasks=(scenario.tasks[0],))
+        resources = replace(resources, download_rate=.5)
+        setup = Setup(0., 0., 0., 0., 0., 0., 66., 0.)
+        result = plan(scenario, resources, setup, "improved_full", 20., native_diagnostic=True)
+        self.assertEqual(result.status, "completed", result.reason)
+        self.assertIsNotNone(result.verified_seed)
+        self.assertEqual(result.verified_seed.activities, ())
+        self.assertEqual(result.verified_seed.validation.objective, 0.)
+        self.assertEqual(result.result.solver.status, "optimal")
+        self.assertAlmostEqual(result.result.validation.objective, 0.)
 
     def test_same_model_solves_with_warm_start(self):
         scenario, resources, setup, graph, model = model_inputs()

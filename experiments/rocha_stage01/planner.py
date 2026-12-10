@@ -34,7 +34,8 @@ class PlanSnapshot:
     checked_at: float | None
 
 
-def _plan(clock: WorkerClock, scenario, resources, setup, method, relative_gap, native_diagnostic=False):
+def _plan(clock: WorkerClock, scenario, resources, setup, method, relative_gap, native_diagnostic=False,
+          diagnostic_seed=None):
     formulation, agile = formulation_for(method)
     graph: Graph | None = None
 
@@ -87,21 +88,35 @@ def _plan(clock: WorkerClock, scenario, resources, setup, method, relative_gap, 
     path = None
     use_native = isinstance(setup, EngineeringSetup) or native_diagnostic
     if use_native:
-        # Keep the independent seed distinct from a native incumbent.
-        greedy = fifo(scenario, resources, setup, agile=agile,
-                      seconds=clock.deadline.remaining(), clock=clock)
-        seed = greedy.activities
-        try:
-            path = encode_sequence(graph, tuple(a.task for a in seed))
-        except ValueError:
-            seed = ()
-            path = encode_sequence(graph, ())
-        checked = validate(scenario, resources, setup, seed, formulation=formulation, agile=agile)
-        if not checked.violations:
-            checkpoint(Solution("verified_seed", "Independent FIFO seed, not a MILP incumbent",
-                                path, seed, checked.objective, None, None, 0., 0, 0, 0), seed)
+        # A greedy schedule may be worse than doing nothing (especially at
+        # low downlink rates). Only use an independently checked seed, and
+        # choose the better of FIFO and the feasible empty route.
+        if diagnostic_seed is not None:
+            candidates = (("archived diagnostic witness", tuple(diagnostic_seed)),)
         else:
-            seed = path = None
+            greedy = fifo(scenario, resources, setup, agile=agile,
+                          seconds=clock.deadline.remaining(), clock=clock)
+            candidates = (("FIFO", greedy.activities), ("empty route", ()))
+        best_seed = None
+        for label, activities in candidates:
+            try:
+                candidate_path = encode_sequence(graph, tuple(a.task for a in activities))
+            except (ValueError, KeyError):
+                continue
+            checked = validate(scenario, resources, setup, activities, formulation=formulation, agile=agile)
+            if checked.violations:
+                continue
+            if validate_path(candidate_path, activities, sink=graph.sink, arcs=graph.arcs,
+                             real_tasks={task.id for task in scenario.tasks}):
+                continue
+            if best_seed is None or checked.objective > best_seed[0].objective + EPS:
+                best_seed = (checked, label, activities, candidate_path)
+        if diagnostic_seed is not None and best_seed is None:
+            raise ValueError("Archived diagnostic witness is not feasible on this graph")
+        if best_seed is not None:
+            checked, label, seed, path = best_seed
+            checkpoint(Solution("verified_seed", f"Independent {label} seed, not a MILP incumbent",
+                                path, seed, checked.objective, None, None, 0., 0, 0, 0), seed)
     model = clock.measure("model_s", ScheduleMILP, scenario, resources, setup, graph, formulation, agile=agile)
     native_best = None
     def native_incumbent(solved):
@@ -128,8 +143,13 @@ def _plan(clock: WorkerClock, scenario, resources, setup, method, relative_gap, 
 def plan(
     scenario: Scenario, resources: Resources, setup: Setup, method: str, seconds: float | None = None, *,
     relative_gap: float = 0.0, native_diagnostic: bool = False,
+    diagnostic_seed: tuple[Activity, ...] | None = None,
 ) -> Supervised:
     """Run one algorithm. On interruption only a fully checked checkpoint is eligible."""
     if method not in METHODS:
         raise ValueError(f"unknown planning method: {method}")
-    return supervise(_plan, (scenario, resources, setup, method, relative_gap, native_diagnostic), seconds)
+    if diagnostic_seed is not None and (not native_diagnostic or isinstance(setup, EngineeringSetup)
+                                        or method != "improved_full"):
+        raise ValueError("An archived seed is reserved for the historical improved_full diagnostic")
+    return supervise(_plan, (scenario, resources, setup, method, relative_gap, native_diagnostic,
+                             diagnostic_seed), seconds)
