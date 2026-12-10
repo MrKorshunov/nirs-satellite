@@ -98,7 +98,8 @@ def _envelopes(ranges, horizon, step):
     return ranges
 
 
-def make_inputs(name, epoch, case, sites, geometry: Path, camera, power, config):
+def make_inputs(name, epoch, case, sites, geometry: Path, camera, power, config, *,
+                exclude_contact_observations=True):
     read_epoch(epoch)
     if not epoch.endswith("Z"):
         raise ValueError("The launch epoch must end in Z")
@@ -173,7 +174,9 @@ def make_inputs(name, epoch, case, sites, geometry: Path, camera, power, config)
         if not math.isfinite(value) or value < 0:
             raise ValueError("Observation value must be finite and nonnegative")
         accessible = _intersect(positive_windows(key), _envelopes([(start, end)], horizon, step), step)
-        for first, last in _subtract(accessible, contacts, step):
+        if exclude_contact_observations:
+            accessible = _subtract(accessible, contacts, step)
+        for first, last in accessible:
             opportunities.append(("observation", site_index, first, last, value, site))
     for start, end in contacts:
         opportunities.append(("download", 1, start, end, 0., None))

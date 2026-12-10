@@ -1,0 +1,22 @@
+{
+  "baseline": "63570217c4dcf202b4ae1b586d77662bf6349278",
+  "methods": ["fifo", "fifo_star", "original_full", "improved_full", "mbh_reduced"],
+  "main_budget_s": 60,
+  "budget_probe_s": [20, 180],
+  "scenarios": [
+    {"id": "E01-12", "horizon": 43200},
+    {"id": "E01-06", "horizon": 21600},
+    {"id": "E02-A60", "seed": 600913, "count": 60},
+    {"id": "E02-A90", "seed": 600913, "count": 90},
+    {"id": "E02-B60", "seed": 600914, "count": 60},
+    {"id": "E02-B90", "seed": 600914, "count": 90},
+    {"id": "E03-U", "values": "uniform"},
+    {"id": "E03-C", "values": "concentrated", "seed": 601003},
+    {"id": "E04-64", "memory_mb": 64},
+    {"id": "E04-128", "memory_mb": 128},
+    {"id": "E05-05", "rate_bps": 500000},
+    {"id": "E05-10", "rate_bps": 1000000},
+    {"id": "E06-06", "operations_wh": 0.6},
+    {"id": "E06-12", "operations_wh": 1.2}
+  ]
+}
