@@ -1,0 +1,35 @@
+Source: GitHub Actions, tested SHA 0778c724447f0aa1d6a8b41d18baba89b8bb51d4. Selected verbatim log lines.
+
+JOB 149481569508 (3 selected lines)
+2026-12-10T20:23:01.5206902Z {'case': 'E02-B90', 'seconds': 60.0, 'native': False, 'worker_status': 'completed', 'worker_reason': None, 'actual_seconds': 59.810577407000004, 'solver_status': 'limit', 'native_incumbent': False, 'objective': 1609.9999999999984, 'upper_bound': 2361.287312540182, 'selection': 'result', 'observations': 20, 'reward': 1590.0, 'delivered_mbit': 2559.9999999999936, 'native_gap': 0.4666380823231038}
+2026-12-10T20:24:01.5592423Z {'case': 'E02-B90', 'seconds': 60.0, 'native': True, 'worker_status': 'completed', 'worker_reason': None, 'actual_seconds': 59.743677469999994, 'solver_status': 'limit', 'native_incumbent': True, 'objective': 1659.9999999999645, 'upper_bound': 2348.139525080371, 'selection': 'result', 'observations': 20, 'reward': 1640.0, 'delivered_mbit': 2559.999999999858, 'native_gap': 0.4145418825785324}
+2026-12-10T20:29:01.6273932Z {'case': 'E02-B90', 'seconds': 300.0, 'native': True, 'worker_status': 'completed', 'worker_reason': None, 'actual_seconds': 299.76414874, 'solver_status': 'limit', 'native_incumbent': True, 'objective': 1870.0, 'upper_bound': 2343.1981722427436, 'selection': 'result', 'observations': 20, 'reward': 1850.0, 'delivered_mbit': 2560.0000000000005, 'native_gap': 0.2530471509319484}
+
+JOB 149481569265 (3 selected lines)
+2026-12-10T20:22:34.8389079Z {'case': 'E05-05', 'seconds': 60.0, 'native': False, 'worker_status': 'completed', 'worker_reason': None, 'actual_seconds': 59.751899855, 'solver_status': 'limit', 'native_incumbent': False, 'objective': 0.0, 'upper_bound': 1987.9999999999948, 'selection': 'result', 'observations': 0, 'reward': 0.0, 'delivered_mbit': 0.0, 'native_gap': 8576035619534.5205, 'certificate_gap': 404.0}
+2026-12-10T20:23:34.8615558Z {'case': 'E05-05', 'seconds': 60.0, 'native': True, 'worker_status': 'completed', 'worker_reason': None, 'actual_seconds': 59.73796976999999, 'solver_status': 'limit', 'native_incumbent': True, 'objective': -483.0, 'upper_bound': 1991.536579321402, 'selection': 'result', 'observations': 7, 'reward': 500.0, 'delivered_mbit': 401.0, 'native_gap': 5.123264139381785, 'certificate_gap': 887.0}
+2026-12-10T20:28:34.9438210Z {'case': 'E05-05', 'seconds': 300.0, 'native': True, 'worker_status': 'completed', 'worker_reason': None, 'actual_seconds': 299.74280325099994, 'solver_status': 'limit', 'native_incumbent': True, 'objective': -96.0, 'upper_bound': 1985.3307656361458, 'selection': 'result', 'observations': 3, 'reward': 210.0, 'delivered_mbit': 229.5, 'native_gap': 21.68052880870985, 'certificate_gap': 500.0}
+
+JOB 149481569268 (7 selected lines)
+2026-12-10T20:20:48.2728960Z FIFO angular control: (Activity(task=1, start=70, duration=1.0), Activity(task=2, start=137.0, duration=1.0)) (Activity(task=2, start=100, duration=1.0),)
+2026-12-10T20:20:48.3105548Z test_mbh_runs_all_declared_neighborhood_families (tests.test_stage21_engineering_planner.EngineeringPlannerTests.test_mbh_runs_all_declared_neighborhood_families) ... ok
+2026-12-10T20:20:48.3106824Z MBH neighborhood count: 23 initial Z: 117.0 final Z: 117.0
+2026-12-10T20:20:49.4119095Z test_native_callback_survives_forced_process_stop (tests.test_stage21_native_incumbent.NativeIncumbentTests.test_native_callback_survives_forced_process_stop) ... ok
+2026-12-10T20:20:49.4132213Z test_same_model_solves_with_warm_start (tests.test_stage21_native_incumbent.NativeIncumbentTests.test_same_model_solves_with_warm_start) ... ok
+2026-12-10T20:20:49.4133794Z Ran 11 tests in 1.261s
+2026-12-10T20:20:49.4134371Z OK
+
+JOB 149481569284 (2 selected lines)
+2026-12-10T20:22:13.2728240Z Ran 13 tests in 1.274s
+2026-12-10T20:22:13.2728494Z OK
+
+JOB 149481384400 (9 selected lines)
+2026-12-10T20:21:24.9681568Z FIFO angular control: (Activity(task=1, start=70, duration=1.0), Activity(task=2, start=137.0, duration=1.0)) (Activity(task=2, start=100, duration=1.0),)
+2026-12-10T20:21:24.9939937Z test_mbh_runs_all_declared_neighborhood_families (test_stage21_engineering_planner.EngineeringPlannerTests.test_mbh_runs_all_declared_neighborhood_families) ... ok
+2026-12-10T20:21:24.9940780Z MBH neighborhood count: 23 initial Z: 117.0 final Z: 117.0
+2026-12-10T20:21:25.8045390Z test_native_callback_survives_forced_process_stop (test_stage21_native_incumbent.NativeIncumbentTests.test_native_callback_survives_forced_process_stop) ... ok
+2026-12-10T20:21:25.8057919Z test_same_model_solves_with_warm_start (test_stage21_native_incumbent.NativeIncumbentTests.test_same_model_solves_with_warm_start) ... ok
+2026-12-10T20:21:25.8156565Z Ran 229 tests in 8.078s
+2026-12-10T20:21:25.8156867Z OK
+2026-12-10T20:21:30.3070951Z Ran 27 tests in 3.810s
+2026-12-10T20:21:30.3071238Z OK
