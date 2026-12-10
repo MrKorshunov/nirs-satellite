@@ -4,7 +4,7 @@ from collections import defaultdict
 from collections.abc import Callable
 from dataclasses import dataclass, replace
 from functools import partial
-from math import ceil, floor
+from math import ceil, floor, isfinite
 from time import perf_counter, process_time
 
 from .benchmark import EngineeringSetup, Resources, Scenario, Setup, Task
@@ -55,9 +55,22 @@ def fifo(
     graph = (clock.measure("graph_s", build_graph, download_only, resources, setup, "full", agile)
              if clock else build_graph(download_only, resources, setup, "full", agile))
     constructor = ScheduleMILP if clock is None else partial(clock.measure, "model_s", ScheduleMILP)
-    candidate = constructor(
-        download_only, resources, setup, graph, "improved", agile=agile, download_candidates=True,
-    ).solve(seconds, clock=clock)
+    eligible = sorted((t for t in graph.nodes.values() if t.kind == "download"),
+                      key=lambda t: (t.start, t.end, t.id))
+    if (isinstance(setup, EngineeringSetup) and setup.download_offset == 0
+            and all(a.end <= b.start for a, b in zip(eligible, eligible[1:]))):
+        # The Cho candidate layer has an exact analytic solution for disjoint
+        # single-station contacts: use every eligible complete window.
+        windows = tuple(Activity(t.id, t.start, t.end-t.start) for t in eligible)
+        volume = sum(a.duration for a in windows)
+        candidate = Solution("optimal", "Exact disjoint-contact candidate layer",
+                             None, windows, volume, volume, 0., 0., 0, 0, 0)
+    else:
+        candidate = constructor(
+            download_only, resources, setup, graph, "improved", agile=agile, download_candidates=True,
+        ).solve(seconds, clock=clock)
+    if isinstance(setup, EngineeringSetup) and candidate.activities is None:
+        raise RuntimeError("The download candidate layer returned no schedule")
     tasks = {task.id: task for task in scenario.tasks}
     contacts = {
         download_ids[activity.task - 1]: activity for activity in (candidate.activities or ())
@@ -73,6 +86,17 @@ def fifo(
     last_of_kind = {}
     storage, energy = resources.storage_initial, resources.energy_initial
     replay = validate if clock is None else partial(clock.measure, "verification_s", validate)
+
+    def fifo_summary():
+        if not isinstance(setup, EngineeringSetup):
+            return candidate
+        checked = replay(scenario, resources, setup, tuple(schedule),
+                         formulation="improved", agile=agile)
+        return replace(candidate, status="heuristic",
+                       status_message="FIFO queue exhausted or checkpoint; candidate layer: "+candidate.status,
+                       path=None, activities=tuple(schedule), objective=checked.objective,
+                       upper_bound=None, mip_gap=None)
+
     for task in queue:
         if clock is not None:
             clock.deadline.check()
@@ -125,8 +149,8 @@ def fifo(
         storage += storage_delta
         energy = min(resources.energy_capacity, available_energy - energy_delta)
         if checkpoint is not None:
-            checkpoint(candidate, tuple(schedule))
-    return HeuristicResult(tuple(schedule), candidate, ())
+            checkpoint(fifo_summary(), tuple(schedule))
+    return HeuristicResult(tuple(schedule), fifo_summary(), ())
 
 
 def released_arcs(
@@ -216,7 +240,7 @@ def mbh(
                      None if seconds is None else seconds - (perf_counter() - start))
         if remaining is not None and remaining <= 0:
             break
-        allocation = (None if remaining is None else
+        allocation = (None if remaining is None or not isfinite(remaining) else
                       remaining * weight / sum(item[1] for item in operations[index:]))
         if operator == "initial":
             free = set(graph.arcs)
@@ -226,7 +250,9 @@ def mbh(
         fixed = {arc: arc in on_path for arc in graph.arcs if arc not in free}
         if clock is not None:
             clock.deadline.check()
-            allocation = clock.deadline.remaining() * weight / sum(item[1] for item in operations[index:])
+            remaining = clock.deadline.remaining()
+            allocation = (None if not isfinite(remaining) else
+                          remaining * weight / sum(item[1] for item in operations[index:]))
         cpu_start = process_time()
         result = model.solve(allocation, fixed_arcs=fixed, clock=clock)
         cpu_seconds = process_time() - cpu_start
@@ -253,4 +279,9 @@ def mbh(
         trace.append(step)
         if progress is not None:
             progress(step)
+        if (isinstance(setup, EngineeringSetup) and allocation is None and not fixed
+                and result.status == "optimal" and full_bound is not None
+                and full_bound <= incumbent_objective + 1e-6):
+            # A proved optimum on this graph cannot be improved by another neighborhood.
+            break
     return HeuristicResult(incumbent, summary(), tuple(trace))
