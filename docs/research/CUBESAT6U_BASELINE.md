@@ -4,7 +4,7 @@
 
 ## Исходные данные
 
-Обозначения в таблицах. **П** — предоставлено пользователем. **Т** — подтверждено документацией. **Р** — рассчитано. **Д** — исследовательское допущение. Машиночитаемые значения находятся в [профиле](../../inputs/physical/cubesat6u.json) и [каталоге](../../inputs/research/cubesat6u_catalog.json).
+Обозначения в таблицах. **П** — предоставлено пользователем. **Т** — подтверждено документацией. **Р** — рассчитано. **Д** — исследовательское допущение. Машиночитаемые значения находятся в [профиле](../../inputs/physical/cubesat6u.json) и [каталоге](../../inputs/research/archive/cubesat6u_catalog.json).
 
 | Параметр | НИР‑008 | CubeSat 6U | Основание |
 |---|---|---|---|
@@ -88,9 +88,9 @@ python -m pip install "bsk[all,examples]==2.12.2" -r science_requirements.txt -r
 python -m experiments.stage02_integration.prepare_data
 python -m unittest discover -s tests -v
 python -m experiments.mission_03.acceptance
-python -m experiments.cubesat6u.run --horizon 21600 --methods fifo original_full improved_full --output results/cubesat6u/6h --budget 65
+python -m experiments.cubesat6u.run --horizon 21600 --methods fifo original_full improved_full --output results/cubesat6u/6h --budget 65 --catalog inputs/research/archive/cubesat6u_catalog.json
 python -m experiments.cubesat6u.verify results/cubesat6u/6h --reference results/cubesat6u/6h --probe-protection
-python -m experiments.cubesat6u.run --horizon 43200 --methods fifo_star mbh_reduced --output results/cubesat6u/12h --budget 65
+python -m experiments.cubesat6u.run --horizon 43200 --methods fifo_star mbh_reduced --output results/cubesat6u/12h --budget 65 --catalog inputs/research/archive/cubesat6u_catalog.json
 python -m experiments.cubesat6u.verify results/cubesat6u/12h --reference results/cubesat6u/12h
 ```
 
@@ -118,3 +118,5 @@ python -m experiments.cubesat6u.verify results/cubesat6u/12h --reference results
 - Basilisk, [учёт массы и инерции сбалансированных маховиков](https://avslab.github.io/basilisk/develop/examples/dynamicsComparison/scenarioCompareRwPanels.html) и [сопротивление относительно вращающейся атмосферы](https://avslab.github.io/basilisk/develop/Documentation/simulation/dynamics/dragEffector/dragDynamicEffector.html).
 - ESA, [NAPEOS, теория солнечной синхронности и местного времени узла](https://navigation-office.esa.int/attachments/32834429/1/NAPEOS_MathModels_Algorithms.pdf).
 - [Адрес Дмитровского филиала МГТУ](https://df.bmstu.ru/?p=contacts) и [координаты посёлка Орево](https://allardais.github.io/validwd/oktmo/46608101.html).
+
+Примечание: этот документ описывает историческую контрольную конфигурацию. Текущий гражданский номинал — [240 заявок](stage21-real-catalog/README.md); для исторического прогона явно выбирается архивный каталог.
