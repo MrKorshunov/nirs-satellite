@@ -90,7 +90,8 @@ def run(directory, horizon, methods, *, protective_seconds=None, replay=False, f
         supervised = plan(inputs.scenario, inputs.resources, inputs.setup, method, protective_seconds)
         result, checkpoint = supervised.result, supervised.checkpoint
         write(out / "supervision.json", asdict(supervised))
-        chosen = result if valid(result) else checkpoint if valid(checkpoint) else None
+        chosen = max((s for s in (result, checkpoint) if valid(s)),
+                     key=lambda s: s.validation.objective, default=None)
         row = {"method": method, "shared_inputs_sha256": input_hash,
                "protective_seconds": protective_seconds, "worker_status": supervised.status,
                "worker_reason": supervised.reason, "planning_s": supervised.decision_s,
@@ -104,12 +105,20 @@ def run(directory, horizon, methods, *, protective_seconds=None, replay=False, f
             verification, violations = check_plan(inputs, method, chosen)
             write(out / "validation.json", {**asdict(verification), "violations": violations})
             bound = chosen.solver.upper_bound
+            if result is not None and result.solver.upper_bound is not None:
+                native_bound = result.solver.upper_bound
+                if native_bound + 1e-5 >= verification.objective:
+                    bound = native_bound
+            if bound is not None and bound + 1e-5 < verification.objective:
+                bound = None
             row.update(mathematical_status="invalid" if violations else "valid",
                        selected_status=chosen.solver.status, objective=verification.objective,
                        observations=verification.observations, observation_value=verification.reward,
                        transmitted_mbit=verification.downloaded, remaining_mbit=verification.storage_final,
                        operations_energy_remaining_wh=verification.energy_final,
-                       upper_bound=bound, solver_relative_gap=chosen.solver.mip_gap,
+                       upper_bound=bound, solver_relative_gap=result.solver.mip_gap if result is not None else None,
+                       selected_relative_gap=(max(0., bound-verification.objective) / abs(verification.objective)
+                                              if bound is not None and verification.objective != 0 else None),
                        absolute_gap=max(0., bound-verification.objective) if bound is not None else None,
                        bound_scope=chosen.graph_mode if bound is not None else None)
             if not violations:
@@ -117,23 +126,26 @@ def run(directory, horizon, methods, *, protective_seconds=None, replay=False, f
                 write(out / "program.json", program)
                 write(out / "conversion.json", mapping)
                 if replay:
-                    elapsed = simulate(directory, f"nominal_{horizon}_{method}", out / "physical", horizon,
-                                       program=out / "program.json", cubesat=True)
-                    camera, power = configs["camera"], configs["power"]
-                    actual = compare(out / "physical", mapping, inputs.step,
-                                     power["battery_capacity_wh"], camera["capture"], power["cycle_efficiency"])
-                    products = partition_delivery(actual["operations"], out / "physical/data_ledger.csv", inputs.step)
-                    info = actual["information"]
-                    if (info["initial_bits"] != 0 or abs(info["generated_bits"]-products["generated_bits"]) > 1
-                            or abs(info["delivered_bits"]-products["delivered_bits"]) > 1
-                            or abs(info["final_bits"]-products["remaining_bits"]) > 1):
-                        raise AssertionError("Native partition audit and physical totals disagree")
-                    actual["products"] = products
-                    write(out / "physical_metrics.json", actual)
-                    row.update(physical_status="executed" if actual["physical_checks_passed"] else "violated",
-                               physical_process_s=elapsed, plan_execution_status=actual["status"],
-                               delivered_products=products["count"], delivered_value=products["value"],
-                               partial_products=products["partial_count"])
+                    try:
+                        elapsed = simulate(directory, f"nominal_{horizon}_{method}", out / "physical", horizon,
+                                           program=out / "program.json", cubesat=True)
+                        camera, power = configs["camera"], configs["power"]
+                        actual = compare(out / "physical", mapping, inputs.step,
+                                         power["battery_capacity_wh"], camera["capture"], power["cycle_efficiency"])
+                        products = partition_delivery(actual["operations"], out / "physical/data_ledger.csv", inputs.step)
+                        info = actual["information"]
+                        if (info["initial_bits"] != 0 or abs(info["generated_bits"]-products["generated_bits"]) > 1
+                                or abs(info["delivered_bits"]-products["delivered_bits"]) > 1
+                                or abs(info["final_bits"]-products["remaining_bits"]) > 1):
+                            raise AssertionError("Native partition audit and physical totals disagree")
+                        actual["products"] = products
+                        write(out / "physical_metrics.json", actual)
+                        row.update(physical_status="executed" if actual["physical_checks_passed"] else "violated",
+                                   physical_process_s=elapsed, plan_execution_status=actual["status"],
+                                   delivered_products=products["count"], delivered_value=products["value"],
+                                   partial_products=products["partial_count"])
+                    except Exception as exc:
+                        row.update(physical_status="failed", physical_error=f"{type(exc).__name__}: {exc}")
         write(out / "metrics.json", row)
         results[method] = row
     manifest = {"source": source_state(), "horizon_s": horizon, "profile": CANDIDATE.name,
