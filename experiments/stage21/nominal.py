@@ -204,6 +204,11 @@ def run(directory, horizon, methods, *, protective_seconds=None, replay=False, f
                                    delivered_products=products["count"], delivered_value=products["value"],
                                    partial_products=products["partial_count"],
                                    actual_observations=actual["observations_executed"],
+                                   actual_observation_value=actual["value_executed"],
+                                   actual_objective=actual["value_executed"] + actual["observations_executed"]*inputs.step
+                                        - info["final_bits"]/(1e6*inputs.resources.download_rate),
+                                   energy_residual_j=actual["energy"]["max_step_residual_j"],
+                                   deviation_reasons=[op["reason"] for op in actual["operations"] if op.get("reason")],
                                    generated_bits=info["generated_bits"], delivered_bits=info["delivered_bits"],
                                    remaining_bits=info["final_bits"], minimum_battery_wh=summary["battery_minimum_wh"],
                                    information_residual_bits=info.get("unexplained_bits"),
