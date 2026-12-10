@@ -4,7 +4,7 @@ from collections import defaultdict
 from collections.abc import Callable
 from dataclasses import dataclass, replace
 from functools import partial
-from math import ceil, floor, isfinite
+from math import ceil, floor, isfinite, sqrt
 from time import perf_counter, process_time
 
 from .benchmark import EngineeringSetup, Resources, Scenario, Setup, Task
@@ -203,7 +203,8 @@ def mbh(
     start = perf_counter()
     model = (clock.measure("model_s", ScheduleMILP, scenario, resources, setup, graph, "improved", agile=agile)
              if clock else ScheduleMILP(scenario, resources, setup, graph, "improved", agile=agile))
-    operations = [("initial", 1, None, ())]
+    engineering = isinstance(setup, EngineeringSetup)
+    operations = [] if engineering else [("initial", 1, None, ())]
     operations.extend(("N1", 1, alpha, ()) for alpha in range(60, 101, 10) for _ in range(2))
     operations.append(("N5", 1, None, ()))
     operations.extend(("N6", .5, None, partition) for partition in _intervals(graph, 2))
@@ -218,18 +219,34 @@ def mbh(
     incumbent_objective = replay(scenario, resources, setup, (), formulation="improved",
                                  agile=agile).objective
     trace = []
-    full_bound = None
+    graph_bound = None
+    if engineering:
+        seed = fifo(scenario, resources, setup, agile=agile, seconds=seconds, clock=clock)
+        checked = replay(scenario, resources, setup, seed.activities, formulation="improved", agile=agile)
+        if not checked.violations:
+            try:
+                seed_path = encode_sequence(graph, tuple(a.task for a in seed.activities))
+            except ValueError:
+                seed_path = None
+            if seed_path is not None:
+                path, incumbent, incumbent_objective = seed_path, seed.activities, checked.objective
+        initial = {"operator": "fifo_seed", "incumbent_objective": incumbent_objective,
+                   "observations": sum(graph.nodes[a.task].kind == "observation" for a in incumbent),
+                   "bound_scope": None, "elapsed_s": perf_counter()-start}
+        trace.append(initial)
+        if progress is not None:
+            progress(initial)
 
     def summary():
         gap = None
-        if full_bound is not None:
+        if graph_bound is not None:
             if abs(incumbent_objective) > 1e-6:
-                gap = max(0, full_bound - incumbent_objective) / abs(incumbent_objective)
-            elif abs(full_bound) <= 1e-6:
+                gap = max(0, graph_bound - incumbent_objective) / abs(incumbent_objective)
+            elif abs(graph_bound) <= 1e-6:
                 gap = 0.0
         return Solution(
             "heuristic", "See per-neighborhood solver statuses", path, incumbent, incumbent_objective,
-            full_bound, gap, perf_counter() - start, len(model.model.lower),
+            graph_bound, gap, perf_counter() - start, len(model.model.lower),
             model.model.binary_count, len(model.model.row_lower),
         )
 
@@ -253,8 +270,27 @@ def mbh(
             remaining = clock.deadline.remaining()
             allocation = (None if not isfinite(remaining) else
                           remaining * weight / sum(item[1] for item in operations[index:]))
+        before = incumbent_objective
+        # Deterministic sublinear branch-node allowance: the number of free
+        # route binaries measures neighborhood size. This is a declared
+        # heuristic, not a proof of optimality or a wall-clock budget.
+        node_limit = max(1, ceil(sqrt(len(free)))) if engineering else None
+        def improve_native(candidate_solution):
+            nonlocal path, incumbent, incumbent_objective, graph_bound
+            verified = replay(scenario, resources, setup, candidate_solution.activities,
+                              formulation="improved", agile=agile, claimed_objective=candidate_solution.objective)
+            if not verified.violations and verified.objective > incumbent_objective + 1e-6:
+                path, incumbent, incumbent_objective = candidate_solution.path, candidate_solution.activities, verified.objective
+                if checkpoint is not None:
+                    checkpoint(summary(), incumbent)
+            if not fixed and candidate_solution.upper_bound is not None and candidate_solution.upper_bound >= incumbent_objective-1e-6:
+                graph_bound = candidate_solution.upper_bound if graph_bound is None else min(graph_bound, candidate_solution.upper_bound)
         cpu_start = process_time()
-        result = model.solve(allocation, fixed_arcs=fixed, clock=clock)
+        if engineering:
+            result = model.solve(allocation, fixed_arcs=fixed, clock=clock, node_limit=node_limit,
+                                 warm_start=model.warm_start(path, incumbent), on_incumbent=improve_native)
+        else:
+            result = model.solve(allocation, fixed_arcs=fixed, clock=clock)
         cpu_seconds = process_time() - cpu_start
         candidate = None if result.activities is None else replay(
             scenario, resources, setup, result.activities, formulation="improved", agile=agile,
@@ -265,8 +301,8 @@ def mbh(
             and candidate.objective > incumbent_objective + 1e-6
         ):
             path, incumbent, incumbent_objective = result.path, result.activities, candidate.objective
-        if not fixed and result.upper_bound is not None:
-            full_bound = result.upper_bound if full_bound is None else min(full_bound, result.upper_bound)
+        if not fixed and result.upper_bound is not None and result.upper_bound >= incumbent_objective-1e-6:
+            graph_bound = result.upper_bound if graph_bound is None else min(graph_bound, result.upper_bound)
         if checkpoint is not None:
             checkpoint(summary(), incumbent)
         step = {
@@ -274,14 +310,15 @@ def mbh(
             "solver_status": result.status, "candidate_objective": result.objective,
             "candidate_violations": list(candidate.violations) if candidate is not None else None,
             "incumbent_objective": incumbent_objective, "budget_s": allocation, "solve_s": result.seconds,
+            "node_limit": node_limit, "gain": incumbent_objective-before,
+            "candidate_bound": result.upper_bound,
+            "bound_scope": graph.mode if not fixed else "restricted_neighborhood",
+            "graph_upper_bound": graph_bound,
             "process_cpu_s": cpu_seconds, "elapsed_s": perf_counter() - start,
         }
         trace.append(step)
         if progress is not None:
             progress(step)
-        if (isinstance(setup, EngineeringSetup) and allocation is None and not fixed
-                and result.status == "optimal" and full_bound is not None
-                and full_bound <= incumbent_objective + 1e-6):
-            # A proved optimum on this graph cannot be improved by another neighborhood.
-            break
+        # Complete every declared neighborhood in the engineering pass; a
+        # reduced-graph bound is never presented as a full-graph certificate.
     return HeuristicResult(incumbent, summary(), tuple(trace))
