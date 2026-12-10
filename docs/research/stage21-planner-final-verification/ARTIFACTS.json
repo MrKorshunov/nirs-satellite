@@ -58,7 +58,7 @@
       "html_url": "https://github.com/MrKorshunov/nirs-satellite/actions/runs/48645649305/artifacts/16454574353"
     }
   ],
-  "digest_status": "Published SHA-256 metadata from GitHub Actions. Local ZIP verification and durable retention pending.",
+  "digest_status": "All six original ZIPs were downloaded and verified independently in GitHub Actions and after local transfer. Original per-ZIP hashes match.",
   "previous_control": {
     "tested_sha": "0778c724447f0aa1d6a8b41d18baba89b8bb51d4",
     "workflow_run": 48638519965,
@@ -113,5 +113,12 @@
       }
     ],
     "note": "Remote raw ZIPs not copied into git. Preserve before expiry; logs are excerpts."
+  },
+  "verified_bundle": {
+    "workflow_run": 48659965274,
+    "artifact_id": 16460588897,
+    "size_in_bytes": 168185489,
+    "sha256": "1b6ffd21d763f50dca5ee445bc9ffb2274968cbfb6caf4bda9c4f990ebc61a59",
+    "private_preservation_verified": true
   }
 }
