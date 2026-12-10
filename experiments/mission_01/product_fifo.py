@@ -45,7 +45,13 @@ class ProductFIFO(sysModel.SysModel):
             raise RuntimeError("Point-product FIFO requires whole-packet storage balances")
         # Only the transmitter sees this filtered view. The physical storage
         # consumes the transmitter's real named DataNodeUsageMsg as before.
+        # SWIG 2.12.2 requires native std::vector proxies, not Python lists.
+        # read() yields a detached payload; mutate only its local amount vector.
+        native_amounts = state.storedData
+        for index, value in enumerate(visible):
+            native_amounts[index] = value
         view = messaging.DataStorageStatusMsgPayload(
             storageLevel=sum(visible), storageCapacity=state.storageCapacity,
-            currentNetBaud=state.currentNetBaud, storedDataName=names, storedData=visible)
+            currentNetBaud=state.currentNetBaud, storedDataName=state.storedDataName,
+            storedData=native_amounts)
         self.message.write(view, tick, self.moduleID)
