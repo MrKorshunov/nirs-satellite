@@ -5,6 +5,7 @@ from dataclasses import asdict, replace
 from pathlib import Path
 
 from experiments.rocha_stage01.validate import Activity, validate
+from experiments.rocha_stage01.benchmark import EngineeringSetup
 from experiments.stage21.run import load_inputs, write
 
 
@@ -62,6 +63,10 @@ def combine(groups, limit):
 
 def certify(inputs, capacities):
     scenario, setup, resources = inputs.scenario, inputs.setup, inputs.resources
+    if resources.storage_initial != 0:
+        raise ValueError("The historical segment certificate requires empty initial storage")
+    if isinstance(setup, EngineeringSetup):
+        raise ValueError("The historical segment witness does not implement the directional engineering reserves")
     observations = [task for task in scenario.tasks if task.kind == "observation"]
     contacts = sorted((task for task in scenario.tasks if task.kind == "download"), key=lambda t: t.start)
     if (len(observations) != len({task.target for task in observations})
@@ -152,6 +157,10 @@ def rate_bound(inputs):
     if resources.storage_initial != 0:
         raise ValueError("The post-first-exposure contact bound requires an empty initial buffer")
     tasks = [task for task in scenario.tasks if task.kind == "observation"]
+    if not tasks:
+        return {"earliest_observation_end_s": None, "delivered_upper_mb": 0.,
+                "objective_upper": 0., "maximum_count_in_relaxation": 0,
+                "objective_upper_by_count": [0.]}
     first_end = min(task.start for task in tasks) + scenario.observation_duration
     product = resources.observation_rate * scenario.observation_duration
     capacity = resources.download_rate * sum(max(0., task.end - max(task.start, first_end))
