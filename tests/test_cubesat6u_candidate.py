@@ -7,6 +7,9 @@ import numpy as np
 from experiments.cubesat6u.engineering_control import CANDIDATE
 from experiments.cubesat6u.profile import PROFILE, configurations, read
 from experiments.cubesat6u.radio import antenna_available, link_surplus_db
+from experiments.cubesat6u.run import budget
+from experiments.stage02_integration.adapter import Inputs
+from experiments.rocha_stage01.benchmark import Resources
 from experiments.mission_03.universal_inputs import validate_program
 
 class CandidateTests(unittest.TestCase):
@@ -29,6 +32,37 @@ class CandidateTests(unittest.TestCase):
         self.assertEqual(self.p["radio"]["packet_bytes"], 2_000_000)
         self.assertEqual(self.p["power"]["loads_active_idle_w"]["NanoCom Link X"][0], 24)
         self.assertEqual(self.p["capture"]["product_bytes"] % self.p["radio"]["packet_bytes"], 0)
+
+    def test_nominal_energy_accounting_separated_from_diagnostic(self):
+        power = self.cfg["power"]
+        resources = Resources((0., 0.), (0., 0.), 32768., 0.,
+                              128., 16., 100., 80., 0., 0., 0., 0.)
+        inputs = Inputs(None, resources, None, self.p["epoch_utc"], 1., "test",
+                        {}, {"eligible_observation_count": 166,
+                             "total_contact_duration_s": 424.}, {})
+        idle = np.array([(0., 0.), (1., 0.), (2., 21.)],
+                        dtype=[("time_s", float), ("panel_w", float)])
+        nominal = budget(inputs, power, idle, accounting="nominal")
+        diagnostic = budget(inputs, power, idle)
+        eta = math.sqrt(.95)
+        self.assertAlmostEqual(nominal.resources.observation_energy,
+                               (8*60 + 11.75)/(3600*eta), places=12)
+        self.assertAlmostEqual(nominal.resources.download_energy, 24/(3600*eta), places=12)
+        self.assertAlmostEqual(diagnostic.resources.observation_energy,
+                               (8*60 + 11.75 + 21*127)/(3600*eta), places=12)
+        self.assertEqual(nominal.resources.energy_initial, diagnostic.resources.energy_initial)
+        self.assertEqual(nominal.power_budget["orientation_contingency_wh"], 0.)
+        self.assertEqual(nominal.power_budget["solar_derating"], .75)
+        self.assertFalse(nominal.power_budget["physical_energy_upper_bound_claimed"])
+        self.assertTrue(nominal.power_budget["physical_replay_required"])
+        self.assertAlmostEqual(nominal.power_budget["all_opportunities_load_upper_bound_wh"],
+                               166*nominal.resources.observation_energy +
+                               424*nominal.resources.download_energy, places=12)
+        with self.assertRaises(ValueError):
+            budget(inputs, power, idle, accounting="unknown")
+        with self.assertRaises(ValueError):
+            budget(inputs, self.cfg["power"] | {"preparation_accounting": None}, idle,
+                   accounting="nominal")
 
     def test_cone_and_margin(self):
         rf = self.p["radio"]["antenna"]
