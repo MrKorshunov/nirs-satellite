@@ -6,3 +6,6 @@ shapely==2.1.2
 pyproj==3.7.2
 # ITRF/GPS to Earth-centered inertial transformations with leap seconds and EOP.
 astropy==8.0.3
+
+# Vector source reader for reproducible civilian catalogs.
+pyshp==2.3.1

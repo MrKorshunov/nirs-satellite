@@ -24,7 +24,7 @@ from .catalog_geo import CATALOGS, EARTH_RADIUS_KM, REGISTER, SEEDS, SIZES, dump
 
 OUT = ROOT / 'docs/research/stage21-real-catalog'
 HORIZONS = (21600, 43200)
-LEGACY = ROOT / 'inputs/research/cubesat6u_catalog.json'
+from experiments.cubesat6u.catalog_selection import LEGACY_CATALOG as LEGACY
 
 
 def load_reference(directory):

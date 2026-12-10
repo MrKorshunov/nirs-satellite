@@ -10,19 +10,17 @@ import numpy as np
 from experiments.cubesat6u.catalog import opportunity_table
 from experiments.cubesat6u.profile import PROFILE, configurations, read
 from experiments.cubesat6u.run import budget
+from experiments.cubesat6u.catalog_selection import NOMINAL_CATALOG, load_catalog
 from experiments.stage02_integration.adapter import make_inputs
 
 from .catalog_access import HORIZONS, load_reference
-from .catalog_geo import SEEDS, SIZES, dump, sha256, values_variant
+from .catalog_geo import dump, sha256, values_variant
 
 
 def freeze(catalog_file, reference, output, horizon, value_mode, exclude_contact_observations):
-    catalog, profile = read(catalog_file), read(PROFILE)
-    if catalog['epoch_utc'] != profile['epoch_utc'] or catalog['seed'] not in SEEDS:
-        raise ValueError('The selected catalog must use a supported sequence for the nominal epoch')
+    profile = read(PROFILE)
+    catalog = load_catalog(catalog_file, profile)
     sites = catalog['sites']
-    if len(sites) not in SIZES or len({site['id'] for site in sites}) != len(sites):
-        raise ValueError('Expected a unique catalog of 60, 120 or 240 points')
     if value_mode != 'standard' and sum(row['value'] for row in sites) != 48*len(sites):
         raise ValueError('Start from a catalog with the nominal total value')
     sites = values_variant(sites, value_mode, catalog['seed'])
@@ -59,7 +57,7 @@ def freeze(catalog_file, reference, output, horizon, value_mode, exclude_contact
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--catalog', type=Path, required=True)
+    parser.add_argument('--catalog', type=Path, default=NOMINAL_CATALOG)
     parser.add_argument('--reference', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--horizon', type=int, choices=HORIZONS, default=43200)

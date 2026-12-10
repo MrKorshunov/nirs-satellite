@@ -18,7 +18,8 @@ import numpy as np
 
 from experiments.cubesat6u.catalog import make_catalog, opportunity_table
 from experiments.cubesat6u.profile import PROFILE, configurations
-from experiments.cubesat6u.run import CATALOG, budget, reference
+from experiments.cubesat6u.run import budget, reference
+from experiments.cubesat6u.catalog_selection import LEGACY_CATALOG
 from experiments.rocha_stage01.benchmark import Resources, Setup, Task
 from experiments.rocha_stage01.planner import plan
 from experiments.rocha_stage01.validate import Activity, validate
@@ -42,7 +43,7 @@ def write(path, data):
 
 
 def experimental_catalog(spec, profile, environment):
-    catalog = read(CATALOG)
+    catalog = read(LEGACY_CATALOG)
     if "count" in spec:
         seed = spec["seed"]
         catalog = make_catalog(environment, {**profile, "seed": seed})
@@ -390,6 +391,7 @@ def main():
     parser.add_argument("phase", choices=("freeze", "plan", "physics"))
     parser.add_argument("--root", required=True, type=Path)
     parser.add_argument("--geometry", type=Path)
+    parser.add_argument("--legacy-study", action="store_true", help="Explicitly reproduce the historical synthetic Stage 2.1 design")
     parser.add_argument("--workers", type=int, default=min(4, os.cpu_count() or 1))
     parser.add_argument("--scenario", action="append")
     parser.add_argument("--retry-errors", action="store_true")
@@ -399,6 +401,8 @@ def main():
     args = parser.parse_args()
     root = args.root.resolve()
     if args.phase == "freeze":
+        if not args.legacy_study:
+            parser.error("Historical design: use --legacy-study, or experiments.stage21.catalog_inputs for the civilian nominal")
         freeze(root, args.geometry.resolve() if args.geometry else None)
     elif args.phase == "plan":
         run_planning(root, args.scenario, args.main_only, args.probes_only)

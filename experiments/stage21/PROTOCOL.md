@@ -1,3 +1,5 @@
+> Исторический протокол: синтетические каталоги. Для текущего гражданского номинала см. `docs/research/stage21-real-catalog/README.md`.
+
 # Протокол этапа 2.1
 
 ## Объект исследования и порядок запуска
@@ -91,7 +93,7 @@ E06. Эта проверка выполняется без запуска сра
 все конфигурации аппарата и контрольные суммы файлов.
 
 ```text
-python -m experiments.stage21.run freeze --root results/stage21
+python -m experiments.stage21.run freeze --legacy-study --root results/stage21
 python -m experiments.stage21.run plan --root results/stage21
 python -m experiments.stage21.run physics --root results/stage21 --workers 4
 python -m experiments.stage21.report --root results/stage21 --out docs/research/stage21

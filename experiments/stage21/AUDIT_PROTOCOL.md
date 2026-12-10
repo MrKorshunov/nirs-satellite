@@ -1,3 +1,5 @@
+> Исторический протокол: синтетические каталоги. Для текущего гражданского номинала см. `docs/research/stage21-real-catalog/README.md`.
+
 # Протокол контрольной серии этапа 2.1
 
 ## Исходная серия
@@ -51,7 +53,7 @@
 ```text
 python -m pip install "bsk[all,examples]==2.12.2" -r science_requirements.txt -r experiments/rocha_stage01/requirements.txt
 python -m unittest discover -s tests -p "test_*.py" -v
-python -m experiments.stage21.run freeze --root results/stage21
+python -m experiments.stage21.run freeze --legacy-study --root results/stage21
 python -m experiments.stage21.run plan --root results/stage21
 python -m experiments.stage21.run physics --root results/stage21 --workers 2
 python -m experiments.stage21.report --root results/stage21 --out results/stage21_original_summary

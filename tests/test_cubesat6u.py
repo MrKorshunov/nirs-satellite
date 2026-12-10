@@ -77,8 +77,8 @@ class CubeSatProfileTests(unittest.TestCase):
         self.assertLess(floor, p["power"]["battery_initial_wh"])
         self.assertLess(floor+p["power"]["battery_reenable_hysteresis_wh"], capacity)
 
-    def test_frozen_civilian_catalog(self):
-        catalog = read(ROOT / "inputs/research/cubesat6u_catalog.json")
+    def test_archived_synthetic_catalog(self):
+        catalog = read(ROOT / "inputs/research/archive/cubesat6u_catalog.json")
         self.assertEqual(catalog["epoch_utc"], self.profile["epoch_utc"])
         self.assertEqual(catalog["seed"], self.profile["seed"])
         sites = catalog["sites"]

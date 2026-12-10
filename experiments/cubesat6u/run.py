@@ -13,10 +13,11 @@ from experiments.stage02_integration.run import (
     METHODS as STAGE02_METHODS, execute_methods, sha256, simulate, source_state, write,
 )
 from .catalog import make_catalog, opportunity_table
+from .catalog_selection import LEGACY_CATALOG, NOMINAL_CATALOG, load_catalog
 from .profile import PROFILE, ROOT, configurations, mode_loads, read
 
 
-CATALOG = ROOT / "inputs/research/cubesat6u_catalog.json"
+CATALOG = NOMINAL_CATALOG
 METHODS = (*STAGE02_METHODS, "fifo")
 SOLAR_DERATING = 0.75
 ORIENTATION_CONTINGENCY_WH = 6.
@@ -64,7 +65,7 @@ def reference(directory, horizon, configs):
              cubesat=True, record_environment=True)
 
 
-def run(directory, horizon, methods, seconds, *, from_reference=None, freeze=None):
+def run(directory, horizon, methods, seconds, *, from_reference=None, freeze=None, catalog_file=CATALOG):
     profile = read(PROFILE)
     configs = configurations(profile)
     if from_reference is None:
@@ -84,9 +85,9 @@ def run(directory, horizon, methods, seconds, *, from_reference=None, freeze=Non
         if freeze is not None:
             write(freeze, make_catalog(environment, profile))
             return {}
-        catalog = read(CATALOG)
-        if (catalog["epoch_utc"], catalog["seed"]) != (profile["epoch_utc"], profile["seed"]):
-            raise ValueError("Frozen catalog era or random seed differs from the profile")
+        catalog_file = Path(catalog_file)
+        catalog = load_catalog(catalog_file, profile, allow_legacy=catalog_file.resolve() == LEGACY_CATALOG.resolve())
+        write(directory / "catalog.json", catalog)
         geometry_csv = directory / "geometry.csv"
         case = opportunity_table(geometry_csv, environment, geometry / "mission03_states.csv", catalog["sites"], profile)
     camera, power, executor = (configs[key] for key in ("camera", "power", "executor"))
@@ -102,7 +103,7 @@ def run(directory, horizon, methods, seconds, *, from_reference=None, freeze=Non
     headlines = execute_methods(directory, f"c6u_{horizon}", inputs, camera, power, methods, seconds, cubesat=True)
     source = source_state()
     manifest = {"source": source, "horizon_s": horizon, "shared_inputs_sha256": sha256(directory / "planner_inputs.json"),
-                "catalog_sha256": sha256(CATALOG), "profile_sha256": sha256(PROFILE),
+                "catalog_sha256": sha256(catalog_file), "profile_sha256": sha256(PROFILE),
                 "geometry_sha256": sha256(geometry_csv), "power_budget": inputs.power_budget, "methods": headlines,
                 "files_sha256": {file.relative_to(directory).as_posix(): sha256(file)
                                  for file in sorted(directory.rglob("*")) if file.is_file()}}
@@ -117,13 +118,14 @@ def main():
     parser.add_argument("--budget", type=float, default=60)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--from-reference", type=Path)
-    parser.add_argument("--freeze-catalog", type=Path)
+    parser.add_argument("--freeze-catalog", type=Path, help="Reproduce the historical synthetic catalog only")
+    parser.add_argument("--catalog", type=Path, default=CATALOG, help="Frozen catalog; defaults to the 240-site civilian nominal")
     args = parser.parse_args()
     if not math.isfinite(args.budget) or args.budget <= 0 or len(set(args.methods)) != len(args.methods):
         parser.error("The budget must be positive and methods must be distinct")
     manifest = run(args.output.resolve(), args.horizon, args.methods, args.budget,
                    from_reference=args.from_reference.resolve() if args.from_reference else None,
-                   freeze=args.freeze_catalog)
+                   freeze=args.freeze_catalog, catalog_file=args.catalog.resolve())
     if manifest:
         print(json.dumps({"power_budget": manifest["power_budget"], "methods": manifest["methods"]}, indent=2))
 
