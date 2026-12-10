@@ -3,7 +3,7 @@
 import multiprocessing as mp
 import pickle
 from dataclasses import dataclass
-from math import isfinite
+from math import inf, isfinite
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from time import perf_counter
@@ -23,7 +23,9 @@ class Deadline:
     end: float
 
     @classmethod
-    def after(cls, seconds: float):
+    def after(cls, seconds: float | None):
+        if seconds is None:
+            return cls(inf)
         if not isfinite(seconds) or seconds <= 0:
             raise ValueError("the wall-clock budget must be positive and finite")
         return cls(perf_counter() + seconds)
@@ -35,8 +37,8 @@ class Deadline:
         if self.remaining() == 0:
             raise DeadlineExceeded("monotonic deadline reached")
 
-    def portion(self, seconds: float):
-        return Deadline(min(self.end, perf_counter() + seconds))
+    def portion(self, seconds: float | None):
+        return self if seconds is None else Deadline(min(self.end, perf_counter() + seconds))
 
 
 class WorkerClock:
@@ -93,7 +95,7 @@ class Supervised:
     forced: bool
 
 
-def supervise(function, args: tuple, seconds: float) -> Supervised:
+def supervise(function, args: tuple, seconds: float | None) -> Supervised:
     """Own one spawn worker. The worker may use native threads, never child processes."""
     begin = perf_counter()
     deadline = Deadline.after(seconds)
@@ -132,7 +134,8 @@ def supervise(function, args: tuple, seconds: float) -> Supervised:
                             break
                         if kind == "solve_started":
                             native_end = min(value, deadline.end)
-                            native_calls.append({"start_s": stamp - begin, "deadline_s": native_end - begin,
+                            native_calls.append({"start_s": stamp - begin,
+                                                 "deadline_s": native_end - begin if isfinite(native_end) else None,
                                                  "finished_s": None})
                         elif kind == "solve_finished":
                             native_end = None
