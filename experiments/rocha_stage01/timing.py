@@ -94,6 +94,7 @@ class Supervised:
     exitcode: int | None
     forced: bool
     native_incumbent: object = None
+    verified_seed: object = None
 
 
 def supervise(function, args: tuple, seconds: float | None, *, stop_after_native_incumbent=False) -> Supervised:
@@ -107,7 +108,7 @@ def supervise(function, args: tuple, seconds: float | None, *, stop_after_native
         )
         index = 0
         native_end = None
-        result = checkpoint = native_incumbent = reason = None
+        result = checkpoint = native_incumbent = verified_seed = reason = None
         trace = []
         native_calls = []
         phases = {}
@@ -143,6 +144,8 @@ def supervise(function, args: tuple, seconds: float | None, *, stop_after_native
                             native_calls[-1]["finished_s"] = stamp - begin
                         elif kind == "checkpoint":
                             checkpoint = value
+                            if getattr(getattr(value, "solver", None), "status", None) == "verified_seed":
+                                verified_seed = value
                         elif kind == "native_incumbent":
                             native_incumbent = value
                             if stop_after_native_incumbent:
@@ -197,4 +200,4 @@ def supervise(function, args: tuple, seconds: float | None, *, stop_after_native
         if status == "completed" and not forced and exitcode != 0:
             result, status, reason = None, "worker_error", f"worker exitcode {exitcode} after result"
     return Supervised(result, checkpoint, tuple(trace), tuple(native_calls), phases, status, reason, begin, decided - begin,
-                      reaped - decided, perf_counter() - begin, exitcode, forced, native_incumbent)
+                      reaped - decided, perf_counter() - begin, exitcode, forced, native_incumbent, verified_seed)
