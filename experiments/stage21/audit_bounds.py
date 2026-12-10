@@ -152,7 +152,14 @@ def certify(inputs, capacities):
 
 
 def rate_bound(inputs):
-    """Relax the route and keep only the total post-first-exposure contact duration."""
+    """Safe objective upper bound with empty initial buffer and one fixed product per target.
+
+    Ignore all route, memory, energy and setup constraints. Sum even overlapping
+    contact durations (overestimation), after the earliest POSSIBLE observation
+    completion, and maximize over all cardinalities using the best target
+    rewards. This applies to engineering and legacy inputs; it is not the
+    disjoint-segment certificate. The resulting bound is independent of HiGHS.
+    """
     scenario, resources = inputs.scenario, inputs.resources
     if resources.storage_initial != 0:
         raise ValueError("The post-first-exposure contact bound requires an empty initial buffer")

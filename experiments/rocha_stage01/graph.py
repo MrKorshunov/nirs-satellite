@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass
 from itertools import product
+from math import isfinite
 
 from .benchmark import EngineeringSetup, Resources, Scenario, Setup, Task
 
@@ -77,9 +78,13 @@ def _partition(tasks: list[Task], gap: float) -> list[list[Task]]:
 
 def build_graph(
     scenario: Scenario, resources: Resources, setup: Setup, mode: str, agile: bool = True,
+    *, reduction_gap_scale: float = 1.0,
 ) -> Graph:
     if mode not in {"full", "reduced", "singleton"}:
         raise ValueError(f"unknown graph {mode!r}")
+    if (not isfinite(reduction_gap_scale) or reduction_gap_scale < 1
+            or (reduction_gap_scale != 1 and (mode != "reduced" or not isinstance(setup, EngineeringSetup)))):
+        raise ValueError("Only conservative engineering block-gap enlargement is supported")
     real = sorted(
         (task for task in scenario.tasks
          if task.end - task.start >= minimum_duration(task, scenario, resources)
@@ -110,7 +115,7 @@ def build_graph(
                 setup.observation_pitch_seconds_per_degree, setup.download_pitch_seconds_per_degree)
         if isinstance(setup, EngineeringSetup):
             gap = max(gap, setup.before_observation_s, setup.after_observation_s)
-        blocks = _partition(real, gap)
+        blocks = _partition(real, gap * reduction_gap_scale)
     blocks = [block for block in blocks if block]
     block_ids = tuple(tuple(task.id for task in block) for block in blocks)
 

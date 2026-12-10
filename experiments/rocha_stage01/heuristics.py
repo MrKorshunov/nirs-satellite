@@ -198,12 +198,14 @@ def _intervals(graph: Graph, count: int) -> list[tuple[int, ...]]:
 def mbh(
     scenario: Scenario, resources: Resources, setup: Setup, graph: Graph, seconds: float | None,
     *, agile=True, progress: Callable[[dict], None] | None = None,
-    clock: WorkerClock | None = None, checkpoint=None,
+    clock: WorkerClock | None = None, checkpoint=None, node_budget_scale: float = 1.0,
 ) -> HeuristicResult:
     start = perf_counter()
     model = (clock.measure("model_s", ScheduleMILP, scenario, resources, setup, graph, "improved", agile=agile)
              if clock else ScheduleMILP(scenario, resources, setup, graph, "improved", agile=agile))
     engineering = isinstance(setup, EngineeringSetup)
+    if not isfinite(node_budget_scale) or node_budget_scale <= 0 or (not engineering and node_budget_scale != 1):
+        raise ValueError("Node allowance scale is restricted to engineering diagnostics")
     operations = [] if engineering else [("initial", 1, None, ())]
     operations.extend(("N1", 1, alpha, ()) for alpha in range(60, 101, 10) for _ in range(2))
     operations.append(("N5", 1, None, ()))
@@ -223,10 +225,10 @@ def mbh(
     if engineering:
         seed = fifo(scenario, resources, setup, agile=agile, seconds=seconds, clock=clock)
         checked = replay(scenario, resources, setup, seed.activities, formulation="improved", agile=agile)
-        if not checked.violations:
+        if not checked.violations and checked.objective >= incumbent_objective - 1e-6:
             try:
                 seed_path = encode_sequence(graph, tuple(a.task for a in seed.activities))
-            except ValueError:
+            except (ValueError, KeyError):
                 seed_path = None
             if seed_path is not None:
                 path, incumbent, incumbent_objective = seed_path, seed.activities, checked.objective
@@ -274,7 +276,7 @@ def mbh(
         # Deterministic sublinear branch-node allowance: the number of free
         # route binaries measures neighborhood size. This is a declared
         # heuristic, not a proof of optimality or a wall-clock budget.
-        node_limit = max(1, ceil(sqrt(len(free)))) if engineering else None
+        node_limit = max(1, ceil(node_budget_scale * sqrt(len(free)))) if engineering else None
         def improve_native(candidate_solution):
             nonlocal path, incumbent, incumbent_objective, graph_bound
             verified = replay(scenario, resources, setup, candidate_solution.activities,
@@ -310,7 +312,8 @@ def mbh(
             "solver_status": result.status, "candidate_objective": result.objective,
             "candidate_violations": list(candidate.violations) if candidate is not None else None,
             "incumbent_objective": incumbent_objective, "budget_s": allocation, "solve_s": result.seconds,
-            "node_limit": node_limit, "gain": incumbent_objective-before,
+            "node_limit": node_limit, "node_budget_scale": node_budget_scale if engineering else None,
+            "gain": incumbent_objective-before,
             "candidate_bound": result.upper_bound,
             "bound_scope": graph.mode if not fixed else "restricted_neighborhood",
             "graph_upper_bound": graph_bound,

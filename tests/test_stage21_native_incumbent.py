@@ -8,6 +8,7 @@ from experiments.rocha_stage01.graph import build_graph, encode_sequence
 from experiments.rocha_stage01.milp import ScheduleMILP
 from experiments.rocha_stage01.timing import supervise
 from experiments.rocha_stage01.planner import plan
+from experiments.rocha_stage01.heuristics import fifo
 from experiments.rocha_stage01.validate import Activity, validate, validate_path
 
 
@@ -60,9 +61,11 @@ class NativeIncumbentTests(unittest.TestCase):
 
     def test_slow_radio_seed_is_not_worse_than_empty(self):
         scenario, resources, _, _, _ = model_inputs()
-        scenario = replace(scenario, tasks=(scenario.tasks[0],))
+        scenario = replace(scenario, tasks=(replace(scenario.tasks[0], start=70, end=71),))
         resources = replace(resources, download_rate=.5)
         setup = Setup(0., 0., 0., 0., 0., 0., 66., 0.)
+        greedy = fifo(scenario, resources, setup, agile=True, seconds=10.)
+        self.assertLess(validate(scenario, resources, setup, greedy.activities, formulation="improved").objective, 0.)
         result = plan(scenario, resources, setup, "improved_full", 20., native_diagnostic=True)
         self.assertEqual(result.status, "completed", result.reason)
         self.assertIsNotNone(result.verified_seed)

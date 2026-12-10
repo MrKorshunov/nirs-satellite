@@ -20,6 +20,7 @@ from experiments.stage02_integration.adapter import check_plan, make_inputs, phy
 from experiments.stage02_integration.analyze import compare
 from experiments.stage02_integration.run import sha256, simulate, source_state
 from experiments.stage21.audit_products import partition_delivery
+from experiments.stage21.audit_bounds import rate_bound
 from experiments.stage21.run import write, wheel_limits
 from experiments.rocha_stage01.graph import build_graph, encode_sequence
 
@@ -130,6 +131,8 @@ def run(directory, horizon, methods, *, protective_seconds=None, replay=False, f
         control["full_input_sha256"] = sha256(full_input)
         write(directory / "planner_inputs.json", asdict(inputs))
     input_hash = sha256(directory / "planner_inputs.json")
+    independent = rate_bound(inputs)
+    write(directory / "rate_relaxation_bound.json", independent)
     results = {}
     for method in methods:
         out = directory / method
@@ -153,7 +156,9 @@ def run(directory, horizon, methods, *, protective_seconds=None, replay=False, f
                "verified_seed_objective": supervised.verified_seed.validation.objective
                        if valid(supervised.verified_seed) else None,
                "native_incumbent_objective": native_incumbent.validation.objective if valid(native_incumbent) else None,
-               "mathematical_status": "no_schedule", "physical_status": "not_started"}
+               "mathematical_status": "no_schedule", "physical_status": "not_started",
+               "independent_upper_bound": independent["objective_upper"],
+               "independent_bound_scope": "full_rate_relaxation"}
         if chosen is not None:
             write(out / "schedule.json", asdict(chosen))
             verification, violations = check_plan(inputs, method, chosen)
@@ -165,7 +170,17 @@ def run(directory, horizon, methods, *, protective_seconds=None, replay=False, f
                     bound = native_bound
             if bound is not None and bound + 1e-5 < verification.objective:
                 bound = None
+            analytic_bound = independent["objective_upper"]
+            if not violations and verification.objective > analytic_bound + 1e-5:
+                raise AssertionError("Verified objective exceeds the independent rate relaxation")
+            certified_bound = min(analytic_bound, bound) if bound is not None else analytic_bound
             row.update(mathematical_status="invalid" if violations else "valid",
+                       certified_upper_bound=certified_bound,
+                       certified_bound_origin="native_model" if bound is not None and bound <= analytic_bound else "independent_rate_relaxation",
+                       certified_bound_scope=chosen.graph_mode if bound is not None and bound <= analytic_bound else "full_rate_relaxation",
+                       certified_absolute_gap=max(0., certified_bound-verification.objective),
+                       certified_relative_gap=(max(0., certified_bound-verification.objective)/abs(verification.objective)
+                                               if verification.objective != 0 else None),
                        selected_status=chosen.solver.status, objective=verification.objective,
                        observations=verification.observations, observation_value=verification.reward,
                        transmitted_mbit=verification.downloaded, remaining_mbit=verification.storage_final,
@@ -212,7 +227,11 @@ def run(directory, horizon, methods, *, protective_seconds=None, replay=False, f
                                    generated_bits=info["generated_bits"], delivered_bits=info["delivered_bits"],
                                    remaining_bits=info["final_bits"], minimum_battery_wh=summary["battery_minimum_wh"],
                                    information_residual_bits=info.get("unexplained_bits"),
-                                   wheel_limits=actual["wheels"])
+                                   battery_final_wh=summary["battery_final_wh"], memory_max_bits=actual["memory_max_bits"],
+                                   energy_ledger_j={k:actual["energy"][k] for k in ("initial_j","final_j","solar_j",
+                                       "bus_j","imager_j","radio_j","consumed_j","battery_conversion_loss_j",
+                                       "capacity_spill_j","unmet_net_load_j")},
+                                   resource_flags=actual["resources"], wheel_limits=actual["wheels"])
                     except Exception as exc:
                         row.update(physical_status="failed", physical_error=f"{type(exc).__name__}: {exc}")
         write(out / "metrics.json", row)
@@ -247,7 +266,7 @@ def run(directory, horizon, methods, *, protective_seconds=None, replay=False, f
                 "inputs_sha256": input_hash, "energy": inputs.power_budget,
                 "product_discipline": "native_chronological_fifo", "diagnostic_control": control,
                 "milp_interface": "SciPy pinned native HiGHS _highspy._core",
-                "graph_diagnostic": diagnostic, "methods": results}
+                "graph_diagnostic": diagnostic, "rate_relaxation": independent, "methods": results}
     write(directory / "nominal_manifest.json", manifest)
     return manifest
 

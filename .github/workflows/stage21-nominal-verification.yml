@@ -114,10 +114,15 @@ jobs:
               assert row["worker_status"] == "completed", (name,row)
               assert row["mathematical_status"] == "valid", (name,row)
               assert row["selected_status"] != "verified_seed", (name,row)
+              assert row["independent_upper_bound"] >= row["objective"] - 1e-5, (name,row)
+              assert row["certified_upper_bound"] >= row["objective"] - 1e-5, (name,row)
               if name != "improved_reduced":
                   assert row["physical_status"] == "executed", (name,row)
                   assert row["plan_execution_status"] == "complete", (name,row)
                   assert row["minimum_battery_wh"] >= 20, (name,row)
+                  assert row["memory_max_bits"] <= 32_768_000_000 + 1, (name,row)
+                  assert not any(row["resource_flags"].values()), (name,row)
+                  assert abs(row["actual_objective"]-row["objective"]) <= 1e-5, (name,row)
                   assert abs(row["information_residual_bits"]) <= 1, (name,row)
                   assert row["energy_residual_j"] <= 1e-5, (name,row)
                   assert row["delivered_products"] == row["delivered_bits"] // 128_000_000, (name,row)
@@ -130,6 +135,8 @@ jobs:
           print("GRAPH DIAGNOSTIC:", {k:v for k,v in graph.items() if k != "mbh_trace"})
           print("ALL CONTROL METRICS:", methods)
           PY
+      - name: Limited graph and MBH allowance sensitivity
+        run: python -m experiments.stage21.sensitivity --root results/nominal --seconds 120
       - uses: actions/upload-artifact@v4
         if: always()
         with:
