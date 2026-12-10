@@ -74,6 +74,14 @@ def run(case, out):
         write(out / "summary.json", {"input_sha256": digest(raw), "historical_certificate": certificate,
                                      "rows": rows})
         print(row, flush=True)
+    # A successful archive/hash check is not sufficient: the native runs
+    # must complete or reach the explicit deadline without a worker exception,
+    # and must produce independently validated native solutions.
+    for row in rows:
+        if row["worker_status"] == "worker_error":
+            raise RuntimeError(f"Historical control worker failed: {row}")
+        if row["native"] and row["objective"] is None:
+            raise RuntimeError(f"Historical native control has no validated solution: {row}")
     return rows
 
 
