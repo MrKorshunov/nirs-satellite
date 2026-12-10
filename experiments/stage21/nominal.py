@@ -90,7 +90,10 @@ def run(directory, horizon, methods, *, protective_seconds=None, replay=False, f
         supervised = plan(inputs.scenario, inputs.resources, inputs.setup, method, protective_seconds)
         result, checkpoint = supervised.result, supervised.checkpoint
         write(out / "supervision.json", asdict(supervised))
-        chosen = max((s for s in (result, checkpoint) if valid(s)),
+        milp_method = method in ("original_full", "improved_full", "improved_reduced")
+        native_incumbent = supervised.native_incumbent
+        candidates = (result, native_incumbent) if milp_method else (result, checkpoint)
+        chosen = max((s for s in candidates if valid(s) and s.solver.status != "verified_seed"),
                      key=lambda s: s.validation.objective, default=None)
         row = {"method": method, "shared_inputs_sha256": input_hash,
                "protective_seconds": protective_seconds, "worker_status": supervised.status,
@@ -98,7 +101,11 @@ def run(directory, horizon, methods, *, protective_seconds=None, replay=False, f
                "solver_result_status": result.solver.status if result is not None else None,
                "solver_result_message": result.solver.status_message if result is not None else None,
                "selection": "result" if chosen is result and chosen is not None else
+                            "native_incumbent" if chosen is native_incumbent and chosen is not None else
                             "verified_checkpoint" if chosen is not None else "none",
+               "verified_seed_objective": checkpoint.validation.objective if valid(checkpoint)
+                       and checkpoint.solver.status == "verified_seed" else None,
+               "native_incumbent_objective": native_incumbent.validation.objective if valid(native_incumbent) else None,
                "mathematical_status": "no_schedule", "physical_status": "not_started"}
         if chosen is not None:
             write(out / "schedule.json", asdict(chosen))
@@ -121,6 +128,8 @@ def run(directory, horizon, methods, *, protective_seconds=None, replay=False, f
                                               if bound is not None and verification.objective != 0 else None),
                        absolute_gap=max(0., bound-verification.objective) if bound is not None else None,
                        bound_scope=chosen.graph_mode if bound is not None else None)
+            row.update(graph_nodes=chosen.graph_nodes, graph_arcs=chosen.arcs,
+                       graph_mode=chosen.graph_mode)
             if not violations:
                 program, mapping = physical_program(inputs, chosen.activities)
                 write(out / "program.json", program)
