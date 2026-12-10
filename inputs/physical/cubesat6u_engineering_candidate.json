@@ -1,0 +1,156 @@
+{
+  "epoch_utc": "2026-09-22T07:45:00Z",
+  "horizons_s": [
+    21600,
+    43200
+  ],
+  "seed": 600912,
+  "spacecraft": {
+    "dimensions_b_m": [
+      0.1,
+      0.2,
+      0.3
+    ],
+    "full_mass_kg": 8.69,
+    "full_inertia_diag_kg_m2": [
+      0.10535,
+      0.06777,
+      0.14634
+    ]
+  },
+  "orbit": {
+    "altitude_m": 500000,
+    "eccentricity": 0,
+    "descending_mean_solar_hour": 10.5,
+    "initial_argument_of_latitude_deg": 253.89562517540344
+  },
+  "wheel": {
+    "number_of_wheels": 3,
+    "max_torque_nm": 0.0025,
+    "max_momentum_nms": 0.03,
+    "max_speed_rpm": 5000,
+    "initial_speed_rpm": 0
+  },
+  "power": {
+    "loads_active_idle_w": {
+      "SIRIUS-TCM-LEON3FT": [
+        2,
+        0
+      ],
+      "iADCS400": [
+        7,
+        3
+      ],
+      "NanoCom Link X": [
+        24,
+        6.353
+      ],
+      "sun_sensors": [
+        0.235,
+        0
+      ],
+      "GNSS-701 + ANT-GPS": [
+        1,
+        0.24
+      ],
+      "NanoPower P60": [
+        1.176,
+        0.588
+      ],
+      "NanoCom R3": [
+        45,
+        5.5
+      ],
+      "NanoCom AX100 + ANT-6F": [
+        3.106,
+        0.212
+      ],
+      "battery_heater": [
+        7.059,
+        null
+      ],
+      "HyperScape100": [
+        7.75,
+        4
+      ]
+    },
+    "battery_capacity_wh": 100,
+    "battery_initial_wh": 80,
+    "cycle_efficiency": 0.95,
+    "reserve_wh": 20,
+    "reserve_guard_wh": 0.25,
+    "battery_reenable_hysteresis_wh": 2.75,
+    "control_step_s": 5,
+    "panel_area_m2": 0.06,
+    "panel_normals_b": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        -1,
+        0,
+        0
+      ],
+      [
+        0,
+        -1,
+        0
+      ]
+    ],
+    "cell_fill": 0.9,
+    "cell_efficiency": 0.224,
+    "solar_converter_efficiency": 0.85,
+    "preparation_accounting": {
+      "return_reserve_s": 66,
+      "solar_loss_bound_w": 21,
+      "prepoint_s": 60
+    }
+  },
+  "capture": {
+    "product_bytes": 16000000,
+    "exposure_s": 1,
+    "boresight_error_deg": 1,
+    "rate_error_rad_s": 0.007,
+    "max_off_nadir_deg": 27,
+    "min_solar_elevation_deg": 15,
+    "prepoint_s": 60,
+    "transition_reserve_s": 66,
+    "radio_separation": {
+      "before_observation_s": 60,
+      "after_observation_s": 66
+    }
+  },
+  "storage": {
+    "capacity_bytes": 4096000000,
+    "initial_bytes": 0
+  },
+  "radio": {
+    "rate_bits_per_s": 16000000,
+    "packet_bytes": 2000000,
+    "ground_station": {
+      "name": "SYNTHETIC_GS_OREVO",
+      "latitude_deg": 56.43194444,
+      "longitude_deg": 37.46527778,
+      "altitude_m": 150,
+      "minimum_elevation_deg": 30,
+      "maximum_range_m": -1
+    },
+    "antenna": {
+      "boresight_b": [
+        0,
+        1,
+        0
+      ],
+      "half_angle_deg": 60,
+      "frequency_hz": 8200000000,
+      "rf_power_dbw": 3,
+      "min_gain_dbi": -1,
+      "ground_gt_db_k": 23,
+      "other_loss_db": 4,
+      "required_eb_n0_db": 3,
+      "design_margin_db": 3
+    }
+  }
+}

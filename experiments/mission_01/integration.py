@@ -50,6 +50,7 @@ class MissionComponents:
     transmitter_model: object
     storage_model: object
     station_model: object
+    radio_access_msg: object
 
 
 def attach(sim, task: str, spacecraft, planet_msg, earth_radius_m: float,
@@ -99,7 +100,14 @@ def attach(sim, task: str, spacecraft, planet_msg, earth_radius_m: float,
     transmitter.nodeBaudRate = -float(radio_cfg["rate_bits_per_s"])
     transmitter.packetSize = -8*float(radio_cfg["packet_bytes"])
     transmitter.numBuffers = 1
-    transmitter.addAccessMsgToTransmitter(station.accessOutMsgs[0])
+    radio_access = station.accessOutMsgs[0]
+    if "antenna" in radio_cfg:
+        from experiments.cubesat6u.radio import AntennaGate
+        gate = AntennaGate(spacecraft.scStateOutMsg, station.currentGroundStateOutMsg,
+                           radio_access, radio_cfg)
+        sim.AddModelToTask(task, gate, ModelPriority=98)
+        radio_access = gate.message
+    transmitter.addAccessMsgToTransmitter(radio_access)
     sim.AddModelToTask(task, transmitter, ModelPriority=96)
 
     storage = partitionedStorageUnit.PartitionedStorageUnit()
@@ -112,7 +120,7 @@ def attach(sim, task: str, spacecraft, planet_msg, earth_radius_m: float,
     transmitter.addStorageUnitToTransmitter(storage.storageUnitDataOutMsg)
 
     recorders = (
-        station.accessOutMsgs[0].recorder(),
+        radio_access.recorder(),
         station.currentGroundStateOutMsg.recorder(),
         controller.deviceCmdOutMsg.recorder(),
         instrument.nodeDataOutMsg.recorder(),
@@ -140,4 +148,5 @@ def attach(sim, task: str, spacecraft, planet_msg, earth_radius_m: float,
         transmitter_model=transmitter,
         storage_model=storage,
         station_model=station,
+        radio_access_msg=radio_access,
     )

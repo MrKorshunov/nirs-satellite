@@ -18,8 +18,8 @@ def validate_program(cfg:dict,regions_cfg:dict,mission_cfg:dict,power_cfg:dict,s
     if cfg.get("execution_policy")!="provided_order_only":
         raise ValueError("Executor only supports externally provided fixed-order tasks, not optimization")
     tasks=cfg.get("tasks")
-    if not isinstance(tasks,list) or not 0<=len(tasks)<=64:
-        raise ValueError("Physical program must contain 0..64 tasks (zero = idle satellite)")
+    if not isinstance(tasks,list):
+        raise ValueError("Physical program tasks must be a list (zero = idle satellite)")
     if not isinstance(step,(float,int)) or not math.isfinite(step) or step<=0 or step>1:
         raise ValueError("Physical integration step must be positive <=1s")
     positive=["control_step_s","reserve_guard_wh","battery_reenable_hysteresis_wh"]
@@ -82,4 +82,16 @@ def validate_program(cfg:dict,regions_cfg:dict,mission_cfg:dict,power_cfg:dict,s
             # Long strip programs may exceed total memory volume if the
             # transmitter frees storage between physical line captures.
             # The in-Basilisk director applies per-line free-space gating.
+    # Candidate-only conservative separation: no downlink during commanded
+    # prepoint or the specified post-exposure return-to-nadir interval.
+    policy = cfg.get("point_policy", {}).get("radio_separation")
+    if policy is not None:
+        from experiments.mission_03.timeline import task_window
+        before = float(policy["before_observation_s"])
+        after = float(policy["after_observation_s"])
+        for job in tasks:
+            start, end = task_window(job)
+            for win in cfg.get("downlink_windows", []):
+                if float(win["start_s"]) < end + after and float(win["end_s"]) > start - before:
+                    raise ValueError("Candidate downlink overlaps prepoint/return reserve")
     return index
