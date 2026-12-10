@@ -128,7 +128,7 @@ def run(directory, horizon, methods, *, protective_seconds=None, replay=False, f
                 if replay:
                     try:
                         elapsed = simulate(directory, f"nominal_{horizon}_{method}", out / "physical", horizon,
-                                           program=out / "program.json", cubesat=True)
+                                           program=out / "program.json", cubesat=True, product_fifo=True)
                         camera, power = configs["camera"], configs["power"]
                         actual = compare(out / "physical", mapping, inputs.step,
                                          power["battery_capacity_wh"], camera["capture"], power["cycle_efficiency"])
