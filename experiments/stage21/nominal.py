@@ -20,7 +20,8 @@ from experiments.stage02_integration.adapter import check_plan, make_inputs, phy
 from experiments.stage02_integration.analyze import compare
 from experiments.stage02_integration.run import sha256, simulate, source_state
 from experiments.stage21.audit_products import partition_delivery
-from experiments.stage21.run import write
+from experiments.stage21.run import write, wheel_limits
+from experiments.rocha_stage01.graph import build_graph, encode_sequence
 
 
 METHODS = ("fifo", "fifo_star", "original_full", "improved_full", "mbh_reduced",
@@ -76,12 +77,58 @@ def prepare(directory, horizon, from_reference=None):
     return inputs, configs
 
 
+def diagnostic_subset(inputs, count):
+    """Select time-spread *existing windows*; keep all contacts and full catalog.
+    
+    This is a declared technical control, never a new nominal catalog.
+    """
+    if count < 2:
+        raise ValueError("A diagnostic subset needs at least two observations")
+    tasks = inputs.scenario.tasks
+    observations = sorted((t for t in tasks if t.kind == "observation"),
+                          key=lambda t: (t.start, t.end, t.id))
+    contacts = [t for t in tasks if t.kind == "download"]
+    if count >= len(observations):
+        raise ValueError("Control must be smaller than the full optical input")
+    selected = {observations[round(i*(len(observations)-1)/(count-1))].id for i in range(count)}
+    overlap = [t for t in observations if any(t.start < r.end and r.start < t.end for r in contacts)]
+    if overlap and not any(t.id in selected for t in overlap):
+        extra = overlap[0]
+        closest = min((t for t in observations if t.id in selected), key=lambda t: abs(t.start-extra.start))
+        selected.remove(closest.id)
+        selected.add(extra.id)
+    kept = [t for t in tasks if t.kind == "download" or t.id in selected]
+    new_tasks = tuple(replace(t, id=i) for i,t in enumerate(kept, 1))
+    bindings = {i: inputs.bindings[t.id] for i,t in enumerate(kept, 1)}
+    meta = {"selection": "evenly spaced optical windows plus overlap if present",
+            "source_task_ids": [t.id for t in kept],
+            "optical_windows": count, "full_optical_windows": len(observations),
+            "contact_windows": len(contacts)}
+    energy = dict(inputs.power_budget)
+    targets = len({t.target for t in kept if t.kind == "observation"})
+    upper = targets*inputs.step*inputs.resources.observation_energy + sum(
+        t.end-t.start for t in contacts)*inputs.resources.download_energy
+    energy.update(eligible_observation_count=targets, all_opportunities_load_upper_bound_wh=upper,
+                  available_minus_upper_bound_wh=inputs.resources.energy_initial-upper,
+                  energy_constraint_provably_nonbinding=inputs.resources.energy_initial>=upper)
+    return replace(inputs, scenario=replace(inputs.scenario, tasks=new_tasks),
+                   bindings=bindings, power_budget=energy), meta
+
+
 def valid(snapshot):
     return snapshot is not None and snapshot.activities is not None and snapshot.validation is not None and not snapshot.validation.violations
 
 
-def run(directory, horizon, methods, *, protective_seconds=None, replay=False, from_reference=None):
+def run(directory, horizon, methods, *, protective_seconds=None, replay=False, from_reference=None,
+        control_observations=None, replay_methods=None):
     inputs, configs = prepare(directory, horizon, from_reference)
+    control = None
+    if control_observations is not None:
+        full_input = directory / "planner_inputs_full.json"
+        (directory / "planner_inputs.json").replace(full_input)
+        inputs, control = diagnostic_subset(inputs, control_observations)
+        control["full_input_sha256"] = sha256(full_input)
+        write(directory / "planner_inputs.json", asdict(inputs))
     input_hash = sha256(directory / "planner_inputs.json")
     results = {}
     for method in methods:
@@ -134,7 +181,7 @@ def run(directory, horizon, methods, *, protective_seconds=None, replay=False, f
                 program, mapping = physical_program(inputs, chosen.activities)
                 write(out / "program.json", program)
                 write(out / "conversion.json", mapping)
-                if replay:
+                if replay and (replay_methods is None or method in replay_methods):
                     try:
                         elapsed = simulate(directory, f"nominal_{horizon}_{method}", out / "physical", horizon,
                                            program=out / "program.json", cubesat=True, product_fifo=True)
@@ -149,19 +196,52 @@ def run(directory, horizon, methods, *, protective_seconds=None, replay=False, f
                                 or abs(info["final_bits"]-products["remaining_bits"]) > 1):
                             raise AssertionError("Native partition audit and physical totals disagree")
                         actual["products"] = products
+                        actual["wheels"] = wheel_limits(out / "physical", configs["adcs"]["rw"])
+                        summary = read(out / "physical/mission03_summary.json")
                         write(out / "physical_metrics.json", actual)
                         row.update(physical_status="executed" if actual["physical_checks_passed"] else "violated",
                                    physical_process_s=elapsed, plan_execution_status=actual["status"],
                                    delivered_products=products["count"], delivered_value=products["value"],
-                                   partial_products=products["partial_count"])
+                                   partial_products=products["partial_count"],
+                                   actual_observations=actual["observations_executed"],
+                                   generated_bits=info["generated_bits"], delivered_bits=info["delivered_bits"],
+                                   remaining_bits=info["final_bits"], minimum_battery_wh=summary["battery_minimum_wh"],
+                                   information_residual_bits=info.get("unexplained_bits"),
+                                   wheel_limits=actual["wheels"])
                     except Exception as exc:
                         row.update(physical_status="failed", physical_error=f"{type(exc).__name__}: {exc}")
         write(out / "metrics.json", row)
         results[method] = row
+    diagnostic = None
+    if all(m in results for m in ("improved_full", "improved_reduced", "mbh_reduced")):
+        full = build_graph(inputs.scenario, inputs.resources, inputs.setup, "full")
+        reduced = build_graph(inputs.scenario, inputs.resources, inputs.setup, "reduced")
+        route_embeds = None
+        if (directory / "improved_full/schedule.json").exists():
+            route = tuple(a["task"] for a in read(directory / "improved_full/schedule.json")["activities"])
+            try:
+                encode_sequence(reduced, route)
+                route_embeds = True
+            except ValueError:
+                route_embeds = False
+        diagnostic = {"full_nodes":len(full.nodes), "full_arcs":len(full.arcs),
+                      "reduced_nodes":len(reduced.nodes), "reduced_arcs":len(reduced.arcs),
+                      "arc_reduction_fraction":1-len(reduced.arcs)/len(full.arcs),
+                      "full_incumbent_route_embeds_in_reduced":route_embeds,
+                      "full_bound":results["improved_full"].get("upper_bound"),
+                      "reduced_bound":results["improved_reduced"].get("upper_bound"),
+                      "mbh_graph_bound":results["mbh_reduced"].get("upper_bound"),
+                      "objectives":{m:results[m].get("objective") for m in ("improved_full","improved_reduced","mbh_reduced")}}
+        trace = read(directory / "mbh_reduced/supervision.json")["trace"]
+        diagnostic["mbh_trace"] = trace
+        diagnostic["mbh_gain_from_seed"] = (results["mbh_reduced"]["objective"]-trace[0]["incumbent_objective"]
+            if trace and trace[0].get("operator")=="fifo_seed" and results["mbh_reduced"].get("objective") is not None else None)
+        write(directory / "graph_diagnostic.json", diagnostic)
     manifest = {"source": source_state(), "horizon_s": horizon, "profile": CANDIDATE.name,
                 "profile_sha256": sha256(CANDIDATE), "catalog_sha256": sha256(NOMINAL_CATALOG),
                 "inputs_sha256": input_hash, "energy": inputs.power_budget,
-                "product_discipline": "native_chronological_fifo", "methods": results}
+                "product_discipline": "native_chronological_fifo", "diagnostic_control": control,
+                "graph_diagnostic": diagnostic, "methods": results}
     write(directory / "nominal_manifest.json", manifest)
     return manifest
 
@@ -174,6 +254,8 @@ def main():
     parser.add_argument("--from-reference", type=Path)
     parser.add_argument("--protective-seconds", type=float)
     parser.add_argument("--replay", action="store_true")
+    parser.add_argument("--control-observations", type=int)
+    parser.add_argument("--replay-methods", nargs="+", choices=METHODS)
     args = parser.parse_args()
     if len(set(args.methods)) != len(args.methods):
         parser.error("Choose distinct methods")
@@ -181,7 +263,8 @@ def main():
                                                or args.protective_seconds <= 0):
         parser.error("The protective deadline must be positive and finite")
     manifest = run(args.output.resolve(), args.horizon, args.methods, protective_seconds=args.protective_seconds,
-                   replay=args.replay, from_reference=args.from_reference.resolve() if args.from_reference else None)
+                   replay=args.replay, from_reference=args.from_reference.resolve() if args.from_reference else None,
+                   control_observations=args.control_observations, replay_methods=args.replay_methods)
     print(manifest["methods"], flush=True)
 
 
