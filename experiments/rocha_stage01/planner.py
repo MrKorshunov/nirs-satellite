@@ -102,7 +102,9 @@ def _plan(clock: WorkerClock, scenario, resources, setup, method, relative_gap):
     model = clock.measure("model_s", ScheduleMILP, scenario, resources, setup, graph, formulation, agile=agile)
     solved = model.solve(clock.deadline.remaining(), relative_gap=relative_gap, clock=clock)
     final = snapshot(solved, solved.activities)
-    if final.validation is not None and not final.validation.violations:
+    if (final.validation is not None and not final.validation.violations
+            and (not isinstance(setup, EngineeringSetup) or last is None
+                 or final.validation.objective >= last.validation.objective - EPS)):
         clock.emit("checkpoint", final)
     return final
 
