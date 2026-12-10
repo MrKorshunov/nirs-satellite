@@ -40,12 +40,18 @@ def solve_native(matrix, model, low, high, options, *, warm_start=None, on_incum
         def callback(kind, message, data, control, unused):
             if kind != int(cb.kCallbackMipImprovingSolution):
                 return
-            # This pointer has no Python length; never iterate beyond num_col_.
+            # SciPy bindings may expose a pointer or a NumPy array. Never use
+            # array truthiness; copy exactly the model column count while live.
             ptr = data.mip_solution
-            if not ptr:
+            if ptr is None:
                 return
-            values = np.fromiter((ptr[j] for j in range(lp.num_col_)),
-                                 dtype=np.float64, count=lp.num_col_)
+            if isinstance(ptr, np.ndarray):
+                if ptr.size != lp.num_col_:
+                    raise RuntimeError(f"Native incumbent length {ptr.size}, expected {lp.num_col_}")
+                values = np.array(ptr, dtype=np.float64, copy=True).reshape(-1)
+            else:
+                values = np.fromiter((ptr[j] for j in range(lp.num_col_)),
+                                     dtype=np.float64, count=lp.num_col_)
             on_incumbent(SimpleNamespace(x=values, fun=float(data.objective_function_value),
                 # Improving-solution callbacks may precede a valid global dual bound.
                 # In a local warm-start probe the first callback reported -1 while
