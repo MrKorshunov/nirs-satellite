@@ -1,11 +1,9 @@
-"""Explicit nominal engineering pipeline; no historical entry point is overwritten.
-
-Run only selected controls, not the comparative scenario matrix.
-"""
+"""Engineering inputs, planning, and Basilisk replay for Stage 2.1."""
 import argparse
 from dataclasses import asdict, replace
 import math
 from pathlib import Path
+from time import perf_counter
 
 import numpy as np
 
@@ -30,7 +28,8 @@ METHODS = ("fifo", "fifo_star", "original_full", "improved_full", "mbh_reduced",
 ACCESS = ROOT / "docs/research/stage21-physical-baseline-review/access_reference_v1.json"
 
 
-def prepare(directory, horizon, from_reference=None):
+def prepare(directory, horizon, from_reference=None, *, catalog_file=NOMINAL_CATALOG,
+            memory_mb=None, rate_bps=None, quota_wh=None, conservative_energy=False):
     if horizon not in (21600, 43200):
         raise ValueError("The engineering control uses the approved 6/12 hour horizons")
     profile = read(CANDIDATE)
@@ -45,7 +44,18 @@ def prepare(directory, horizon, from_reference=None):
             if read(from_reference / f"{key}_config.json") != config:
                 raise ValueError(f"Reference differs from nominal candidate: {key}")
             write(directory / f"{key}_config.json", config)
-    catalog = load_catalog(NOMINAL_CATALOG, profile)
+    catalog_file = Path(catalog_file)
+    catalog = load_catalog(catalog_file, profile)
+    camera = configs["camera"]
+    if memory_mb is not None:
+        camera["storage"]["capacity_bytes"] = memory_mb * 1_000_000
+    if rate_bps is not None:
+        if rate_bps % 8:
+            raise ValueError("A transmitted tick must carry a whole number of bytes")
+        camera["downlink"] = {**camera["downlink"], "rate_bits_per_s": rate_bps,
+                              "packet_bytes": rate_bps // 8}
+    if memory_mb is not None or rate_bps is not None:
+        write(directory / "camera_config.json", camera)
     write(directory / "catalog.json", catalog)
     geometry_csv = directory / "geometry.csv"
     with np.load(geometry / "orbit_environment.npz") as environment:
@@ -68,12 +78,27 @@ def prepare(directory, horizon, from_reference=None):
         "download_to_observation_s": before, "observation_to_download_s": after,
         "pointing_lead_s": setup.initial_pointing_s, "exclude_contact_observations": False})
     access = read(ACCESS)
+    nominal_catalog = catalog_file.resolve() == NOMINAL_CATALOG.resolve()
     if (sha256(CANDIDATE) != access["candidate_profile_sha256"]
-            or sha256(NOMINAL_CATALOG) != access["catalog_sha256"]
-            or window_summary(inputs) != access["horizons"][str(horizon)]["candidate_pure"]):
+            or (nominal_catalog and sha256(catalog_file) != access["catalog_sha256"])
+            or (nominal_catalog and rate_bps is None
+                and window_summary(inputs) != access["horizons"][str(horizon)]["candidate_pure"])):
         raise ValueError("Candidate geometry/catalog differs from the accepted frozen access reference")
     idle = np.genfromtxt(geometry / "power_states.csv", delimiter=",", names=True)
-    inputs = budget(inputs, power, idle, accounting="nominal")
+    inputs = budget(inputs, power, idle, accounting="existing" if conservative_energy else "nominal")
+    if conservative_energy:
+        inputs.power_budget.update(operation_energy_accounting="diagnostic_conservative_fixed",
+                                   physical_replay_required=True)
+    if quota_wh is not None:
+        if quota_wh > inputs.resources.energy_initial:
+            raise ValueError("The diagnostic quota must reduce the available nominal quota")
+        ledger = dict(inputs.power_budget)
+        upper = ledger["all_opportunities_load_upper_bound_wh"]
+        ledger.update(nominal_operations_initial_wh=inputs.resources.energy_initial,
+                      operations_initial_wh=quota_wh, available_minus_upper_bound_wh=quota_wh-upper,
+                      energy_constraint_provably_nonbinding=quota_wh >= upper)
+        inputs = replace(inputs, resources=replace(inputs.resources, energy_initial=quota_wh,
+                                                   energy_capacity=quota_wh), power_budget=ledger)
     write(directory / "planner_inputs.json", asdict(inputs))
     return inputs, configs
 
@@ -121,8 +146,13 @@ def valid(snapshot):
 
 
 def run(directory, horizon, methods, *, protective_seconds=None, replay=False, from_reference=None,
-        control_observations=None, replay_methods=None):
-    inputs, configs = prepare(directory, horizon, from_reference)
+        control_observations=None, replay_methods=None, catalog_file=NOMINAL_CATALOG,
+        memory_mb=None, rate_bps=None, quota_wh=None, conservative_energy=False):
+    started = perf_counter()
+    inputs, configs = prepare(directory, horizon, from_reference, catalog_file=catalog_file,
+                              memory_mb=memory_mb, rate_bps=rate_bps, quota_wh=quota_wh,
+                              conservative_energy=conservative_energy)
+    preparation_s = perf_counter() - started
     control = None
     if control_observations is not None:
         full_input = directory / "planner_inputs_full.json"
@@ -133,6 +163,11 @@ def run(directory, horizon, methods, *, protective_seconds=None, replay=False, f
     input_hash = sha256(directory / "planner_inputs.json")
     independent = rate_bound(inputs)
     write(directory / "rate_relaxation_bound.json", independent)
+    catalog_size = len(read(directory / "catalog.json")["sites"])
+    tasks = inputs.scenario.tasks
+    rewards = {task.target: task.profit for task in tasks if task.kind == "observation"}
+    opt_windows = sum(task.kind == "observation" for task in tasks)
+    contact_windows = [(task.start, task.end) for task in tasks if task.kind == "download"]
     results = {}
     for method in methods:
         out = directory / method
@@ -148,6 +183,10 @@ def run(directory, horizon, methods, *, protective_seconds=None, replay=False, f
         row = {"method": method, "shared_inputs_sha256": input_hash,
                "protective_seconds": protective_seconds, "worker_status": supervised.status,
                "worker_reason": supervised.reason, "planning_s": supervised.decision_s,
+               "input_preparation_s": preparation_s, "graph_build_s": supervised.phases.get("graph_s"),
+               "catalog_size": catalog_size,
+               "available_targets": len(rewards), "available_value": sum(rewards.values()),
+               "optical_window_count": opt_windows, "contact_windows_s": contact_windows,
                "solver_result_status": result.solver.status if result is not None else None,
                "solver_result_message": result.solver.status_message if result is not None else None,
                "selection": "result" if chosen is result and chosen is not None else
@@ -189,7 +228,11 @@ def run(directory, horizon, methods, *, protective_seconds=None, replay=False, f
                        selected_relative_gap=(max(0., bound-verification.objective) / abs(verification.objective)
                                               if bound is not None and verification.objective != 0 else None),
                        absolute_gap=max(0., bound-verification.objective) if bound is not None else None,
-                       bound_scope=chosen.graph_mode if bound is not None else None)
+                       bound_scope=chosen.graph_mode if bound is not None else None,
+                       full_problem_proven_optimal=not violations and (
+                           abs(analytic_bound - verification.objective) <= 1e-5
+                           or (chosen.graph_mode == "full" and bound is not None
+                               and abs(bound - verification.objective) <= 1e-5)))
             row.update(graph_nodes=chosen.graph_nodes, graph_arcs=chosen.arcs,
                        graph_mode=chosen.graph_mode)
             if not violations:
@@ -218,6 +261,8 @@ def run(directory, horizon, methods, *, protective_seconds=None, replay=False, f
                                    physical_process_s=elapsed, plan_execution_status=actual["status"],
                                    delivered_products=products["count"], delivered_value=products["value"],
                                    partial_products=products["partial_count"],
+                                   undelivered_products=actual["observations_executed"] - products["count"]
+                                        - products["partial_count"],
                                    actual_observations=actual["observations_executed"],
                                    actual_observation_value=actual["value_executed"],
                                    actual_objective=actual["value_executed"] + actual["observations_executed"]*inputs.step
@@ -262,7 +307,9 @@ def run(directory, horizon, methods, *, protective_seconds=None, replay=False, f
             if trace and trace[0].get("operator")=="fifo_seed" and results["mbh_reduced"].get("objective") is not None else None)
         write(directory / "graph_diagnostic.json", diagnostic)
     manifest = {"source": source_state(), "horizon_s": horizon, "profile": CANDIDATE.name,
-                "profile_sha256": sha256(CANDIDATE), "catalog_sha256": sha256(NOMINAL_CATALOG),
+                "profile_sha256": sha256(CANDIDATE), "catalog_sha256": sha256(Path(catalog_file)),
+                "settings": {"memory_mb": memory_mb, "rate_bps": rate_bps, "quota_wh": quota_wh,
+                             "conservative_energy": conservative_energy},
                 "inputs_sha256": input_hash, "energy": inputs.power_budget,
                 "product_discipline": "native_chronological_fifo", "diagnostic_control": control,
                 "milp_interface": "SciPy pinned native HiGHS _highspy._core",
