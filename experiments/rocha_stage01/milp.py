@@ -254,44 +254,8 @@ class ScheduleMILP:
         ).tocsc()
         self.constraints = LinearConstraint(self.matrix, model.row_lower, model.row_upper)
 
-    def solve(
-        self, seconds: float | None, *, relative_gap=0.0, fixed_arcs=None,
-        node_limit=None, clock: WorkerClock | None = None,
-    ) -> Solution:
-        deadline = clock.deadline.portion(seconds) if clock is not None else None
-        if deadline is not None:
-            deadline.check()
-            clock.emit("solve_started", deadline.end)
+    def _extract(self, result, elapsed, status_override=None):
         model = self.model
-        low, high = model.lower.copy(), model.upper.copy()
-        for arc, value in (fixed_arcs or {}).items():
-            low[self.arc[arc]] = high[self.arc[arc]] = int(value)
-        if deadline is not None:
-            deadline.check()
-            left = deadline.remaining()
-            seconds = left - min(SOLVER_RETURN_RESERVE_S, left * .10)
-        if deadline is not None:
-            deadline.check()
-            remaining = deadline.remaining()
-            seconds = remaining - min(SOLVER_RETURN_RESERVE_S, 0.1 * remaining)
-        options = {"mip_rel_gap": relative_gap, "threads": SOLVER_THREADS, "random_seed": SOLVER_SEED}
-        if seconds is not None and isfinite(seconds):
-            options["time_limit"] = seconds
-        if node_limit is not None:
-            options["node_limit"] = node_limit
-        begin = perf_counter()
-        with catch_warnings():
-            # SciPy forwards these two native HiGHS settings verbatim.
-            filterwarnings("ignore", message="Unrecognized options detected:.*HiGHS.*",
-                           category=RuntimeWarning)
-            result = milp(
-                model.cost, integrality=model.integral, bounds=Bounds(low, high),
-                constraints=self.constraints, options=options,
-            )
-        elapsed = perf_counter() - begin
-        if clock is not None:
-            deadline.check()
-            clock.emit("phase", ("completed_native_s", elapsed))
         path = activities = objective = None
         if result.x is not None:
             active = {p: q for (p, q), col in self.arc.items() if result.x[col] > .5}
@@ -321,11 +285,73 @@ class ScheduleMILP:
         dual = getattr(result, "mip_dual_bound", None)
         gap = getattr(result, "mip_gap", None)
         solution = Solution(
-            statuses.get(result.status, "unknown"), str(result.message), path, activities, objective,
+            status_override or statuses.get(result.status, "unknown"), str(result.message), path, activities, objective,
             -float(dual) if dual is not None and np.isfinite(dual) else None,
             float(gap) if gap is not None and np.isfinite(gap) else None,
             elapsed, len(model.lower), model.binary_count, len(model.row_lower),
         )
+        return solution
+
+    def warm_start(self, path, activities):
+        """Specify the route and used operation times; HiGHS completes auxiliaries."""
+        chosen = set(zip(path, path[1:]))
+        if not chosen.issubset(self.arc):
+            raise ValueError("Warm start path is absent from the model graph")
+        seed = {col: float(arc in chosen) for arc, col in self.arc.items()}
+        for activity in activities:
+            seed[self.start[activity.task]] = activity.start - self.graph.nodes[activity.task].start
+            seed[self.duration[activity.task]] = activity.duration
+        return seed
+
+    def solve(
+        self, seconds: float | None, *, relative_gap=0.0, fixed_arcs=None,
+        node_limit=None, clock: WorkerClock | None = None,
+        warm_start=None, on_incumbent=None, native=False,
+    ) -> Solution:
+        deadline = clock.deadline.portion(seconds) if clock is not None else None
+        if deadline is not None:
+            deadline.check()
+            clock.emit("solve_started", deadline.end)
+        model = self.model
+        low, high = model.lower.copy(), model.upper.copy()
+        for arc, value in (fixed_arcs or {}).items():
+            low[self.arc[arc]] = high[self.arc[arc]] = int(value)
+        if deadline is not None:
+            deadline.check()
+            left = deadline.remaining()
+            seconds = left - min(SOLVER_RETURN_RESERVE_S, left * .10)
+        if deadline is not None:
+            deadline.check()
+            remaining = deadline.remaining()
+            seconds = remaining - min(SOLVER_RETURN_RESERVE_S, 0.1 * remaining)
+        options = {"mip_rel_gap": relative_gap, "threads": SOLVER_THREADS, "random_seed": SOLVER_SEED}
+        if seconds is not None and isfinite(seconds):
+            options["time_limit"] = seconds
+        if node_limit is not None:
+            options["node_limit"] = node_limit
+        begin = perf_counter()
+        if native or self.integer_time or warm_start is not None or on_incumbent is not None:
+            from .native_highs import solve_native
+            def incumbent(result):
+                solution = self._extract(result, perf_counter()-begin, "native_incumbent")
+                if on_incumbent is not None:
+                    on_incumbent(solution)
+            result = solve_native(self.matrix, model, low, high, options, warm_start=warm_start,
+                                  on_incumbent=incumbent if on_incumbent is not None else None)
+        else:
+            with catch_warnings():
+                # SciPy forwards these two native HiGHS settings verbatim.
+                filterwarnings("ignore", message="Unrecognized options detected:.*HiGHS.*",
+                               category=RuntimeWarning)
+                result = milp(
+                    model.cost, integrality=model.integral, bounds=Bounds(low, high),
+                    constraints=self.constraints, options=options,
+                )
+        elapsed = perf_counter() - begin
+        if clock is not None:
+            deadline.check()
+            clock.emit("phase", ("completed_native_s", elapsed))
+        solution = self._extract(result, elapsed)
         if deadline is not None:
             deadline.check()
             clock.emit("solve_finished")
