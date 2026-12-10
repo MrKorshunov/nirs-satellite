@@ -1,0 +1,166 @@
+"""Explicit nominal engineering pipeline; no historical entry point is overwritten.
+
+Run only selected controls, not the comparative scenario matrix.
+"""
+import argparse
+from dataclasses import asdict, replace
+import math
+from pathlib import Path
+
+import numpy as np
+
+from experiments.cubesat6u.catalog import opportunity_table
+from experiments.cubesat6u.catalog_selection import NOMINAL_CATALOG, load_catalog
+from experiments.cubesat6u.engineering_control import CANDIDATE, window_summary
+from experiments.cubesat6u.profile import ROOT, configurations, read
+from experiments.cubesat6u.run import budget, reference
+from experiments.rocha_stage01.benchmark import EngineeringSetup
+from experiments.rocha_stage01.planner import plan
+from experiments.stage02_integration.adapter import check_plan, make_inputs, physical_program
+from experiments.stage02_integration.analyze import compare
+from experiments.stage02_integration.run import sha256, simulate, source_state
+from experiments.stage21.audit_products import partition_delivery
+from experiments.stage21.run import write
+
+
+METHODS = ("fifo", "fifo_star", "original_full", "improved_full", "mbh_reduced",
+           "improved_reduced")
+ACCESS = ROOT / "docs/research/stage21-physical-baseline-review/access_reference_v1.json"
+
+
+def prepare(directory, horizon, from_reference=None):
+    if horizon not in (21600, 43200):
+        raise ValueError("The engineering control uses the approved 6/12 hour horizons")
+    profile = read(CANDIDATE)
+    configs = configurations(profile)
+    if from_reference is None:
+        reference(directory, horizon, configs)
+        geometry = directory / "geometry"
+    else:
+        geometry = from_reference / "geometry"
+        directory.mkdir(parents=True, exist_ok=False)
+        for key, config in configs.items():
+            if read(from_reference / f"{key}_config.json") != config:
+                raise ValueError(f"Reference differs from nominal candidate: {key}")
+            write(directory / f"{key}_config.json", config)
+    catalog = load_catalog(NOMINAL_CATALOG, profile)
+    write(directory / "catalog.json", catalog)
+    geometry_csv = directory / "geometry.csv"
+    with np.load(geometry / "orbit_environment.npz") as environment:
+        if int(environment["time_s"][-1]) != horizon:
+            raise ValueError("Reference horizon mismatch")
+        case = opportunity_table(geometry_csv, environment, geometry / "mission03_states.csv",
+                                 catalog["sites"], profile)
+    camera, power, executor = (configs[key] for key in ("camera", "power", "executor"))
+    inputs = make_inputs(f"stage21_nominal_{horizon}", profile["epoch_utc"], case,
+                         catalog["sites"], geometry_csv, camera, power, executor,
+                         exclude_contact_observations=False)
+    cap = profile["capture"]
+    before = cap["radio_separation"]["before_observation_s"]
+    after = cap["radio_separation"]["after_observation_s"]
+    setup = EngineeringSetup(0., 0., 0., 0., 0., 0., cap["transition_reserve_s"], 0.,
+                             before_observation_s=before, after_observation_s=after,
+                             initial_pointing_s=cap["prepoint_s"])
+    inputs = replace(inputs, setup=setup, transition_policy={
+        "profile": "engineering_fixed_integer_v1", "observation_reserve_s": setup.observation_offset,
+        "download_to_observation_s": before, "observation_to_download_s": after,
+        "pointing_lead_s": setup.initial_pointing_s, "exclude_contact_observations": False})
+    access = read(ACCESS)
+    if (sha256(CANDIDATE) != access["candidate_profile_sha256"]
+            or sha256(NOMINAL_CATALOG) != access["catalog_sha256"]
+            or window_summary(inputs) != access["horizons"][str(horizon)]["candidate_pure"]):
+        raise ValueError("Candidate geometry/catalog differs from the accepted frozen access reference")
+    idle = np.genfromtxt(geometry / "power_states.csv", delimiter=",", names=True)
+    inputs = budget(inputs, power, idle, accounting="nominal")
+    write(directory / "planner_inputs.json", asdict(inputs))
+    return inputs, configs
+
+
+def valid(snapshot):
+    return snapshot is not None and snapshot.activities is not None and snapshot.validation is not None and not snapshot.validation.violations
+
+
+def run(directory, horizon, methods, *, protective_seconds=None, replay=False, from_reference=None):
+    inputs, configs = prepare(directory, horizon, from_reference)
+    input_hash = sha256(directory / "planner_inputs.json")
+    results = {}
+    for method in methods:
+        out = directory / method
+        out.mkdir()
+        supervised = plan(inputs.scenario, inputs.resources, inputs.setup, method, protective_seconds)
+        result, checkpoint = supervised.result, supervised.checkpoint
+        write(out / "supervision.json", asdict(supervised))
+        chosen = result if valid(result) else checkpoint if valid(checkpoint) else None
+        row = {"method": method, "shared_inputs_sha256": input_hash,
+               "protective_seconds": protective_seconds, "worker_status": supervised.status,
+               "worker_reason": supervised.reason, "planning_s": supervised.decision_s,
+               "solver_result_status": result.solver.status if result is not None else None,
+               "solver_result_message": result.solver.status_message if result is not None else None,
+               "selection": "result" if chosen is result and chosen is not None else
+                            "verified_checkpoint" if chosen is not None else "none",
+               "mathematical_status": "no_schedule", "physical_status": "not_started"}
+        if chosen is not None:
+            write(out / "schedule.json", asdict(chosen))
+            verification, violations = check_plan(inputs, method, chosen)
+            write(out / "validation.json", {**asdict(verification), "violations": violations})
+            bound = chosen.solver.upper_bound
+            row.update(mathematical_status="invalid" if violations else "valid",
+                       selected_status=chosen.solver.status, objective=verification.objective,
+                       observations=verification.observations, observation_value=verification.reward,
+                       transmitted_mbit=verification.downloaded, remaining_mbit=verification.storage_final,
+                       operations_energy_remaining_wh=verification.energy_final,
+                       upper_bound=bound, solver_relative_gap=chosen.solver.mip_gap,
+                       absolute_gap=max(0., bound-verification.objective) if bound is not None else None,
+                       bound_scope=chosen.graph_mode if bound is not None else None)
+            if not violations:
+                program, mapping = physical_program(inputs, chosen.activities)
+                write(out / "program.json", program)
+                write(out / "conversion.json", mapping)
+                if replay:
+                    elapsed = simulate(directory, f"nominal_{horizon}_{method}", out / "physical", horizon,
+                                       program=out / "program.json", cubesat=True)
+                    camera, power = configs["camera"], configs["power"]
+                    actual = compare(out / "physical", mapping, inputs.step,
+                                     power["battery_capacity_wh"], camera["capture"], power["cycle_efficiency"])
+                    products = partition_delivery(actual["operations"], out / "physical/data_ledger.csv", inputs.step)
+                    info = actual["information"]
+                    if (info["initial_bits"] != 0 or abs(info["generated_bits"]-products["generated_bits"]) > 1
+                            or abs(info["delivered_bits"]-products["delivered_bits"]) > 1
+                            or abs(info["final_bits"]-products["remaining_bits"]) > 1):
+                        raise AssertionError("Native partition audit and physical totals disagree")
+                    actual["products"] = products
+                    write(out / "physical_metrics.json", actual)
+                    row.update(physical_status="executed" if actual["physical_checks_passed"] else "violated",
+                               physical_process_s=elapsed, plan_execution_status=actual["status"],
+                               delivered_products=products["count"], delivered_value=products["value"],
+                               partial_products=products["partial_count"])
+        write(out / "metrics.json", row)
+        results[method] = row
+    manifest = {"source": source_state(), "horizon_s": horizon, "profile": CANDIDATE.name,
+                "profile_sha256": sha256(CANDIDATE), "catalog_sha256": sha256(NOMINAL_CATALOG),
+                "inputs_sha256": input_hash, "energy": inputs.power_budget, "methods": results}
+    write(directory / "nominal_manifest.json", manifest)
+    return manifest
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--horizon", type=int, required=True, choices=(21600, 43200))
+    parser.add_argument("--methods", nargs="+", required=True, choices=METHODS)
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--from-reference", type=Path)
+    parser.add_argument("--protective-seconds", type=float)
+    parser.add_argument("--replay", action="store_true")
+    args = parser.parse_args()
+    if len(set(args.methods)) != len(args.methods):
+        parser.error("Choose distinct methods")
+    if args.protective_seconds is not None and (not math.isfinite(args.protective_seconds)
+                                               or args.protective_seconds <= 0):
+        parser.error("The protective deadline must be positive and finite")
+    manifest = run(args.output.resolve(), args.horizon, args.methods, protective_seconds=args.protective_seconds,
+                   replay=args.replay, from_reference=args.from_reference.resolve() if args.from_reference else None)
+    print(manifest["methods"], flush=True)
+
+
+if __name__ == "__main__":
+    main()
