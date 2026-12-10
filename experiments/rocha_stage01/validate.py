@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 from math import isclose, isfinite
 
-from .benchmark import Resources, Scenario, Setup, Task
+from .benchmark import EngineeringSetup, Resources, Scenario, Setup, Task
 
 
 EPS = 1e-5
@@ -69,6 +69,11 @@ def validate(
         if not isfinite(start) or not isfinite(duration):
             problems.append(f"nonfinite time at task {window.id}")
             continue
+        if isinstance(setup, EngineeringSetup):
+            if abs(start-round(start)) > EPS or abs(duration-round(duration)) > EPS:
+                problems.append(f"off-grid activity at task {window.id}")
+            if window.kind == "observation" and start + EPS < setup.initial_pointing_s:
+                problems.append(f"insufficient initial preparation at task {window.id}")
         if window.id in seen:
             problems.append(f"repeated opportunity {window.id}")
         seen.add(window.id)
@@ -116,27 +121,44 @@ def validate(
         if energy < -EPS:
             problems.append(f"energy bound at task {current.id}")
 
-    obs = (setup.observation_roll_seconds_per_degree, setup.observation_pitch_seconds_per_degree,
-           setup.observation_offset)
-    dwn = (setup.download_roll_seconds_per_degree, setup.download_pitch_seconds_per_degree,
-           setup.download_offset)
-    for i, (p, a, pitch_p) in enumerate(prepared[:-1]):
-        end_index = i + 2 if formulation == "improved" else len(prepared)
-        for q, b, pitch_q in prepared[i + 1:end_index]:
-            types = {p.kind, q.kind} - {"boundary"}
-            if types == {"observation"}:
-                roll_weight, pitch_weight, fixed = obs
-            elif types == {"download"}:
-                roll_weight, pitch_weight, fixed = dwn
-            elif len(types) == 2 and formulation == "improved":
-                roll_weight = max(obs[0], dwn[0])
-                pitch_weight = max(obs[1], dwn[1])
-                fixed = max(obs[2], dwn[2]) / 2
-            else:
-                continue
-            setup_time = fixed + roll_weight * abs(p.roll - q.roll) + pitch_weight * abs(pitch_p - pitch_q)
-            if a.start + a.duration + setup_time > b.start + EPS:
-                problems.append(f"insufficient setup {p.id}->{q.id}")
+    if isinstance(setup, EngineeringSetup):
+        # Independent check of consecutive physical operations, not graph arcs
+        # or solver constraints; source/sink are not physical operations.
+        fixed = {("observation", "observation"): setup.observation_offset,
+                 ("observation", "download"): setup.after_observation_s,
+                 ("download", "observation"): setup.before_observation_s,
+                 ("download", "download"): setup.download_offset}
+        real = prepared[1:-1]
+        for (p, a, _), (q, b, _) in zip(real, real[1:]):
+            if a.start + a.duration + fixed[p.kind, q.kind] > b.start + EPS:
+                problems.append(f"insufficient engineering setup {p.id}->{q.id}")
+        if formulation == "original":
+            for i, (p, a, _) in enumerate(real):
+                for q, b, _ in real[i+1:]:
+                    if p.kind == q.kind and a.start + a.duration + fixed[p.kind, q.kind] > b.start + EPS:
+                        problems.append(f"insufficient same-kind setup {p.id}->{q.id}")
+    else:
+        obs = (setup.observation_roll_seconds_per_degree, setup.observation_pitch_seconds_per_degree,
+               setup.observation_offset)
+        dwn = (setup.download_roll_seconds_per_degree, setup.download_pitch_seconds_per_degree,
+               setup.download_offset)
+        for i, (p, a, pitch_p) in enumerate(prepared[:-1]):
+            end_index = i + 2 if formulation == "improved" else len(prepared)
+            for q, b, pitch_q in prepared[i + 1:end_index]:
+                types = {p.kind, q.kind} - {"boundary"}
+                if types == {"observation"}:
+                    roll_weight, pitch_weight, fixed = obs
+                elif types == {"download"}:
+                    roll_weight, pitch_weight, fixed = dwn
+                elif len(types) == 2 and formulation == "improved":
+                    roll_weight = max(obs[0], dwn[0])
+                    pitch_weight = max(obs[1], dwn[1])
+                    fixed = max(obs[2], dwn[2]) / 2
+                else:
+                    continue
+                setup_time = fixed + roll_weight * abs(p.roll - q.roll) + pitch_weight * abs(pitch_p - pitch_q)
+                if a.start + a.duration + setup_time > b.start + EPS:
+                    problems.append(f"insufficient setup {p.id}->{q.id}")
 
     objective = reward + observation_seconds - storage / resources.download_rate
     if claimed_objective is not None and not isclose(
