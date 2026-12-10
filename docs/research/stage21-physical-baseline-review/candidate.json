@@ -1,0 +1,35 @@
+{
+  "status": "proposal_only_not_runtime_configuration",
+  "base_sha": "3bd9ae4d9e62c2becb1550433d9a0dc7dc480ca0",
+  "candidate": {
+    "storage_capacity_bytes": 4096000000,
+    "net_payload_rate_bps": 16000000,
+    "packet_bytes": 2000000,
+    "ground_elevation_mask_deg": 30,
+    "transmitter_active_power_w": 24
+  },
+  "conditional_link_assumptions": {
+    "frequency_hz": 8200000000,
+    "rf_power_dbw": 3,
+    "spacecraft_gain_lower_bound_dbi": -1,
+    "antenna_cone_half_angle_deg": 60,
+    "ground_dish_diameter_m": 3,
+    "ground_dish_efficiency": 0.6,
+    "ground_system_noise_temperature_k": 200,
+    "aggregate_loss_db": 4,
+    "required_eb_n0_db": 3,
+    "design_margin_db": 3,
+    "rolloff": 0.2,
+    "net_framing_efficiency": 0.9
+  },
+  "required_before_activation": [
+    "curator approval",
+    "hardware and antenna compatibility review",
+    "explicit TX antenna pointing constraint and transition policy",
+    "packet and native capacity validation",
+    "more than 64 task execution test",
+    "prepoint energy reservation and physical validation",
+    "6h and 12h regression and window recomputation"
+  ],
+  "historical_baseline_unchanged": true
+}

@@ -37,16 +37,29 @@ def budget(inputs, power, idle):
                       * (eta if watts >= 0 else 1/eta))
         minimum = min(minimum, balance)
     reserve = power["reserve_wh"] + power["reserve_guard_wh"]
-    available = max(0., minimum - reserve - ORIENTATION_CONTINGENCY_WH)
+    contingency = ORIENTATION_CONTINGENCY_WH
     obs_cost = (loads["orientation"] - loads["standby"] + loads["camera_increment"]) / (3600*eta)
+    preparation = power.get("preparation_accounting")
+    per_observation_preparation_wh = 0.
+    if preparation is not None:
+        contingency = 0.
+        lead = preparation["prepoint_s"]
+        tail = preparation["return_reserve_s"]
+        # Bound additional bus load and lost reference generation; validate the
+        # assumed time span using the independent physical telemetry.
+        per_observation_preparation_wh = ((loads["orientation"] - loads["standby"]) * lead
+            + preparation["solar_loss_bound_w"] * (lead + inputs.step + tail)) / (3600*eta)
+        obs_cost += per_observation_preparation_wh / inputs.step
+    available = max(0., minimum - reserve - contingency)
     tx_cost = loads["radio_increment"] / (3600*eta)
     upper = inputs.power_budget["eligible_observation_count"] * inputs.step * obs_cost + (
         inputs.power_budget["total_contact_duration_s"] * tx_cost)
     ledger = {**inputs.power_budget, "operations_initial_wh": available, "operations_budget_before_floor_wh":
-              minimum - reserve - ORIENTATION_CONTINGENCY_WH,
+              minimum - reserve - contingency,
               "nominal_solar_wh": float(np.dot(idle["panel_w"][1:], steps) / 3600),
               "derated_solar_wh": float(np.dot(solar, steps) / 3600), "solar_derating": SOLAR_DERATING,
-              "orientation_contingency_wh": ORIENTATION_CONTINGENCY_WH,
+              "orientation_contingency_wh": contingency,
+              "per_observation_preparation_wh": per_observation_preparation_wh,
               "minimum_predicted_battery_before_operations_wh": minimum,
               "all_opportunities_load_upper_bound_wh": upper,
               "available_minus_upper_bound_wh": available-upper,

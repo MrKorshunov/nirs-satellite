@@ -1,0 +1,67 @@
+name: CubeSat 6U candidate physical acceptance
+
+on:
+  pull_request:
+    paths:
+      - "experiments/cubesat6u/**"
+      - "experiments/mission_01/**"
+      - "experiments/mission_03/**"
+      - "inputs/physical/cubesat6u_engineering_candidate.json"
+      - "tests/test_cubesat6u_candidate.py"
+      - ".github/workflows/cubesat6u-engineering-candidate.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  native:
+    name: Native memory and packet acceptance
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m pip install "bsk[all,examples]==2.12.2" -r science_requirements.txt -r experiments/rocha_stage01/requirements.txt
+      - run: python -m unittest tests.test_cubesat6u tests.test_cubesat6u_candidate -v
+      - run: python -m experiments.cubesat6u.engineering_memory_probe --output results/engineering/native_memory.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: engineering-native
+          path: results/engineering/
+  physical:
+    name: Candidate vs legacy access and physical control ${{ matrix.hours }} h
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - hours: 6
+            horizon: 21600
+          - hours: 12
+            horizon: 43200
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m pip install "bsk[all,examples]==2.12.2" -r science_requirements.txt -r experiments/rocha_stage01/requirements.txt
+      - run: python -m experiments.stage02_integration.prepare_data
+      - run: python -m experiments.cubesat6u.engineering_control --horizon ${{ matrix.horizon }} --output results/engineering
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: engineering-physical-${{ matrix.hours }}h
+          path: results/engineering/

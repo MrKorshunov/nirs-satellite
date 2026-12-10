@@ -303,7 +303,7 @@ class UniversalMissionDirector(sysModel.SysModel):
         storage_bits=float(self.data.storage_model.storageUnitDataOutMsg.read().storageLevel)
         cap_bits=float(self.data.config["storage"]["capacity_bytes"])*8
         packet_bits=abs(float(self.data.transmitter_model.packetSize))
-        station_access=bool(self.data.station_model.accessOutMsgs[0].read().hasAccess)
+        station_access=bool(self.data.radio_access_msg.read().hasAccess)
         kind=job.get("kind","point") if job is not None else ""
         product_bytes=(int(job.get("sample_bytes",0)) if kind=="strip" else
                        int(job.get("product_bytes",self.default_product_bytes))
