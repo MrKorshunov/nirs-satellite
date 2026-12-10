@@ -1,0 +1,20 @@
+{
+  "difficult": [
+    {"id": "E02-B90", "base": "E02-B90", "budgets_s": [300, 600], "methods": ["original_full", "improved_full", "improved_reduced", "mbh_reduced"]},
+    {"id": "E05-05", "base": "E05-05", "budgets_s": [300, 600], "methods": ["original_full", "improved_full", "improved_reduced", "mbh_reduced"]}
+  ],
+  "nominal": [
+    {"id": "E01-12", "base": "E01-12", "budgets_s": [60], "methods": ["fifo", "fifo_star", "original_full", "improved_full", "improved_reduced", "mbh_reduced"]}
+  ],
+  "memory": [
+    {"id": "D-M512", "base": "E01-12", "memory_mb": 512, "budgets_s": [60]},
+    {"id": "D-M1024", "base": "E01-12", "memory_mb": 1024, "budgets_s": [60]},
+    {"id": "D-M4096", "base": "E01-12", "memory_mb": 4096, "budgets_s": [60]}
+  ],
+  "transitions": [
+    {"id": "D-OBS-DURING-TX", "base": "E01-12", "restore_windows": true, "budgets_s": [60]},
+    {"id": "D-SLEW-0", "base": "E01-12", "transition_s": 0, "budgets_s": [60]},
+    {"id": "D-SLEW-33", "base": "E01-12", "transition_s": 33, "budgets_s": [60]},
+    {"id": "D-SLEW-99", "base": "E01-12", "transition_s": 99, "budgets_s": [60]}
+  ]
+}
