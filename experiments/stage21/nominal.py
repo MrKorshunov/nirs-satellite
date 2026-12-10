@@ -150,8 +150,8 @@ def run(directory, horizon, methods, *, protective_seconds=None, replay=False, f
                "selection": "result" if chosen is result and chosen is not None else
                             "native_incumbent" if chosen is native_incumbent and chosen is not None else
                             "verified_checkpoint" if chosen is not None else "none",
-               "verified_seed_objective": checkpoint.validation.objective if valid(checkpoint)
-                       and checkpoint.solver.status == "verified_seed" else None,
+               "verified_seed_objective": supervised.verified_seed.validation.objective
+                       if valid(supervised.verified_seed) else None,
                "native_incumbent_objective": native_incumbent.validation.objective if valid(native_incumbent) else None,
                "mathematical_status": "no_schedule", "physical_status": "not_started"}
         if chosen is not None:
@@ -159,7 +159,7 @@ def run(directory, horizon, methods, *, protective_seconds=None, replay=False, f
             verification, violations = check_plan(inputs, method, chosen)
             write(out / "validation.json", {**asdict(verification), "violations": violations})
             bound = chosen.solver.upper_bound
-            if result is not None and result.solver.upper_bound is not None:
+            if result is not None and result.solver.status in ("optimal", "limit", "heuristic") and result.solver.upper_bound is not None:
                 native_bound = result.solver.upper_bound
                 if native_bound + 1e-5 >= verification.objective:
                     bound = native_bound
@@ -246,6 +246,7 @@ def run(directory, horizon, methods, *, protective_seconds=None, replay=False, f
                 "profile_sha256": sha256(CANDIDATE), "catalog_sha256": sha256(NOMINAL_CATALOG),
                 "inputs_sha256": input_hash, "energy": inputs.power_budget,
                 "product_discipline": "native_chronological_fifo", "diagnostic_control": control,
+                "milp_interface": "SciPy pinned native HiGHS _highspy._core",
                 "graph_diagnostic": diagnostic, "methods": results}
     write(directory / "nominal_manifest.json", manifest)
     return manifest
