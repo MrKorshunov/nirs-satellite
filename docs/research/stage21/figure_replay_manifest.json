@@ -1,0 +1,132 @@
+{
+  "evidence_kind": "new_replay_from_original_program_for_figures",
+  "scenario": "E01-12",
+  "method": "mbh_reduced",
+  "budget_s": 60,
+  "historical_directory": "E01-12/60/mbh_reduced/physical_retry",
+  "historical_program_sha256": "b6438d74f63463af40ede4d3977483f5e0092eaac72c50a310df4adbc5a6c070",
+  "source": {
+    "commit": "528877bead93adf807f0074d13dd6b6a5a1db274",
+    "tree": "c3521a4c16937271845ac99a954f063dabaab156",
+    "status": "",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]",
+    "logical_processes_available": 9,
+    "packages": {
+      "bsk": "2.12.2",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "shapely": "2.1.2",
+      "pyproj": "3.7.2",
+      "astropy": "8.0.3",
+      "matplotlib": "3.10.9"
+    },
+    "solver": {
+      "backend": "HiGHS via scipy.optimize.milp",
+      "version": "1.12.0",
+      "threads": 1,
+      "seed": 0,
+      "relative_gap": 0.0
+    }
+  },
+  "runtime_s": 105.97439515900032,
+  "raw_replay_validation": true,
+  "matched_metrics": {
+    "observations_executed": 20,
+    "value_executed": 1620,
+    "physical_checks_passed": true
+  },
+  "delivered_bits": 2560000000.0,
+  "file_records": {
+    "replay/mission03_summary.json": {
+      "bytes": 25455,
+      "sha256": "0da71e50a74653e09230939cc9c33ae82b0e52e0ae2f3d6013bf966fb62f92a3",
+      "original_sha256": "775b4d1f5c02ad6400a847e7a792edf6cf44f5e7b6e23406e71cc584e19b0937"
+    },
+    "replay/mission03_events.json": {
+      "bytes": 16476,
+      "sha256": "3ca884cbc0004a997047cfa6214f39e96d7ad8145762ed869e8b0e2949739976",
+      "original_sha256": "2c4dea24f499f2265aa0f252b7b637c407ddac8abb32931cca395574844421ee"
+    },
+    "replay/mission03_states.csv": {
+      "bytes": 7638517,
+      "sha256": "59cc94c0daa8cfd7d923e4ae87d78df0f424ddd9df01306ee9f38654f8a3b598",
+      "original_sha256": "8e236a7a63b4056415f9455807fae771cf6160e77e02df953c906d965060424f"
+    },
+    "replay/power_states.csv": {
+      "bytes": 3466304,
+      "sha256": "f7b2bc3a6ec9212aa23ed9d56a15bd5a1dbac77676fc31336178f763f6c0d0d0",
+      "original_sha256": "5a24c6215742433c86a20a1bdd5f19167f1ccd410078e49077cb02002143bca4"
+    },
+    "replay/data_ledger.csv": {
+      "bytes": 2148520,
+      "sha256": "3183083c72a3ae88d70c86a384b1903a7dbd397364d2ee72de1effd48666baf1",
+      "original_sha256": "3183083c72a3ae88d70c86a384b1903a7dbd397364d2ee72de1effd48666baf1"
+    },
+    "replay/adcs_trace.csv": {
+      "bytes": 23421169,
+      "sha256": "8fc4f4a24a3b1746fd447910f6568c5ff8a55d8728180a55c3b580462725e7c0",
+      "original_sha256": "bba43e5000b1e4759f9c4bd8ef299fecdb31959d4da8dffa8c5125893af4953c"
+    },
+    "replay/execution_program_used.json": {
+      "bytes": 9628,
+      "sha256": "1ea98b02ca8ca38814f9f82153005f4e225117b920a16669402030a8dcd6b179",
+      "original_sha256": "5f0e1b3798b15adc7d3820ff78a672ff99b9d3c67a1378aaa6daadb5463ac7c1"
+    },
+    "replay/mission03_groundtrack.csv": {
+      "bytes": 4266895,
+      "sha256": "c36aceb4b54dd768d48c4d11d7eb3f761a5d0a2b25b9c52e8913edac7dc8fb6c",
+      "original_sha256": null
+    },
+    "inputs/power_config.json": {
+      "bytes": 1173,
+      "sha256": "1cc78dee79070aa46ac79ba4fdd87ee91a538b4036fc442b8371b93e8574573e",
+      "original_sha256": null
+    },
+    "inputs/orbit_config.json": {
+      "bytes": 2023,
+      "sha256": "9bb42380f63fc4add8bf35021624e5735d039a92f594f0740eee977568e043af",
+      "original_sha256": null
+    },
+    "inputs/executor_config.json": {
+      "bytes": 643,
+      "sha256": "6b70a2cb3ef19d3bc5bb8743082c469344fd804929c4a74dc9706773718fd3f4",
+      "original_sha256": null
+    },
+    "inputs/camera_config.json": {
+      "bytes": 783,
+      "sha256": "b5b0a9edbce79f04291a0342707642bed7d7c2b263859fe388bc4d28541ed251",
+      "original_sha256": null
+    },
+    "inputs/adcs_config.json": {
+      "bytes": 1292,
+      "sha256": "8f080f030ad81c5aef8fb0dee81ae80a65c1d2c8b40175e46554357db43f87de",
+      "original_sha256": null
+    },
+    "inputs/program.json": {
+      "bytes": 9623,
+      "sha256": "b6438d74f63463af40ede4d3977483f5e0092eaac72c50a310df4adbc5a6c070",
+      "original_sha256": null
+    },
+    "inputs/conversion.json": {
+      "bytes": 13846,
+      "sha256": "3d926b0b5bb1a94de7a5cf906c67716fb5c73262de627bc04ebd0276963147e4",
+      "original_sha256": null
+    },
+    "inputs/schedule.json": {
+      "bytes": 5348,
+      "sha256": "ffd5e45d460d7270194b3c53ffbb2a98a2df7251421c5ae513686d8e43b3c871",
+      "original_sha256": null
+    },
+    "replay_metrics.json": {
+      "bytes": 31584,
+      "sha256": "40bb3b3799840e66331629e5157a77ea582e11300a01fffd6dc3f3fd59287967",
+      "original_sha256": null
+    }
+  },
+  "archive": {
+    "filename": "NIRS_NIR010_E01-12_MBH_replay.zip",
+    "bytes": 13145872,
+    "sha256": "84f0710f733825058528a04e28896735378a2a709cd10ff4cfbd66908ad06906"
+  }
+}

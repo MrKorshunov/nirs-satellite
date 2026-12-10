@@ -1,0 +1,13 @@
+{
+  "scenario": "E01-12",
+  "method": "mbh_reduced",
+  "planning_budget_s": 60,
+  "vizard_version": "2.4",
+  "recording_cadence_s": 10,
+  "frame_elapsed_s": 4350,
+  "sha256": {
+    "program.json": "b6438d74f63463af40ede4d3977483f5e0092eaac72c50a310df4adbc5a6c070",
+    "E01-12_60_mbh_reduced.bin": "4d64817f27204894eabe927ef464b76f880d27feefe2d49f049068e93d3a4d50",
+    "vizard.png": "83e188d81c86bb097df3623e8373091d09627187c58bd46d5281427fc50c8f52"
+  }
+}

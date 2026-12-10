@@ -1,0 +1,18 @@
+{
+  "level": "compact",
+  "attempts": 80,
+  "attempts_expected": 80,
+  "attempts_recorded": 80,
+  "executions_linked": 80,
+  "separate_physical_executions": 62,
+  "not_executed": {},
+  "physical_checks_passed": 80,
+  "physical_executions": 62,
+  "secondary_assessments": 18,
+  "partial_or_missed_operations": {
+    "time_grid_reduction": 10
+  },
+  "max_data_residual_bits": 0.0,
+  "max_energy_residual_j": 2.9103830456733704e-11,
+  "energy_step_recomputed": false
+}
