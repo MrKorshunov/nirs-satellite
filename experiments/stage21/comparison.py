@@ -59,6 +59,8 @@ def study_cases():
         key = f"graph-control-{horizon}"
         cases[key] = Case(key, horizon, MAIN_SEED, 240, "graph", control_observations=24,
                           methods=("improved_full", "improved_reduced", "mbh_reduced"), replay=False)
+    key = "quota-5-43200"
+    cases[key] = Case(key, 43200, MAIN_SEED, 240, "energy_additional", quota_wh=5)
     return cases
 
 
@@ -152,7 +154,7 @@ def run_case(root, case, methods, *, protective_seconds, control_observations=No
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--matrix", choices=("all", "nominal", "catalog", "memory", "rate", "energy", "graph"))
+    parser.add_argument("--matrix", choices=("all", "nominal", "catalog", "memory", "rate", "energy", "energy_additional", "graph"))
     parser.add_argument("--case")
     parser.add_argument("--method", choices=(*METHODS, "improved_reduced"))
     parser.add_argument("--output", type=Path)
