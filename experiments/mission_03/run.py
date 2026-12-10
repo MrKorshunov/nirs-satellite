@@ -323,6 +323,8 @@ def main():
     parser.add_argument("--orbit-config", type=Path, default=input_path("orbit"))
     parser.add_argument("--power-config", type=Path, default=input_path("power"))
     parser.add_argument("--record-environment", action="store_true")
+    parser.add_argument("--product-fifo", action="store_true",
+                        help="Use chronological native partition selection for one-second point products")
     parser.add_argument("--regions",type=Path,default=input_path("territories"),
                         help="Spherical rotating-Earth fixed polygon regions")
     parser.add_argument("--program",type=Path,
@@ -536,7 +538,9 @@ def main():
     data=attach_datachain(
         sim,task,sc,earth_message,float(orbit["reference_radius_m"]),
         access_message,adcs.guidance_msg,step,profile="nominal",
-        config_path_override=camera_config_path)
+        config_path_override=camera_config_path, product_fifo=args.product_fifo)
+    if args.product_fifo and (not universal or any(j.get("kind", "point") != "point" for j in cfg["tasks"])):
+        raise ValueError("Product FIFO is only supported for universal point-task programs")
     if point_policy:
         station = mission_cfg["downlink"]["ground_station"]
         set_point(data.station_model, station["latitude_deg"], station["longitude_deg"], station["altitude_m"])
