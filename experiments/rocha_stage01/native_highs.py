@@ -47,8 +47,11 @@ def solve_native(matrix, model, low, high, options, *, warm_start=None, on_incum
             values = np.fromiter((ptr[j] for j in range(lp.num_col_)),
                                  dtype=np.float64, count=lp.num_col_)
             on_incumbent(SimpleNamespace(x=values, fun=float(data.objective_function_value),
-                mip_dual_bound=float(data.mip_dual_bound), mip_gap=float(data.mip_gap),
-                status=1, message="Native HiGHS improving incumbent"))
+                # Improving-solution callbacks may precede a valid global dual bound.
+                # In a local warm-start probe the first callback reported -1 while
+                # the true minimum was -2. Do not certify a bound from this event.
+                mip_dual_bound=None, mip_gap=None,
+                status=1, message="Native HiGHS improving incumbent; global bound not certified"))
         check(solver.setCallback(callback, None), "setCallback")
         check(solver.startCallback(cb.kCallbackMipImprovingSolution), "startCallback")
     run_status = solver.run()
