@@ -20,7 +20,7 @@ from experiments.cubesat6u.catalog import make_catalog, opportunity_table
 from experiments.cubesat6u.profile import PROFILE, configurations
 from experiments.cubesat6u.run import budget, reference
 from experiments.cubesat6u.catalog_selection import LEGACY_CATALOG
-from experiments.rocha_stage01.benchmark import Resources, Setup, Task
+from experiments.rocha_stage01.benchmark import EngineeringSetup, Resources, Setup, Task
 from experiments.rocha_stage01.planner import plan
 from experiments.rocha_stage01.validate import Activity, validate
 from experiments.stage02_integration.adapter import (
@@ -220,7 +220,9 @@ def load_inputs(path):
         if isinstance(value, list):
             resources[key] = tuple(value)
     data["bindings"] = {int(key): value for key, value in data["bindings"].items()}
-    return Inputs(PhysicalScenario(**scenario), Resources(**resources), Setup(**data.pop("setup")), **data)
+    setup = data.pop("setup")
+    setup_type = EngineeringSetup if "before_observation_s" in setup else Setup
+    return Inputs(PhysicalScenario(**scenario), Resources(**resources), setup_type(**setup), **data)
 
 
 def planning(out, inputs, method, seconds, source, digest):

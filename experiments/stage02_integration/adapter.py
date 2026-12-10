@@ -7,7 +7,7 @@ import math
 from pathlib import Path
 
 from experiments.mission_03.epoch import read_epoch
-from experiments.rocha_stage01.benchmark import Resources, Scenario, Setup, Task
+from experiments.rocha_stage01.benchmark import EngineeringSetup, Resources, Scenario, Setup, Task
 from experiments.rocha_stage01.graph import build_graph
 from experiments.rocha_stage01.planner import formulation_for
 from experiments.rocha_stage01.validate import validate, validate_path
@@ -233,6 +233,9 @@ def physical_program(inputs, activities):
         op_id = binding["operation_id"]
         start, end = activity.start, activity.start + activity.duration
         step = inputs.step
+        if isinstance(inputs.setup, EngineeringSetup) and any(
+                abs(t/step - round(t/step)) > CLOCK_EPS for t in (start, end)):
+            raise ValueError("An engineering operation cannot be silently quantized")
         first = math.ceil((start - CLOCK_EPS) / step) * step
         last = math.floor((end + CLOCK_EPS) / step) * step
         if not (0 <= first <= inputs.scenario.horizon and 0 <= last <= inputs.scenario.horizon):

@@ -92,7 +92,7 @@ def make_case(catalog, name, horizon_override=None):
 
 
 def simulate(root, name, destination, horizon, *, program=None, probe=False, viz=False,
-             cubesat=False, record_environment=False):
+             cubesat=False, record_environment=False, product_fifo=False):
     cmd = [
         sys.executable, "-X", "faulthandler", "-m", "experiments.mission_03.run",
         "--config", str(root / "executor_config.json"),
@@ -113,6 +113,8 @@ def simulate(root, name, destination, horizon, *, program=None, probe=False, viz
                 "--power-config", str(root / "power_config.json")]
     if record_environment:
         cmd += ["--record-environment"]
+    if product_fifo:
+        cmd += ["--product-fifo"]
     started = perf_counter()
     with (destination.parent / f"{destination.name}.log").open("w", encoding="utf-8") as log:
         subprocess.run(cmd, check=True, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT,

@@ -67,6 +67,25 @@ class Setup:
 
 
 @dataclass(frozen=True)
+class EngineeringSetup(Setup):
+    """Fixed, asymmetric CubeSat transition contract; historical Setup is unchanged."""
+    before_observation_s: int = 60
+    after_observation_s: int = 66
+    initial_pointing_s: int = 60
+
+    def __post_init__(self):
+        angular = (self.observation_pitch, self.download_pitch,
+                   self.observation_roll_seconds_per_degree, self.observation_pitch_seconds_per_degree,
+                   self.download_roll_seconds_per_degree, self.download_pitch_seconds_per_degree)
+        if any(angular):
+            raise ValueError("The fixed engineering profile does not use angular setup coefficients")
+        reserves = (self.observation_offset, self.download_offset, self.before_observation_s,
+                    self.after_observation_s, self.initial_pointing_s)
+        if any(not isfinite(x) or x < 0 or x != int(x) for x in reserves):
+            raise ValueError("Engineering reserves must be nonnegative integer seconds")
+
+
+@dataclass(frozen=True)
 class Profile:
     name: str
     provenance: str

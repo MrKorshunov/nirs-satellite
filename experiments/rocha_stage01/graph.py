@@ -2,8 +2,9 @@
 
 from dataclasses import dataclass
 from itertools import product
+from math import isfinite
 
-from .benchmark import Resources, Scenario, Setup, Task
+from .benchmark import EngineeringSetup, Resources, Scenario, Setup, Task
 
 
 @dataclass(frozen=True)
@@ -27,6 +28,18 @@ def setup_terms(
     left: Task, right: Task, setup: Setup, *, mixed: bool, agile: bool,
 ) -> tuple[float, float]:
     """Return the constant and the multiplier of the absolute pitch difference."""
+    if isinstance(setup, EngineeringSetup):
+        if left.kind == "source" and right.kind == "observation":
+            return setup.initial_pointing_s, 0
+        if left.kind == "observation" and right.kind == "observation":
+            return setup.observation_offset, 0
+        if left.kind == "download" and right.kind == "download":
+            return setup.download_offset, 0
+        if mixed and left.kind == "download" and right.kind == "observation":
+            return setup.before_observation_s, 0
+        if mixed and left.kind == "observation" and right.kind == "download":
+            return setup.after_observation_s, 0
+        return 0, 0
     kinds = {n.kind for n in (left, right)} & {"observation", "download"}
     if kinds == {"observation"}:
         roll_rate = setup.observation_roll_seconds_per_degree
@@ -65,13 +78,19 @@ def _partition(tasks: list[Task], gap: float) -> list[list[Task]]:
 
 def build_graph(
     scenario: Scenario, resources: Resources, setup: Setup, mode: str, agile: bool = True,
+    *, reduction_gap_scale: float = 1.0,
 ) -> Graph:
     if mode not in {"full", "reduced", "singleton"}:
         raise ValueError(f"unknown graph {mode!r}")
+    if (not isfinite(reduction_gap_scale) or reduction_gap_scale < 1
+            or (reduction_gap_scale != 1 and (mode != "reduced" or not isinstance(setup, EngineeringSetup)))):
+        raise ValueError("Only conservative engineering block-gap enlargement is supported")
     real = sorted(
         (task for task in scenario.tasks
          if task.end - task.start >= minimum_duration(task, scenario, resources)
-         and scenario.observation_duration * resources.observation_rate <= resources.storage_capacity),
+         and scenario.observation_duration * resources.observation_rate <= resources.storage_capacity
+         and (not isinstance(setup, EngineeringSetup) or task.kind != "observation"
+              or task.end >= setup.initial_pointing_s + scenario.observation_duration)),
         key=lambda task: (task.start, task.end, task.id),
     )
     sink = len(scenario.tasks) + 1
@@ -94,15 +113,19 @@ def build_graph(
         if agile:
             gap += 2 * max(setup.observation_pitch, setup.download_pitch) * max(
                 setup.observation_pitch_seconds_per_degree, setup.download_pitch_seconds_per_degree)
-        blocks = _partition(real, gap)
+        if isinstance(setup, EngineeringSetup):
+            gap = max(gap, setup.before_observation_s, setup.after_observation_s)
+        blocks = _partition(real, gap * reduction_gap_scale)
     blocks = [block for block in blocks if block]
     block_ids = tuple(tuple(task.id for task in block) for block in blocks)
 
     def possible(p: int, q: int) -> bool:
         left, right = nodes[p], nodes[q]
+        reserve = setup_terms(left, right, setup, mixed=True, agile=agile)[0] if isinstance(
+            setup, EngineeringSetup) else 0
         return (
             p != q
-            and left.start + minimum_duration(left, scenario, resources)
+            and left.start + minimum_duration(left, scenario, resources) + reserve
             <= right.end - minimum_duration(right, scenario, resources)
         )
 

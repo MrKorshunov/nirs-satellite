@@ -1,0 +1,163 @@
+name: Stage 2.1 nominal verification
+on:
+  pull_request:
+    paths:
+      - "experiments/rocha_stage01/**"
+      - "experiments/stage21/**"
+      - "experiments/stage02_integration/**"
+      - "experiments/cubesat6u/**"
+      - "experiments/mission_01/**"
+      - "experiments/mission_03/**"
+      - "tests/test_stage21*"
+      - "docs/research/stage21/**"
+      - ".github/workflows/stage21-nominal-verification.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: stage21-verification-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+env:
+  OPENBLAS_NUM_THREADS: "1"
+  OMP_NUM_THREADS: "1"
+  PYTHONUTF8: "1"
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m pip install -r experiments/rocha_stage01/requirements.txt
+      - run: python -m unittest tests.test_stage21_engineering_planner tests.test_stage21_partition_delivery tests.test_stage21_native_incumbent -v
+  native-and-archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m pip install "bsk[all,examples]==2.12.2" -r science_requirements.txt -r experiments/rocha_stage01/requirements.txt
+      - run: python -m unittest tests.test_stage21_native_product_fifo tests.test_stage21_compact_audit tests.test_cubesat6u_candidate -v
+      - run: python -m experiments.stage21.verify --compact docs/research/stage21/evidence --report docs/research/stage21
+  full-fifo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - horizon: 21600
+            method: fifo
+          - horizon: 43200
+            method: fifo_star
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m pip install "bsk[all,examples]==2.12.2" -r science_requirements.txt -r experiments/rocha_stage01/requirements.txt
+      - run: python -m experiments.stage02_integration.prepare_data
+      - run: python -m experiments.stage21.nominal --horizon ${{ matrix.horizon }} --methods ${{ matrix.method }} --output results/nominal --replay
+      - name: Require actual physical and chronological packet acceptance
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          row = json.loads(Path("results/nominal/${{ matrix.method }}/metrics.json").read_text())
+          assert row["mathematical_status"] == "valid", row
+          assert row["physical_status"] == "executed", row
+          assert row["plan_execution_status"] == "complete", row
+          assert row["delivered_products"] == row["delivered_bits"] // 128_000_000, row
+          assert row["minimum_battery_wh"] >= 20, row
+          if row["delivered_bits"] == 3_440_000_000:
+              assert row["delivered_products"] == 26 and row["partial_products"] == 1, row
+          print("FULL FIFO ACCEPTANCE:", row)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nominal-full-${{ matrix.horizon }}-${{ matrix.method }}
+          path: results/nominal/
+  diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        horizon: [21600, 43200]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m pip install "bsk[all,examples]==2.12.2" -r science_requirements.txt -r experiments/rocha_stage01/requirements.txt
+      - run: python -m experiments.stage02_integration.prepare_data
+      - name: Identical diagnostic inputs for all methods, limited optical subset only
+        run: >-
+          python -m experiments.stage21.nominal --horizon ${{ matrix.horizon }}
+          --methods fifo fifo_star original_full improved_full improved_reduced mbh_reduced
+          --control-observations 24 --protective-seconds 900 --output results/nominal --replay
+          --replay-methods fifo fifo_star original_full improved_full mbh_reduced
+      - name: Require real solver solutions and actual physical execution
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root = Path("results/nominal")
+          data = json.loads((root/"nominal_manifest.json").read_text())
+          methods = data["methods"]
+          for name,row in methods.items():
+              assert row["worker_status"] == "completed", (name,row)
+              assert row["mathematical_status"] == "valid", (name,row)
+              assert row["selected_status"] != "verified_seed", (name,row)
+              assert row["independent_upper_bound"] >= row["objective"] - 1e-5, (name,row)
+              assert row["certified_upper_bound"] >= row["objective"] - 1e-5, (name,row)
+              if name != "improved_reduced":
+                  assert row["physical_status"] == "executed", (name,row)
+                  assert row["plan_execution_status"] == "complete", (name,row)
+                  assert row["minimum_battery_wh"] >= 20, (name,row)
+                  assert row["memory_max_bits"] <= 32_768_000_000 + 1, (name,row)
+                  assert not any(row["resource_flags"].values()), (name,row)
+                  assert abs(row["actual_objective"]-row["objective"]) <= 1e-5, (name,row)
+                  assert abs(row["information_residual_bits"]) <= 1, (name,row)
+                  assert row["energy_residual_j"] <= 1e-5, (name,row)
+                  assert row["delivered_products"] == row["delivered_bits"] // 128_000_000, (name,row)
+          assert methods["fifo"]["objective"] == methods["fifo_star"]["objective"], methods
+          graph = data["graph_diagnostic"]
+          assert graph["full_incumbent_route_embeds_in_reduced"], graph
+          assert graph["mbh_gain_from_seed"] >= -1e-5, graph
+          if methods["improved_full"]["selected_status"] == methods["improved_reduced"]["selected_status"] == "optimal":
+              assert abs(graph["objectives"]["improved_full"]-graph["objectives"]["improved_reduced"]) <= 1e-5, graph
+          print("GRAPH DIAGNOSTIC:", {k:v for k,v in graph.items() if k != "mbh_trace"})
+          print("ALL CONTROL METRICS:", methods)
+          PY
+      - name: Limited graph and MBH allowance sensitivity
+        run: python -m experiments.stage21.sensitivity --root results/nominal --seconds 120
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nominal-diagnostic-${{ matrix.horizon }}
+          path: results/nominal/
+  historical:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [E02-B90, E05-05]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m pip install "bsk[all,examples]==2.12.2" -r science_requirements.txt -r experiments/rocha_stage01/requirements.txt
+      - run: python -m experiments.stage21.historical_control --case ${{ matrix.case }} --output results/historical
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: historical-${{ matrix.case }}
+          path: results/historical/

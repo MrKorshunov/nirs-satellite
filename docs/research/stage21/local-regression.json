@@ -1,0 +1,24 @@
+{
+  "unit_tests": 194,
+  "legacy_pass": 16,
+  "legacy_total": 16,
+  "legacy_cases": {
+    "reference": true,
+    "repeat_reference": true,
+    "shift_epoch": true,
+    "idle": true,
+    "one": true,
+    "two": true,
+    "external_four": true,
+    "offtrack": true,
+    "low_battery": true,
+    "no_station": true,
+    "memory_backpressure": true,
+    "expired_window": true,
+    "repeated_downlink": true,
+    "partial_link": true,
+    "slow_wheels": true,
+    "refined_step": true
+  },
+  "python": "3.13.17 (tags/v3.13.17:64e080d, Oct 21 2026, 14:08:53) [MSC v.1944 64 bit (AMD64)]"
+}

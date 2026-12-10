@@ -1,0 +1,87 @@
+[
+  {
+    "method": "fifo",
+    "paired_count": 2,
+    "value_deltas": [
+      230,
+      60
+    ],
+    "by_seed": {
+      "A": 230,
+      "B": 60
+    },
+    "median": 145.0,
+    "range": [
+      60,
+      230
+    ]
+  },
+  {
+    "method": "fifo_star",
+    "paired_count": 2,
+    "value_deltas": [
+      230,
+      60
+    ],
+    "by_seed": {
+      "A": 230,
+      "B": 60
+    },
+    "median": 145.0,
+    "range": [
+      60,
+      230
+    ]
+  },
+  {
+    "method": "original_full",
+    "paired_count": 2,
+    "value_deltas": [
+      110,
+      410
+    ],
+    "by_seed": {
+      "A": 110,
+      "B": 410
+    },
+    "median": 260.0,
+    "range": [
+      110,
+      410
+    ]
+  },
+  {
+    "method": "improved_full",
+    "paired_count": 2,
+    "value_deltas": [
+      40,
+      -440
+    ],
+    "by_seed": {
+      "A": 40,
+      "B": -440
+    },
+    "median": -200.0,
+    "range": [
+      -440,
+      40
+    ]
+  },
+  {
+    "method": "mbh_reduced",
+    "paired_count": 2,
+    "value_deltas": [
+      200,
+      210
+    ],
+    "by_seed": {
+      "A": 200,
+      "B": 210
+    },
+    "median": 205.0,
+    "range": [
+      200,
+      210
+    ]
+  }
+]
