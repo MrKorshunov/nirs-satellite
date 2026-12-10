@@ -4,6 +4,7 @@ import csv
 import json
 import math
 from pathlib import Path
+from dataclasses import asdict
 
 import numpy as np
 
@@ -116,7 +117,7 @@ def control_program(inputs, profile):
             "execution_policy": "provided_order_only", "tasks": jobs, "downlink_windows": contacts}
 
 
-def verify_execution(root, program, profile):
+def verify_execution(root, program, profile, inputs):
     physical = root / "physical"
     report = read(physical / "mission03_summary.json")
     trace = np.genfromtxt(physical / "adcs_trace.csv", delimiter=",", names=True)
@@ -128,7 +129,7 @@ def verify_execution(root, program, profile):
     expected_tx = 0
     expected_max = 0
     for row in rows:
-        t = int(float(row["time_s"]))
+        t = round(float(row["time_s"]))
         if t in captures:
             expected_bits += PRODUCT_BITS
         if any(c["start_s"] < t <= c["end_s"] for c in program["downlink_windows"]):
@@ -140,7 +141,7 @@ def verify_execution(root, program, profile):
     rate = np.column_stack([trace[f"omega_BR_B_rad_s_{i}"] for i in (1, 2, 3)])
     rpm = np.column_stack([trace[f"wheel_speed_rad_s_{i}"] for i in (1, 2, 3)]) * 60/(2*math.pi)
     torque = np.column_stack([trace[f"wheel_torque_applied_Nm_{i}"] for i in (1, 2, 3)])
-    shot = np.isin(trace["time_s"], list(captures))
+    shot = np.isin(np.rint(trace["time_s"]*1e9).astype(np.int64), [t*1_000_000_000 for t in captures])
     error = np.degrees(4*np.arctan(np.linalg.norm(att[shot], axis=1)))
     angular_rate = np.linalg.norm(rate[shot], axis=1)
     ready = ((np.linalg.norm(att, axis=1) <= math.tan(math.radians(cap_value(profile,"boresight_error_deg"))/4))
@@ -162,12 +163,36 @@ def verify_execution(root, program, profile):
     from .verify import power_balance
     power_check = power_balance(physical / "power_states.csv", profile["power"]["battery_capacity_wh"],
                                 profile["power"]["cycle_efficiency"])
+    actual_power = np.genfromtxt(physical / "power_states.csv", delimiter=",", names=True)
+    idle_power = np.genfromtxt(root / "geometry/power_states.csv", delimiter=",", names=True)
+    if not np.allclose(actual_power["time_s"], idle_power["time_s"], atol=1e-8, rtol=0):
+        raise AssertionError("Candidate and reference energy clocks differ")
+    dt = np.diff(actual_power["time_s"])
+    eta = math.sqrt(profile["power"]["cycle_efficiency"])
+    extra_bus = float(np.sum(np.maximum(0., idle_power["base_w"][1:] - actual_power["base_w"][1:])*dt)/3600)
+    extra_camera = float(np.sum(np.maximum(0., -actual_power["imager_w"][1:])*dt)/3600)
+    radio_wh = float(np.sum(np.maximum(0., -actual_power["transmitter_w"][1:])*dt)/3600)
+    solar_loss = float(np.sum(np.maximum(0., idle_power["panel_w"][1:] - actual_power["panel_w"][1:])*dt)/3600)
+    measured_obs_bound = (extra_bus + extra_camera + solar_loss)/eta
+    obs_bound = len(program["tasks"]) * inputs.step * inputs.resources.observation_energy
+    radio_bound = sum(c["end_s"]-c["start_s"] for c in program["downlink_windows"]) * inputs.resources.download_energy
+    energy_evidence = {"extra_bus_wh": extra_bus, "camera_increment_wh": extra_camera,
+        "positive_solar_loss_vs_idle_wh": solar_loss, "actual_radio_bus_wh": radio_wh,
+        "measured_obs_battery_equivalent_upper_wh": measured_obs_bound,
+        "scheduled_obs_bound_wh": obs_bound, "scheduled_radio_bound_wh": radio_bound,
+        "measured_radio_battery_equivalent_upper_wh": radio_wh/eta,
+        "total_scheduled_bound_wh": obs_bound+radio_bound,
+        "operational_quota_wh": inputs.resources.energy_initial}
+    grid_mismatches = [{"id": t["id"], "actual_s": t["capture_times_s"], "planned_s": j["planned_end_s"]}
+        for t, j in zip(report["tasks"], program["tasks"], strict=True)
+        if [round(v*1e9) for v in t["capture_times_s"]] != [round(j["planned_end_s"]*1e9)]]
     checks = {
         "native_physical_checks": bool(report["checks_passed"]),
         "energy_balance": bool(power_check["balance_ok"]),
         "all_planned_exposures": report["completed_tasks"] == len(program["tasks"]) and len(captures) >= 2,
-        "all_planned_exposures_on_grid": all(t["capture_times_s"] == [j["planned_end_s"]]
-            for t, j in zip(report["tasks"], program["tasks"], strict=True)),
+        "all_planned_exposures_on_grid": not grid_mismatches,
+        "operation_energy_bound": (measured_obs_bound <= obs_bound+1e-6 and radio_wh/eta <= radio_bound+1e-6
+                                   and obs_bound+radio_bound <= inputs.resources.energy_initial+1e-6),
         "packet_size_and_cadence": packet_ok,
         "positive_downlink": report["transmitted_bits"] > 0,
         "planned_vs_actual_bits": abs(report["transmitted_bits"]-expected_tx) <= 1
@@ -183,7 +208,8 @@ def verify_execution(root, program, profile):
             and max(settle) + profile["power"]["control_step_s"] <= profile["capture"]["transition_reserve_s"]),
         "no_simultaneous_imaging_tx": not any(float(r["generated_bits"])>0 and float(r["delivered_bits"])>0 for r in rows),
     }
-    result = {"checks": checks, "power_balance": power_check,
+    result = {"checks": checks, "power_balance": power_check, "operation_energy": energy_evidence,
+              "grid_mismatches": grid_mismatches,
               "planned_observations": len(program["tasks"]), "actual_observations": report["completed_tasks"],
               "expected_transmitted_bits": expected_tx, "actual_transmitted_bits": report["transmitted_bits"],
               "expected_final_bits": expected_bits, "final_bits": report["final_stored_bits"],
@@ -194,6 +220,7 @@ def verify_execution(root, program, profile):
               "max_capture_rate_rad_s": float(np.max(angular_rate)) if len(error) else None,
               "max_wheel_momentum_nms": momentum.tolist(), "max_wheel_torque_nm": float(np.max(np.abs(torque), axis=0).max())}
     write(root / "physical_checks.json", result)
+    print(json.dumps(result, indent=2), flush=True)
     if not all(checks.values()):
         raise AssertionError(f"Candidate controls failed: {[k for k,v in checks.items() if not v]}")
     return result
@@ -215,7 +242,17 @@ def run(root, horizon):
     pure, excluded = load_windows(candidate_dir, candidate, catalog)
     idle = np.genfromtxt(candidate_dir / "geometry/power_states.csv", delimiter=",", names=True)
     pure = budget(pure, configurations(candidate)["power"], idle)
-    from .verify import reference_metrics
+    from .verify import reference_metrics, frozen_coverage
+    old_obs, old_radio = frozen_coverage("civil_20260922_240", horizon)
+    observed = [[int(t.start), int(t.end)] for t in old_excluded.scenario.tasks if t.kind == "observation"]
+    radio = [[int(t.start), int(t.end)] for t in old_excluded.scenario.tasks if t.kind == "download"]
+    if sorted(old_obs) != sorted(observed) or sorted(old_radio) != sorted(radio):
+        raise AssertionError("Historical frozen coverage changed")
+    # New versioned candidate window manifest; never overwrite the historical reference.
+    for key, entry in (("legacy_pure", old_pure), ("legacy_contact_exclusion", old_excluded),
+                       ("candidate_pure", pure), ("candidate_contact_exclusion", excluded)):
+        write(root / f"{key}_windows.json", [{"task": asdict(t), "binding": entry.bindings[t.id]}
+                                              for t in entry.scenario.tasks])
     access = {"horizon_s": horizon,
               "legacy_reference": reference_metrics(legacy_dir, old),
               "candidate_reference": reference_metrics(candidate_dir, candidate), "catalog_sha256": sha256(NOMINAL_CATALOG),
@@ -232,8 +269,7 @@ def run(root, horizon):
         raise AssertionError("Control program is too weak to test sequential slews")
     simulate(candidate_dir, "engineering_control", candidate_dir / "physical", horizon,
              program=candidate_dir / "program.json", cubesat=True, record_environment=True)
-    result = verify_execution(candidate_dir, program, candidate)
-    print(json.dumps(result, indent=2), flush=True)
+    verify_execution(candidate_dir, program, candidate, pure)
 
 
 if __name__ == "__main__":
