@@ -55,7 +55,8 @@ class MissionComponents:
 
 def attach(sim, task: str, spacecraft, planet_msg, earth_radius_m: float,
            target_access_msg, pointing_guidance_msg, step_s: float,
-           profile: str = "nominal", config_path_override: Path | None = None) -> MissionComponents:
+           profile: str = "nominal", config_path_override: Path | None = None,
+           product_fifo: bool = False) -> MissionComponents:
     if profile not in CONFIG_BY_PROFILE:
         raise ValueError("Unknown synthetic radio profile")
     config_path = Path(config_path_override) if config_path_override else CONFIG_BY_PROFILE[profile]
@@ -117,7 +118,15 @@ def attach(sim, task: str, spacecraft, planet_msg, earth_radius_m: float,
     storage.addDataNodeToModel(transmitter.nodeDataOutMsg)
     storage.addPartition(str(storage_cfg["partition_name"]))
     sim.AddModelToTask(task, storage, ModelPriority=89)
-    transmitter.addStorageUnitToTransmitter(storage.storageUnitDataOutMsg)
+    if product_fifo:
+        if step_s != 1 or radio_cfg["rate_bits_per_s"] != 8*radio_cfg["packet_bytes"]:
+            raise ValueError("Native product FIFO requires one full packet per one-second tick")
+        from experiments.mission_01.product_fifo import ProductFIFO
+        selector = ProductFIFO(storage.storageUnitDataOutMsg, 8*radio_cfg["packet_bytes"])
+        sim.AddModelToTask(task, selector, ModelPriority=97)
+        transmitter.addStorageUnitToTransmitter(selector.message)
+    else:
+        transmitter.addStorageUnitToTransmitter(storage.storageUnitDataOutMsg)
 
     recorders = (
         radio_access.recorder(),
