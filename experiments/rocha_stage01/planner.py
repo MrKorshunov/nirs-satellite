@@ -34,7 +34,7 @@ class PlanSnapshot:
     checked_at: float | None
 
 
-def _plan(clock: WorkerClock, scenario, resources, setup, method, relative_gap):
+def _plan(clock: WorkerClock, scenario, resources, setup, method, relative_gap, native_diagnostic=False):
     formulation, agile = formulation_for(method)
     graph: Graph | None = None
 
@@ -83,10 +83,11 @@ def _plan(clock: WorkerClock, scenario, resources, setup, method, relative_gap):
         result = mbh(scenario, resources, setup, graph, clock.deadline.remaining(), agile=agile,
                      clock=clock, checkpoint=checkpoint, progress=lambda step: clock.emit("step", step))
         return last or snapshot(result.solver, result.activities)
-    if isinstance(setup, EngineeringSetup):
-        # SciPy's MILP interface has no incumbent callback or warm-start.
-        # Save a separately labelled, independently checked feasible seed
-        # before entering the native solver; never present it as solver output.
+    seed = None
+    path = None
+    use_native = isinstance(setup, EngineeringSetup) or native_diagnostic
+    if use_native:
+        # Keep the independent seed distinct from a native incumbent.
         greedy = fifo(scenario, resources, setup, agile=agile,
                       seconds=clock.deadline.remaining(), clock=clock)
         seed = greedy.activities
@@ -99,8 +100,23 @@ def _plan(clock: WorkerClock, scenario, resources, setup, method, relative_gap):
         if not checked.violations:
             checkpoint(Solution("verified_seed", "Independent FIFO seed, not a MILP incumbent",
                                 path, seed, checked.objective, None, None, 0., 0, 0, 0), seed)
+        else:
+            seed = path = None
     model = clock.measure("model_s", ScheduleMILP, scenario, resources, setup, graph, formulation, agile=agile)
-    solved = model.solve(clock.deadline.remaining(), relative_gap=relative_gap, clock=clock)
+    native_best = None
+    def native_incumbent(solved):
+        nonlocal native_best
+        current = snapshot(solved, solved.activities)
+        if (current.validation is not None and not current.validation.violations and
+                (native_best is None or current.validation.objective > native_best.validation.objective + EPS)):
+            native_best = current
+            clock.emit("native_incumbent", current)
+    if use_native:
+        warm = model.warm_start(path, seed) if path is not None else None
+        solved = model.solve(clock.deadline.remaining(), relative_gap=relative_gap, clock=clock,
+                             native=True, warm_start=warm, on_incumbent=native_incumbent)
+    else:
+        solved = model.solve(clock.deadline.remaining(), relative_gap=relative_gap, clock=clock)
     final = snapshot(solved, solved.activities)
     if (final.validation is not None and not final.validation.violations
             and (not isinstance(setup, EngineeringSetup) or last is None
@@ -111,9 +127,9 @@ def _plan(clock: WorkerClock, scenario, resources, setup, method, relative_gap):
 
 def plan(
     scenario: Scenario, resources: Resources, setup: Setup, method: str, seconds: float | None = None, *,
-    relative_gap: float = 0.0,
+    relative_gap: float = 0.0, native_diagnostic: bool = False,
 ) -> Supervised:
     """Run one algorithm. On interruption only a fully checked checkpoint is eligible."""
     if method not in METHODS:
         raise ValueError(f"unknown planning method: {method}")
-    return supervise(_plan, (scenario, resources, setup, method, relative_gap), seconds)
+    return supervise(_plan, (scenario, resources, setup, method, relative_gap, native_diagnostic), seconds)
