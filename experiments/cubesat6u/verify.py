@@ -1,6 +1,7 @@
 """Independent engineering checks and compact evidence from CubeSat 6U runs."""
 
 import argparse
+import csv
 from collections import Counter
 import math
 from pathlib import Path
@@ -9,7 +10,8 @@ import numpy as np
 from Basilisk.utilities import RigidBodyKinematics as rbk
 
 from experiments.stage02_integration.analyze import power_balance, reserve_audit
-from experiments.stage02_integration.run import simulate, write
+from experiments.stage02_integration.run import sha256, simulate, write
+from .catalog_selection import CATALOGS, LEGACY_CATALOG, ROOT, SEEDS, SIZES
 from .geometry import reference_axes
 from .profile import PROFILE, mode_loads, read
 
@@ -130,6 +132,87 @@ def protection_probe(directory, profile):
                                    power["cycle_efficiency"])}
 
 
+# Coverage is a property of the frozen request set, not a physical limit.
+COVERAGE_REFERENCE = ROOT / "docs/research/stage21-real-catalog"
+
+
+def identify_catalog(run, manifest):
+    """Identify only a known frozen catalog by source digest and snapshot."""
+    digest = manifest["catalog_sha256"]
+    candidates = [("legacy", LEGACY_CATALOG)]
+    candidates.extend((f"civil_{seed}_{size}", CATALOGS / f"civil_{seed}_{size}.json")
+                      for seed in SEEDS for size in SIZES)
+    for name, path in candidates:
+        if sha256(path) != digest:
+            continue
+        snapshot = run / "catalog.json"
+        if snapshot.exists():
+            if read(snapshot) != read(path):
+                raise AssertionError("Executed catalog differs from the frozen source")
+        elif name != "legacy":
+            raise AssertionError("Civilian run is missing its catalog snapshot")
+        return name
+    raise AssertionError("Unknown frozen catalog digest; cannot establish coverage expectations")
+
+
+def frozen_coverage(catalog_name, horizon):
+    """Read the pre-existing independent access audit, not the tested plan."""
+    with (COVERAGE_REFERENCE / "windows.csv").open(encoding="utf-8-sig", newline="") as stream:
+        windows = [[int(row["start_s"]), int(row["end_s"])] for row in csv.DictReader(stream)
+                   if row["catalog"] == catalog_name and int(row["horizon_h"]) * 3600 == horizon
+                   and row["layer"] == "planner"]
+    with (COVERAGE_REFERENCE / "contact_windows.csv").open(encoding="utf-8-sig", newline="") as stream:
+        contacts = [[int(row["start_s"]), int(row["end_s"])] for row in csv.DictReader(stream)
+                    if int(row["horizon_h"]) * 3600 == horizon and row["planner_eligible"] == "True"]
+    if not windows or not contacts:
+        raise AssertionError("Missing frozen civilian coverage reference")
+    return windows, contacts
+
+
+def window_counts(windows, horizon):
+    """Report temporal coverage without imposing synthetic target placement."""
+    return {"total": len(windows),
+            "first_half": sum(a < horizon / 2 for a, _ in windows),
+            "second_half": sum(b > horizon / 2 for _, b in windows),
+            "final_decile": sum(b > .9 * horizon for _, b in windows)}
+
+
+def coverage_metrics(tasks, methods, horizon, catalog_name, expected=None):
+    """Keep historical strict thresholds; compare civil coverage with frozen audit."""
+    observations = [[t["start"], t["end"]] for t in tasks if t["kind"] == "observation"]
+    contacts = [[t["start"], t["end"]] for t in tasks if t["kind"] == "download"]
+    if not observations or not contacts:
+        raise AssertionError("Control horizon is missing observation opportunities or connectivity")
+    if any(not (0 <= a < b <= horizon) for a, b in observations + contacts):
+        raise AssertionError("Invalid observation or contact interval")
+    counts = window_counts(observations, horizon)
+    result = {"catalog": catalog_name, "observed_windows": counts,
+              "first_window_start_s": min(a for a, _ in observations),
+              "last_window_end_s": max(b for _, b in observations),
+              "last_window_end_fraction": max(b for _, b in observations) / horizon,
+              "contacts": len(contacts)}
+    if catalog_name == "legacy":
+        # The historical geometry was explicitly designed to satisfy this gate.
+        if not counts["final_decile"]:
+            raise AssertionError("Control horizon is missing late observation opportunities or connectivity")
+        result["policy"] = "historical_final_decile_required"
+    else:
+        if expected is None:
+            raise AssertionError("Missing frozen civilian coverage expectations")
+        expected_windows, expected_contacts = expected
+        expected_counts = window_counts(expected_windows, horizon)
+        if counts != expected_counts or len(contacts) != len(expected_contacts):
+            raise AssertionError(f"Civilian coverage differs from frozen audit: {counts}, {expected_counts}; "
+                                 f"contacts {len(contacts)} vs {len(expected_contacts)}")
+        result.update(policy="frozen_civilian_coverage", expected_windows=expected_counts,
+                      expected_contacts=len(expected_contacts),
+                      expected_last_window_end_s=max(b for _, b in expected_windows))
+    # Preserve the physical late-execution control for the 12-hour run.
+    if horizon == 43200 and not any(value["last_capture_s"] >= .75 * horizon for value in methods.values()):
+        raise AssertionError("No control execution demonstrated meaningful late 12-hour observations")
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run", type=Path)
@@ -143,11 +226,10 @@ def main():
     tasks = data["scenario"]["tasks"]
     contacts = [[task["start"], task["end"]] for task in tasks if task["kind"] == "download"]
     methods = {method: method_metrics(run, method, profile) for method in manifest["methods"]}
-    if not contacts or not any(task["kind"] == "observation" and task["end"] > .9*horizon for task in tasks):
-        raise AssertionError("Control horizon is missing late observation opportunities or connectivity")
-    if horizon == 43200 and not any(value["last_capture_s"] >= .75*horizon for value in methods.values()):
-        raise AssertionError("No control execution demonstrated meaningful late 12-hour observations")
-    result = {"horizon_s": horizon, "methods": methods, "contacts_s": contacts,
+    catalog_name = identify_catalog(run, manifest)
+    expected = None if catalog_name == "legacy" else frozen_coverage(catalog_name, horizon)
+    coverage = coverage_metrics(tasks, methods, horizon, catalog_name, expected)
+    result = {"horizon_s": horizon, "methods": methods, "contacts_s": contacts, "coverage": coverage,
               "power_budget": manifest["power_budget"], "reference": reference_metrics(args.reference, profile)}
     if args.probe_protection:
         result["forced_low_soc"] = protection_probe(run, profile)

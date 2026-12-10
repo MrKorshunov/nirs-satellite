@@ -75,3 +75,7 @@ python -m experiments.stage21.catalog_inputs --catalog inputs/research/real_targ
 ```
 
 Старый синтетический JSON перемещён без изменения в `inputs/research/archive/cubesat6u_catalog.json`. Старый протокол E01–E06 воспроизводится явно через `experiments.stage21.run freeze --legacy-study`; он не является новым номиналом. Для прежних инженерных прогонов используйте `experiments.cubesat6u.run --catalog inputs/research/archive/cubesat6u_catalog.json`. Параметры физического профиля, правило исключения окон связи и реализации алгоритмов не менялись при интеграции.
+
+## Дополнительная проверка CI и первичных источников
+
+[Протокол устранения ошибки покрытия и ограничения воспроизводимости](CI_COVERAGE_AND_SOURCES.md). Для гражданского каталога требования покрытия определены независимым замороженным аудитом; исторические и физические пороги сохраняются.
