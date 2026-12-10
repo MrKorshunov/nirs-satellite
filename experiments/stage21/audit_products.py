@@ -45,7 +45,7 @@ def fifo_delivery(operations, ledger, step):
             "delivered": delivered, "remaining": list(queued)}
 
 def partition_delivery(operations, ledger, step, *, packet_bits=16_000_000,
-                       product_bits=128_000_000):
+                       product_bits=128_000_000, require_fifo=False):
     """Audit native partition debits for an empty initial point-product buffer.
 
     This is deliberately separate from the historical FIFO reconstruction.
@@ -106,6 +106,8 @@ def partition_delivery(operations, ledger, step, *, packet_bits=16_000_000,
                 name = row["radio_partition"]
                 if name not in products or products[name]["remaining_bits"] < sent:
                     raise ValueError(f"Debit from absent or exhausted product at {tick} s")
+                if require_fifo and name != next(key for key, item in products.items() if item["remaining_bits"]):
+                    raise ValueError(f"Native transmitter violates chronological product order at {tick} s")
                 product = products[name]
                 product["remaining_bits"] -= sent
                 if product["remaining_bits"] == 0:
@@ -118,7 +120,9 @@ def partition_delivery(operations, ledger, step, *, packet_bits=16_000_000,
     if previous_tick is None or captures:
         raise ValueError("Empty or incomplete native partition ledger")
     remaining = [item for item in products.values() if item["remaining_bits"]]
-    return {"discipline": "native recorded partition debits", "count": len(delivered),
+    if require_fifo and len(delivered) != total_sent // product_bits:
+        raise ValueError("FIFO full-product count differs from packet total")
+    return {"discipline": "native chronological partition debits" if require_fifo else "native recorded partition debits", "count": len(delivered),
             "value": sum(item["value"] for item in delivered), "delivered": delivered,
             "remaining": remaining,
             "partial_count": sum(item["remaining_bits"] < item["bits"] for item in remaining),
