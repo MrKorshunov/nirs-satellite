@@ -4,10 +4,10 @@ from collections import defaultdict
 from collections.abc import Callable
 from dataclasses import dataclass, replace
 from functools import partial
-from math import ceil
+from math import ceil, floor
 from time import perf_counter, process_time
 
-from .benchmark import Resources, Scenario, Setup, Task
+from .benchmark import EngineeringSetup, Resources, Scenario, Setup, Task
 from .graph import Graph, build_graph, encode_sequence, minimum_duration, pitch_terms, setup_terms
 from .milp import ScheduleMILP, Solution
 from .timing import WorkerClock
@@ -37,11 +37,13 @@ def _earliest_start(task, duration, lower, upper, previous, setup, agile):
                 upper = min(upper, task.start + rhs / factor)
             elif rhs > 1e-7:
                 return None
+    if isinstance(setup, EngineeringSetup):
+        lower = ceil(lower - 1e-7)
     return lower if lower <= min(upper, task.end - duration) + 1e-7 else None
 
 
 def fifo(
-    scenario: Scenario, resources: Resources, setup: Setup, *, agile: bool, seconds: float,
+    scenario: Scenario, resources: Resources, setup: Setup, *, agile: bool, seconds: float | None,
     clock: WorkerClock | None = None, checkpoint=None,
 ) -> HeuristicResult:
     download_only = replace(scenario, tasks=tuple(task for task in scenario.tasks if task.kind == "download"))
@@ -105,6 +107,8 @@ def fifo(
             duration = min(latest_end - start, storage / resources.download_rate)
             if resources.download_energy:
                 duration = min(duration, available_energy / resources.download_energy)
+            if isinstance(setup, EngineeringSetup):
+                duration = floor(duration + 1e-7)
             if duration + 1e-7 < minimum_duration(task, scenario, resources):
                 continue
             storage_delta = -duration * resources.download_rate
@@ -168,7 +172,7 @@ def _intervals(graph: Graph, count: int) -> list[tuple[int, ...]]:
 
 
 def mbh(
-    scenario: Scenario, resources: Resources, setup: Setup, graph: Graph, seconds: float,
+    scenario: Scenario, resources: Resources, setup: Setup, graph: Graph, seconds: float | None,
     *, agile=True, progress: Callable[[dict], None] | None = None,
     clock: WorkerClock | None = None, checkpoint=None,
 ) -> HeuristicResult:
@@ -202,16 +206,18 @@ def mbh(
         return Solution(
             "heuristic", "See per-neighborhood solver statuses", path, incumbent, incumbent_objective,
             full_bound, gap, perf_counter() - start, len(model.model.lower),
-            sum(model.model.integral), len(model.model.row_lower),
+            model.model.binary_count, len(model.model.row_lower),
         )
 
     if checkpoint is not None:
         checkpoint(summary(), incumbent)
     for index, (operator, weight, alpha, interval) in enumerate(operations):
-        remaining = clock.deadline.remaining() if clock is not None else seconds - (perf_counter() - start)
-        if remaining <= 0:
+        remaining = (clock.deadline.remaining() if clock is not None else
+                     None if seconds is None else seconds - (perf_counter() - start))
+        if remaining is not None and remaining <= 0:
             break
-        allocation = remaining * weight / sum(item[1] for item in operations[index:])
+        allocation = (None if remaining is None else
+                      remaining * weight / sum(item[1] for item in operations[index:]))
         if operator == "initial":
             free = set(graph.arcs)
         else:
