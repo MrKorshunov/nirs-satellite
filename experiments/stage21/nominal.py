@@ -132,7 +132,8 @@ def run(directory, horizon, methods, *, protective_seconds=None, replay=False, f
                         camera, power = configs["camera"], configs["power"]
                         actual = compare(out / "physical", mapping, inputs.step,
                                          power["battery_capacity_wh"], camera["capture"], power["cycle_efficiency"])
-                        products = partition_delivery(actual["operations"], out / "physical/data_ledger.csv", inputs.step)
+                        products = partition_delivery(actual["operations"], out / "physical/data_ledger.csv", inputs.step,
+                                                      require_fifo=True)
                         info = actual["information"]
                         if (info["initial_bits"] != 0 or abs(info["generated_bits"]-products["generated_bits"]) > 1
                                 or abs(info["delivered_bits"]-products["delivered_bits"]) > 1
@@ -150,7 +151,8 @@ def run(directory, horizon, methods, *, protective_seconds=None, replay=False, f
         results[method] = row
     manifest = {"source": source_state(), "horizon_s": horizon, "profile": CANDIDATE.name,
                 "profile_sha256": sha256(CANDIDATE), "catalog_sha256": sha256(NOMINAL_CATALOG),
-                "inputs_sha256": input_hash, "energy": inputs.power_budget, "methods": results}
+                "inputs_sha256": input_hash, "energy": inputs.power_budget,
+                "product_discipline": "native_chronological_fifo", "methods": results}
     write(directory / "nominal_manifest.json", manifest)
     return manifest
 
