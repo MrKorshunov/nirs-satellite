@@ -4,10 +4,10 @@ from math import sqrt
 import unittest
 from unittest.mock import patch
 
-from experiments.rocha_stage01.benchmark import EngineeringSetup, Resources, Scenario, Task
-from experiments.rocha_stage01.graph import build_graph, setup_terms
+from experiments.rocha_stage01.benchmark import EngineeringSetup, Resources, Scenario, Setup, Task
+from experiments.rocha_stage01.graph import build_graph, setup_terms, encode_sequence
 from experiments.rocha_stage01.heuristics import fifo, mbh
-from experiments.rocha_stage01.milp import ScheduleMILP, Solution
+from experiments.rocha_stage01.milp import ScheduleMILP, Solution, LinearModel
 from experiments.rocha_stage01.planner import _plan, plan
 from experiments.rocha_stage01.timing import Deadline
 from experiments.rocha_stage01.validate import Activity, validate
@@ -130,6 +130,62 @@ class EngineeringPlannerTests(unittest.TestCase):
         graph = build_graph(scenario, resources, SETUP, "reduced")
         self.assertGreater(len(graph.blocks), 2)
         self.assertTrue(any(t.kind == "dummy" for t in graph.nodes.values()))
+
+    def test_fifo_pitch_distinction_is_not_artificial(self):
+        angular = Setup(10.,0.,0.,1.,0.,0.,66.,0.)
+        scenario = case(obs(1,70,71,10),obs(2,100,145,70))
+        ordinary = fifo(scenario, RESOURCES, angular, agile=False, seconds=10.)
+        starred = fifo(scenario, RESOURCES, angular, agile=True, seconds=10.)
+        self.assertEqual(len(ordinary.activities), 2)
+        self.assertEqual(len(starred.activities), 1)
+        self.assertFalse(validate(scenario, RESOURCES, angular, ordinary.activities,
+                                  formulation="improved", agile=False).violations)
+        self.assertFalse(validate(scenario, RESOURCES, angular, starred.activities,
+                                  formulation="improved", agile=True).violations)
+        print("FIFO angular control:", ordinary.activities, starred.activities, flush=True)
+
+    def test_negative_duplicate_and_short_contact(self):
+        duplicate = replace(obs(2,200,201,10), target=1)
+        scenario = case(obs(1,60,61,10),duplicate,tx(3,300,307))
+        route = (Activity(1,60,1),Activity(2,200,1))
+        self.assertTrue(validate(scenario, RESOURCES, SETUP, route,
+                                 formulation="improved").violations)
+        graph = build_graph(scenario, RESOURCES, SETUP, "full")
+        self.assertNotIn(3,graph.nodes)
+        self.assertTrue(validate(scenario, RESOURCES, SETUP,
+                                 (Activity(1,60,1),Activity(3,300,7)),
+                                 formulation="improved").violations)
+
+    def test_big_m_box_corner_and_active_row(self):
+        model = LinearModel()
+        x=model.variable(-2,3)
+        y=model.variable(0,5)
+        active=model.variable(0,1,binary=True)
+        model.if_upper(active, [(x,2),(y,-3)], 1)
+        coeff=dict(zip(model.columns,model.coefficients))
+        self.assertAlmostEqual(coeff[active],5)
+        self.assertAlmostEqual(model.row_upper[0],6)
+        for a in (-2,3):
+            for b in (0,5):
+                self.assertLessEqual(coeff[x]*a+coeff[y]*b,model.row_upper[0])
+                self.assertEqual(coeff[x]*a+coeff[y]*b+coeff[active]<=model.row_upper[0],
+                                 2*a-3*b<=1)
+
+    def test_mbh_runs_all_declared_neighborhood_families(self):
+        scenario=case(obs(1,60,61,10),obs(2,200,201,20),
+                      obs(3,400,401,100),tx(4,600,608))
+        graph=build_graph(scenario, RESOURCES, SETUP,"reduced")
+        result=mbh(scenario, RESOURCES, SETUP, graph, None)
+        trace=result.trace
+        self.assertEqual(trace[0]["operator"],"fifo_seed")
+        self.assertEqual({row["operator"] for row in trace[1:]},{"N1","N2","N3","N5","N6"})
+        self.assertTrue(all(row["node_limit"]>=1 for row in trace[1:]))
+        self.assertTrue(all(a["incumbent_objective"]<=b["incumbent_objective"]+1e-5
+                            for a,b in zip(trace,trace[1:])))
+        self.assertFalse(validate(scenario, RESOURCES, SETUP, result.activities,
+                                  formulation="improved").violations)
+        print("MBH neighborhood count:", len(trace)-1, "initial Z:", trace[0]["incumbent_objective"],
+              "final Z:",result.solver.objective, flush=True)
 
     def test_no_limit_worker_and_explicit_missing_incumbent(self):
         scenario = case(obs(1,60,61,10), tx(2,127,135))
