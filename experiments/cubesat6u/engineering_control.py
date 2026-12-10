@@ -43,8 +43,7 @@ def window_summary(inputs):
             "contact_duration_s": duration,
             "theoretical_payload_MB": duration * inputs.resources.download_rate / 8,
             "incompatible_pairs_66s": sum(
-                max(a.start, b.start) < min(a.end, b.end) + 66
-                and not (b.end - a.start >= 68 or a.end - b.start >= 68)
+                not (b.end - a.start >= 68 or a.end - b.start >= 68)
                 for i, a in enumerate(obs) for b in obs[i+1:] if a.target != b.target)}
 
 
@@ -120,8 +119,6 @@ def control_program(inputs, profile):
 def verify_execution(root, program, profile):
     physical = root / "physical"
     report = read(physical / "mission03_summary.json")
-    states = np.genfromtxt(physical / "mission03_states.csv", delimiter=",", names=True,
-                           usecols=(0, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13))
     trace = np.genfromtxt(physical / "adcs_trace.csv", delimiter=",", names=True)
     # Native data ledger, actual packet count and plan/fact reconciliation.
     with (physical / "data_ledger.csv").open(newline="", encoding="utf-8") as f:
@@ -146,6 +143,14 @@ def verify_execution(root, program, profile):
     shot = np.isin(trace["time_s"], list(captures))
     error = np.degrees(4*np.arctan(np.linalg.norm(att[shot], axis=1)))
     angular_rate = np.linalg.norm(rate[shot], axis=1)
+    ready = ((np.linalg.norm(att, axis=1) <= math.tan(math.radians(cap_value(profile,"boresight_error_deg"))/4))
+             & (np.linalg.norm(rate, axis=1) <= cap_value(profile,"rate_error_rad_s")))
+    settle = []
+    for job in program["tasks"]:
+        lead = max(0, int(job["planned_start_s"])-profile["capture"]["prepoint_s"])
+        end = int(job["planned_end_s"])
+        not_ready = np.flatnonzero(~ready[lead:end+1])
+        settle.append(int(not_ready[-1])+1 if len(not_ready) else 0)
     momentum = np.max(np.abs(rpm), axis=0)*profile["wheel"]["max_momentum_nms"]/profile["wheel"]["max_speed_rpm"]
     actual_tx = [float(row["delivered_bits"]) for row in rows]
     requested = [float(row["requested_bits"]) for row in rows]
@@ -159,6 +164,7 @@ def verify_execution(root, program, profile):
                                 profile["power"]["cycle_efficiency"])
     checks = {
         "native_physical_checks": bool(report["checks_passed"]),
+        "energy_balance": bool(power_check["balance_ok"]),
         "all_planned_exposures": report["completed_tasks"] == len(program["tasks"]) and len(captures) >= 2,
         "all_planned_exposures_on_grid": all(t["capture_times_s"] == [j["planned_end_s"]]
             for t, j in zip(report["tasks"], program["tasks"], strict=True)),
@@ -173,7 +179,8 @@ def verify_execution(root, program, profile):
                                       and np.max(angular_rate) <= cap_value(profile,"rate_error_rad_s")+1e-8),
         "wheel_torque_limit": bool(np.max(np.abs(torque)) <= profile["wheel"]["max_torque_nm"]+1e-9),
         "wheel_momentum_limit": bool(np.max(momentum) <= profile["wheel"]["max_momentum_nms"]*1.001),
-        "sequential_slew": bool(gaps and min(gaps) >= profile["capture"]["transition_reserve_s"]),
+        "sequential_slew": bool(gaps and min(gaps) >= profile["capture"]["transition_reserve_s"]
+            and max(settle) + profile["power"]["control_step_s"] <= profile["capture"]["transition_reserve_s"]),
         "no_simultaneous_imaging_tx": not any(float(r["generated_bits"])>0 and float(r["delivered_bits"])>0 for r in rows),
     }
     result = {"checks": checks, "power_balance": power_check,
@@ -182,6 +189,7 @@ def verify_execution(root, program, profile):
               "expected_final_bits": expected_bits, "final_bits": report["final_stored_bits"],
               "max_stored_bits": report["max_stored_bits"], "min_charge_wh": report["battery_minimum_wh"],
               "final_charge_wh": report["battery_final_wh"], "min_slew_gap_s": min(gaps, default=None),
+              "max_prepoint_to_continuous_ready_s": max(settle),
               "max_capture_error_deg": float(np.max(error)) if len(error) else None,
               "max_capture_rate_rad_s": float(np.max(angular_rate)) if len(error) else None,
               "max_wheel_momentum_nms": momentum.tolist(), "max_wheel_torque_nm": float(np.max(np.abs(torque), axis=0).max())}
@@ -207,7 +215,10 @@ def run(root, horizon):
     pure, excluded = load_windows(candidate_dir, candidate, catalog)
     idle = np.genfromtxt(candidate_dir / "geometry/power_states.csv", delimiter=",", names=True)
     pure = budget(pure, configurations(candidate)["power"], idle)
-    access = {"horizon_s": horizon, "catalog_sha256": sha256(NOMINAL_CATALOG),
+    from .verify import reference_metrics
+    access = {"horizon_s": horizon,
+              "legacy_reference": reference_metrics(legacy_dir, old),
+              "candidate_reference": reference_metrics(candidate_dir, candidate), "catalog_sha256": sha256(NOMINAL_CATALOG),
               "legacy_profile_sha256": sha256(PROFILE), "candidate_profile_sha256": sha256(CANDIDATE),
               "legacy_pure": window_summary(old_pure), "legacy_contact_exclusion": window_summary(old_excluded),
               "candidate_pure": window_summary(pure), "candidate_contact_exclusion": window_summary(excluded),
