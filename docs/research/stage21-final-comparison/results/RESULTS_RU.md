@@ -4,6 +4,8 @@
 
 Исходный SHA `7cd9d5d04f6ff143ede86f4deb36c10195244557`. Основная программа `571f20182dfc436f657c55e273d36d746a1310ae`. Проверка квоты 5 Вт·ч `3f63206dc3c0e7b669e9713024a28c1b04bf912a`. Номинальный сертификат `62d864ab5747d765b9801504b959f0dc19143fe8`. [Основной расчёт](https://github.com/MrKorshunov/nirs-satellite/actions/runs/48659965274) · [Дополнительная квота](https://github.com/MrKorshunov/nirs-satellite/actions/runs/48669822828) · [Сбор первичных данных](https://github.com/MrKorshunov/nirs-satellite/actions/runs/48663744637)
 
+[График номинального сравнения](figures/nominal-quality.svg) · [График вложенных каталогов](figures/catalog-effects.svg) · [График ресурсных вариаций](figures/resource-effects.svg)
+
 ## Номинальный вход
 
 | Горизонт, ч | Метод | Факт съёмок | Ценность съёмок | Факт Z | Передано, МБ | Целые продукты | Доставленная ценность |

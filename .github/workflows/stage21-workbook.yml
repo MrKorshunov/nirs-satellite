@@ -5,6 +5,7 @@ on:
       - research/stage21-final-comparison
     paths:
       - "docs/research/stage21-final-comparison/results/attempts.csv"
+      - "docs/research/stage21-final-comparison/results/figures/**"
   workflow_dispatch:
 permissions:
   contents: read

@@ -148,9 +148,19 @@ def main():
                "NIRS_stage21_archive_index.json": SOURCE / "archive-index.json",
                "NIRS_stage21_verification.json": SOURCE / "verification.json",
                "RESULTS_RU.md": SOURCE / "RESULTS_RU.md", WORKBOOK: OUTPUT / WORKBOOK}
+    sources["NIRS_stage21_catalog_structure.csv"] = SOURCE / "catalog-structure.csv"
+    figures = sorted((SOURCE / "figures").glob("*.svg"))
+    if len(figures) != 3:
+        raise ValueError("Expected three technical figures")
+    for figure in figures:
+        sources[f"figures/{figure.name}"] = figure
     hashes = {name: hashlib.sha256(path.read_bytes()).hexdigest() for name, path in sources.items()}
     for name in ("NIRS_stage21_full_attempts.csv", "NIRS_stage21_archive_index.json", "NIRS_stage21_verification.json", "RESULTS_RU.md"):
         (OUTPUT / name).write_bytes(sources[name].read_bytes())
+    (OUTPUT / "figures").mkdir(exist_ok=True)
+    for figure in figures:
+        (OUTPUT / "figures" / figure.name).write_bytes(figure.read_bytes())
+    (OUTPUT / "NIRS_stage21_catalog_structure.csv").write_bytes(sources["NIRS_stage21_catalog_structure.csv"].read_bytes())
     path = OUTPUT / "NIRS_stage21_experimental_evidence.zip"
     with ZipFile(path, "w", ZIP_DEFLATED) as archive:
         for name, source in sources.items():

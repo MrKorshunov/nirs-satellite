@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1165" height="597" viewBox="0 0 1165 597" role="img" aria-label="Влияние ресурсов на исполнение MBH">
+<title>Влияние ресурсов на исполнение MBH</title>
+<rect width="1165" height="597" fill="#FFFFFF"/>
+<g font-family="Arial, sans-serif">
+<text x="36" y="42" fill="#1B2A38" font-size="28" text-anchor="start" font-weight="700">Влияние ресурсов на исполнение MBH</text>
+<text x="36" y="69" fill="#668091" font-size="15" text-anchor="start">Номинальный каталог и горизонт 12 ч. По оси X показаны испытанные уровни.</text>
+<text x="36" y="110" fill="#1B2A38" font-size="17" text-anchor="start" font-weight="700">Память, МБ · Съёмки, шт.</text>
+<line x1="99" y1="287" x2="381" y2="287" stroke="#DCE6ED" stroke-width="1"/>
+<text x="90" y="292" fill="#668091" font-size="12" text-anchor="end">0</text>
+<line x1="99" y1="250.25" x2="381" y2="250.25" stroke="#DCE6ED" stroke-width="1"/>
+<text x="90" y="255.25" fill="#668091" font-size="12" text-anchor="end">15</text>
+<line x1="99" y1="213.5" x2="381" y2="213.5" stroke="#DCE6ED" stroke-width="1"/>
+<text x="90" y="218.5" fill="#668091" font-size="12" text-anchor="end">30</text>
+<line x1="99" y1="176.75" x2="381" y2="176.75" stroke="#DCE6ED" stroke-width="1"/>
+<text x="90" y="181.75" fill="#668091" font-size="12" text-anchor="end">45</text>
+<line x1="99" y1="140" x2="381" y2="140" stroke="#DCE6ED" stroke-width="1"/>
+<text x="90" y="145" fill="#668091" font-size="12" text-anchor="end">60</text>
+<line x1="99" y1="140" x2="99" y2="287" stroke="#668091" stroke-width="1"/>
+<line x1="99" y1="287" x2="381" y2="287" stroke="#668091" stroke-width="1"/>
+<text x="122.5" y="310" fill="#1B2A38" font-size="13" text-anchor="middle">64</text>
+<text x="169.5" y="310" fill="#1B2A38" font-size="13" text-anchor="middle">128</text>
+<text x="216.5" y="310" fill="#1B2A38" font-size="13" text-anchor="middle">192</text>
+<text x="263.5" y="310" fill="#1B2A38" font-size="13" text-anchor="middle">512</text>
+<text x="310.5" y="310" fill="#1B2A38" font-size="13" text-anchor="middle">1024</text>
+<text x="357.5" y="310" fill="#1B2A38" font-size="13" text-anchor="middle">4096</text>
+<polyline points="122.5,272.3 169.5,262.5 216.5,252.7 263.5,206.15 310.5,162.05 357.5,162.05" fill="none" stroke="#284E73" stroke-width="2.4"/>
+<circle cx="122.5" cy="272.3" r="4.7" fill="#284E73"/>
+<circle cx="169.5" cy="262.5" r="4.7" fill="#284E73"/>
+<circle cx="216.5" cy="252.7" r="4.7" fill="#284E73"/>
+<circle cx="263.5" cy="206.15" r="4.7" fill="#284E73"/>
+<circle cx="310.5" cy="162.05" r="4.7" fill="#284E73"/>
+<circle cx="357.5" cy="162.05" r="4.7" fill="#284E73"/>
+<text x="36" y="350" fill="#1B2A38" font-size="17" text-anchor="start" font-weight="700">Память, МБ · Доставка, баллы</text>
+<line x1="99" y1="527" x2="381" y2="527" stroke="#DCE6ED" stroke-width="1"/>
+<text x="90" y="532" fill="#668091" font-size="12" text-anchor="end">0</text>
+<line x1="99" y1="490.25" x2="381" y2="490.25" stroke="#DCE6ED" stroke-width="1"/>
+<text x="90" y="495.25" fill="#668091" font-size="12" text-anchor="end">600</text>
+<line x1="99" y1="453.5" x2="381" y2="453.5" stroke="#DCE6ED" stroke-width="1"/>
+<text x="90" y="458.5" fill="#668091" font-size="12" text-anchor="end">1200</text>
+<line x1="99" y1="416.75" x2="381" y2="416.75" stroke="#DCE6ED" stroke-width="1"/>
+<text x="90" y="421.75" fill="#668091" font-size="12" text-anchor="end">1800</text>
+<line x1="99" y1="380" x2="381" y2="380" stroke="#DCE6ED" stroke-width="1"/>
+<text x="90" y="385" fill="#668091" font-size="12" text-anchor="end">2400</text>
+<line x1="99" y1="380" x2="99" y2="527" stroke="#668091" stroke-width="1"/>
+<line x1="99" y1="527" x2="381" y2="527" stroke="#668091" stroke-width="1"/>
+<text x="122.5" y="550" fill="#1B2A38" font-size="13" text-anchor="middle">64</text>
+<text x="169.5" y="550" fill="#1B2A38" font-size="13" text-anchor="middle">128</text>
+<text x="216.5" y="550" fill="#1B2A38" font-size="13" text-anchor="middle">192</text>
+<text x="263.5" y="550" fill="#1B2A38" font-size="13" text-anchor="middle">512</text>
+<text x="310.5" y="550" fill="#1B2A38" font-size="13" text-anchor="middle">1024</text>
+<text x="357.5" y="550" fill="#1B2A38" font-size="13" text-anchor="middle">4096</text>
+<polyline points="122.5,495.15 169.5,470.65 216.5,460.85 263.5,388.575 310.5,402.6625 357.5,402.6625" fill="none" stroke="#284E73" stroke-width="2.4"/>
+<circle cx="122.5" cy="495.15" r="4.7" fill="#284E73"/>
+<circle cx="169.5" cy="470.65" r="4.7" fill="#284E73"/>
+<circle cx="216.5" cy="460.85" r="4.7" fill="#284E73"/>
+<circle cx="263.5" cy="388.575" r="4.7" fill="#284E73"/>
+<circle cx="310.5" cy="402.6625" r="4.7" fill="#284E73"/>
+<circle cx="357.5" cy="402.6625" r="4.7" fill="#284E73"/>
+<text x="413" y="110" fill="#1B2A38" font-size="17" text-anchor="start" font-weight="700">Скорость, Мбит/с · Съёмки, шт.</text>
+<line x1="476" y1="287" x2="758" y2="287" stroke="#DCE6ED" stroke-width="1"/>
+<text x="467" y="292" fill="#668091" font-size="12" text-anchor="end">0</text>
+<line x1="476" y1="250.25" x2="758" y2="250.25" stroke="#DCE6ED" stroke-width="1"/>
+<text x="467" y="255.25" fill="#668091" font-size="12" text-anchor="end">15</text>
+<line x1="476" y1="213.5" x2="758" y2="213.5" stroke="#DCE6ED" stroke-width="1"/>
+<text x="467" y="218.5" fill="#668091" font-size="12" text-anchor="end">30</text>
+<line x1="476" y1="176.75" x2="758" y2="176.75" stroke="#DCE6ED" stroke-width="1"/>
+<text x="467" y="181.75" fill="#668091" font-size="12" text-anchor="end">45</text>
+<line x1="476" y1="140" x2="758" y2="140" stroke="#DCE6ED" stroke-width="1"/>
+<text x="467" y="145" fill="#668091" font-size="12" text-anchor="end">60</text>
+<line x1="476" y1="140" x2="476" y2="287" stroke="#668091" stroke-width="1"/>
+<line x1="476" y1="287" x2="758" y2="287" stroke="#668091" stroke-width="1"/>
+<text x="511.25" y="310" fill="#1B2A38" font-size="13" text-anchor="middle">0,5</text>
+<text x="581.75" y="310" fill="#1B2A38" font-size="13" text-anchor="middle">1</text>
+<text x="652.25" y="310" fill="#1B2A38" font-size="13" text-anchor="middle">4</text>
+<text x="722.75" y="310" fill="#1B2A38" font-size="13" text-anchor="middle">16</text>
+<polyline points="511.25,287 581.75,284.55 652.25,179.2 722.75,162.05" fill="none" stroke="#284E73" stroke-width="2.4"/>
+<circle cx="511.25" cy="287" r="4.7" fill="#284E73"/>
+<circle cx="581.75" cy="284.55" r="4.7" fill="#284E73"/>
+<circle cx="652.25" cy="179.2" r="4.7" fill="#284E73"/>
+<circle cx="722.75" cy="162.05" r="4.7" fill="#284E73"/>
+<text x="413" y="350" fill="#1B2A38" font-size="17" text-anchor="start" font-weight="700">Скорость, Мбит/с · Доставка, баллы</text>
+<line x1="476" y1="527" x2="758" y2="527" stroke="#DCE6ED" stroke-width="1"/>
+<text x="467" y="532" fill="#668091" font-size="12" text-anchor="end">0</text>
+<line x1="476" y1="490.25" x2="758" y2="490.25" stroke="#DCE6ED" stroke-width="1"/>
+<text x="467" y="495.25" fill="#668091" font-size="12" text-anchor="end">600</text>
+<line x1="476" y1="453.5" x2="758" y2="453.5" stroke="#DCE6ED" stroke-width="1"/>
+<text x="467" y="458.5" fill="#668091" font-size="12" text-anchor="end">1200</text>
+<line x1="476" y1="416.75" x2="758" y2="416.75" stroke="#DCE6ED" stroke-width="1"/>
+<text x="467" y="421.75" fill="#668091" font-size="12" text-anchor="end">1800</text>
+<line x1="476" y1="380" x2="758" y2="380" stroke="#DCE6ED" stroke-width="1"/>
+<text x="467" y="385" fill="#668091" font-size="12" text-anchor="end">2400</text>
+<line x1="476" y1="380" x2="476" y2="527" stroke="#668091" stroke-width="1"/>
+<line x1="476" y1="527" x2="758" y2="527" stroke="#668091" stroke-width="1"/>
+<text x="511.25" y="550" fill="#1B2A38" font-size="13" text-anchor="middle">0,5</text>
+<text x="581.75" y="550" fill="#1B2A38" font-size="13" text-anchor="middle">1</text>
+<text x="652.25" y="550" fill="#1B2A38" font-size="13" text-anchor="middle">4</text>
+<text x="722.75" y="550" fill="#1B2A38" font-size="13" text-anchor="middle">16</text>
+<polyline points="511.25,527 581.75,520.875 652.25,494.5375 722.75,402.6625" fill="none" stroke="#284E73" stroke-width="2.4"/>
+<circle cx="511.25" cy="527" r="4.7" fill="#284E73"/>
+<circle cx="581.75" cy="520.875" r="4.7" fill="#284E73"/>
+<circle cx="652.25" cy="494.5375" r="4.7" fill="#284E73"/>
+<circle cx="722.75" cy="402.6625" r="4.7" fill="#284E73"/>
+<text x="790" y="110" fill="#1B2A38" font-size="17" text-anchor="start" font-weight="700">Квота, Вт·ч · Съёмки, шт.</text>
+<line x1="853" y1="287" x2="1135" y2="287" stroke="#DCE6ED" stroke-width="1"/>
+<text x="844" y="292" fill="#668091" font-size="12" text-anchor="end">0</text>
+<line x1="853" y1="250.25" x2="1135" y2="250.25" stroke="#DCE6ED" stroke-width="1"/>
+<text x="844" y="255.25" fill="#668091" font-size="12" text-anchor="end">15</text>
+<line x1="853" y1="213.5" x2="1135" y2="213.5" stroke="#DCE6ED" stroke-width="1"/>
+<text x="844" y="218.5" fill="#668091" font-size="12" text-anchor="end">30</text>
+<line x1="853" y1="176.75" x2="1135" y2="176.75" stroke="#DCE6ED" stroke-width="1"/>
+<text x="844" y="181.75" fill="#668091" font-size="12" text-anchor="end">45</text>
+<line x1="853" y1="140" x2="1135" y2="140" stroke="#DCE6ED" stroke-width="1"/>
+<text x="844" y="145" fill="#668091" font-size="12" text-anchor="end">60</text>
+<line x1="853" y1="140" x2="853" y2="287" stroke="#668091" stroke-width="1"/>
+<line x1="853" y1="287" x2="1135" y2="287" stroke="#668091" stroke-width="1"/>
+<text x="900" y="310" fill="#1B2A38" font-size="13" text-anchor="middle">5</text>
+<text x="994" y="310" fill="#1B2A38" font-size="13" text-anchor="middle">10</text>
+<text x="1088" y="310" fill="#1B2A38" font-size="13" text-anchor="middle">20</text>
+<polyline points="900,201.25 994,162.05 1088,162.05" fill="none" stroke="#284E73" stroke-width="2.4"/>
+<circle cx="900" cy="201.25" r="4.7" fill="#284E73"/>
+<circle cx="994" cy="162.05" r="4.7" fill="#284E73"/>
+<circle cx="1088" cy="162.05" r="4.7" fill="#284E73"/>
+<text x="790" y="350" fill="#1B2A38" font-size="17" text-anchor="start" font-weight="700">Квота, Вт·ч · Доставка, баллы</text>
+<line x1="853" y1="527" x2="1135" y2="527" stroke="#DCE6ED" stroke-width="1"/>
+<text x="844" y="532" fill="#668091" font-size="12" text-anchor="end">0</text>
+<line x1="853" y1="490.25" x2="1135" y2="490.25" stroke="#DCE6ED" stroke-width="1"/>
+<text x="844" y="495.25" fill="#668091" font-size="12" text-anchor="end">600</text>
+<line x1="853" y1="453.5" x2="1135" y2="453.5" stroke="#DCE6ED" stroke-width="1"/>
+<text x="844" y="458.5" fill="#668091" font-size="12" text-anchor="end">1200</text>
+<line x1="853" y1="416.75" x2="1135" y2="416.75" stroke="#DCE6ED" stroke-width="1"/>
+<text x="844" y="421.75" fill="#668091" font-size="12" text-anchor="end">1800</text>
+<line x1="853" y1="380" x2="1135" y2="380" stroke="#DCE6ED" stroke-width="1"/>
+<text x="844" y="385" fill="#668091" font-size="12" text-anchor="end">2400</text>
+<line x1="853" y1="380" x2="853" y2="527" stroke="#668091" stroke-width="1"/>
+<line x1="853" y1="527" x2="1135" y2="527" stroke="#668091" stroke-width="1"/>
+<text x="900" y="550" fill="#1B2A38" font-size="13" text-anchor="middle">5</text>
+<text x="994" y="550" fill="#1B2A38" font-size="13" text-anchor="middle">10</text>
+<text x="1088" y="550" fill="#1B2A38" font-size="13" text-anchor="middle">20</text>
+<polyline points="900,520.875 994,402.6625 1088,402.6625" fill="none" stroke="#284E73" stroke-width="2.4"/>
+<circle cx="900" cy="520.875" r="4.7" fill="#284E73"/>
+<circle cx="994" cy="402.6625" r="4.7" fill="#284E73"/>
+<circle cx="1088" cy="402.6625" r="4.7" fill="#284E73"/>
+</g>
+</svg>
