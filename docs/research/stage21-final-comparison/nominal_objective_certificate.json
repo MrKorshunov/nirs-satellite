@@ -1,0 +1,413 @@
+[
+  {
+    "upper_z": 1700,
+    "remaining_geometric_contact_upper_s": 0,
+    "status": 0,
+    "variables": 7268,
+    "rows": 21961,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "first_contact_witness": [
+      [
+        3519,
+        8
+      ]
+    ],
+    "observation_witness": [
+      {
+        "task": 1,
+        "target": 210,
+        "start_s": 3394
+      },
+      {
+        "task": 5,
+        "target": 160,
+        "start_s": 3600
+      },
+      {
+        "task": 11,
+        "target": 47,
+        "start_s": 3690
+      },
+      {
+        "task": 12,
+        "target": 127,
+        "start_s": 3758
+      },
+      {
+        "task": 23,
+        "target": 44,
+        "start_s": 3827
+      },
+      {
+        "task": 25,
+        "target": 63,
+        "start_s": 3894
+      },
+      {
+        "task": 27,
+        "target": 170,
+        "start_s": 3968
+      },
+      {
+        "task": 30,
+        "target": 3,
+        "start_s": 4417
+      },
+      {
+        "task": 34,
+        "target": 238,
+        "start_s": 4496
+      },
+      {
+        "task": 42,
+        "target": 14,
+        "start_s": 4751
+      },
+      {
+        "task": 43,
+        "target": 147,
+        "start_s": 4930
+      },
+      {
+        "task": 44,
+        "target": 17,
+        "start_s": 5015
+      },
+      {
+        "task": 45,
+        "target": 219,
+        "start_s": 9041
+      },
+      {
+        "task": 49,
+        "target": 138,
+        "start_s": 9128
+      },
+      {
+        "task": 51,
+        "target": 65,
+        "start_s": 9196
+      },
+      {
+        "task": 52,
+        "target": 166,
+        "start_s": 9263
+      },
+      {
+        "task": 58,
+        "target": 190,
+        "start_s": 9330
+      },
+      {
+        "task": 62,
+        "target": 36,
+        "start_s": 9399
+      },
+      {
+        "task": 73,
+        "target": 145,
+        "start_s": 9466
+      },
+      {
+        "task": 76,
+        "target": 123,
+        "start_s": 9554
+      },
+      {
+        "task": 77,
+        "target": 196,
+        "start_s": 14945
+      },
+      {
+        "task": 81,
+        "target": 225,
+        "start_s": 15063
+      },
+      {
+        "task": 84,
+        "target": 52,
+        "start_s": 20436
+      },
+      {
+        "task": 85,
+        "target": 114,
+        "start_s": 20560
+      }
+    ],
+    "horizon_s": 21600,
+    "accepted_input_sha256": "3ec43e2c0ea4db6dd9b9b553159cb1369eede5fa26440c5ac733bff8d7cf7bf9"
+  },
+  {
+    "upper_z": 3428,
+    "remaining_geometric_contact_upper_s": 207,
+    "status": 0,
+    "variables": 12419,
+    "rows": 43643,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "first_contact_witness": [
+      [
+        3516,
+        8
+      ]
+    ],
+    "observation_witness": [
+      {
+        "task": 1,
+        "target": 210,
+        "start_s": 3394
+      },
+      {
+        "task": 4,
+        "target": 57,
+        "start_s": 3585
+      },
+      {
+        "task": 5,
+        "target": 160,
+        "start_s": 3661
+      },
+      {
+        "task": 11,
+        "target": 47,
+        "start_s": 3738
+      },
+      {
+        "task": 21,
+        "target": 224,
+        "start_s": 3805
+      },
+      {
+        "task": 25,
+        "target": 63,
+        "start_s": 3879
+      },
+      {
+        "task": 27,
+        "target": 170,
+        "start_s": 3968
+      },
+      {
+        "task": 30,
+        "target": 3,
+        "start_s": 4417
+      },
+      {
+        "task": 34,
+        "target": 238,
+        "start_s": 4496
+      },
+      {
+        "task": 42,
+        "target": 14,
+        "start_s": 4751
+      },
+      {
+        "task": 43,
+        "target": 147,
+        "start_s": 4930
+      },
+      {
+        "task": 44,
+        "target": 17,
+        "start_s": 5015
+      },
+      {
+        "task": 45,
+        "target": 219,
+        "start_s": 9041
+      },
+      {
+        "task": 49,
+        "target": 138,
+        "start_s": 9129
+      },
+      {
+        "task": 51,
+        "target": 65,
+        "start_s": 9196
+      },
+      {
+        "task": 52,
+        "target": 166,
+        "start_s": 9263
+      },
+      {
+        "task": 58,
+        "target": 190,
+        "start_s": 9330
+      },
+      {
+        "task": 62,
+        "target": 36,
+        "start_s": 9401
+      },
+      {
+        "task": 73,
+        "target": 145,
+        "start_s": 9481
+      },
+      {
+        "task": 76,
+        "target": 123,
+        "start_s": 9554
+      },
+      {
+        "task": 77,
+        "target": 196,
+        "start_s": 14945
+      },
+      {
+        "task": 81,
+        "target": 225,
+        "start_s": 15063
+      },
+      {
+        "task": 84,
+        "target": 52,
+        "start_s": 20436
+      },
+      {
+        "task": 85,
+        "target": 114,
+        "start_s": 20560
+      },
+      {
+        "task": 86,
+        "target": 234,
+        "start_s": 21864
+      },
+      {
+        "task": 94,
+        "target": 217,
+        "start_s": 21935
+      },
+      {
+        "task": 96,
+        "target": 37,
+        "start_s": 22005
+      },
+      {
+        "task": 100,
+        "target": 235,
+        "start_s": 22195
+      },
+      {
+        "task": 101,
+        "target": 218,
+        "start_s": 22125
+      },
+      {
+        "task": 109,
+        "target": 9,
+        "start_s": 22645
+      },
+      {
+        "task": 110,
+        "target": 159,
+        "start_s": 26141
+      },
+      {
+        "task": 111,
+        "target": 168,
+        "start_s": 26267
+      },
+      {
+        "task": 112,
+        "target": 73,
+        "start_s": 26446
+      },
+      {
+        "task": 113,
+        "target": 214,
+        "start_s": 26522
+      },
+      {
+        "task": 115,
+        "target": 77,
+        "start_s": 27018
+      },
+      {
+        "task": 116,
+        "target": 129,
+        "start_s": 27106
+      },
+      {
+        "task": 117,
+        "target": 83,
+        "start_s": 31827
+      },
+      {
+        "task": 119,
+        "target": 48,
+        "start_s": 31900
+      },
+      {
+        "task": 120,
+        "target": 7,
+        "start_s": 31968
+      },
+      {
+        "task": 122,
+        "target": 117,
+        "start_s": 32096
+      },
+      {
+        "task": 123,
+        "target": 164,
+        "start_s": 32201
+      },
+      {
+        "task": 124,
+        "target": 182,
+        "start_s": 32270
+      },
+      {
+        "task": 128,
+        "target": 139,
+        "start_s": 32338
+      },
+      {
+        "task": 140,
+        "target": 71,
+        "start_s": 32411
+      },
+      {
+        "task": 149,
+        "target": 33,
+        "start_s": 37706
+      },
+      {
+        "task": 151,
+        "target": 131,
+        "start_s": 37773
+      },
+      {
+        "task": 153,
+        "target": 76,
+        "start_s": 37840
+      },
+      {
+        "task": 163,
+        "target": 228,
+        "start_s": 37912
+      },
+      {
+        "task": 164,
+        "target": 85,
+        "start_s": 37991
+      },
+      {
+        "task": 165,
+        "target": 181,
+        "start_s": 38066
+      },
+      {
+        "task": 167,
+        "target": 32,
+        "start_s": 38143
+      }
+    ],
+    "horizon_s": 43200,
+    "accepted_input_sha256": "0c0107381a302604a680c91795c8c303ea8fe04a080176736e74757ce36603eb"
+  }
+]

@@ -1,0 +1,171 @@
+name: Stage 2.1 final comparison
+on:
+  push:
+    branches:
+      - research/stage21-final-comparison
+    paths:
+      - ".github/workflows/stage21-final-comparison.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+env:
+  OPENBLAS_NUM_THREADS: "1"
+  OMP_NUM_THREADS: "1"
+  PYTHONUTF8: "1"
+jobs:
+  archive:
+    name: Verify the six original PR 42 archives
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Download and verify ZIP bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          python -m experiments.stage21.preserve_controls
+          --manifest docs/research/stage21-planner-final-verification/ARTIFACTS.json
+          --output results/pr42
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pr42-verified-original-zips
+          path: |
+            results/pr42/*.zip
+            results/pr42/checksums.json
+          retention-days: 90
+  smoke:
+    name: Smoke test on the declared 24-window control
+    needs: archive
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m pip install "bsk[all,examples]==2.12.2" -r science_requirements.txt -r experiments/rocha_stage01/requirements.txt
+      - run: python -m unittest tests.test_stage21_engineering_planner tests.test_stage21_partition_delivery tests.test_stage21_native_incumbent -v
+      - name: Fetch frozen ephemerides
+        run: |
+          for attempt in 1 2 3; do
+            if python -m experiments.stage02_integration.prepare_data; then exit 0; fi
+          done
+          exit 1
+      - name: Replay and verify the same completed output can be resumed
+        run: |
+          python -m experiments.stage21.comparison --case civil-20260922-240-21600 --method fifo --smoke --output results/smoke
+          python -m experiments.stage21.comparison --case civil-20260922-240-21600 --method fifo --smoke --output results/smoke
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root = Path("results/smoke")
+          assert len(list((root / "fifo").glob("attempt_*"))) == 1
+          data = json.loads((root / "fifo/attempt_001/nominal_manifest.json").read_text())
+          row = data["methods"]["fifo"]
+          assert row["optical_window_count"] == 24, row
+          assert row["mathematical_status"] == "valid", row
+          assert row["physical_status"] == "executed" and row["plan_execution_status"] == "complete", row
+          assert (row["objective"], row["actual_objective"], row["delivered_bits"]) == (715, 715, 128000000), row
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: final-smoke-control
+          path: results/smoke/
+          retention-days: 90
+  nominal:
+    name: Nominal ${{ matrix.horizon }} / ${{ matrix.method }}
+    needs: smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 95
+    strategy:
+      fail-fast: false
+      matrix:
+        horizon: [21600, 43200]
+        method: [fifo, fifo_star, original_full, improved_full, mbh_reduced]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m pip install "bsk[all,examples]==2.12.2" -r science_requirements.txt -r experiments/rocha_stage01/requirements.txt
+      - name: Fetch frozen ephemerides
+        run: |
+          for attempt in 1 2 3; do
+            if python -m experiments.stage02_integration.prepare_data; then exit 0; fi
+          done
+          exit 1
+      - name: Plan and replay the full nominal input
+        run: >-
+          python -m experiments.stage21.comparison
+          --case civil-20260922-240-${{ matrix.horizon }}
+          --method ${{ matrix.method }} --output results/case
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: final-nominal-${{ matrix.horizon }}-${{ matrix.method }}
+          path: results/case/
+          retention-days: 90
+  matrix:
+    needs: smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      cases: ${{ steps.design.outputs.cases }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - id: design
+        run: |
+          python -m experiments.stage21.comparison --matrix all > scenario_manifest.json
+          echo "cases=$(jq -c '[.[] | select(.family != "nominal") | .key]' scenario_manifest.json)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: final-scenario-manifest
+          path: scenario_manifest.json
+          retention-days: 90
+  series:
+    name: Case ${{ matrix.case }}
+    needs: [matrix, nominal]
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        case: ${{ fromJSON(needs.matrix.outputs.cases) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m pip install "bsk[all,examples]==2.12.2" -r science_requirements.txt -r experiments/rocha_stage01/requirements.txt
+      - name: Fetch frozen ephemerides
+        run: |
+          for attempt in 1 2 3; do
+            if python -m experiments.stage02_integration.prepare_data; then exit 0; fi
+          done
+          exit 1
+      - name: Plan and replay
+        run: >-
+          python -m experiments.stage21.comparison --case "${{ matrix.case }}" --output results/case
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: final-case-${{ matrix.case }}
+          path: results/case/
+          retention-days: 90

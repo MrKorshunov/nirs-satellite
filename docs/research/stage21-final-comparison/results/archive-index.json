@@ -1,0 +1,584 @@
+{
+  "archives": [
+    {
+      "name": "final-case-energy-conservative-43200",
+      "id": 16477799692,
+      "run": 48659965274,
+      "source_sha": "571f20182dfc436f657c55e273d36d746a1310ae",
+      "digest": "sha256:cb8dd1c755402a2bd6200c33d68e27ff1ad74a68ae01d596f6ff4084964bba46",
+      "size_in_bytes": 84421371,
+      "expires_at": "2027-03-10T22:13:03Z",
+      "url": "https://github.com/MrKorshunov/nirs-satellite/actions/runs/48659965274/artifacts/16477799692"
+    },
+    {
+      "name": "final-case-quota-10-43200",
+      "id": 16477580823,
+      "run": 48659965274,
+      "source_sha": "571f20182dfc436f657c55e273d36d746a1310ae",
+      "digest": "sha256:30c35d577ff44685f1bb5896ebf39264b8fbe3965fd4dc90575f9d04afc4bc7d",
+      "size_in_bytes": 84421137,
+      "expires_at": "2027-03-10T22:13:03Z",
+      "url": "https://github.com/MrKorshunov/nirs-satellite/actions/runs/48659965274/artifacts/16477580823"
+    },
+    {
+      "name": "final-case-quota-20-43200",
+      "id": 16477301785,
+      "run": 48659965274,
+      "source_sha": "571f20182dfc436f657c55e273d36d746a1310ae",
+      "digest": "sha256:7fb93628023282be582ec97b8c6f71765c11ca77673fac143e1c283901b84b62",
+      "size_in_bytes": 84426343,
+      "expires_at": "2027-03-10T22:13:03Z",
+      "url": "https://github.com/MrKorshunov/nirs-satellite/actions/runs/48659965274/artifacts/16477301785"
+    },
+    {
+      "name": "final-case-memory-512-43200",
+      "id": 16476010887,
+      "run": 48659965274,
+      "source_sha": "571f20182dfc436f657c55e273d36d746a1310ae",
+      "digest": "sha256:6e339c023b64f5ccb69d475ceff0b61c1332815b3f0976d18d1e265d989f6181",
+      "size_in_bytes": 84076181,
+      "expires_at": "2027-03-10T22:13:03Z",
+      "url": "https://github.com/MrKorshunov/nirs-satellite/actions/runs/48659965274/artifacts/16476010887"
+    },
+    {
+      "name": "final-case-memory-128-43200",
+      "id": 16475536562,
+      "run": 48659965274,
+      "source_sha": "571f20182dfc436f657c55e273d36d746a1310ae",
+      "digest": "sha256:a1b04d9440b5f00bc186307c72e8bc5ab0a773b305b70059a444ad489946d9a4",
+      "size_in_bytes": 83485632,
+      "expires_at": "2027-03-10T22:13:03Z",
+      "url": "https://github.com/MrKorshunov/nirs-satellite/actions/runs/48659965274/artifacts/16475536562"
+    },
+    {
+      "name": "final-case-memory-1024-43200",
+      "id": 16475381878,
+      "run": 48659965274,
+      "source_sha": "571f20182dfc436f657c55e273d36d746a1310ae",
+      "digest": "sha256:4addb50a9692ba8a49a36ec1ccf90194f626cbd7d221188526ec119f24c5431d",
+      "size_in_bytes": 84424004,
+      "expires_at": "2027-03-10T22:13:03Z",
+      "url": "https://github.com/MrKorshunov/nirs-satellite/actions/runs/48659965274/artifacts/16475381878"
+    },
+    {
+      "name": "final-case-memory-192-43200",
+      "id": 16475276539,
+      "run": 48659965274,
+      "source_sha": "571f20182dfc436f657c55e273d36d746a1310ae",
+      "digest": "sha256:98ef0919f8dc176963ff0a392e24a132d9ea06706208cfbd2ddc8e2cb7b195d9",
+      "size_in_bytes": 83523272,
+      "expires_at": "2027-03-10T22:13:03Z",
+      "url": "https://github.com/MrKorshunov/nirs-satellite/actions/runs/48659965274/artifacts/16475276539"
+    },
+    {
+      "name": "final-case-rate-500000-43200",
+      "id": 16475243788,
+      "run": 48659965274,
+      "source_sha": "571f20182dfc436f657c55e273d36d746a1310ae",
+      "digest": "sha256:91c6df806c726a8e098403f6c024e3e4487e6ed8ee864b2abfce4ff470114f69",
+      "size_in_bytes": 83586373,
+      "expires_at": "2027-03-10T22:13:03Z",
+      "url": "https://github.com/MrKorshunov/nirs-satellite/actions/runs/48659965274/artifacts/16475243788"
+    },
+    {
+      "name": "final-case-civil-20260926-240-43200",
+      "id": 16475011414,
+      "run": 48659965274,
+      "source_sha": "571f20182dfc436f657c55e273d36d746a1310ae",
+      "digest": "sha256:85d3feeb30478d536f1e8d24205b38067f5634a335aa989eb9501837afcb5695",
+      "size_in_bytes": 84433693,
+      "expires_at": "2027-03-10T22:13:03Z",
+      "url": "https://github.com/MrKorshunov/nirs-satellite/actions/runs/48659965274/artifacts/16475011414"
+    },
+    {
+      "name": "final-case-graph-control-43200",
+      "id": 16474981728,
+      "run": 48659965274,
+      "source_sha": "571f20182dfc436f657c55e273d36d746a1310ae",
+      "digest": "sha256:51d85d9b15f3c56f761b95dc33ec4d066a3df8d70383986b0d0160097d23ee80",
+      "size_in_bytes": 17110315,
+      "expires_at": "2027-03-10T22:13:03Z",
+      "url": "https://github.com/MrKorshunov/nirs-satellite/actions/runs/48659965274/artifacts/16474981728"
+    },
+    {
+      "name": "final-case-rate-4000000-43200",
+      "id": 16474974912,
+      "run": 48659965274,
+      "source_sha": "571f20182dfc436f657c55e273d36d746a1310ae",
+      "digest": "sha256:c3b37ffe0e67fdba72e43ae7a867d2f93ebf7bd3f432bcac9d0e6aecc44e3867",
+      "size_in_bytes": 84327728,
+      "expires_at": "2027-03-10T22:13:03Z",
+      "url": "https://github.com/MrKorshunov/nirs-satellite/actions/runs/48659965274/artifacts/16474974912"
+    },
+    {
+      "name": "final-case-graph-control-21600",
+      "id": 16474627087,
+      "run": 48659965274,
+      "source_sha": "571f20182dfc436f657c55e273d36d746a1310ae",
+      "digest": "sha256:abac700b510f59ee36f26f5a0c6a619dd057f7534f8883ec22b373b6c339675b",
+      "size_in_bytes": 8722848,
+      "expires_at": "2027-03-10T22:13:03Z",
+      "url": "https://github.com/MrKorshunov/nirs-satellite/actions/runs/48659965274/artifacts/16474627087"
+    },
+    {
+      "name": "final-case-rate-1000000-43200",
+      "id": 16474584814,
+      "run": 48659965274,
+      "source_sha": "571f20182dfc436f657c55e273d36d746a1310ae",
+      "digest": "sha256:a757ee9798a2dadac44eba2339282766d6bd5db7b9ab227cf8bc0af0ee966e6f",
+      "size_in_bytes": 83728853,
+      "expires_at": "2027-03-10T22:13:03Z",
+      "url": "https://github.com/MrKorshunov/nirs-satellite/actions/runs/48659965274/artifacts/16474584814"
+    },
+    {
+      "name": "final-case-memory-64-43200",
+      "id": 16474557187,
+      "run": 48659965274,
+      "source_sha": "571f20182dfc436f657c55e273d36d746a1310ae",
+      "digest": "sha256:505debc0c561f20bf87216f8b0be4959f85f44f7992ac9f4afab82bae823fe87",
+      "size_in_bytes": 83442040,
+      "expires_at": "2027-03-10T22:13:03Z",
+      "url": "https://github.com/MrKorshunov/nirs-satellite/actions/runs/48659965274/artifacts/16474557187"
+    },
+    {
+      "name": "final-case-civil-20260925-240-43200",
+      "id": 16473480662,
+      "run": 48659965274,
+      "source_sha": "571f20182dfc436f657c55e273d36d746a1310ae",
+      "digest": "sha256:82c02bfb8cc794d28bedd7a3881a8151d010250de6dc9c53a8210b57e3c31168",
+      "size_in_bytes": 84566373,
+      "expires_at": "2027-03-10T22:13:03Z",
+      "url": "https://github.com/MrKorshunov/nirs-satellite/actions/runs/48659965274/artifacts/16473480662"
+    },
+    {
+      "name": "final-case-civil-20260926-120-43200",
+      "id": 16473181404,
+      "run": 48659965274,
+      "source_sha": "571f20182dfc436f657c55e273d36d746a1310ae",
+      "digest": "sha256:ffd9ae7b2c738fba387243fb3672c8db2dc372b21b58a58926eabd69294a0157",
+      "size_in_bytes": 83911484,
+      "expires_at": "2027-03-10T22:13:03Z",
+      "url": "https://github.com/MrKorshunov/nirs-satellite/actions/runs/48659965274/artifacts/16473181404"
+    },
+    {
+      "name": "final-case-civil-20260924-240-43200",
+      "id": 16472105622,
+      "run": 48659965274,
+      "source_sha": "571f20182dfc436f657c55e273d36d746a1310ae",
+      "digest": "sha256:293e4e4c68e6c77829ac61c530ab61bcef1be29bbc54f8afe0b47b6d5c1f2e30",
+      "size_in_bytes": 84491274,
+      "expires_at": "2027-03-10T22:13:03Z",
+      "url": "https://github.com/MrKorshunov/nirs-satellite/actions/runs/48659965274/artifacts/16472105622"
+    },
+    {
+      "name": "final-case-civil-20260924-120-43200",
+      "id": 16471616126,
+      "run": 48659965274,
+      "source_sha": "571f20182dfc436f657c55e273d36d746a1310ae",
+      "digest": "sha256:9ba8beac81e5160bf05f0b22fe7f153879c04221e7e45bf121ad90a98e2aaf47",
+      "size_in_bytes": 83898191,
+      "expires_at": "2027-03-10T22:13:03Z",
+      "url": "https://github.com/MrKorshunov/nirs-satellite/actions/runs/48659965274/artifacts/16471616126"
+    },
+    {
+      "name": "final-case-civil-20260923-120-43200",
+      "id": 16471405889,
+      "run": 48659965274,
+      "source_sha": "571f20182dfc436f657c55e273d36d746a1310ae",
+      "digest": "sha256:04e8c93dbf22e377b18120966fd6f008c85bcb64e5dd29eb52cef57ffc6265ed",
+      "size_in_bytes": 83931518,
+      "expires_at": "2027-03-10T22:13:03Z",
+      "url": "https://github.com/MrKorshunov/nirs-satellite/actions/runs/48659965274/artifacts/16471405889"
+    },
+    {
+      "name": "final-case-civil-20260923-240-43200",
+      "id": 16471366137,
+      "run": 48659965274,
+      "source_sha": "571f20182dfc436f657c55e273d36d746a1310ae",
+      "digest": "sha256:6d13f5a9f65717ebfb7d4f5f2129db91785315b7f444484d8eae4d818553c6c8",
+      "size_in_bytes": 84450533,
+      "expires_at": "2027-03-10T22:13:03Z",
+      "url": "https://github.com/MrKorshunov/nirs-satellite/actions/runs/48659965274/artifacts/16471366137"
+    },
+    {
+      "name": "final-case-civil-20260923-240-21600",
+      "id": 16470925518,
+      "run": 48659965274,
+      "source_sha": "571f20182dfc436f657c55e273d36d746a1310ae",
+      "digest": "sha256:da0953ab607e613daccd66b0234b9a47357c98f75e9ac3567d4fac95c4f2f4a0",
+      "size_in_bytes": 43037761,
+      "expires_at": "2027-03-10T22:13:03Z",
+      "url": "https://github.com/MrKorshunov/nirs-satellite/actions/runs/48659965274/artifacts/16470925518"
+    },
+    {
+      "name": "final-case-civil-20260922-120-43200",
+      "id": 16470746792,
+      "run": 48659965274,
+      "source_sha": "571f20182dfc436f657c55e273d36d746a1310ae",
+      "digest": "sha256:fcf25ec168d741991243063eef41df7bd612b74ef1f05e80267e74771ea77088",
+      "size_in_bytes": 83876651,
+      "expires_at": "2027-03-10T22:13:03Z",
+      "url": "https://github.com/MrKorshunov/nirs-satellite/actions/runs/48659965274/artifacts/16470746792"
+    },
+    {
+      "name": "final-case-civil-20260925-120-43200",
+      "id": 16470743490,
+      "run": 48659965274,
+      "source_sha": "571f20182dfc436f657c55e273d36d746a1310ae",
+      "digest": "sha256:28b76bd9c887653f3925c99c51ef488e81c5c08cf80763c8fffe70eacf2874d2",
+      "size_in_bytes": 83895590,
+      "expires_at": "2027-03-10T22:13:03Z",
+      "url": "https://github.com/MrKorshunov/nirs-satellite/actions/runs/48659965274/artifacts/16470743490"
+    },
+    {
+      "name": "final-case-civil-20260926-240-21600",
+      "id": 16470635919,
+      "run": 48659965274,
+      "source_sha": "571f20182dfc436f657c55e273d36d746a1310ae",
+      "digest": "sha256:da09e6b533daaef09c1ad43bc5a8248d364713d2f468ff15e98e7a84316bb958",
+      "size_in_bytes": 43013232,
+      "expires_at": "2027-03-10T22:13:03Z",
+      "url": "https://github.com/MrKorshunov/nirs-satellite/actions/runs/48659965274/artifacts/16470635919"
+    },
+    {
+      "name": "final-case-civil-20260925-240-21600",
+      "id": 16470590705,
+      "run": 48659965274,
+      "source_sha": "571f20182dfc436f657c55e273d36d746a1310ae",
+      "digest": "sha256:016c1fdd44bb6b64693b4d8e61e47d9a8da51fa2fdbada5096211f81bd7a79fa",
+      "size_in_bytes": 43109326,
+      "expires_at": "2027-03-10T22:13:03Z",
+      "url": "https://github.com/MrKorshunov/nirs-satellite/actions/runs/48659965274/artifacts/16470590705"
+    },
+    {
+      "name": "final-case-civil-20260924-240-21600",
+      "id": 16470511676,
+      "run": 48659965274,
+      "source_sha": "571f20182dfc436f657c55e273d36d746a1310ae",
+      "digest": "sha256:6234c4fca559c2da065522c01d9b04af8f389d436cbe696428851c22bc15abb5",
+      "size_in_bytes": 43072578,
+      "expires_at": "2027-03-10T22:13:03Z",
+      "url": "https://github.com/MrKorshunov/nirs-satellite/actions/runs/48659965274/artifacts/16470511676"
+    },
+    {
+      "name": "final-case-civil-20260926-60-43200",
+      "id": 16468435978,
+      "run": 48659965274,
+      "source_sha": "571f20182dfc436f657c55e273d36d746a1310ae",
+      "digest": "sha256:046cf68c2a3a3ec1a7e756eb2137ed1fcdbe0ab046d43f7cb84a2929d0d29476",
+      "size_in_bytes": 83718348,
+      "expires_at": "2027-03-10T22:13:03Z",
+      "url": "https://github.com/MrKorshunov/nirs-satellite/actions/runs/48659965274/artifacts/16468435978"
+    },
+    {
+      "name": "final-case-civil-20260923-60-43200",
+      "id": 16467575556,
+      "run": 48659965274,
+      "source_sha": "571f20182dfc436f657c55e273d36d746a1310ae",
+      "digest": "sha256:097aea5694c3cff37f849d5a06db2b7a0ecdcd757a5cd413fbe54cecd0de0ac4",
+      "size_in_bytes": 83663954,
+      "expires_at": "2027-03-10T22:13:03Z",
+      "url": "https://github.com/MrKorshunov/nirs-satellite/actions/runs/48659965274/artifacts/16467575556"
+    },
+    {
+      "name": "final-case-civil-20260922-60-43200",
+      "id": 16467536069,
+      "run": 48659965274,
+      "source_sha": "571f20182dfc436f657c55e273d36d746a1310ae",
+      "digest": "sha256:b8a55bb8b06404c6fc33e182c95d0c7543a34630fcd8b12731a123d7f48e46a3",
+      "size_in_bytes": 83618503,
+      "expires_at": "2027-03-10T22:13:03Z",
+      "url": "https://github.com/MrKorshunov/nirs-satellite/actions/runs/48659965274/artifacts/16467536069"
+    },
+    {
+      "name": "final-case-civil-20260925-60-43200",
+      "id": 16467483002,
+      "run": 48659965274,
+      "source_sha": "571f20182dfc436f657c55e273d36d746a1310ae",
+      "digest": "sha256:49323c6fe934467443da534c1e265269d1af807b1a65ef893a3261f50d591ee6",
+      "size_in_bytes": 83640354,
+      "expires_at": "2027-03-10T22:13:03Z",
+      "url": "https://github.com/MrKorshunov/nirs-satellite/actions/runs/48659965274/artifacts/16467483002"
+    },
+    {
+      "name": "final-case-civil-20260924-60-43200",
+      "id": 16467347502,
+      "run": 48659965274,
+      "source_sha": "571f20182dfc436f657c55e273d36d746a1310ae",
+      "digest": "sha256:785bd0530cc62af331a801b1401938b06c5afa0e8784cfdceacc5ad930f0225f",
+      "size_in_bytes": 83468919,
+      "expires_at": "2027-03-10T22:13:03Z",
+      "url": "https://github.com/MrKorshunov/nirs-satellite/actions/runs/48659965274/artifacts/16467347502"
+    },
+    {
+      "name": "final-case-civil-20260924-60-21600",
+      "id": 16466695119,
+      "run": 48659965274,
+      "source_sha": "571f20182dfc436f657c55e273d36d746a1310ae",
+      "digest": "sha256:8d85f10818e8447ddba9c7f8161105ac6227ae078df2ab39250392c43e6f057a",
+      "size_in_bytes": 42613808,
+      "expires_at": "2027-03-10T22:13:03Z",
+      "url": "https://github.com/MrKorshunov/nirs-satellite/actions/runs/48659965274/artifacts/16466695119"
+    },
+    {
+      "name": "final-case-civil-20260925-60-21600",
+      "id": 16466460375,
+      "run": 48659965274,
+      "source_sha": "571f20182dfc436f657c55e273d36d746a1310ae",
+      "digest": "sha256:bc164c70c71ef0a2bf5af11fcd287016354dae4c3a1febb9c716821cb116c870",
+      "size_in_bytes": 42642114,
+      "expires_at": "2027-03-10T22:13:03Z",
+      "url": "https://github.com/MrKorshunov/nirs-satellite/actions/runs/48659965274/artifacts/16466460375"
+    },
+    {
+      "name": "final-case-civil-20260924-120-21600",
+      "id": 16465926952,
+      "run": 48659965274,
+      "source_sha": "571f20182dfc436f657c55e273d36d746a1310ae",
+      "digest": "sha256:001c545353133fb7f9ef4d51bcfb241ab6fd3187f075e7d8e06ed27103efeb0e",
+      "size_in_bytes": 42778904,
+      "expires_at": "2027-03-10T22:13:03Z",
+      "url": "https://github.com/MrKorshunov/nirs-satellite/actions/runs/48659965274/artifacts/16465926952"
+    },
+    {
+      "name": "final-case-civil-20260926-60-21600",
+      "id": 16465482990,
+      "run": 48659965274,
+      "source_sha": "571f20182dfc436f657c55e273d36d746a1310ae",
+      "digest": "sha256:05dc8431dee77c7dd8cd7c7eb8910cb01f25d69f6b139d9ae7a07bfd798e1438",
+      "size_in_bytes": 42689935,
+      "expires_at": "2027-03-10T22:13:03Z",
+      "url": "https://github.com/MrKorshunov/nirs-satellite/actions/runs/48659965274/artifacts/16465482990"
+    },
+    {
+      "name": "final-case-civil-20260922-60-21600",
+      "id": 16465317931,
+      "run": 48659965274,
+      "source_sha": "571f20182dfc436f657c55e273d36d746a1310ae",
+      "digest": "sha256:56a0a8a852edb078a2f5c8419266e49bda7f45245bc1219682c90d4223aa2148",
+      "size_in_bytes": 42692482,
+      "expires_at": "2027-03-10T22:13:03Z",
+      "url": "https://github.com/MrKorshunov/nirs-satellite/actions/runs/48659965274/artifacts/16465317931"
+    },
+    {
+      "name": "final-nominal-21600-original_full",
+      "id": 16465261684,
+      "run": 48659965274,
+      "source_sha": "571f20182dfc436f657c55e273d36d746a1310ae",
+      "digest": "sha256:4685d556c7408ec59fc58e1e666370d0609d962065b8667b764c3c5338d3fdd7",
+      "size_in_bytes": 15450559,
+      "expires_at": "2027-03-10T22:13:03Z",
+      "url": "https://github.com/MrKorshunov/nirs-satellite/actions/runs/48659965274/artifacts/16465261684"
+    },
+    {
+      "name": "final-case-civil-20260923-60-21600",
+      "id": 16465258306,
+      "run": 48659965274,
+      "source_sha": "571f20182dfc436f657c55e273d36d746a1310ae",
+      "digest": "sha256:cc56672e980c734e521ef35ab4e290332d96a90571d82ad1e23f261d57819a13",
+      "size_in_bytes": 42612801,
+      "expires_at": "2027-03-10T22:13:03Z",
+      "url": "https://github.com/MrKorshunov/nirs-satellite/actions/runs/48659965274/artifacts/16465258306"
+    },
+    {
+      "name": "final-nominal-43200-improved_full",
+      "id": 16465246726,
+      "run": 48659965274,
+      "source_sha": "571f20182dfc436f657c55e273d36d746a1310ae",
+      "digest": "sha256:c44f15c8d98ae8bb3d6d5f4f4ec577f7d64fd01af2a45a16c6e39e88799b55c7",
+      "size_in_bytes": 30352372,
+      "expires_at": "2027-03-10T22:13:03Z",
+      "url": "https://github.com/MrKorshunov/nirs-satellite/actions/runs/48659965274/artifacts/16465246726"
+    },
+    {
+      "name": "final-nominal-43200-original_full",
+      "id": 16465217140,
+      "run": 48659965274,
+      "source_sha": "571f20182dfc436f657c55e273d36d746a1310ae",
+      "digest": "sha256:8dbe10a6f7f1a58716c8c41b33e38547db838e742f7f682a5efbd21115c69a07",
+      "size_in_bytes": 30351226,
+      "expires_at": "2027-03-10T22:13:03Z",
+      "url": "https://github.com/MrKorshunov/nirs-satellite/actions/runs/48659965274/artifacts/16465217140"
+    },
+    {
+      "name": "final-case-civil-20260926-120-21600",
+      "id": 16465179844,
+      "run": 48659965274,
+      "source_sha": "571f20182dfc436f657c55e273d36d746a1310ae",
+      "digest": "sha256:295fb8665c3a4715d9d9a4a3dfbd8ad66ccf85cd3c89b25788d4439e406e023a",
+      "size_in_bytes": 42786015,
+      "expires_at": "2027-03-10T22:13:03Z",
+      "url": "https://github.com/MrKorshunov/nirs-satellite/actions/runs/48659965274/artifacts/16465179844"
+    },
+    {
+      "name": "final-case-civil-20260922-120-21600",
+      "id": 16465059125,
+      "run": 48659965274,
+      "source_sha": "571f20182dfc436f657c55e273d36d746a1310ae",
+      "digest": "sha256:85fe4465736342bc31c2b4288c184aac67a939544482d2915b25cd89319dede8",
+      "size_in_bytes": 42784559,
+      "expires_at": "2027-03-10T22:13:03Z",
+      "url": "https://github.com/MrKorshunov/nirs-satellite/actions/runs/48659965274/artifacts/16465059125"
+    },
+    {
+      "name": "final-case-civil-20260925-120-21600",
+      "id": 16464978534,
+      "run": 48659965274,
+      "source_sha": "571f20182dfc436f657c55e273d36d746a1310ae",
+      "digest": "sha256:e3aac9ef3de90510c8f23700314cdab778fb95b4b0cc637c103823c4f9db3da0",
+      "size_in_bytes": 42749344,
+      "expires_at": "2027-03-10T22:13:03Z",
+      "url": "https://github.com/MrKorshunov/nirs-satellite/actions/runs/48659965274/artifacts/16464978534"
+    },
+    {
+      "name": "final-case-civil-20260923-120-21600",
+      "id": 16464054959,
+      "run": 48659965274,
+      "source_sha": "571f20182dfc436f657c55e273d36d746a1310ae",
+      "digest": "sha256:e15751685b0ea25dfc3ccd9c39c52575c0fc1c5503828c850c1833d3c5e2e3d7",
+      "size_in_bytes": 42751441,
+      "expires_at": "2027-03-10T22:13:03Z",
+      "url": "https://github.com/MrKorshunov/nirs-satellite/actions/runs/48659965274/artifacts/16464054959"
+    },
+    {
+      "name": "final-nominal-21600-improved_full",
+      "id": 16463158967,
+      "run": 48659965274,
+      "source_sha": "571f20182dfc436f657c55e273d36d746a1310ae",
+      "digest": "sha256:d61e3269c4f36a0331b7b515d0bc20e0aaefbdf34cd09c4d8897f77a65d91ff9",
+      "size_in_bytes": 15450839,
+      "expires_at": "2027-03-10T22:13:03Z",
+      "url": "https://github.com/MrKorshunov/nirs-satellite/actions/runs/48659965274/artifacts/16463158967"
+    },
+    {
+      "name": "final-nominal-43200-mbh_reduced",
+      "id": 16463030909,
+      "run": 48659965274,
+      "source_sha": "571f20182dfc436f657c55e273d36d746a1310ae",
+      "digest": "sha256:e6fc97951ee3ea2265d21419a5a68c4c16ee801a99b1e4f7b3c0f925e058f23e",
+      "size_in_bytes": 30349419,
+      "expires_at": "2027-03-10T22:13:03Z",
+      "url": "https://github.com/MrKorshunov/nirs-satellite/actions/runs/48659965274/artifacts/16463030909"
+    },
+    {
+      "name": "final-nominal-21600-mbh_reduced",
+      "id": 16462524037,
+      "run": 48659965274,
+      "source_sha": "571f20182dfc436f657c55e273d36d746a1310ae",
+      "digest": "sha256:c2d8b6e881f031987be6d1ccec00006386d2b71d230dddf53e6baf88dab021e6",
+      "size_in_bytes": 15450184,
+      "expires_at": "2027-03-10T22:13:03Z",
+      "url": "https://github.com/MrKorshunov/nirs-satellite/actions/runs/48659965274/artifacts/16462524037"
+    },
+    {
+      "name": "final-scenario-manifest",
+      "id": 16462438193,
+      "run": 48659965274,
+      "source_sha": "571f20182dfc436f657c55e273d36d746a1310ae",
+      "digest": "sha256:0aa27d4e02b9fde074926bdda9cb7f8d9ee49e5ab3d56d3177347550e225d928",
+      "size_in_bytes": 889,
+      "expires_at": "2027-03-10T22:13:03Z",
+      "url": "https://github.com/MrKorshunov/nirs-satellite/actions/runs/48659965274/artifacts/16462438193"
+    },
+    {
+      "name": "final-nominal-43200-fifo",
+      "id": 16462329934,
+      "run": 48659965274,
+      "source_sha": "571f20182dfc436f657c55e273d36d746a1310ae",
+      "digest": "sha256:2e80d402cad60bfb0755e94cec74963978d3a0eb09549de513c02340281f935e",
+      "size_in_bytes": 30342112,
+      "expires_at": "2027-03-10T22:13:03Z",
+      "url": "https://github.com/MrKorshunov/nirs-satellite/actions/runs/48659965274/artifacts/16462329934"
+    },
+    {
+      "name": "final-nominal-21600-fifo",
+      "id": 16461883089,
+      "run": 48659965274,
+      "source_sha": "571f20182dfc436f657c55e273d36d746a1310ae",
+      "digest": "sha256:3ed7fcebb153a9882f2061759d783d0a37279bb344703f7da8b01e17555e6abb",
+      "size_in_bytes": 15443510,
+      "expires_at": "2027-03-10T22:13:03Z",
+      "url": "https://github.com/MrKorshunov/nirs-satellite/actions/runs/48659965274/artifacts/16461883089"
+    },
+    {
+      "name": "final-smoke-control",
+      "id": 16461758657,
+      "run": 48659965274,
+      "source_sha": "571f20182dfc436f657c55e273d36d746a1310ae",
+      "digest": "sha256:c7be46dd73fd9241fa850365af912136094bc8a0eb79579f5e0cdb03d68c9dcc",
+      "size_in_bytes": 15440735,
+      "expires_at": "2027-03-10T22:13:03Z",
+      "url": "https://github.com/MrKorshunov/nirs-satellite/actions/runs/48659965274/artifacts/16461758657"
+    },
+    {
+      "name": "final-nominal-43200-fifo_star",
+      "id": 16461529350,
+      "run": 48659965274,
+      "source_sha": "571f20182dfc436f657c55e273d36d746a1310ae",
+      "digest": "sha256:1c88c864c905109f71e40deb7940a4d25c34706d31e77703bb14bbf2f85c53e2",
+      "size_in_bytes": 30342708,
+      "expires_at": "2027-03-10T22:13:03Z",
+      "url": "https://github.com/MrKorshunov/nirs-satellite/actions/runs/48659965274/artifacts/16461529350"
+    },
+    {
+      "name": "final-nominal-21600-fifo_star",
+      "id": 16461529251,
+      "run": 48659965274,
+      "source_sha": "571f20182dfc436f657c55e273d36d746a1310ae",
+      "digest": "sha256:ee3188d2a75e8ae32504fbd5aafff75ff91c57cdd7134803579f0bd438c1c908",
+      "size_in_bytes": 15444842,
+      "expires_at": "2027-03-10T22:13:03Z",
+      "url": "https://github.com/MrKorshunov/nirs-satellite/actions/runs/48659965274/artifacts/16461529251"
+    },
+    {
+      "name": "pr42-verified-original-zips",
+      "id": 16460588897,
+      "run": 48659965274,
+      "source_sha": "571f20182dfc436f657c55e273d36d746a1310ae",
+      "digest": "sha256:1b6ffd21d763f50dca5ee445bc9ffb2274968cbfb6caf4bda9c4f990ebc61a59",
+      "size_in_bytes": 168185489,
+      "expires_at": "2027-03-10T22:13:03Z",
+      "url": "https://github.com/MrKorshunov/nirs-satellite/actions/runs/48659965274/artifacts/16460588897"
+    },
+    {
+      "name": "stage21-compact-evidence",
+      "id": 16477834835,
+      "run": 48663744637,
+      "source_sha": "61431859f97c7554ac88b4decb0e31223f29d8a3",
+      "digest": "sha256:3dcebc5b03ab6103c982ebfeba565c0eb54112602419b7844cd9a05841902e5a",
+      "size_in_bytes": 9492440,
+      "expires_at": "2027-03-10T22:34:26Z",
+      "url": "https://github.com/MrKorshunov/nirs-satellite/actions/runs/48663744637/artifacts/16477834835"
+    },
+    {
+      "name": "supplementary-case-quota-5-43200",
+      "id": 16469799719,
+      "run": 48669822828,
+      "source_sha": "3f63206dc3c0e7b669e9713024a28c1b04bf912a",
+      "digest": "sha256:57ad628ba75215994f3151146ffc476e1b8cfc029a741d22c1475b1ced7cefb1",
+      "size_in_bytes": 84137659,
+      "expires_at": "2027-03-10T23:10:51Z",
+      "url": "https://github.com/MrKorshunov/nirs-satellite/actions/runs/48669822828/artifacts/16469799719"
+    },
+    {
+      "name": "final-repaired-rate-4000000-43200",
+      "id": 16477220276,
+      "run": 48690760343,
+      "source_sha": "330399054ff3969811c09023bc01991e211e174d",
+      "digest": "sha256:fdae4260ec9331d9cce0dd2ddbda041cd8f9a61b4d7a2c7cd9f7520613c75de2",
+      "size_in_bytes": 65661,
+      "expires_at": "2027-03-11T01:30:54Z",
+      "url": "https://github.com/MrKorshunov/nirs-satellite/actions/runs/48690760343/artifacts/16477220276"
+    },
+    {
+      "name": "final-repaired-rate-1000000-43200",
+      "id": 16474884606,
+      "run": 48690760343,
+      "source_sha": "330399054ff3969811c09023bc01991e211e174d",
+      "digest": "sha256:5ae65b5558e27586053fe2ec586280942b21275e31306c7a8e78d5ccf71db304",
+      "size_in_bytes": 42337,
+      "expires_at": "2027-03-11T01:30:54Z",
+      "url": "https://github.com/MrKorshunov/nirs-satellite/actions/runs/48690760343/artifacts/16474884606"
+    }
+  ]
+}

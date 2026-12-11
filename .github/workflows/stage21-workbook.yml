@@ -1,0 +1,35 @@
+name: Stage 2.1 verified comparison workbook
+on:
+  push:
+    branches:
+      - research/stage21-final-comparison
+    paths:
+      - "docs/research/stage21-final-comparison/results/attempts.csv"
+      - "docs/research/stage21-final-comparison/results/figures/**"
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 165
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m pip install openpyxl==3.1.5
+      - name: Fetch and verify the completed result archives
+        if: ${{ hashFiles('docs/research/stage21-final-comparison/results/attempts.csv') == '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m experiments.stage21.hydrate_comparison
+      - name: Validate results and build the workbook
+        run: python -m experiments.stage21.export_comparison
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NIRS-stage21-verified-experimental-results
+          path: results/stage21-workbook/
+          if-no-files-found: error
+          retention-days: 90

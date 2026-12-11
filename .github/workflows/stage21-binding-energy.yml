@@ -1,0 +1,42 @@
+name: Stage 2.1 binding energy diagnostic
+on:
+  push:
+    branches:
+      - research/stage21-final-comparison
+    paths:
+      - ".github/workflows/stage21-binding-energy.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  OPENBLAS_NUM_THREADS: "1"
+  OMP_NUM_THREADS: "1"
+  PYTHONUTF8: "1"
+jobs:
+  quota-five:
+    name: 12 h on the nominal catalog with a 5 Wh mathematical quota
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m pip install "bsk[all,examples]==2.12.2" -r science_requirements.txt -r experiments/rocha_stage01/requirements.txt
+      - name: Fetch frozen ephemerides
+        run: |
+          for attempt in 1 2 3; do
+            if python -m experiments.stage02_integration.prepare_data; then exit 0; fi
+          done
+          exit 1
+      - name: Same input for all five methods with physical replay
+        run: >-
+          python -m experiments.stage21.comparison --case quota-5-43200 --output results/case
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: supplementary-case-quota-5-43200
+          path: results/case/
+          retention-days: 90

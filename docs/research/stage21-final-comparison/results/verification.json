@@ -1,0 +1,202 @@
+{
+  "attempts": 216,
+  "counts": {
+    "scenarios": 44,
+    "observations": 150,
+    "energy": 20,
+    "physical": 210,
+    "complete": 210,
+    "deviations": 0,
+    "mathematical": 216,
+    "native_full_optimum": 35,
+    "full_optimum": 65,
+    "graph_control": 6
+  },
+  "verification_errors": [],
+  "missing": [],
+  "unexpected": [],
+  "faults": [],
+  "runs": [
+    {
+      "run": 48659965274,
+      "sha": "571f20182dfc436f657c55e273d36d746a1310ae"
+    },
+    {
+      "run": 48663744637,
+      "sha": "61431859f97c7554ac88b4decb0e31223f29d8a3"
+    },
+    {
+      "run": 48669822828,
+      "sha": "3f63206dc3c0e7b669e9713024a28c1b04bf912a"
+    },
+    {
+      "run": 48690760343,
+      "sha": "330399054ff3969811c09023bc01991e211e174d"
+    }
+  ],
+  "radio_reaudit": [
+    {
+      "case": "rate-4000000-43200",
+      "method": "fifo",
+      "source_run": 48659965274,
+      "source_sha": "571f20182dfc436f657c55e273d36d746a1310ae",
+      "source_artifact_id": 16474974912,
+      "source_artifact_digest": "sha256:c3b37ffe0e67fdba72e43ae7a867d2f93ebf7bd3f432bcac9d0e6aecc44e3867",
+      "source_input_sha256": "eca7baa460501fdeffa9096ec9a3a5559c7577e9dcd45f14d5c16fd5591ce0e3",
+      "prior_physical_status": "failed",
+      "prior_physical_error": "ValueError: Invalid packet debit at 3517 s",
+      "packet_bits": 4000000,
+      "product_bits": 128000000,
+      "uses_original_telemetry": true,
+      "repair_job": 149665226330
+    },
+    {
+      "case": "rate-4000000-43200",
+      "method": "fifo_star",
+      "source_run": 48659965274,
+      "source_sha": "571f20182dfc436f657c55e273d36d746a1310ae",
+      "source_artifact_id": 16474974912,
+      "source_artifact_digest": "sha256:c3b37ffe0e67fdba72e43ae7a867d2f93ebf7bd3f432bcac9d0e6aecc44e3867",
+      "source_input_sha256": "eca7baa460501fdeffa9096ec9a3a5559c7577e9dcd45f14d5c16fd5591ce0e3",
+      "prior_physical_status": "failed",
+      "prior_physical_error": "ValueError: Invalid packet debit at 3517 s",
+      "packet_bits": 4000000,
+      "product_bits": 128000000,
+      "uses_original_telemetry": true,
+      "repair_job": 149665226330
+    },
+    {
+      "case": "rate-4000000-43200",
+      "method": "original_full",
+      "source_run": 48659965274,
+      "source_sha": "571f20182dfc436f657c55e273d36d746a1310ae",
+      "source_artifact_id": 16474974912,
+      "source_artifact_digest": "sha256:c3b37ffe0e67fdba72e43ae7a867d2f93ebf7bd3f432bcac9d0e6aecc44e3867",
+      "source_input_sha256": "eca7baa460501fdeffa9096ec9a3a5559c7577e9dcd45f14d5c16fd5591ce0e3",
+      "prior_physical_status": "failed",
+      "prior_physical_error": "ValueError: Invalid packet debit at 3517 s",
+      "packet_bits": 4000000,
+      "product_bits": 128000000,
+      "uses_original_telemetry": true,
+      "repair_job": 149665226330
+    },
+    {
+      "case": "rate-4000000-43200",
+      "method": "improved_full",
+      "source_run": 48659965274,
+      "source_sha": "571f20182dfc436f657c55e273d36d746a1310ae",
+      "source_artifact_id": 16474974912,
+      "source_artifact_digest": "sha256:c3b37ffe0e67fdba72e43ae7a867d2f93ebf7bd3f432bcac9d0e6aecc44e3867",
+      "source_input_sha256": "eca7baa460501fdeffa9096ec9a3a5559c7577e9dcd45f14d5c16fd5591ce0e3",
+      "prior_physical_status": "failed",
+      "prior_physical_error": "ValueError: Invalid packet debit at 3517 s",
+      "packet_bits": 4000000,
+      "product_bits": 128000000,
+      "uses_original_telemetry": true,
+      "repair_job": 149665226330
+    },
+    {
+      "case": "rate-4000000-43200",
+      "method": "mbh_reduced",
+      "source_run": 48659965274,
+      "source_sha": "571f20182dfc436f657c55e273d36d746a1310ae",
+      "source_artifact_id": 16474974912,
+      "source_artifact_digest": "sha256:c3b37ffe0e67fdba72e43ae7a867d2f93ebf7bd3f432bcac9d0e6aecc44e3867",
+      "source_input_sha256": "eca7baa460501fdeffa9096ec9a3a5559c7577e9dcd45f14d5c16fd5591ce0e3",
+      "prior_physical_status": "failed",
+      "prior_physical_error": "ValueError: Invalid packet debit at 3517 s",
+      "packet_bits": 4000000,
+      "product_bits": 128000000,
+      "uses_original_telemetry": true,
+      "repair_job": 149665226330
+    },
+    {
+      "case": "rate-1000000-43200",
+      "method": "fifo",
+      "source_run": 48659965274,
+      "source_sha": "571f20182dfc436f657c55e273d36d746a1310ae",
+      "source_artifact_id": 16474584814,
+      "source_artifact_digest": "sha256:a757ee9798a2dadac44eba2339282766d6bd5db7b9ab227cf8bc0af0ee966e6f",
+      "source_input_sha256": "0bc465db550eec32ef90e4d2a1ce0277e208c6febb34a9bbf2ba6eef3a74321f",
+      "prior_physical_status": "failed",
+      "prior_physical_error": "ValueError: Invalid packet debit at 3517 s",
+      "packet_bits": 1000000,
+      "product_bits": 128000000,
+      "uses_original_telemetry": true,
+      "repair_job": 149665226847
+    },
+    {
+      "case": "rate-1000000-43200",
+      "method": "fifo_star",
+      "source_run": 48659965274,
+      "source_sha": "571f20182dfc436f657c55e273d36d746a1310ae",
+      "source_artifact_id": 16474584814,
+      "source_artifact_digest": "sha256:a757ee9798a2dadac44eba2339282766d6bd5db7b9ab227cf8bc0af0ee966e6f",
+      "source_input_sha256": "0bc465db550eec32ef90e4d2a1ce0277e208c6febb34a9bbf2ba6eef3a74321f",
+      "prior_physical_status": "failed",
+      "prior_physical_error": "ValueError: Invalid packet debit at 3517 s",
+      "packet_bits": 1000000,
+      "product_bits": 128000000,
+      "uses_original_telemetry": true,
+      "repair_job": 149665226847
+    },
+    {
+      "case": "rate-1000000-43200",
+      "method": "original_full",
+      "source_run": 48659965274,
+      "source_sha": "571f20182dfc436f657c55e273d36d746a1310ae",
+      "source_artifact_id": 16474584814,
+      "source_artifact_digest": "sha256:a757ee9798a2dadac44eba2339282766d6bd5db7b9ab227cf8bc0af0ee966e6f",
+      "source_input_sha256": "0bc465db550eec32ef90e4d2a1ce0277e208c6febb34a9bbf2ba6eef3a74321f",
+      "prior_physical_status": "failed",
+      "prior_physical_error": "ValueError: Invalid packet debit at 42326 s",
+      "packet_bits": 1000000,
+      "product_bits": 128000000,
+      "uses_original_telemetry": true,
+      "repair_job": 149665226847
+    },
+    {
+      "case": "rate-1000000-43200",
+      "method": "improved_full",
+      "source_run": 48659965274,
+      "source_sha": "571f20182dfc436f657c55e273d36d746a1310ae",
+      "source_artifact_id": 16474584814,
+      "source_artifact_digest": "sha256:a757ee9798a2dadac44eba2339282766d6bd5db7b9ab227cf8bc0af0ee966e6f",
+      "source_input_sha256": "0bc465db550eec32ef90e4d2a1ce0277e208c6febb34a9bbf2ba6eef3a74321f",
+      "prior_physical_status": "failed",
+      "prior_physical_error": "ValueError: Invalid packet debit at 42326 s",
+      "packet_bits": 1000000,
+      "product_bits": 128000000,
+      "uses_original_telemetry": true,
+      "repair_job": 149665226847
+    },
+    {
+      "case": "rate-1000000-43200",
+      "method": "mbh_reduced",
+      "source_run": 48659965274,
+      "source_sha": "571f20182dfc436f657c55e273d36d746a1310ae",
+      "source_artifact_id": 16474584814,
+      "source_artifact_digest": "sha256:a757ee9798a2dadac44eba2339282766d6bd5db7b9ab227cf8bc0af0ee966e6f",
+      "source_input_sha256": "0bc465db550eec32ef90e4d2a1ce0277e208c6febb34a9bbf2ba6eef3a74321f",
+      "prior_physical_status": "failed",
+      "prior_physical_error": "ValueError: Invalid packet debit at 42326 s",
+      "packet_bits": 1000000,
+      "product_bits": 128000000,
+      "uses_original_telemetry": true,
+      "repair_job": 149665226847
+    }
+  ],
+  "primary_archive_verification": {
+    "source_run": 48659965274,
+    "source_sha": "571f20182dfc436f657c55e273d36d746a1310ae",
+    "source_status": "completed",
+    "source_conclusion": "success",
+    "attempts_expected": 211,
+    "attempts_observed": 211,
+    "missing": [],
+    "unexpected": [],
+    "divergent_cases": [],
+    "duplicates": [],
+    "errors": []
+  }
+}

@@ -1,0 +1,38 @@
+name: Stage 2.1 radio ledger reaudit
+on:
+  push:
+    branches:
+      - research/stage21-final-comparison
+    paths:
+      - ".github/workflows/stage21-radio-reaudit.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    name: Audit recorded packets / ${{ matrix.case }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [rate-1000000-43200, rate-4000000-43200]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m pip install "bsk[all,examples]==2.12.2" -r science_requirements.txt -r experiments/rocha_stage01/requirements.txt
+      - run: python -m unittest tests.test_stage21_partition_delivery -v
+      - name: Audit original telemetry with configured packet size
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          python -m experiments.stage21.reaudit_radio --case "${{ matrix.case }}" --output results/radio-reaudit
+      - uses: actions/upload-artifact@v4
+        with:
+          name: final-repaired-${{ matrix.case }}
+          path: results/radio-reaudit/
+          if-no-files-found: error
+          retention-days: 90

@@ -1,0 +1,35 @@
+name: Stage 2.1 evidence collection
+on:
+  push:
+    branches:
+      - research/stage21-final-comparison
+    paths:
+      - ".github/workflows/stage21-evidence-collection.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  collect:
+    name: Verify the full comparison artifacts and collect compact evidence
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Collect the preregistered comparison on its original SHA
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          python -m experiments.stage21.collect_comparison
+          --repository MrKorshunov/nirs-satellite --run 48659965274
+          --sha 571f20182dfc436f657c55e273d36d746a1310ae
+          --output results/final-evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage21-compact-evidence
+          path: results/final-evidence/
+          retention-days: 90
