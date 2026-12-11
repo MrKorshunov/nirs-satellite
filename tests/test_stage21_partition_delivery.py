@@ -49,6 +49,26 @@ class PartitionAuditTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 partition_delivery(operations, path, 1)
 
+    def test_packets_follow_configured_rate(self):
+        product = 128_000_000
+        operations = [{"kind": "observation", "status": "completed", "id": "OBS_A",
+                       "actual_end_s": 1, "actual_bits": product, "reward": 80}]
+        fields = ["time_s", "generation_partition", "generated_bits", "radio_partition",
+                  "requested_bits", "delivered_bits", "stored_bits", "max_partition_error_bits"]
+        for packet in (1_000_000, 4_000_000):
+            with self.subTest(packet_bits=packet), tempfile.TemporaryDirectory() as tmp:
+                path = Path(tmp) / "data_ledger.csv"
+                with path.open("w", newline="", encoding="utf-8") as file:
+                    writer = csv.writer(file)
+                    writer.writerow(fields)
+                    writer.writerow((1, "OBS_A", product, "", 0, 0, product, 0))
+                    for i in range(1, product // packet + 1):
+                        writer.writerow((i+1, "", 0, "OBS_A", packet, packet, product - i*packet, 0))
+                result = partition_delivery(operations, path, 1, packet_bits=packet, require_fifo=True)
+                self.assertEqual((result["count"], result["value"], result["delivered_bits"]), (1, 80, product))
+                with self.assertRaisesRegex(ValueError, "Invalid packet debit"):
+                    partition_delivery(operations, path, 1, require_fifo=True)
+
 
 if __name__ == "__main__":
     unittest.main()

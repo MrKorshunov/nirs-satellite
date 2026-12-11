@@ -145,6 +145,47 @@ def valid(snapshot):
     return snapshot is not None and snapshot.activities is not None and snapshot.validation is not None and not snapshot.validation.violations
 
 
+def audit_replay(out, mapping, inputs, configs, elapsed=None):
+    """Read recorded physical telemetry using the exact packet and product sizes of its configuration."""
+    camera, power = configs["camera"], configs["power"]
+    actual = compare(out / "physical", mapping, inputs.step,
+                     power["battery_capacity_wh"], camera["capture"], power["cycle_efficiency"])
+    products = partition_delivery(
+        actual["operations"], out / "physical/data_ledger.csv", inputs.step,
+        packet_bits=camera["downlink"]["packet_bytes"] * 8,
+        product_bits=camera["capture"]["product_bytes"] * 8, require_fifo=True,
+    )
+    info = actual["information"]
+    if (info["initial_bits"] != 0 or abs(info["generated_bits"]-products["generated_bits"]) > 1
+            or abs(info["delivered_bits"]-products["delivered_bits"]) > 1
+            or abs(info["final_bits"]-products["remaining_bits"]) > 1):
+        raise AssertionError("Native partition audit and physical totals disagree")
+    actual["products"] = products
+    actual["wheels"] = wheel_limits(out / "physical", configs["adcs"]["rw"])
+    summary = read(out / "physical/mission03_summary.json")
+    write(out / "physical_metrics.json", actual)
+    return dict(physical_status="executed" if actual["physical_checks_passed"] else "violated",
+               physical_process_s=elapsed, plan_execution_status=actual["status"],
+               delivered_products=products["count"], delivered_value=products["value"],
+               partial_products=products["partial_count"],
+               undelivered_products=actual["observations_executed"] - products["count"]
+                    - products["partial_count"],
+               actual_observations=actual["observations_executed"],
+               actual_observation_value=actual["value_executed"],
+               actual_objective=actual["value_executed"] + actual["observations_executed"]*inputs.step
+                    - info["final_bits"]/(1e6*inputs.resources.download_rate),
+               energy_residual_j=actual["energy"]["max_step_residual_j"],
+               deviation_reasons=[op["reason"] for op in actual["operations"] if op.get("reason")],
+               generated_bits=info["generated_bits"], delivered_bits=info["delivered_bits"],
+               remaining_bits=info["final_bits"], minimum_battery_wh=summary["battery_minimum_wh"],
+               information_residual_bits=info.get("unexplained_bits"),
+               battery_final_wh=summary["battery_final_wh"], memory_max_bits=actual["memory_max_bits"],
+               energy_ledger_j={k:actual["energy"][k] for k in ("initial_j","final_j","solar_j",
+                   "bus_j","imager_j","radio_j","consumed_j","battery_conversion_loss_j",
+                   "capacity_spill_j","unmet_net_load_j")},
+               resource_flags=actual["resources"], wheel_limits=actual["wheels"])
+
+
 def run(directory, horizon, methods, *, protective_seconds=None, replay=False, from_reference=None,
         control_observations=None, replay_methods=None, catalog_file=NOMINAL_CATALOG,
         memory_mb=None, rate_bps=None, quota_wh=None, conservative_energy=False):
@@ -243,40 +284,7 @@ def run(directory, horizon, methods, *, protective_seconds=None, replay=False, f
                     try:
                         elapsed = simulate(directory, f"nominal_{horizon}_{method}", out / "physical", horizon,
                                            program=out / "program.json", cubesat=True, product_fifo=True)
-                        camera, power = configs["camera"], configs["power"]
-                        actual = compare(out / "physical", mapping, inputs.step,
-                                         power["battery_capacity_wh"], camera["capture"], power["cycle_efficiency"])
-                        products = partition_delivery(actual["operations"], out / "physical/data_ledger.csv", inputs.step,
-                                                      require_fifo=True)
-                        info = actual["information"]
-                        if (info["initial_bits"] != 0 or abs(info["generated_bits"]-products["generated_bits"]) > 1
-                                or abs(info["delivered_bits"]-products["delivered_bits"]) > 1
-                                or abs(info["final_bits"]-products["remaining_bits"]) > 1):
-                            raise AssertionError("Native partition audit and physical totals disagree")
-                        actual["products"] = products
-                        actual["wheels"] = wheel_limits(out / "physical", configs["adcs"]["rw"])
-                        summary = read(out / "physical/mission03_summary.json")
-                        write(out / "physical_metrics.json", actual)
-                        row.update(physical_status="executed" if actual["physical_checks_passed"] else "violated",
-                                   physical_process_s=elapsed, plan_execution_status=actual["status"],
-                                   delivered_products=products["count"], delivered_value=products["value"],
-                                   partial_products=products["partial_count"],
-                                   undelivered_products=actual["observations_executed"] - products["count"]
-                                        - products["partial_count"],
-                                   actual_observations=actual["observations_executed"],
-                                   actual_observation_value=actual["value_executed"],
-                                   actual_objective=actual["value_executed"] + actual["observations_executed"]*inputs.step
-                                        - info["final_bits"]/(1e6*inputs.resources.download_rate),
-                                   energy_residual_j=actual["energy"]["max_step_residual_j"],
-                                   deviation_reasons=[op["reason"] for op in actual["operations"] if op.get("reason")],
-                                   generated_bits=info["generated_bits"], delivered_bits=info["delivered_bits"],
-                                   remaining_bits=info["final_bits"], minimum_battery_wh=summary["battery_minimum_wh"],
-                                   information_residual_bits=info.get("unexplained_bits"),
-                                   battery_final_wh=summary["battery_final_wh"], memory_max_bits=actual["memory_max_bits"],
-                                   energy_ledger_j={k:actual["energy"][k] for k in ("initial_j","final_j","solar_j",
-                                       "bus_j","imager_j","radio_j","consumed_j","battery_conversion_loss_j",
-                                       "capacity_spill_j","unmet_net_load_j")},
-                                   resource_flags=actual["resources"], wheel_limits=actual["wheels"])
+                        row.update(audit_replay(out, mapping, inputs, configs, elapsed))
                     except Exception as exc:
                         row.update(physical_status="failed", physical_error=f"{type(exc).__name__}: {exc}")
         write(out / "metrics.json", row)
